@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-1358888258296564">
 <title>謎ボタン | ひみつの空間</title>
-<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全110種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
+<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全120種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="icon" href="data:,">
 <style>
@@ -2332,6 +2332,93 @@ a:hover { color: #b9c8ee; }
  .d30-scene .d30-puff {opacity:0;}
 }
 
+
+/* ===== 20261231 追加10現象（No.111〜120） ===== */
+.d31-scene { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; overflow:hidden; background:rgba(5,8,25,.28); animation:d31Fade .25s ease both; pointer-events:none; }
+.d31-scene.d31-big { background:radial-gradient(ellipse at 50% 40%, #253c78 0%, #101b46 48%, #080b24 100%); }
+.d31-scene.d31-tree-scene { background:radial-gradient(ellipse at 50% 35%, #285b65 0%, #173a4b 45%, #0b1d31 100%); }
+.d31-panel { width:min(460px,100%); max-height:100%; padding:12px; border:2px solid #b6c4f5; border-radius:22px; background:linear-gradient(160deg,#fffaf0,#f1eaff); color:#26304e; box-shadow:0 16px 50px rgba(0,0,0,.45); text-align:center; animation:d31Pop .4s cubic-bezier(.2,.9,.3,1.2) both; overflow:hidden; }
+.d31-big .d31-panel { width:min(760px,100%); background:linear-gradient(160deg,rgba(20,32,78,.92),rgba(14,20,52,.94)); color:#fff; border-color:#ffe08a; box-shadow:0 0 45px rgba(255,220,130,.3),0 16px 50px rgba(0,0,0,.5); }
+.d31-head { position:relative; display:flex; align-items:center; justify-content:center; min-height:36px; padding:0 34px; margin-bottom:8px; gap:6px; flex-wrap:wrap; }
+.d31-title { font-size:1rem; line-height:1.35; font-weight:800; margin:0; overflow-wrap:anywhere; }
+.d31-big h3.d31-title { color:#ffe58f; font-size:1.3rem; }
+.d31-rarity { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 7px; border-radius:20px; background:#dce5ff; color:#24315c; vertical-align:2px; margin-right:5px; }
+.d31-close { position:absolute; right:0; top:0; width:32px; height:32px; border:1px solid #aab3d0; border-radius:50%; background:#fff; color:#26304e; font-size:18px; line-height:1; padding:0; cursor:pointer; pointer-events:auto; }
+.d31-art { width:100%; display:flex; justify-content:center; overflow:hidden; border-radius:15px; }
+.d31-art > svg { display:block; width:100%; height:auto; max-height:58vh; max-height:58dvh; border-radius:15px; }
+.d31-caption { min-height:3.1em; margin:9px 2px 1px; font-size:.95rem; line-height:1.5; font-weight:700; overflow-wrap:anywhere; }
+.d31-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:5px; }
+.d31-actions:empty { display:none; }
+.d31-action { pointer-events:auto; border:1px solid #8e83bd; border-radius:999px; background:#fff; color:#332b64; padding:7px 12px; min-height:38px; font:700 .86rem/1.3 inherit; font-family:inherit; cursor:pointer; touch-action:manipulation; }
+.d31-action:disabled { opacity:.55; cursor:default; }
+.d31-action:focus-visible,.d31-close:focus-visible { outline:3px solid #ffbd36; outline-offset:2px; }
+.d31-scene svg text { font-family:inherit; font-weight:800; }
+.d31-scene [data-a] { transform-box:view-box; }
+.d31-hide { opacity:0; transition:opacity .35s ease; }
+.d31-show { opacity:1; transition:opacity .35s ease; }
+.d31-move { transition:transform .7s cubic-bezier(.25,.8,.3,1.15),opacity .4s ease; }
+.d31-bob { animation:d31Bob 1.6s ease-in-out infinite alternate; }
+.d31-sway { animation:d31Sway 1.8s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 90%; }
+.d31-twinkle { animation:d31Twinkle 1.3s ease-in-out infinite alternate; }
+.d31-inhale { animation:d31Inhale 1.3s ease-in both; transform-origin:150px 210px; }
+.d31-achoo { animation:d31Achoo .65s ease-out both; transform-origin:150px 210px; }
+.d31-puff { animation:d31Puff 1.1s ease-out both; transform-box:fill-box; transform-origin:center; }
+.d31-drop { animation:d31Drop .65s cubic-bezier(.4,0,.6,1.3) both; }
+.d31-rise { animation:d31Rise .7s cubic-bezier(.2,.9,.3,1.25) both; }
+.d31-jump { animation:d31Jump .85s ease-in-out both; }
+.d31-grow { animation:d31Grow 1.3s cubic-bezier(.2,.8,.3,1) both; transform-box:fill-box; transform-origin:50% 100%; }
+.d31-bloom { animation:d31Bloom .8s cubic-bezier(.2,.9,.3,1.3) both; transform-box:fill-box; transform-origin:center; }
+.d31-whale { animation:d31Whale 7.6s ease-in-out both; }
+.d31-tail { animation:d31Tail 1.1s ease-in-out infinite alternate; transform-origin:-105px 0; }
+.d31-flap { animation:d31Flap .7s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:90% 20%; }
+.d31-drift { animation:d31Drift 4s ease-in-out infinite alternate; }
+.d31-spout { animation:d31Spout 1.5s ease-in-out infinite; }
+.d31-door-l,.d31-door-r { transition:transform .55s ease-in-out; }
+.d31-open .d31-door-l { transform:translateX(-88px); }
+.d31-open .d31-door-r { transform:translateX(88px); }
+.d31-big .d31-sky { position:absolute; inset:0; pointer-events:none; }
+@keyframes d31Fade { from{opacity:0} to{opacity:1} }
+@keyframes d31Pop { from{opacity:0;transform:translateY(14px) scale(.94)} to{opacity:1;transform:none} }
+@keyframes d31Bob { from{transform:translateY(0)} to{transform:translateY(-7px)} }
+@keyframes d31Sway { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+@keyframes d31Twinkle { from{opacity:.25} to{opacity:1} }
+@keyframes d31Inhale { 0%{transform:rotate(0) scale(1)} 60%{transform:rotate(-12deg) scale(1.04,1.1)} 100%{transform:rotate(-18deg) scale(1.08,1.16)} }
+@keyframes d31Achoo { 0%{transform:rotate(-18deg) scale(1.08,1.16)} 25%{transform:translateX(16px) rotate(15deg) scale(1.15,.82)} 60%{transform:translateX(-4px) rotate(-4deg)} 100%{transform:none} }
+@keyframes d31Puff { 0%{opacity:0;transform:translate(0,0) scale(.3)} 18%{opacity:1} 100%{opacity:0;transform:translate(var(--x,90px),var(--y,-20px)) scale(1.5)} }
+@keyframes d31Drop { 0%{opacity:0;transform:translateY(-100px)} 15%{opacity:1} 75%{opacity:1;transform:translateY(4px)} 100%{opacity:1;transform:none} }
+@keyframes d31Rise { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+@keyframes d31Jump { 0%,100%{transform:translateY(0)} 45%{transform:translateY(-85px) rotate(-12deg)} 65%{transform:translateY(-60px) rotate(8deg)} }
+@keyframes d31Grow { from{opacity:0;transform:scale(.15,.02)} to{opacity:1;transform:scale(1,1)} }
+@keyframes d31Bloom { from{opacity:0;transform:scale(.1)} to{opacity:1;transform:scale(1)} }
+@keyframes d31Whale { 0%{transform:translate(-170px,30px) rotate(-6deg);opacity:0} 15%{opacity:1} 35%{transform:translate(0,-4px) rotate(2deg)} 65%{transform:translate(14px,5px) rotate(-2deg)} 88%{transform:translate(4px,-5px) rotate(1deg)} 100%{transform:translate(70px,-12px);opacity:.9} }
+@keyframes d31Tail { from{transform:rotate(-12deg)} to{transform:rotate(13deg)} }
+@keyframes d31Flap { from{transform:rotate(-12deg)} to{transform:rotate(25deg)} }
+@keyframes d31Drift { from{transform:translate(-12px,3px)} to{transform:translate(12px,-8px)} }
+@keyframes d31Spout { 0%{opacity:0} 25%{opacity:1} 75%{opacity:.9} 100%{opacity:0} }
+.d31-sky-dot { position:absolute; width:5px; height:5px; border-radius:50%; background:#fff5c4; box-shadow:0 0 9px #fff0a8; animation:d31Twinkle 1.5s ease-in-out infinite alternate; }
+@media (max-height:500px) { .d31-panel{padding:7px}.d31-head{min-height:28px;margin-bottom:4px}.d31-art>svg{max-height:52vh}.d31-caption{min-height:0;margin-top:4px} }
+@media (prefers-reduced-motion:reduce) {
+ .d31-scene,.d31-scene * {animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;}
+ .d31-scene .d31-puff {opacity:0;}
+}
+
+.d31-scene.d31-wheel-scene { background:radial-gradient(ellipse at 50% 35%,#55366f 0%,#29204f 48%,#100d2b 100%); }
+.d31-spin { animation:d31Spin 16s linear infinite; transform-origin:180px 108px; }
+.d31-counter { animation:d31Counter 16s linear infinite; }
+.d31-slow { transition:transform 1.5s ease-in-out,opacity .7s ease !important; }
+.d31-snips { animation:d31Snips .45s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.d31-brush { animation:d31Brush .4s ease-in-out infinite alternate; }
+.d31-shiver { animation:d31Shiver .16s ease-in-out infinite alternate; }
+.d31-flow { stroke-dasharray:5 7; animation:d31Flow .65s linear infinite; }
+.d31-ripple { animation:d31Ripple 1.8s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes d31Spin { to{transform:rotate(360deg)} }
+@keyframes d31Counter { to{transform:rotate(-360deg)} }
+@keyframes d31Snips { from{transform:rotate(-18deg)} to{transform:rotate(18deg)} }
+@keyframes d31Brush { from{transform:translateX(-12px)} to{transform:translateX(12px)} }
+@keyframes d31Shiver { from{transform:translateX(-2px)} to{transform:translateX(2px)} }
+@keyframes d31Flow { to{stroke-dashoffset:-24} }
+@keyframes d31Ripple { from{transform:scale(.25);opacity:.9} to{transform:scale(1.6);opacity:0} }
+
 </style>
 <style>
 /* 解説セクション（AdSense対策：本文の充実） */
@@ -2398,7 +2485,7 @@ a:hover { color: #b9c8ee; }
     </div>
     <div class="nz-stats">
       <span>押した回数 <b id="statCount">0</b></span>
-      <span>発見した現象 <b id="statFound">0</b> / 110</span>
+      <span>発見した現象 <b id="statFound">0</b> / 120</span>
     </div>
     <div class="nz-controls">
       <button type="button" class="nz-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
@@ -2420,12 +2507,12 @@ a:hover { color: #b9c8ee; }
     <span class="nz-r-text" id="resultText">まだ何も起きていません。さあ、押してみましょう！</span>
   </div>
 
-  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 110種類すべて発見しました。おめでとうございます！ 🎉</div>
+  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 120種類すべて発見しました。おめでとうございます！ 🎉</div>
 
   <section class="nz-book" aria-label="発見図鑑">
     <div class="nz-book-head">
       <h3>📖 発見図鑑</h3>
-      <span class="nz-book-count" id="bookCount">発見 0 / 110</span>
+      <span class="nz-book-count" id="bookCount">発見 0 / 120</span>
     </div>
     <div class="nz5-rates" id="ratesBox" aria-label="出現確率"></div>
     <ul class="nz-grid" id="bookGrid"></ul>
@@ -2435,7 +2522,7 @@ a:hover { color: #b9c8ee; }
     <h3>遊び方</h3>
     <ul>
       <li>「謎ボタン」を押す（クリック・タップする）と、ランダムで不思議な現象が起こります。パソコンではスペースキーやEnterキーでも押せます。</li>
-      <li>起こった現象は「発見図鑑」に記録されます。全110種類あり、とても珍しい★SSRの現象が13種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
+      <li>起こった現象は「発見図鑑」に記録されます。全120種類あり、とても珍しい★SSRの現象が15種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
       <li>ボタンが逃げたり、画面が傾いたりしても大丈夫です。数秒で自動的に元に戻ります。「元の状態に戻す」ボタンですぐに戻すこともできます。</li>
       <li>スロットやクイズ、アンケート、充電、じゃんけんなど、その場で参加して遊べる現象もあります。途中でやめるときは、表示された画面の✕ボタンを押してください。</li>
       <li>押した回数と見つけた現象は、お使いのブラウザに自動で保存されます。</li>
@@ -2454,21 +2541,21 @@ a:hover { color: #b9c8ee; }
 
 <section class="ed-sec">
 <h3>6段階のレアリティと図鑑コレクションの仕組み</h3>
-<p>謎ボタンには全部で110種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
+<p>謎ボタンには全部で120種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
 <div class="ed-table-wrap">
 <table class="ed-table">
 <thead><tr><th>レアリティ</th><th>出現確率</th><th>現象の数</th></tr></thead>
 <tbody>
-<tr><td>N</td><td>54.95%</td><td>31種類</td></tr>
-<tr><td>R</td><td>27%</td><td>38種類</td></tr>
-<tr><td>SR</td><td>14%</td><td>22種類</td></tr>
-<tr><td>★SSR</td><td>3%</td><td>13種類</td></tr>
+<tr><td>N</td><td>54.95%</td><td>34種類</td></tr>
+<tr><td>R</td><td>27%</td><td>41種類</td></tr>
+<tr><td>SR</td><td>14%</td><td>24種類</td></tr>
+<tr><td>★SSR</td><td>3%</td><td>15種類</td></tr>
 <tr><td>★UR</td><td>1%</td><td>4種類（キラキラのシールがもらえます）</td></tr>
 <tr><td>★LR</td><td>0.05%</td><td>2種類（伝説の現象）</td></tr>
 </tbody>
 </table>
 </div>
-<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。110種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
+<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。120種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
 </section>
 
 <section class="ed-sec">
@@ -2522,7 +2609,7 @@ a:hover { color: #b9c8ee; }
   "use strict";
   var SAVE_KEY = "himitu-nazo-btn-v1";
 
-  /* ===== 現象リスト（全110種類） ===== */
+  /* ===== 現象リスト（全120種類） ===== */
   var EVENTS = [
     { id: "runaway",   cat: "btn",   r: "R",  t: "ボタンが逃げる！",           m: "つかまえられるかな？追いかけて押してみよう。" },
     { id: "split",     cat: "btn",   r: "R",  t: "ボタンが3つに分裂！",       m: "本物はどれ？どれを押しても元に戻るよ。" },
@@ -2633,7 +2720,17 @@ a:hover { color: #b9c8ee; }
     { id: "d30_popbook", cat: "scr", r: "SR", t: "飛び出す絵本の森", m: "絵本のページから木やおうちが立ち上がり、森のきつねが顔を出しました。" },
     { id: "d30_elevator", cat: "scr", r: "SR", t: "思いがけない階のエレベーター", m: "扉が開くたびに、思いもよらない景色が登場。いったい何階に到着するのでしょうか？" },
     { id: "d30_ssr_whale", cat: "ssr", r: "SSR", t: "★星海を泳ぐ空クジラ", m: "背中に小さな庭をのせた空クジラが、子クジラと一緒に星の海を泳ぎました！" },
-    { id: "d30_ssr_tree", cat: "ssr", r: "SSR", t: "★光の実がなる世界樹", m: "ひと粒の種から巨大な世界樹が育ち、星のように光る実と妖精たちが現れました！" }
+    { id: "d30_ssr_tree", cat: "ssr", r: "SSR", t: "★光の実がなる世界樹", m: "ひと粒の種から巨大な世界樹が育ち、星のように光る実と妖精たちが現れました！" },
+    { id: "d31_stairs", cat: "scr", r: "N", t: "すべり台になった階段", m: "高い階段を前に、子ペンギンは元気いっぱい。すると階段が、すべり台に変身しました！" },
+    { id: "d31_kettle", cat: "scr", r: "N", t: "湯気で編んだマフラー", m: "寒がりのやかんから出た湯気を使い、空中の編み針があたたかなマフラーを編みました。" },
+    { id: "d31_maze", cat: "scr", r: "N", t: "壁がよける親切な迷路", m: "チーズを目指すネズミのために、迷路の壁がみんな道をよけてくれました。" },
+    { id: "d31_crocodile", cat: "scr", r: "R", t: "ワニのピカピカ歯みがき", m: "大きなワニが大きな歯ブラシで歯をみがくと、歯がまぶしく輝きました！" },
+    { id: "d31_balance", cat: "scr", r: "R", t: "羽根より軽い巨大な岩", m: "天秤に羽根と大きな岩をのせたら、岩のほうが空へ浮かんでいきました。" },
+    { id: "d31_excavation", cat: "scr", r: "R", t: "発掘したら恐竜の寝室", m: "骨を見つけて砂を掘り進めると、お布団で眠る恐竜が現れました。" },
+    { id: "d31_hourglass", cat: "scr", r: "SR", t: "砂時計から生まれる町", m: "砂時計からあふれ出した砂が集まり、時計台のある小さな町ができました。" },
+    { id: "d31_bottle", cat: "scr", r: "SR", t: "小びんから出航する大帆船", m: "コルクが抜けた小びんから小さな帆船が出て、大海原を進む大きな船になりました。" },
+    { id: "d31_ssr_loom", cat: "ssr", r: "SSR", t: "★星座を織る天の織機", m: "夜空の金色の織機が星の光を織り、星座のタペストリーを作り上げました！" },
+    { id: "d31_ssr_wheel", cat: "ssr", r: "SSR", t: "★惑星めぐりの天空観覧車", m: "微笑む惑星たちがゴンドラになった観覧車が、夕暮れの空でゆっくり回りました！" }
   ];
   var BY_ID = {};
   EVENTS.forEach(function (e, i) { e.no = i + 1; BY_ID[e.id] = e; });
@@ -3004,6 +3101,7 @@ a:hover { color: #b9c8ee; }
     d29StopAll();
     u29StopAll();
     d30StopAll();
+    d31StopAll();
   }
   function setLabel(t) {
     label.textContent = t;
@@ -7122,6 +7220,491 @@ a:hover { color: #b9c8ee; }
   };
 
   Object.assign(RUN,D30_RUN);
+
+  /* ===== 20261231 追加10現象（No.111〜120） ===== */
+  var d31Root = null, d31Gen = 0;
+  function d31StopAll() {
+    d31Gen++;
+    if (d31Root) {
+      var hadFocus = d31Root.contains(document.activeElement);
+      d31Root.remove();
+      d31Root = null;
+      if (hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  function d31Sound(seq, type) {
+    if (!state.sound) return;
+    try {
+      ac();
+      seq.forEach(function (f, i) {
+        if (f) mtone(f, i * 0.13, 0.28, type || "triangle", 0.065);
+      });
+    } catch (e) {}
+  }
+  function d31Noise(dur, vol, freq) {
+    if (!state.sound) return;
+    try { ac(); mnoise(0, dur, vol, freq || 1200, "bandpass", 0.8); } catch (e) {}
+  }
+  function d31Star(x, y, r, fill, cls) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.44 : r;
+      pts.push((x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1));
+    }
+    return '<polygon points="' + pts.join(" ") + '" fill="' + fill + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+  }
+  function d31Stars(n, color) {
+    var s = "";
+    for (var i = 0; i < n; i++) {
+      var x = (i * 73 + 19) % 350 + 5, y = (i * 47 + 13) % 220 + 5;
+      s += i % 3 === 0 ? d31Star(x, y, 3.5, color, "d31-twinkle") :
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 2 ? 1.2 : 1.8) + '" fill="' + color + '" class="d31-twinkle" style="animation-delay:-' + (i % 5 * .27) + 's"/>';
+    }
+    return s;
+  }
+  function d31Face(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><circle cx="-7" cy="0" r="2.6" fill="#3b3046"/><circle cx="7" cy="0" r="2.6" fill="#3b3046"/><path d="M-4 6 Q0 11 4 6" fill="none" stroke="#3b3046" stroke-width="2" stroke-linecap="round"/><ellipse cx="-13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/><ellipse cx="13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/></g>';
+  }
+  function d31Scene(id, art, caption, duration, bg) {
+    d31StopAll();
+    var gen = d31Gen, ev = BY_ID[id], big = ev.r === "SSR";
+    var root = mk("d31-scene" + (big ? " d31-big" : "") + (id === "d31_ssr_wheel" ? " d31-wheel-scene" : ""));
+    d31Root = root;
+    root.setAttribute("data-d31", id);
+    root.setAttribute("data-phase", "0");
+    root.innerHTML = '<div class="d31-panel"><div class="d31-head"><h3 class="d31-title"><span class="d31-rarity">' + esc(rarLabel(ev.r)) + '</span>' + esc(ev.t) + '</h3>' +
+      '<button type="button" class="d31-close" aria-label="演出を閉じて元に戻す">×</button></div>' +
+      '<div class="d31-art"><svg viewBox="0 0 360 240" role="img" aria-label="' + esc(ev.t) + '" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="' + bg + '"/>' + art + '</svg></div>' +
+      '<div class="d31-caption" aria-live="polite"></div><div class="d31-actions"></div></div>';
+    root.querySelector(".d31-caption").textContent = caption;
+    root.querySelector(".d31-close").addEventListener("click", function (e) {
+      e.stopPropagation();
+      $("btnRestore").click();
+    });
+    if (big) {
+      var sky = document.createElement("div");
+      sky.className = "d31-sky"; sky.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 30; i++) {
+        var dot = document.createElement("i");
+        dot.className = "d31-sky-dot";
+        dot.style.left = ((i * 37 + 3) % 99) + "%";
+        dot.style.top = ((i * 23 + 7) % 98) + "%";
+        dot.style.animationDelay = -(i % 7) * .21 + "s";
+        sky.appendChild(dot);
+      }
+      root.insertBefore(sky, root.firstChild);
+    }
+    var v = {
+      root: root,
+      q: function (name) { return root.querySelector('[data-a="' + name + '"]'); },
+      at: function (ms, fn) { later(function () { if (gen === d31Gen && d31Root === root) fn(); }, ms); },
+      say: function (phase, text) { root.setAttribute("data-phase", String(phase)); root.querySelector(".d31-caption").textContent = text; },
+      show: function (name, cls) { var el = this.q(name); el.setAttribute("opacity", "1"); el.classList.remove("d31-hide"); if (cls) el.classList.add(cls); return el; },
+      hide: function (name) { var el = this.q(name); el.setAttribute("opacity", "0"); return el; },
+      action: function (text, fn) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "d31-action"; b.textContent = text;
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (gen === d31Gen && d31Root === root && !b.disabled) fn(b);
+        });
+        root.querySelector(".d31-actions").appendChild(b);
+        return b;
+      }
+    };
+    v.at(duration || 6200, d31StopAll);
+    return v;
+  }
+
+
+  function d31G(name, content, hidden, initial) {
+    return '<g data-a="' + name + '" class="d31-move"' + (hidden ? ' opacity="0"' : '') +
+      (initial ? ' style="transition:none;transform:' + initial + '"' : '') + '>' + content + '</g>';
+  }
+  function d31Move(v, name, transform) {
+    var el=v.q(name);
+    el.style.transition="";
+    el.getBoundingClientRect();
+    el.style.transform=transform || "translate(0px,0px)";
+    return el;
+  }
+  function d31Text(x,y,text,size,fill) {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#3b3046')+'">'+text+'</text>';
+  }
+  function d31Spark(x,y,r) {
+    return '<path transform="translate('+x+' '+y+') scale('+(r||1)+')" d="M0 -10 Q2 -2 10 0 Q2 2 0 10 Q-2 2 -10 0 Q-2 -2 0 -10Z" fill="#fff8bd" stroke="#f4cb56" stroke-width="1"/>';
+  }
+  var D31_RUN={};
+
+
+  D31_RUN.d31_stairs = function () {
+    var art='<circle cx="315" cy="38" r="22" fill="#fff3bc"/><path d="M0 170 Q90 130 170 167 T360 150 V240 H0Z" fill="#c5e6b5"/><rect y="208" width="360" height="32" fill="#91c780"/>';
+    var stairs='';
+    for(var i=0;i<5;i++){
+      var h=120-i*22, x=80+i*40;
+      stairs+=d31G("step"+i,'<rect x="'+x+'" y="'+(208-h)+'" width="41" height="'+h+'" fill="'+(i%2?'#b8a3d9':'#a68bcf')+'" stroke="#8069b0" stroke-width="2"/><rect x="'+x+'" y="'+(208-h)+'" width="41" height="7" fill="#e4d9f7"/>');
+    }
+    art+=stairs;
+    art+=d31G("slide",'<path d="M65 77 H112 Q145 91 174 130 L244 192 Q265 208 318 201" fill="none" stroke="#db7854" stroke-width="22" stroke-linecap="round"/><path d="M65 73 H112 Q145 87 174 126 L244 188 Q265 204 318 197" fill="none" stroke="#ffd267" stroke-width="12" stroke-linecap="round"/><path d="M76 82 V208 M96 82 V208 M72 112 H99 M72 143 H99 M72 174 H99" stroke="#9c6c55" stroke-width="5"/>',true);
+    var penguin='<ellipse cx="0" cy="0" rx="19" ry="25" fill="#35465f"/><ellipse cx="0" cy="7" rx="12" ry="16" fill="#fffaf0"/><circle cx="-7" cy="-10" r="2.5" fill="#fff"/><circle cx="7" cy="-10" r="2.5" fill="#fff"/><path d="M-5 -2 L5 -2 L0 4Z" fill="#ffb84a"/><ellipse cx="-10" cy="24" rx="9" ry="4" fill="#f3a43e"/><ellipse cx="10" cy="24" rx="9" ry="4" fill="#f3a43e"/><path d="M-17 -4 L-29 7 M17 -4 L29 7" stroke="#35465f" stroke-width="8" stroke-linecap="round"/>';
+    art+='<g transform="translate(40 182)">'+d31G("penguin",penguin)+'</g>';
+    art+=d31G("bubble",'<rect x="166" y="24" width="153" height="39" rx="18" fill="#fff"/><path d="M190 59 L177 76 L207 61Z" fill="#fff"/>'+d31Text(242,49,"がんばります！",14),false);
+    var v=d31Scene("d31_stairs",art,"子ペンギンの前に、とても高い階段があります。",7000,"#d6f0ff");
+    function setBubble(t){v.q("bubble").querySelector("text").textContent=t;}
+    v.at(1100,function(){
+      v.say(1,"階段「登るのは大変そうだから……」段がするすると低くなっています！");
+      for(var j=0;j<5;j++)v.hide("step"+j);
+      v.show("slide");
+      setBubble("あれれ？");
+      d31Sound([523,440,392,330]);
+    });
+    v.at(2500,function(){
+      var el=v.q("penguin");
+      el.style.transition="none";
+      el.style.transform="translate(52px,-133px)";
+      el.getBoundingClientRect();
+      el.style.transition="";
+      v.say(2,"階段がすべり台に変身！子ペンギンはてっぺんに到着しました。");
+      setBubble("わーい！");
+    });
+    v.at(3500,function(){d31Move(v,"penguin","translate(143px,-67px) rotate(22deg)");v.say(3,"しゅーっ！すべり台を気持ちよさそうに滑っています。");d31Sound([659,587,523,440,392]);});
+    v.at(4300,function(){d31Move(v,"penguin","translate(272px,0px) rotate(0deg)");});
+    v.at(5100,function(){v.say(4,"子ペンギン「登る練習は、また今度にします！」");setBubble("もう一回！");d31Sound([523,659,784]);});
+  };
+
+  D31_RUN.d31_kettle = function () {
+    var art='<rect y="194" width="360" height="46" fill="#c89c78"/><path d="M0 195 H360" stroke="#a77959" stroke-width="5"/><rect x="24" y="20" width="83" height="103" rx="8" fill="#e5f5ff" stroke="#f7e9d7" stroke-width="7"/><path d="M65 20 V123 M24 71 H107" stroke="#f7e9d7" stroke-width="5"/>';
+    art+='<g>'+d31Text(45,49,"❄",16,"#8ebbd5")+d31Text(87,101,"❄",14,"#8ebbd5")+d31Text(48,96,"❄",10,"#8ebbd5")+'</g>';
+    art+=d31G("steam",'<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path class="d31-flow" d="M245 103 C264 76 228 62 250 40"/><path class="d31-flow" d="M258 99 C285 73 259 55 281 30"/></g>');
+    var kettle='<path d="M103 118 C45 94 48 181 103 174" fill="none" stroke="#597f9c" stroke-width="13"/>'+
+      '<path d="M207 145 L245 119 L236 107 L270 99 L257 145 L218 182Z" fill="#73a9c6" stroke="#527f9e" stroke-width="3"/>'+
+      '<path d="M111 88 Q91 109 88 155 Q86 193 116 199 H193 Q222 191 218 152 Q214 108 194 88Z" fill="#83bbd4" stroke="#527f9e" stroke-width="3"/>'+
+      '<ellipse cx="152" cy="88" rx="49" ry="10" fill="#5e96b5"/><circle cx="152" cy="75" r="10" fill="#456f8d"/>'+
+      d31Face(153,143,1.15)+'<path d="M102 119 Q151 132 207 118" fill="none" stroke="#c4e4ef" stroke-width="5"/>';
+    art+=d31G("kettle",'<g data-a="shiver" class="d31-shiver">'+kettle+'</g>');
+    var scarf='<path d="M101 105 Q153 126 207 103 L211 123 Q153 145 97 124Z" fill="#ef7d79" stroke="#c9575e" stroke-width="2"/>'+
+      '<path d="M180 123 L204 119 L214 190 L187 195Z" fill="#f4a06a" stroke="#c9575e" stroke-width="2"/>'+
+      '<path d="M184 145 L207 141 M186 163 L210 159 M188 181 L212 178 M116 111 L115 128 M139 115 L139 132 M162 115 L164 131" stroke="#ffe5a1" stroke-width="6"/>';
+    art+=d31G("scarf",scarf,true);
+    var needles='<path d="M244 83 L326 24 M252 30 L330 89" stroke="#8a6049" stroke-width="4" stroke-linecap="round"/><circle cx="327" cy="23" r="4" fill="#ef7d79"/><circle cx="332" cy="91" r="4" fill="#ef7d79"/>'+
+      '<rect x="264" y="49" width="43" height="30" rx="4" fill="#ef7d79"/><path d="M273 50 V78 M285 50 V78 M297 50 V78" stroke="#ffe5a1" stroke-width="4"/>';
+    art+=d31G("needles",'<g class="d31-sway">'+needles+'</g>',true);
+    art+=d31G("hearts",'<path d="M300 163 C280 146 296 132 307 145 C320 130 335 147 307 168Z" fill="#ef7d79"/><path d="M58 58 C46 47 56 38 63 46 C72 37 82 48 63 62Z" fill="#ef9b89"/>',true);
+    var v=d31Scene("d31_kettle",art,"寒い日の朝、やかんがぶるぶると震えています。",6800,"#f7e8d8");
+    v.at(1200,function(){v.show("needles");v.say(1,"やかんから出た湯気を、空中の編み針がすくい取りました。チクチク、チクチク……");d31Sound([740,880,740,880]);});
+    v.at(2900,function(){v.hide("needles");v.hide("steam");v.show("scarf");v.q("shiver").classList.remove("d31-shiver");v.say(2,"湯気から、ふわふわのマフラーが編み上がりました！");d31Sound([440,554,659]);});
+    v.at(4500,function(){v.show("hearts");v.say(3,"やかん「自分の湯気で、こんなにあたたかくなるなんて！」");d31Sound([523,659,784,1047],"sine");});
+  };
+
+  D31_RUN.d31_maze = function () {
+    var art='<rect x="43" y="20" width="274" height="200" rx="14" fill="#f4efd5" stroke="#8ca875" stroke-width="4"/>';
+    var walls=[
+      [72,34,72,106],[72,151,72,207],
+      [126,34,126,105],[126,151,126,207],
+      [285,34,285,103],[285,153,285,207]
+    ];
+    walls.forEach(function(w,i){art+=d31G("wall"+i,'<path d="M'+w[0]+' '+w[1]+' L'+w[2]+' '+w[3]+'" stroke="#5f8e61" stroke-width="13" stroke-linecap="round"/>');});
+    var blocking=[98,153,208,258];
+    blocking.forEach(function(x,i){
+      var y=i%2?83:66;
+      art+=d31G("block"+i,'<path d="M'+x+' '+y+' V'+(y+100)+'" stroke="#477b54" stroke-width="13" stroke-linecap="round"/>'+d31Face(x,128,.23));
+    });
+    art+='<path d="M47 75 H59 M299 47 H306 M47 184 H59 M277 188 H306" stroke="#5f8e61" stroke-width="10" stroke-linecap="round"/>';
+    art+='<path d="M279 128 L309 120 L309 140 H277Z" fill="#ffcf4d" stroke="#dca52e" stroke-width="2"/><circle cx="299" cy="131" r="3" fill="#e8ad30"/><circle cx="305" cy="136" r="2" fill="#e8ad30"/>';
+    var mouse='<path d="M-13 5 Q-34 10 -28 -7" fill="none" stroke="#b58e91" stroke-width="3"/><circle cx="-8" cy="-12" r="9" fill="#a9a5b4"/><circle cx="9" cy="-12" r="9" fill="#a9a5b4"/><circle cx="-8" cy="-12" r="4" fill="#f2c2cc"/><circle cx="9" cy="-12" r="4" fill="#f2c2cc"/><ellipse rx="17" ry="13" fill="#b9b5c3"/><circle cx="4" cy="-2" r="2" fill="#3b3046"/><circle cx="16" cy="3" r="3" fill="#d98e9b"/><path d="M12 7 L27 9 M12 3 L27 0" stroke="#766c7c" stroke-width="1"/>';
+    art+='<g transform="translate(28 128)">'+d31G("mouse",mouse)+'</g>';
+    art+=d31G("done",'<rect x="139" y="211" width="120" height="25" rx="12" fill="#fff"/>'+d31Text(199,229,"どうぞ、まっすぐ！",14,"#385d3c"),true);
+    var v=d31Scene("d31_maze",art,"迷路の向こうにチーズが見えます。でも、道は壁でふさがっています。",7000,"#e4efd5");
+    var started=false;
+    function openMaze(){
+      if(started)return;started=true;b.disabled=true;
+      v.say(1,"壁たち「どうぞ、お通りください」。壁がみんな上下にどきました！");
+      blocking.forEach(function(x,i){
+        var y=i%2?83:66;
+        v.q("block"+i).style.transformOrigin=x+"px "+(i%2?y+100:y)+"px";
+        d31Move(v,"block"+i,"scaleY(.32)");
+      });
+      d31Sound([392,494,587]);
+      v.at(1000,function(){v.show("done");d31Move(v,"mouse","translate(226px,0px)");v.q("mouse").classList.add("d31-slow");v.say(2,"迷路が一本道になりました。ネズミはまっすぐ進んでいきます。");});
+      v.at(2900,function(){v.say(3,"ネズミ「こんなに簡単で、いいんでしょうか？」——チーズに到着です！");d31Sound([523,659,784,1047]);});
+    }
+    var b=v.action("壁に声をかける",openMaze);
+    v.at(2200,openMaze);
+  };
+
+  D31_RUN.d31_crocodile = function () {
+    var art='<rect y="192" width="360" height="48" fill="#b8dce4"/><path d="M0 192 H360" stroke="#fff" stroke-width="5"/>';
+    art+='<rect x="20" y="24" width="68" height="99" rx="32" fill="#e9f8fb" stroke="#fff" stroke-width="7"/>';
+    art+='<path d="M43 140 Q60 51 128 43 Q174 40 190 76 L306 83 Q337 88 328 119 L176 133 L326 145 Q337 180 300 187 L123 190 Q51 190 43 140Z" fill="#79b96d" stroke="#538f50" stroke-width="3"/>';
+    art+='<circle cx="126" cy="57" r="24" fill="#87c579" stroke="#538f50" stroke-width="3"/><circle cx="131" cy="53" r="13" fill="#fff"/><circle cx="136" cy="53" r="5" fill="#354038"/>';
+    art+='<path d="M142 111 Q222 99 319 111 Q329 130 317 153 Q222 166 142 139Z" fill="#8c4350"/>';
+    var teeth='';
+    for(var i=0;i<7;i++){
+      var x=155+i*23;
+      teeth+='<path d="M'+x+' '+(110-i*.1)+' l10 18 l10 -18Z" fill="#fff9e5"/><path d="M'+(x+2)+' '+(148+(i<5?3:-1))+' l9 -16 l9 15Z" fill="#fff9e5"/>';
+    }
+    art+=teeth+'<ellipse cx="307" cy="94" rx="4" ry="2.5" fill="#386d3c"/><ellipse cx="84" cy="147" rx="13" ry="7" fill="#f0aa91"/>';
+    var foam='';
+    for(var j=0;j<15;j++)foam+='<circle cx="'+(151+j*11)+'" cy="'+(128+(j%3)*5-3)+'" r="'+(6+j%4)+'" fill="#effcff" stroke="#b8e4ef"/>';
+    art+=d31G("foam",foam,true);
+    var brush='<path d="M226 132 L320 218" stroke="#f28c9c" stroke-width="10" stroke-linecap="round"/><path d="M217 122 L242 145" stroke="#fff" stroke-width="23" stroke-linecap="round"/><path d="M211 116 L235 139" stroke="#64b9d1" stroke-width="12" stroke-linecap="round"/>';
+    art+=d31G("brush",'<g class="d31-brush">'+brush+'</g>',true);
+    art+=d31G("shine",d31Spark(155,82,1.2)+d31Spark(215,67,.9)+d31Spark(279,63,1.4)+d31Spark(335,132,1)+d31Spark(205,183,1.1)+d31Spark(289,211,.8),true);
+    var v=d31Scene("d31_crocodile",art,"ワニが大きく口を開けました。「歯みがきの時間だよ！」",6800,"#e0f3ed");
+    v.at(1000,function(){v.show("brush");v.show("foam");v.say(1,"大きな歯ブラシで、ごしごし。口の中がもこもこの泡でいっぱいに！");d31Noise(.5,.035,1800);});
+    v.at(2400,function(){d31Move(v,"brush","translate(-65px,-3px)");d31Noise(.5,.035,1800);});
+    v.at(3500,function(){d31Move(v,"brush","translate(30px,0px)");});
+    v.at(4400,function(){v.hide("brush");v.hide("foam");v.show("shine");v.say(2,"ぴかーん！ワニの歯がまぶしいほど輝いています。");d31Sound([784,988,1175,1568],"sine");});
+    var polishes=0;
+    var b=v.action("もうひとみがき",function(){
+      polishes++;
+      v.show("shine");
+      v.say(3,"ワニ「これなら、歯の輝きで道も照らせそうだね！」");
+      d31Sound([880+polishes*80,1320],"sine");
+      if(polishes>=2)b.disabled=true;
+    });
+  };
+
+  D31_RUN.d31_balance = function () {
+    var art='<path d="M180 48 V205 M126 211 H234 L215 195 H145Z" fill="#8c684e" stroke="#8c684e" stroke-width="10" stroke-linejoin="round"/><rect y="215" width="360" height="25" fill="#dfbf99"/>';
+    art+=d31G("beam",'<path d="M82 65 H278" stroke="#9b7454" stroke-width="10" stroke-linecap="round"/>');
+    var left='<path d="M84 65 L43 151 M84 65 L125 151" stroke="#9b7454" stroke-width="3" fill="none"/><path d="M37 151 H132 Q123 174 84 174 Q46 174 37 151Z" fill="#e9b95f" stroke="#b88a3c" stroke-width="3"/>'+
+      '<path d="M65 147 Q60 105 108 91 Q111 137 65 147Z" fill="#fff" stroke="#a8b5c6" stroke-width="2"/><path d="M57 153 L102 99 M76 132 L73 117 M86 120 L99 119" fill="none" stroke="#a8b5c6" stroke-width="2"/>';
+    var right='<path d="M276 65 L233 151 M276 65 L319 151" stroke="#9b7454" stroke-width="3" fill="none"/>'+
+      d31G("rock",'<path d="M243 148 L239 117 L253 94 L282 86 L307 102 L314 132 L304 151Z" fill="#858b9c" stroke="#62697d" stroke-width="3"/>'+d31Face(277,121,.75)+d31G("knot",'<path d="M277 150 L269 159 H285Z" fill="#62697d"/><path d="M277 159 Q267 175 282 184 Q291 191 278 201" fill="none" stroke="#62697d" stroke-width="2"/>',true))+
+      '<path d="M227 151 H325 Q316 174 276 174 Q238 174 227 151Z" fill="#e9b95f" stroke="#b88a3c" stroke-width="3"/>';
+    art+=d31G("left",left)+d31G("right",right);
+    art+='<circle cx="180" cy="65" r="11" fill="#f2cf7c" stroke="#8c684e" stroke-width="3"/>';
+    art+=d31G("label",'<rect x="112" y="10" width="137" height="32" rx="16" fill="#fff8ed"/>'+d31Text(180,32,"どちらが重い？",15),false);
+    var v=d31Scene("d31_balance",art,"天秤の片方に羽根、もう片方に大きな岩をのせました。",7300,"#f5e6d7");
+    // 傾きは左右の皿の高さとあわせて表現する。
+    function tilt(angle){
+      var dy=96*Math.sin(angle*Math.PI/180);
+      v.q("beam").style.transformOrigin="180px 65px";
+      d31Move(v,"beam","rotate("+angle+"deg)");
+      d31Move(v,"left","translate(0px,"+(-dy).toFixed(2)+"px)");
+      d31Move(v,"right","translate(0px,"+dy.toFixed(2)+"px)");
+    }
+    v.at(1400,function(){tilt(-17);v.q("label").querySelector("text").textContent="羽根のほうが重い！？";v.say(1,"あれれ？大きな岩のほうが、ふわっと浮き上がりました！");d31Sound([440,392,349]);});
+    v.at(3300,function(){
+      d31Move(v,"rock","translate(34px,-42px)");v.show("knot");
+      tilt(0);
+      v.q("label").querySelector("text").textContent="岩の正体は……";
+      v.say(2,"岩が天秤から離れ、天井へ向かって浮かんでいきます。");
+      d31Sound([392,523,659,784],"sine");
+    });
+    v.at(4800,function(){
+      v.q("label").querySelector("text").textContent="岩のふりをした風船！";
+      v.say(3,"岩「じつは、岩のふりをした風船なんです」。見事にだまされました！");
+      d31Move(v,"beam","rotate(0deg)");
+      d31Sound([523,659,784]);
+    });
+  };
+
+
+  D31_RUN.d31_excavation = function () {
+    var art='<rect y="61" width="360" height="179" fill="#d9b17b"/><path d="M0 62 Q90 48 180 62 T360 57" fill="none" stroke="#edcf9e" stroke-width="8"/>';
+    for(var k=0;k<30;k++)art+='<ellipse cx="'+((k*47+13)%350+5)+'" cy="'+(76+(k*31)%155)+'" rx="3" ry="2" fill="#bd925f"/>';
+    var bed='<rect x="57" y="110" width="247" height="94" rx="10" fill="#8e604b"/><rect x="48" y="91" width="21" height="124" rx="7" fill="#a97452"/><rect x="291" y="133" width="20" height="82" rx="7" fill="#a97452"/>'+
+      '<rect x="64" y="127" width="232" height="62" rx="13" fill="#fff4dc"/><ellipse cx="101" cy="132" rx="31" ry="20" fill="#fff" stroke="#e7d8bf" stroke-width="2"/>';
+    var dino='<path d="M103 145 Q137 108 186 126 Q227 137 273 111 Q250 165 196 169 L111 166Z" fill="#75b99b" stroke="#4d8f78" stroke-width="3"/>'+
+      '<path d="M151 124 L157 111 L169 121 L179 108 L190 124 L204 116 L211 131Z" fill="#f0c66f"/>';
+    dino+='<g>'+ '<ellipse cx="108" cy="117" rx="35" ry="27" fill="#82c5a5" stroke="#4d8f78" stroke-width="3"/>'+
+      d31G("sleep",'<path d="M91 113 Q97 119 103 113 M115 113 Q121 119 127 113" fill="none" stroke="#354d43" stroke-width="3" stroke-linecap="round"/>')+
+      d31G("awake",d31Face(109,113,.9),true)+'</g>';
+    bed+=dino+'<path d="M133 139 Q211 126 294 143 L294 188 H130Z" fill="#7f9ddd"/><path d="M135 142 Q190 153 294 151" fill="none" stroke="#dce5ff" stroke-width="7"/>';
+    bed+=d31Star(166,169,8,"#ffe7a0")+d31Star(211,171,8,"#ffe7a0")+d31Star(256,171,8,"#ffe7a0");
+    art+=bed;
+    art+=d31G("sand1",'<rect x="36" y="78" width="288" height="59" rx="10" fill="#d9b17b"/><path d="M166 111 L177 106 M161 104 Q154 111 164 116 Q172 121 174 113 L187 107 Q195 108 194 99 Q190 93 184 99 Q177 95 176 103Z" fill="#fff5dc" stroke="#fff5dc" stroke-width="5" stroke-linecap="round"/>');
+    art+=d31G("sand2",'<rect x="36" y="130" width="288" height="91" rx="10" fill="#d9b17b"/>');
+    for(var n=0;n<12;n++){
+      // 小さな石で砂の表面に模様を付ける。
+    }
+    art+=d31G("sandSpecks",'<g fill="#bd925f"><circle cx="60" cy="153" r="4"/><circle cx="108" cy="185" r="3"/><circle cx="160" cy="158" r="3"/><circle cx="220" cy="195" r="4"/><circle cx="278" cy="153" r="3"/><circle cx="301" cy="101" r="3"/><circle cx="84" cy="98" r="3"/></g>');
+    var bone='<g transform="translate(190 108) rotate(-15)"><path d="M-23 0 H23" stroke="#fff5dc" stroke-width="10"/><circle cx="-24" cy="-5" r="7" fill="#fff5dc"/><circle cx="-24" cy="5" r="7" fill="#fff5dc"/><circle cx="24" cy="-5" r="7" fill="#fff5dc"/><circle cx="24" cy="5" r="7" fill="#fff5dc"/></g>';
+    art+=d31G("bone",bone);
+    art+=d31G("shovel",'<path d="M290 20 L251 105" stroke="#8b5d3e" stroke-width="9" stroke-linecap="round"/><path d="M238 98 L260 108 L249 139 Q222 137 224 119Z" fill="#aab3bf" stroke="#737e8e" stroke-width="3"/>');
+    art+=d31G("zzz",d31Text(157,96,"Z",17,"#fff")+d31Text(175,80,"z",13,"#fff"),true);
+    art+=d31G("sign",'<rect x="110" y="10" width="143" height="35" rx="8" fill="#fff6df" stroke="#a97452" stroke-width="3"/>'+d31Text(181,33,"発掘ポイント",16,"#775038"));
+    var v=d31Scene("d31_excavation",art,"砂の中から、骨のようなものがのぞいています。",7400,"#cceaf0");
+    var dug=0;
+    var b=v.action("掘ってみる",function(){dig();});
+    function dig(){
+      if(dug>=2)return;
+      dug++;
+      d31Move(v,"shovel","translate("+(-dug*32)+"px,"+(dug*12)+"px)");
+      d31Noise(.35,.05,700);
+      if(dug===1){
+        v.hide("sand1");v.say(1,"もう少し掘ると……骨の下に、どうやら枕があるようです。");
+      }else{
+        v.hide("sand2");v.hide("sandSpecks");v.hide("bone");v.hide("shovel");v.show("zzz");
+        v.say(2,"出てきたのは、お布団でぐっすり眠る恐竜でした！");
+        b.disabled=true;
+        d31Sound([392,494,587]);
+        v.at(1700,function(){
+          v.hide("sleep");v.hide("zzz");v.show("awake");
+          v.q("sign").querySelector("text").textContent="恐竜の寝室";
+          v.say(3,"恐竜「おはよう……ここ、古代からずっと私の寝室なんだけど」");
+          d31Sound([523,440,523,659]);
+        });
+      }
+    }
+    v.at(1700,function(){if(dug===0)dig();});
+    v.at(3400,function(){if(dug===0)dig();if(dug===1)dig();});
+  };
+
+  D31_RUN.d31_hourglass = function () {
+    var art='<rect y="205" width="360" height="35" fill="#e8b979"/><circle cx="310" cy="43" r="24" fill="#fff0b7"/><path d="M0 195 Q100 165 190 194 T360 179 V240 H0Z" fill="#f2d09c"/>';
+    art+='<path d="M28 26 H139 M28 187 H139" stroke="#8d6047" stroke-width="12" stroke-linecap="round"/><path d="M36 30 V182 M131 30 V182" stroke="#b1815c" stroke-width="6"/>'+
+      '<path d="M45 34 H122 Q121 72 91 105 Q121 137 122 180 H45 Q46 137 76 105 Q45 72 45 34Z" fill="#e4f5f5" fill-opacity=".65" stroke="#fff" stroke-width="3"/>';
+    art+=d31G("upper",'<path d="M51 49 H116 Q109 76 84 101 Q59 76 51 49Z" fill="#e8ad53"/>',false,"none");
+    art+=d31G("stream",'<path d="M84 103 V174" stroke="#e8ad53" stroke-width="4"/>');
+    art+='<path d="M49 179 Q58 157 83 143 Q109 158 119 179Z" fill="#e8ad53"/>';
+    art+=d31G("outside",'<path d="M119 177 Q150 190 154 164 Q165 128 202 165 Q229 190 255 164 Q284 137 335 190" fill="none" stroke="#edbb66" stroke-width="7" class="d31-flow"/>',true);
+    function house(x,y,w,h,color){
+      return '<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'" stroke="#c69450" stroke-width="2"/>'+
+        '<path d="M'+(x-5)+' '+(y-h)+' Q'+(x+w/2)+' '+(y-h-34)+' '+(x+w+5)+' '+(y-h)+'Z" fill="#dca65a" stroke="#c69450" stroke-width="2"/>'+
+        '<path d="M'+(x+w*.36)+' '+y+' V'+(y-17)+' Q'+(x+w*.5)+' '+(y-29)+' '+(x+w*.64)+' '+(y-17)+' V'+y+'Z" fill="#a9784d"/>'+
+        '<rect x="'+(x+6)+'" y="'+(y-h+10)+'" width="7" height="9" rx="2" fill="#fff3c7"/><rect x="'+(x+w-13)+'" y="'+(y-h+10)+'" width="7" height="9" rx="2" fill="#fff3c7"/>';
+    }
+    art+=d31G("town1",house(153,207,54,51,"#f5d18e"),true);
+    art+=d31G("town2",house(282,208,53,47,"#f3c67d"),true);
+    var tower='<path d="M211 209 L216 103 H265 L272 209Z" fill="#f5d18e" stroke="#c69450" stroke-width="2"/>'+
+      '<path d="M208 106 H212 V94 H225 V106 H233 V94 H248 V106 H256 V94 H272 V112 H208Z" fill="#e6b66e"/>'+
+      '<path d="M216 105 Q241 56 265 105Z" fill="#edc17c"/><path d="M241 77 V48" stroke="#9b6c46" stroke-width="3"/><path d="M242 48 L264 54 L242 62Z" fill="#e77e70"/>'+
+      '<circle cx="241" cy="130" r="16" fill="#fff5d8" stroke="#c69450" stroke-width="2"/><path d="M241 120 V130 L249 135" fill="none" stroke="#987049" stroke-width="3"/>'+
+      '<path d="M229 209 V177 Q241 160 254 177 V209Z" fill="#a9784d"/>';
+    art+=d31G("town3",tower,true);
+    var flags='<path d="M151 139 Q242 168 337 139" fill="none" stroke="#9d6d4d" stroke-width="2"/>';
+    for(var i=0;i<8;i++){
+      var fx=158+i*22,fy=143+Math.sin(i/7*Math.PI)*13;
+      flags+='<path d="M'+fx+' '+fy+' h13 l-6 13Z" fill="'+["#ed8b78","#79b6b2","#a58bc5","#fff2cc"][i%4]+'"/>';
+    }
+    art+=d31G("flags",flags,true);
+    art+=d31G("residents",'<circle cx="176" cy="218" r="5" fill="#9c7059"/><path d="M170 232 Q176 218 182 232Z" fill="#6f9fa6"/><circle cx="295" cy="218" r="5" fill="#9c7059"/><path d="M289 232 Q295 218 301 232Z" fill="#d98573"/>',true);
+    var v=d31Scene("d31_hourglass",art,"砂時計の砂が、さらさらと落ちています。",7500,"#bfe4e3");
+    v.at(1200,function(){
+      v.q("upper").style.transformOrigin="84px 101px";d31Move(v,"upper","scale(1,.15)");
+      v.hide("stream");v.show("outside");v.show("town1");
+      v.say(1,"砂がガラスをすり抜けて外へ！小さな家の形になりました。");d31Sound([392,494,587]);
+    });
+    v.at(2600,function(){v.show("town2");v.show("town3");v.say(2,"次々と家が増えて、時計台のある町ができました！");d31Sound([440,554,659,880]);});
+    v.at(4300,function(){v.hide("outside");v.show("flags");v.show("residents");v.say(3,"小さな住人が引っ越しを始めました。今日は砂の町の開町記念日です！");d31Sound([523,659,784,1047]);});
+  };
+
+  D31_RUN.d31_bottle = function () {
+    var art='<circle cx="304" cy="42" r="25" fill="#fff2bc"/><path d="M25 48 Q39 32 54 45 Q69 28 83 48Z M173 32 Q185 20 199 31 Q211 19 225 33Z" fill="#f3fbff"/>'+
+      '<path d="M0 145 Q45 136 90 145 T180 145 T270 145 T360 145 V240 H0Z" fill="#4d9fb7"/>'+
+      '<path d="M0 174 Q45 165 90 174 T180 174 T270 174 T360 174 M0 207 Q45 198 90 207 T180 207 T270 207 T360 207" fill="none" stroke="#8dcccf" stroke-width="3"/>';
+    art+='<path d="M34 78 H116 Q130 78 136 94 H153 V126 H136 Q130 143 115 143 H34 Q17 141 17 123 V97 Q17 78 34 78Z" fill="#d8f3ef" fill-opacity=".55" stroke="#f5ffff" stroke-width="3"/>'+
+      '<path d="M30 95 H47 M28 128 H116" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+    art+=d31G("cork",'<rect x="151" y="94" width="17" height="32" rx="3" fill="#b78154" stroke="#8d603e" stroke-width="2"/>');
+    function ship(){
+      return '<g>'+
+      '<path d="M-3 0 V-112 M49 0 V-87" stroke="#805a43" stroke-width="4"/>'+
+      '<path d="M-8 -102 Q-48 -66 -43 -15 L-8 -15Z" fill="#fff8e6" stroke="#e0d2b5" stroke-width="2"/>'+
+      '<path d="M2 -99 Q39 -61 40 -15 H2Z" fill="#fffdf3" stroke="#e0d2b5" stroke-width="2"/>'+
+      '<path d="M53 -78 L80 -15 H53Z" fill="#f4d8b0"/>'+
+      '<path d="M-3 -113 L23 -105 L-3 -98Z" fill="#e87973"/>'+
+      '<path d="M-57 -8 H88 L65 20 H-35Z" fill="#a9684c" stroke="#80503e" stroke-width="2"/>'+
+      '<path d="M-48 1 H78" stroke="#e4b77e" stroke-width="4"/><circle cx="-18" cy="9" r="3" fill="#ffe7b5"/><circle cx="8" cy="9" r="3" fill="#ffe7b5"/><circle cx="34" cy="9" r="3" fill="#ffe7b5"/>'+
+      '<path d="M-25 -43 H-12 M12 -59 Q23 -52 26 -42 H12Z" fill="#e87973"/>'+
+      '</g>';
+    }
+    art+='<g transform="translate(0 0)">'+d31G("ship",'<g class="d31-bob">'+ship()+'</g>',false,"translate(73px,132px) scale(.32)")+'</g>';
+    art+=d31G("pop",d31Text(170,75,"ぽん！",18,"#356b80"),true);
+    art+=d31G("gulls",'<path d="M176 65 Q184 56 192 65 Q200 56 208 65 M230 43 Q236 36 242 43 Q248 36 254 43 M113 48 Q120 40 127 48 Q134 40 141 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',true);
+    var v=d31Scene("d31_bottle",art,"小さなガラスびんの中に、手のひらより小さな帆船があります。",7500,"#bde6ee");
+    v.q("ship").style.transformOrigin="0px 0px";
+    v.at(1200,function(){d31Move(v,"cork","translate(20px,-65px)");v.show("pop");v.say(1,"ぽん！コルクが抜けて、帆船がびんの口から出てきました。");d31Sound([330,660]);});
+    v.at(2200,function(){v.hide("pop");v.hide("cork");d31Move(v,"ship","translate(178px,153px) scale(.48)");});
+    v.at(3400,function(){v.q("ship").classList.add("d31-slow");d31Move(v,"ship","translate(235px,174px) scale(1.1)");v.say(2,"海に出たとたん、帆船がぐんぐん大きくなりました！");d31Sound([392,494,587,784]);});
+    v.at(5100,function(){v.show("gulls");d31Move(v,"ship","translate(245px,170px) scale(1.1)");v.say(3,"大きな帆が風を受けて、白い帆船が出航。カモメたちも見送りに来ました。");d31Sound([523,659,784,1047],"sine");});
+  };
+
+  D31_RUN.d31_ssr_loom = function () {
+    var art='<defs><linearGradient id="d31Fabric" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#514a9b"/><stop offset="1" stop-color="#242d70"/></linearGradient></defs>'+d31Stars(38,"#fff2c5");
+    art+='<path d="M0 211 Q90 187 180 211 T360 202 V240 H0Z" fill="#30295f"/><path d="M0 228 Q100 204 190 226 T360 220 V240 H0Z" fill="#45396f"/>';
+    art+='<circle cx="180" cy="112" r="108" fill="none" stroke="#c9b5ff" stroke-opacity=".25" stroke-width="2"/><circle cx="180" cy="112" r="98" fill="none" stroke="#c9b5ff" stroke-opacity=".18" stroke-width="8"/>';
+    art+='<path d="M78 224 V24 H282 V224 M65 43 H295 M65 199 H295" fill="none" stroke="#e7bd76" stroke-width="10" stroke-linejoin="round"/><path d="M89 31 V211 M271 31 V211" stroke="#a77f59" stroke-width="3"/>';
+    for(var i=0;i<17;i++)art+='<path d="M'+(98+i*10)+' 45 V198" stroke="#f9e6b6" stroke-width="1.4" opacity=".75"/>';
+    var pts=[[119,85],[145,66],[174,89],[205,65],[237,88],[222,130],[183,119],[148,145],[119,128],[183,171],[240,171],[116,177]];
+    var fabric='<path d="M95 45 H265 V194 H95Z" fill="url(#d31Fabric)"/><path d="M102 49 V189 H258 V49" fill="none" stroke="#c7a4e9" stroke-width="2"/>';
+    fabric+='<path d="M119 85 L145 66 L174 89 L205 65 L237 88 L222 130 L183 119 L148 145 L119 128Z M183 119 L183 171 L240 171 M183 171 L116 177" fill="none" stroke="#bce8ff" stroke-width="1.6"/>';
+    pts.forEach(function(p,i){fabric+=d31Star(p[0],p[1],i%3===0?6:4,"#ffe9a3","d31-twinkle");});
+    for(var f=0;f<16;f++)fabric+='<path d="M'+(99+f*10)+' 194 v8" stroke="#f8dfaa" stroke-width="2"/>';
+    art+=d31G("fabric",fabric,true);
+    var shuttle='<path d="M91 58 Q119 44 148 58 Q119 72 91 58Z" fill="#ffcf80" stroke="#fff2c5" stroke-width="2"/><ellipse cx="119" cy="58" rx="10" ry="3" fill="#a77bd0"/>';
+    art+=d31G("shuttle",shuttle);
+    var side='';
+    [[44,65],[316,67],[39,155],[320,153]].forEach(function(p,i){
+      side+=d31Star(p[0],p[1],i%2?10:13,i%2?"#bce9ff":"#ffe5a0","d31-twinkle");
+    });
+    side+='<path d="M44 65 L30 108 L39 155 M316 67 L333 111 L320 153" fill="none" stroke="#d9c7ff" stroke-width="1.5"/>';
+    art+=d31G("released",side,true);
+    var v=d31Scene("d31_ssr_loom",art,"夜空に、金色の大きな織機が現れました。縦糸は、すべて星の光です。",7800,"#171638");
+    v.q("fabric").style.transformOrigin="180px 45px";
+    v.q("fabric").style.transform="scaleY(.05)";
+    d31Sound([392,494,587,784],"sine");
+    v.at(1000,function(){
+      v.show("fabric");v.q("fabric").classList.add("d31-slow");d31Move(v,"fabric","scaleY(.5)");
+      d31Move(v,"shuttle","translate(119px,65px)");
+      v.say(1,"光のシャトルが左右に走り、星座のタペストリーを織り始めました。");
+      d31Sound([523,659,784],"sine");
+    });
+    v.at(2400,function(){d31Move(v,"shuttle","translate(0px,113px)");});
+    v.at(3100,function(){
+      d31Move(v,"fabric","scaleY(1)");d31Move(v,"shuttle","translate(119px,130px)");
+      v.say(2,"織り上がった布の上で、星と星がつながって輝いています。");d31Sound([440,554,659,880],"sine");
+    });
+    v.at(4900,function(){
+      v.hide("shuttle");v.show("released");
+      v.say(3,"織られた星座が布から飛び出し、夜空いっぱいに新しい星の絵が広がりました！");d31Sound([587,740,880,1175,1480],"sine");
+    });
+  };
+
+  D31_RUN.d31_ssr_wheel = function () {
+    var art='<defs><linearGradient id="d31Dusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#211d50"/><stop offset="1" stop-color="#79558e"/></linearGradient></defs><rect width="360" height="240" fill="url(#d31Dusk)"/>'+d31Stars(32,"#fff4ce");
+    art+='<circle cx="293" cy="43" r="20" fill="#ffe9b0"/><circle cx="300" cy="37" r="17" fill="#292254"/>';
+    art+='<path d="M0 185 Q80 135 145 178 T290 161 Q330 151 360 169 V240 H0Z" fill="#49396f"/>';
+    art+='<path d="M180 108 L123 221 H150 L180 154 L211 221 H239Z" fill="#c9a7dc"/><path d="M108 222 H253" stroke="#f4d49c" stroke-width="7" stroke-linecap="round"/>';
+    var wheel='<circle cx="180" cy="108" r="77" fill="none" stroke="#ffe4a6" stroke-width="5"/><circle cx="180" cy="108" r="68" fill="none" stroke="#e9b8ed" stroke-width="2"/>';
+    var cabins='';
+    var colors=["#ffbd9c","#a6e4e5","#c8b5ff","#ffe28e","#f5a9d0","#b5e5b0","#9fc6ff","#ffd0b5"];
+    for(var i=0;i<8;i++){
+      var a=i*Math.PI/4-Math.PI/2;
+      var x=+(180+77*Math.cos(a)).toFixed(2),y=+(108+77*Math.sin(a)).toFixed(2);
+      wheel+='<path d="M180 108 L'+x+' '+y+'" stroke="#f4d4ee" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff4c9"/>';
+      var extra='';
+      if(i===0||i===4)extra='<ellipse cx="0" cy="13" rx="21" ry="5" fill="none" stroke="#fff1c2" stroke-width="2.5" transform="rotate(-15 0 13)"/>';
+      else if(i===2||i===6)extra='<circle cx="-4" cy="9" r="3" fill="#ffffff" opacity=".55"/><circle cx="5" cy="18" r="2" fill="#765d91" opacity=".35"/>';
+      else extra='<path d="M-10 10 Q0 6 11 10 M-12 17 Q0 13 12 17" fill="none" stroke="#fff" opacity=".45" stroke-width="2"/>';
+      cabins+='<g transform="translate('+x+' '+y+')"><g class="d31-counter" style="transform-box:view-box;transform-origin:0px 0px"><path d="M0 0 V4" stroke="#ffe4a6" stroke-width="3"/><circle cx="0" cy="14" r="13" fill="'+colors[i]+'"/>'+extra+'<circle cx="-4" cy="13" r="1.5" fill="#45365c"/><circle cx="4" cy="13" r="1.5" fill="#45365c"/><path d="M-3 17 Q0 20 3 17" fill="none" stroke="#45365c" stroke-width="1.5"/></g></g>';
+    }
+    wheel+='<circle cx="180" cy="108" r="13" fill="#ffe4a6" stroke="#fff5d6" stroke-width="3"/>';
+    art+=d31G("wheel",'<g data-a="rotor" class="d31-spin" style="animation-play-state:paused">'+wheel+cabins+'</g>',true);
+    art+=d31G("lights",d31Spark(65,72,1.2)+d31Spark(303,103,1.3)+d31Spark(77,170,.8)+d31Spark(291,181,1)+d31Spark(111,24,.8),true);
+    var cloud='<g fill="#d8bce5"><ellipse cx="40" cy="222" rx="65" ry="20"/><ellipse cx="105" cy="233" rx="70" ry="19"/><ellipse cx="260" cy="233" rx="75" ry="20"/><ellipse cx="338" cy="218" rx="65" ry="23"/></g>';
+    art+=cloud;
+    var v=d31Scene("d31_ssr_wheel",art,"夕暮れの空に、光の輪が浮かび上がってきました。",8000,"#292254");
+    d31Sound([330,392,494,659],"sine");
+    function run(direction){
+      var els=v.root.querySelectorAll(".d31-spin,.d31-counter");
+      Array.prototype.forEach.call(els,function(el){el.style.animationPlayState="running";el.style.animationDirection=direction?"reverse":"normal";});
+    }
+    v.at(900,function(){v.show("wheel");run(false);v.say(1,"ゴンドラが一つひとつ、微笑む小さな惑星になった観覧車です！");d31Sound([392,494,587,784],"sine");});
+    v.at(3000,function(){v.show("lights");v.say(2,"ゆっくり回る観覧車に、惑星たちの灯りがともりました。");d31Sound([440,554,659,880],"sine");});
+    v.at(5100,function(){v.say(3,"土星のわっかをつかんで、ひとめぐり。今夜だけの宇宙遊園地です！");d31Sound([523,659,784,1047,1319],"sine");});
+    var direction=false;
+    v.action("回る向きを変える",function(){
+      direction=!direction;run(direction);
+      v.root.setAttribute("data-direction",direction?"reverse":"normal");
+      v.say(4,direction?"観覧車が反対向きに回り始めました。惑星たちも楽しそうです！":"観覧車が元の向きに戻りました。もうひとめぐりしましょう！");
+      d31Sound([659,784,988],"sine");
+    });
+  };
+  Object.assign(RUN,D31_RUN);
+
 
 
 
