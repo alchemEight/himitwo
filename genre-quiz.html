@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>いろいろジャンルクイズ | ひみつの空間</title>
+<meta name="description" content="地理、歴史、理科、動物、食べ物、音楽、スポーツ、ことば・英語、一般常識、なぞなぞの10ジャンル・全323問から選べる無料の4択クイズです。ジャンル別10問、全ジャンルミックス、苦手な問題の復習があり、答えるたびに短い解説が表示されます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.gq-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.gq-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.gq-title { margin: 0; font-size: 1.25rem; }
+.gq-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.gq-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.gq-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 6px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.95rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gq-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.gq-btn:active { transform: translateY(1px); }
+.gq-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.gq-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.gq-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.gq-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+.gq-panel {
+  padding: 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.gq-setup { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.gq-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.gq-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.gq-seg .gq-btn { flex: 1 1 auto; padding: 6px 10px; }
+.gq-genres .gq-btn { flex: 1 1 140px; }
+.gq-seg .gq-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.gq-seg .gq-btn[aria-pressed="false"] { color: #c3cdea; }
+.gq-note { margin: 8px 0 0; color: #aebbe0; font-size: 0.88rem; min-height: 1.4em; }
+.gq-start-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.gq-start-row .gq-btn { flex: 1 1 180px; min-height: 48px; font-size: 1.02rem; }
+.gq-hidden { display: none !important; }
+
+.gq-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px;
+}
+.gq-stat {
+  padding: 8px 6px; text-align: center;
+  border: 1px solid #2a3a66; border-radius: 10px; background: #141f3a;
+}
+.gq-stat span { display: block; color: #b9c8ee; font-size: 0.76rem; }
+.gq-stat b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .gq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.gq-genre-stats { margin: 0 0 12px; }
+.gq-genre-stats summary { cursor: pointer; color: #b9c8ee; font-weight: bold; padding: 4px 0; }
+.gq-table-wrap { overflow-x: auto; margin-top: 8px; }
+.gq-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.gq-table th, .gq-table td { padding: 6px 8px; border: 1px solid #2a3a66; text-align: left; line-height: 1.6; }
+.gq-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.gq-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.gq-play-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  margin: 0 0 10px; color: #d5def0; font-size: 0.92rem;
+}
+.gq-progress {
+  height: 10px; border-radius: 999px; overflow: hidden; margin: 0 0 12px;
+  border: 1px solid #3d4d73; background: #0b1224;
+}
+.gq-progress > div { height: 100%; width: 0; background: linear-gradient(90deg, #3f6fd8, #7ea2f2); transition: width 0.3s ease; }
+.gq-qcard {
+  padding: 18px 16px; margin: 0 0 12px; text-align: center;
+  border: 1px solid #3d4d73; border-radius: 14px;
+  background: radial-gradient(circle at 50% 0%, #1d2d52, #121c36 70%);
+}
+.gq-qmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+.gq-chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid #4c6396; background: #22325a; color: #dbe6ff; font-size: 0.8rem; font-weight: bold;
+}
+.gq-chip.weak { border-color: #c98a4a; color: #ffd7a8; background: #3a2c22; }
+.gq-chip.lv-easy { border-color: #3f9d6e; color: #b8f0d0; background: #173a2a; }
+.gq-chip.lv-hard { border-color: #b06a7a; color: #ffc9d2; background: #3a2230; }
+.gq-prompt {
+  margin: 0; font-size: clamp(1.15rem, 4.2vw, 1.6rem); line-height: 1.55; font-weight: bold;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.gq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+@media (max-width: 420px) { .gq-choices { grid-template-columns: 1fr; } }
+.gq-choice {
+  display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px;
+  border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; color: #f5f7ff;
+  font-size: 1.08rem; text-align: left; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gq-choice:hover:not(:disabled) { border-color: #b9c8ee; background: #22325a; }
+.gq-choice:disabled { cursor: default; opacity: 1; }
+.gq-num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; background: #0f1830; border: 1px solid #4c6396;
+  color: #dbe6ff; font-size: 0.9rem; font-weight: bold;
+}
+.gq-choice-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+.gq-choice.correct { background: #1d4d35; border-color: #5ddea0; box-shadow: inset 0 0 0 1px #5ddea0; animation: gq-pop 0.35s ease; }
+.gq-choice.wrong { background: #5a2430; border-color: #ff8a9a; box-shadow: inset 0 0 0 1px #ff8a9a; animation: gq-shake 0.35s ease; }
+.gq-choice.dim { opacity: 0.62; }
+@keyframes gq-pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes gq-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .gq-choice.correct, .gq-choice.wrong { animation: none; } }
+.gq-keyhint { margin: 0 0 12px; color: #9aa8cc; font-size: 0.82rem; text-align: center; }
+
+.gq-feedback {
+  padding: 14px; margin: 0 0 12px;
+  border: 1px solid #3d4d73; border-radius: 12px; background: #141f3a;
+}
+.gq-feedback.ok { border-color: #3f9d6e; }
+.gq-feedback.ng { border-color: #c45b6c; }
+.gq-judge { margin: 0 0 6px; font-size: 1.2rem; font-weight: bold; }
+.gq-feedback.ok .gq-judge { color: #7ddea8; }
+.gq-feedback.ng .gq-judge { color: #ff9aaa; }
+.gq-answerline { margin: 0 0 6px; font-size: 1.05rem; }
+.gq-answerline b { color: #ffe08a; }
+.gq-expl { margin: 0; line-height: 1.85; color: #e6ecfb; }
+.gq-next-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gq-next-row .gq-btn { flex: 1 1 160px; min-height: 46px; }
+
+.gq-result {
+  padding: 18px 16px; margin: 0 0 12px; text-align: center;
+  border: 1px solid #b8963a; border-radius: 14px; background: #1a2038;
+}
+.gq-result h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.gq-rank { margin: 4px 0; font-size: 3rem; line-height: 1.1; font-weight: bold; color: #ffd76a; }
+.gq-result p { margin: 4px 0; }
+.gq-review-list { list-style: none; margin: 12px 0 0; padding: 0; text-align: left; }
+.gq-review-list li {
+  padding: 8px 10px; margin: 0 0 6px; border-radius: 8px; border: 1px solid #2a3a66; background: #141f3a;
+  line-height: 1.6; overflow-wrap: anywhere;
+}
+.gq-review-list li.ng { border-color: #8a4552; }
+.gq-review-list li.ok { border-color: #2f6d50; }
+.gq-review-list .gq-mini { display: block; color: #c9d4f0; font-size: 0.9rem; }
+
+/* 解説セクション */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<main class="wrap">
+  <div class="gq-topbar">
+    <div class="gq-title-group">
+      <h2 class="gq-title">いろいろジャンルクイズ</h2>
+      <span class="gq-badge" id="totalBadge">全323問</span>
+    </div>
+    <div class="gq-controls">
+      <button type="button" class="gq-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+    </div>
+  </div>
+
+  <p class="gq-lead">地理、歴史、理科、動物・生き物、食べ物、音楽、スポーツ、ことば・英語、一般常識、なぞなぞの10ジャンルから選んで、4択クイズに挑戦できます。答えるたびに正解と短い解説が表示されるので、遊びながら知識を増やせます。</p>
+
+  <div class="gq-stats" aria-label="これまでの記録">
+    <div class="gq-stat"><span>正解した問題</span><b id="statMastered">0 / 323</b></div>
+    <div class="gq-stat"><span>苦手な問題</span><b id="statWeak">0</b></div>
+    <div class="gq-stat"><span>10問のベスト</span><b id="statBest">-</b></div>
+    <div class="gq-stat"><span>これまでの正解数</span><b id="statCorrect">0</b></div>
+  </div>
+
+  <details class="gq-panel gq-genre-stats" id="genreStatsBox">
+    <summary>ジャンル別の正答率とベスト記録を見る</summary>
+    <div class="gq-table-wrap">
+      <table class="gq-table">
+        <thead><tr><th scope="col">ジャンル</th><th scope="col">問題数</th><th scope="col">回答数</th><th scope="col">正解数</th><th scope="col">正答率</th><th scope="col">10問ベスト</th></tr></thead>
+        <tbody id="genreStatsBody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="gq-panel" id="setupPanel" aria-labelledby="setupTitle">
+    <h3 id="setupTitle" class="gq-hidden">クイズの設定</h3>
+    <div class="gq-setup">
+      <div>
+        <span class="gq-label" id="lblMode">遊び方</span>
+        <div class="gq-seg" role="group" aria-labelledby="lblMode">
+          <button type="button" class="gq-btn" data-mode="genre" aria-pressed="true">ジャンルを選んで10問</button>
+          <button type="button" class="gq-btn" data-mode="mix" aria-pressed="false">全ジャンルミックス10問</button>
+          <button type="button" class="gq-btn" data-mode="weak" aria-pressed="false" id="btnWeakMode">苦手な問題の復習（0）</button>
+        </div>
+        <p class="gq-note" id="modeNote"></p>
+      </div>
+      <div id="genreBlock">
+        <span class="gq-label" id="lblGenre">ジャンル</span>
+        <div class="gq-seg gq-genres" role="group" aria-labelledby="lblGenre" id="genreButtons"></div>
+      </div>
+      <div id="levelBlock">
+        <span class="gq-label" id="lblLevel">難易度</span>
+        <div class="gq-seg" role="group" aria-labelledby="lblLevel">
+          <button type="button" class="gq-btn" data-level="all" aria-pressed="true">すべて</button>
+          <button type="button" class="gq-btn" data-level="easy" aria-pressed="false">やさしい</button>
+          <button type="button" class="gq-btn" data-level="normal" aria-pressed="false">ふつう</button>
+          <button type="button" class="gq-btn" data-level="hard" aria-pressed="false">むずかしい</button>
+        </div>
+      </div>
+    </div>
+    <div class="gq-start-row">
+      <button type="button" class="gq-btn primary" id="btnStart">▶ クイズを始める</button>
+    </div>
+    <p class="gq-note" id="setupMsg" role="status"></p>
+  </section>
+
+  <section class="gq-panel gq-hidden" id="playPanel" aria-label="クイズ">
+    <div class="gq-play-head">
+      <span id="playInfo">第1問</span>
+      <span id="playScore">正解 0</span>
+      <span id="playStreak">連続正解 0</span>
+    </div>
+    <div class="gq-progress" aria-hidden="true"><div id="playBar"></div></div>
+    <div class="gq-qcard">
+      <div class="gq-qmeta" id="qMeta"></div>
+      <p class="gq-prompt" id="qPrompt"></p>
+    </div>
+    <div class="gq-choices" id="choices" role="group" aria-label="選択肢"></div>
+    <p class="gq-keyhint">パソコンでは 1〜4 キーで回答、Enter または Space キーで次の問題へ進めます。</p>
+
+    <div class="gq-feedback gq-hidden" id="feedback" role="status" aria-live="polite">
+      <p class="gq-judge" id="fbJudge">正解！</p>
+      <p class="gq-answerline" id="fbAnswer"></p>
+      <p class="gq-expl" id="fbExpl"></p>
+      <div class="gq-next-row">
+        <button type="button" class="gq-btn primary" id="btnNext">次の問題へ →</button>
+        <button type="button" class="gq-btn" id="btnQuit">やめる</button>
+      </div>
+    </div>
+    <div class="gq-next-row" id="quitRow">
+      <button type="button" class="gq-btn" id="btnQuitEarly">設定に戻る</button>
+    </div>
+  </section>
+
+  <section class="gq-result gq-hidden" id="resultPanel" aria-labelledby="resultTitle" tabindex="-1">
+    <h3 id="resultTitle">結果</h3>
+    <div class="gq-rank" id="resultRank">S</div>
+    <p id="resultScore"></p>
+    <p id="resultRate"></p>
+    <p id="resultBest"></p>
+    <p id="resultComment"></p>
+    <ul class="gq-review-list" id="resultList"></ul>
+    <div class="gq-next-row">
+      <button type="button" class="gq-btn primary" id="btnAgain">🔄 もう一度挑戦</button>
+      <button type="button" class="gq-btn" id="btnBackSetup">設定に戻る</button>
+    </div>
+  </section>
+
+<section class="ed-guide" aria-labelledby="gqGuideTitle">
+<h2 class="ed-title" id="gqGuideTitle">いろいろジャンルクイズの遊び方と、クイズで楽しく学ぶコツ</h2>
+<p class="ed-intro">クイズは、答えを考える時間そのものが学びになる遊びです。このページでは、地理や歴史、理科、動物、食べ物、音楽、スポーツ、ことば、一般常識、なぞなぞの10ジャンル、全323問の4択クイズを楽しめます。ここでは、遊び方、ジャンルの内容、クイズで楽しく学ぶコツ、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>遊び方</h3>
+<ol>
+<li>「遊び方」で、「ジャンルを選んで10問」「全ジャンルミックス10問」「苦手な問題の復習」のどれかを選びます。</li>
+<li>ジャンルを選んで遊ぶときは、10個のジャンルから好きなものを選びます。必要なら難易度（やさしい・ふつう・むずかしい）もしぼれます。</li>
+<li>「クイズを始める」を押すと、問題と4つの選択肢が表示されます。選択肢をクリックまたはタップすると、正解か不正解かが色と音でわかり、正解と解説が表示されます。</li>
+<li>「次の問題へ」で進み、10問終わると結果が表示されます。結果画面では、その回に出た問題と答えを振り返れます。</li>
+</ol>
+<p>パソコンでは、キーボードの1〜4キーで回答し、EnterキーまたはSpaceキーで次の問題へ進めます。スマートフォンやタブレットでは、画面のボタンをタップして操作します。</p>
+</section>
+
+<section class="ed-sec">
+<h3>3つの遊び方</h3>
+<ul>
+<li><b>ジャンルを選んで10問</b>：好きなジャンルから10問が出ます。正解数でランク（S・A・B・C）が決まり、ジャンルごとと難易度ごとのベスト記録が残ります。</li>
+<li><b>全ジャンルミックス10問</b>：10ジャンルからまんべんなく問題が出ます。いろいろな分野の知識をまとめて試したいときに向いています。</li>
+<li><b>苦手な問題の復習</b>：これまでに間違えた問題だけが出ます。復習で正解すると、その問題は苦手リストから外れます。ボタンには、苦手として残っている問題の数が表示されます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>10ジャンルの内容</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th scope="col">ジャンル</th><th scope="col">内容の例</th></tr></thead>
+<tbody>
+<tr><td>地理</td><td>日本の都道府県や県庁所在地、世界の国の首都、山や川、大陸や海</td></tr>
+<tr><td>歴史</td><td>日本の時代、幕府を開いた人物、有名な戦いや改革</td></tr>
+<tr><td>理科（科学）</td><td>水の変化、植物のはたらき、地球や月、電気や音の性質</td></tr>
+<tr><td>動物・生き物</td><td>動物の体のつくり、食べ物、すみか、生き物の分類</td></tr>
+<tr><td>食べ物</td><td>食べ物の原料、発酵にかかわる微生物、調味料や飲み物</td></tr>
+<tr><td>音楽</td><td>楽器の種類、楽譜の記号、有名な曲と作曲家</td></tr>
+<tr><td>スポーツ</td><td>競技の人数やルール、道具、用語</td></tr>
+<tr><td>ことば・英語</td><td>基本的な英単語、漢字のことばや慣用句の読みと意味</td></tr>
+<tr><td>一般常識</td><td>時間や単位、暮らしの決まり、社会の基本的な知識</td></tr>
+<tr><td>なぞなぞ</td><td>ことばのひっかけやヒントから答えを考える問題</td></tr>
+</tbody>
+</table>
+</div>
+<p>どの問題にも「やさしい」「ふつう」「むずかしい」の難易度がついています。問題には、時期によって変わる記録や人数、説が分かれる内容は入れていません。</p>
+</section>
+
+<section class="ed-sec">
+<h3>クイズで楽しく学ぶコツ</h3>
+<p>クイズは、答えを見る前に自分で考えて思い出すことで、知識が記憶に残りやすくなります。たとえ間違えても、答えを知ろうとする気持ちが働いたあとに解説を読むので、ただ説明を読むよりも印象に残りやすいといわれています。</p>
+<ul>
+<li><b>解説まで読む</b>：正解した問題でも、解説を読むと、答えのまわりの知識まで一緒に覚えられます。</li>
+<li><b>間違えた問題をあとで解き直す</b>：間違えた問題は自動的に苦手リストに入ります。少し時間をおいてから「苦手な問題の復習」を使うと、あいまいな知識を確かめられます。</li>
+<li><b>得意と苦手を知る</b>：「ジャンル別の正答率とベスト記録」を開くと、どのジャンルが得意で、どのジャンルが苦手かがわかります。苦手なジャンルを選んで挑戦すると、バランスよく知識を増やせます。</li>
+<li><b>少しずつ続ける</b>：1日に1〜2回、10問だけ挑戦するような小さな習慣は続けやすく、知識も少しずつ積み重なります。</li>
+<li><b>家族や友だちと一緒に考える</b>：声に出して答えを言い合いながら遊ぶと、会話も楽しめて、기억にも残りやすくなります。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>記録はどこに保存されますか？</dt>
+<dd>正解した問題、苦手な問題、ジャンルごとの回答数と正解数、ベスト記録、効果音の設定は、お使いのブラウザの中に保存されます。ページを再読み込みしても記録は残りますが、別の端末や別のブラウザには引き継がれず、ブラウザのデータを削除すると記録も消えます。</dd>
+<dt>苦手な問題がないときは、復習できますか？</dt>
+<dd>間違えた問題がまだないときは、ボタンに「苦手な問題の復習（0）」と表示されます。その状態で始めようとすると、先に10問クイズに挑戦するよう案内が表示されます。</dd>
+<dt>同じ問題が続けて出ることはありますか？</dt>
+<dd>10問クイズでは、同じ回の中で同じ問題が重ならないように出題します。ただし、別の回では、以前に出た問題がまた出ることがあります。</dd>
+<dt>効果音が鳴らないときはどうすればよいですか？</dt>
+<dd>画面上部の「音」ボタンがONになっているか確認してください。音は、ボタンを押すなどの操作のあとに鳴るようになっています。端末が消音設定になっている場合は、音量も確認してください。</dd>
+<dt>漢字やことわざのクイズもありますか？</dt>
+<dd>はい。<a href="kanji-quiz.html">漢字・ことわざ・四字熟語クイズ</a>では、難読漢字の読み、ことわざ・慣用句、四字熟語の全300問に挑戦できます。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="kanji-quiz.html">漢字・ことわざ・四字熟語クイズ</a></li>
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="trivia-button.html">雑学・健康・役に立たない情報ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+<p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-genre-quiz-v1";
+  var GENRE_LIST = [
+    { id: "geo", name: "地理" },
+    { id: "his", name: "歴史" },
+    { id: "sci", name: "理科（科学）" },
+    { id: "ani", name: "動物・生き物" },
+    { id: "food", name: "食べ物" },
+    { id: "mus", name: "音楽" },
+    { id: "spo", name: "スポーツ" },
+    { id: "lang", name: "ことば・英語" },
+    { id: "gen", name: "一般常識" },
+    { id: "naz", name: "なぞなぞ" }
+  ];
+  var LEVEL_NAMES = { easy: "やさしい", normal: "ふつう", hard: "むずかしい" };
+  var LEVELS = ["all", "easy", "normal", "hard"];
+  var MODES = ["genre", "mix", "weak"];
+  var QUESTIONS = [{"id":"geo01","genre":"geo","level":"easy","q":"日本の首都はどこでしょう？","choices":["東京","大阪","京都","名古屋"],"answer":0,"expl":"日本の首都は東京です。国の政治の中心となる国会や官庁の多くが東京にあります。"},{"id":"geo02","genre":"geo","level":"easy","q":"日本でいちばん高い山はどれでしょう？","choices":["富士山","北岳","槍ヶ岳","立山"],"answer":0,"expl":"富士山は標高3,776mで、日本でいちばん高い山です。静岡県と山梨県にまたがっています。"},{"id":"geo03","genre":"geo","level":"easy","q":"日本でいちばん広い都道府県はどこでしょう？","choices":["北海道","岩手県","福島県","長野県"],"answer":0,"expl":"北海道は日本でいちばん広い都道府県です。日本の国土全体のおよそ5分の1を占めています。"},{"id":"geo04","genre":"geo","level":"easy","q":"日本でいちばん面積が小さい都道府県はどこでしょう？","choices":["香川県","大阪府","沖縄県","東京都"],"answer":0,"expl":"香川県は日本でいちばん面積が小さい都道府県です。四国の北東部にあります。"},{"id":"geo05","genre":"geo","level":"easy","q":"日本にある都道府県は全部でいくつでしょう？","choices":["47","43","45","50"],"answer":0,"expl":"日本の都道府県は、1つの都、1つの道、2つの府、43の県を合わせて全部で47です。"},{"id":"geo06","genre":"geo","level":"easy","q":"日本でいちばん大きな湖はどれでしょう？","choices":["琵琶湖","霞ヶ浦","サロマ湖","猪苗代湖"],"answer":0,"expl":"琵琶湖は滋賀県にある、日本でいちばん大きな湖です。"},{"id":"geo07","genre":"geo","level":"easy","q":"琵琶湖がある都道府県はどこでしょう？","choices":["滋賀県","京都府","福井県","岐阜県"],"answer":0,"expl":"琵琶湖は滋賀県にあります。滋賀県の面積のおよそ6分の1を占めています。"},{"id":"geo08","genre":"geo","level":"easy","q":"北海道の道庁所在地はどこでしょう？","choices":["札幌市","函館市","旭川市","釧路市"],"answer":0,"expl":"北海道の道庁所在地は札幌市です。北海道でいちばん人口が多い都市でもあります。"},{"id":"geo09","genre":"geo","level":"easy","q":"沖縄県の県庁所在地はどこでしょう？","choices":["那覇市","石垣市","名護市","浦添市"],"answer":0,"expl":"沖縄県の県庁所在地は那覇市です。沖縄本島の南西部にあります。"},{"id":"geo10","genre":"geo","level":"easy","q":"京都府の府庁所在地はどこでしょう？","choices":["京都市","宇治市","舞鶴市","福知山市"],"answer":0,"expl":"京都府の府庁所在地は京都市です。京都は794年から明治時代のはじめまで、日本の都が置かれていました。"},{"id":"geo11","genre":"geo","level":"easy","q":"大阪府の府庁所在地はどこでしょう？","choices":["大阪市","堺市","東大阪市","豊中市"],"answer":0,"expl":"大阪府の府庁所在地は大阪市です。大阪は古くから商業がさかんな都市として発展しました。"},{"id":"geo12","genre":"geo","level":"easy","q":"日本列島の東側に広がる海はどれでしょう？","choices":["太平洋","日本海","東シナ海","オホーツク海"],"answer":0,"expl":"日本列島の東側には太平洋が広がっています。西側には日本海が広がっています。"},{"id":"geo13","genre":"geo","level":"easy","q":"地球上でいちばん面積が大きい大陸はどれでしょう？","choices":["ユーラシア大陸","アフリカ大陸","北アメリカ大陸","南アメリカ大陸"],"answer":0,"expl":"ユーラシア大陸は地球上でいちばん面積が大きい大陸です。ヨーロッパとアジアを合わせた大陸です。"},{"id":"geo14","genre":"geo","level":"easy","q":"地球上でいちばん面積が大きい海はどれでしょう？","choices":["太平洋","大西洋","インド洋","北極海"],"answer":0,"expl":"太平洋は地球上でいちばん面積が大きい海です。日本の東側にも広がっています。"},{"id":"geo15","genre":"geo","level":"normal","q":"アメリカ合衆国の首都はどこでしょう？","choices":["ワシントンD.C.","ニューヨーク","ロサンゼルス","シカゴ"],"answer":0,"expl":"アメリカ合衆国の首都はワシントンD.C.です。ニューヨークはアメリカでいちばん人口が多い都市です。"},{"id":"geo16","genre":"geo","level":"normal","q":"オーストラリアの首都はどこでしょう？","choices":["キャンベラ","シドニー","メルボルン","ブリスベン"],"answer":0,"expl":"オーストラリアの首都はキャンベラです。シドニーやメルボルンよりあとに、計画的に造られた都市です。"},{"id":"geo17","genre":"geo","level":"normal","q":"カナダの首都はどこでしょう？","choices":["オタワ","トロント","バンクーバー","モントリオール"],"answer":0,"expl":"カナダの首都はオタワです。トロントはカナダでいちばん人口が多い都市です。"},{"id":"geo18","genre":"geo","level":"normal","q":"ブラジルの首都はどこでしょう？","choices":["ブラジリア","リオデジャネイロ","サンパウロ","サルバドール"],"answer":0,"expl":"ブラジルの首都はブラジリアです。1960年にリオデジャネイロから首都が移されました。"},{"id":"geo19","genre":"geo","level":"normal","q":"スイスの首都はどこでしょう？","choices":["ベルン","チューリッヒ","ジュネーブ","バーゼル"],"answer":0,"expl":"スイスの首都はベルンです。連邦政府の機能の多くがベルンに置かれています。"},{"id":"geo20","genre":"geo","level":"normal","q":"トルコの首都はどこでしょう？","choices":["アンカラ","イスタンブール","イズミル","ブルサ"],"answer":0,"expl":"トルコの首都はアンカラです。イスタンブールはトルコでいちばん人口が多い都市です。"},{"id":"geo21","genre":"geo","level":"normal","q":"赤道が通っていない大陸はどれでしょう？","choices":["ヨーロッパ大陸","アフリカ大陸","南アメリカ大陸","アジア大陸"],"answer":0,"expl":"赤道はアフリカ大陸、南アメリカ大陸、アジアの島々を通りますが、ヨーロッパ大陸は通りません。"},{"id":"geo22","genre":"geo","level":"normal","q":"日本でいちばん長い川はどれでしょう？","choices":["信濃川","利根川","石狩川","北上川"],"answer":0,"expl":"信濃川は長さ367kmで、日本でいちばん長い川です。長野県では千曲川と呼ばれます。"},{"id":"geo23","genre":"geo","level":"normal","q":"日本で流域面積がいちばん広い川はどれでしょう？","choices":["利根川","信濃川","石狩川","淀川"],"answer":0,"expl":"利根川は流域面積が日本でいちばん広い川です。「坂東太郎」という別名でも知られます。"},{"id":"geo24","genre":"geo","level":"normal","q":"日本三景に入っていないのはどれでしょう？","choices":["兼六園","松島","宮島","天橋立"],"answer":0,"expl":"日本三景は、宮城県の松島、京都府の天橋立、広島県の宮島（厳島）です。兼六園は石川県金沢市にある庭園です。"},{"id":"geo25","genre":"geo","level":"normal","q":"日本の東西南北の端のうち、「東の端」とされる島はどれでしょう？","choices":["南鳥島","沖ノ鳥島","与那国島","択捉島"],"answer":0,"expl":"日本の東の端は東京都の南鳥島です。西の端は沖縄県の与那国島です。"},{"id":"geo26","genre":"geo","level":"hard","q":"アフリカ大陸でいちばん高い山はどれでしょう？","choices":["キリマンジャロ","ケニア山","エルブルス山","モンブラン"],"answer":0,"expl":"キリマンジャロは標高5,895mで、アフリカ大陸でいちばん高い山です。タンザニアにあります。"},{"id":"geo27","genre":"geo","level":"hard","q":"南アメリカ大陸でいちばん高い山はどれでしょう？","choices":["アコンカグア","チンボラソ","コトパクシ","マッキンリー"],"answer":0,"expl":"アコンカグアは標高6,961mで、南アメリカ大陸でいちばん高い山です。アルゼンチンにあります。"},{"id":"geo28","genre":"geo","level":"hard","q":"ヨーロッパでいちばん面積が大きい国はどこでしょう？（ロシアを除く）","choices":["ウクライナ","フランス","スペイン","ドイツ"],"answer":0,"expl":"ロシアを除くと、ヨーロッパでいちばん面積が大きい国はウクライナです。"},{"id":"geo29","genre":"geo","level":"hard","q":"ニュージーランドの首都はどこでしょう？","choices":["ウェリントン","オークランド","クライストチャーチ","ハミルトン"],"answer":0,"expl":"ニュージーランドの首都はウェリントンです。北島の南端にあります。"},{"id":"geo30","genre":"geo","level":"hard","q":"ミャンマーの首都はどこでしょう？","choices":["ネピドー","ヤンゴン","マンダレー","バガン"],"answer":0,"expl":"ミャンマーの首都はネピドーです。2005年にヤンゴンから首都の機能が移されました。"},{"id":"geo31","genre":"geo","level":"hard","q":"経度0度の基準となる「本初子午線」が通るイギリスの天文台はどこでしょう？","choices":["グリニッジ天文台","パリ天文台","京都天文台","ヤーキス天文台"],"answer":0,"expl":"本初子午線は、ロンドン郊外のグリニッジ天文台を通る経線を基準に定められました。"},{"id":"geo32","genre":"geo","level":"hard","q":"日本でいちばん北にある都道府県はどこでしょう？","choices":["北海道","青森県","秋田県","岩手県"],"answer":0,"expl":"日本でいちばん北にある都道府県は北海道です。本州でいちばん北にあるのは青森県です。"},{"id":"geo33","genre":"geo","level":"hard","q":"日付が変わる基準として、経度180度付近に引かれている線を何というでしょう？","choices":["日付変更線","赤道","本初子午線","北回帰線"],"answer":0,"expl":"日付変更線は、経度180度付近に引かれた、日付を変える基準となる線です。この線を西から東へこえると、日付が1日戻ります。"},{"id":"geo34","genre":"geo","level":"hard","q":"日本標準時の基準となる東経135度の経線が通る、兵庫県の市はどこでしょう？","choices":["明石市","神戸市","姫路市","西宮市"],"answer":0,"expl":"日本標準時は東経135度の時刻を基準にしており、この経線は兵庫県明石市を通っています。"},{"id":"geo35","genre":"geo","level":"hard","q":"湖の中で、面積がいちばん大きいものはどれでしょう？","choices":["カスピ海","スペリオル湖","ビクトリア湖","バイカル湖"],"answer":0,"expl":"カスピ海は名前に「海」とつきますが湖で、湖の中では面積がいちばん大きいです。"},{"id":"his01","genre":"his","level":"easy","q":"鎌倉幕府を開いた人物はだれでしょう？","choices":["源頼朝","源義経","平清盛","足利尊氏"],"answer":0,"expl":"鎌倉幕府を開いたのは源頼朝です。源義経は頼朝の弟で、平氏との戦いで活躍しました。"},{"id":"his02","genre":"his","level":"easy","q":"江戸幕府を開いた人物はだれでしょう？","choices":["徳川家康","徳川家光","豊臣秀吉","織田信長"],"answer":0,"expl":"江戸幕府を開いたのは徳川家康です。1603年に征夷大将軍となり、江戸に幕府を開きました。"},{"id":"his03","genre":"his","level":"easy","q":"室町幕府を開いた人物はだれでしょう？","choices":["足利尊氏","足利義満","足利義政","新田義貞"],"answer":0,"expl":"室町幕府を開いたのは足利尊氏です。京都の室町に幕府を置いたことから、室町幕府と呼ばれます。"},{"id":"his04","genre":"his","level":"easy","q":"天下統一を進めたあと、本能寺の変で倒れた人物はだれでしょう？","choices":["織田信長","豊臣秀吉","徳川家康","武田信玄"],"answer":0,"expl":"織田信長は1582年、家臣の明智光秀による本能寺の変で倒れました。"},{"id":"his05","genre":"his","level":"easy","q":"全国の統一を成し遂げ、大阪城を築いた人物はだれでしょう？","choices":["豊臣秀吉","織田信長","徳川家康","明智光秀"],"answer":0,"expl":"豊臣秀吉は織田信長のあとをついで全国を統一し、大阪城を築きました。"},{"id":"his06","genre":"his","level":"easy","q":"奈良の大仏があるお寺はどこでしょう？","choices":["東大寺","法隆寺","唐招提寺","興福寺"],"answer":0,"expl":"奈良の大仏は東大寺にあります。聖武天皇の願いによって造られました。"},{"id":"his07","genre":"his","level":"easy","q":"聖徳太子が建てたと伝えられる、現存する世界最古の木造建築があるお寺はどこでしょう？","choices":["法隆寺","東大寺","薬師寺","中宮寺"],"answer":0,"expl":"法隆寺は聖徳太子が建てたと伝えられ、現存する世界最古の木造建築として知られます。"},{"id":"his08","genre":"his","level":"easy","q":"「魏志倭人伝」に登場する、3世紀ごろの日本の女王はだれでしょう？","choices":["卑弥呼","推古天皇","持統天皇","神功皇后"],"answer":0,"expl":"卑弥呼は、中国の歴史書「魏志倭人伝」に登場する邪馬台国の女王です。"},{"id":"his09","genre":"his","level":"easy","q":"江戸幕府の3代将軍はだれでしょう？","choices":["徳川家光","徳川秀忠","徳川家綱","徳川吉宗"],"answer":0,"expl":"江戸幕府の3代将軍は徳川家光です。参勤交代の制度を整えました。"},{"id":"his10","genre":"his","level":"easy","q":"1853年に日本に来て、幕府に開国を求めたアメリカの人物はだれでしょう？","choices":["ペリー","ザビエル","ハリス","クラーク"],"answer":0,"expl":"ペリーは1853年に4隻の軍艦を率いて浦賀に来航し、幕府に開国を求めました。"},{"id":"his11","genre":"his","level":"easy","q":"明治時代より前の、武士が政治を行っていた時代の最後の時代はどれでしょう？","choices":["江戸時代","鎌倉時代","室町時代","奈良時代"],"answer":0,"expl":"江戸時代は、鎌倉・室町時代などにつづく、武士による政治の最後の時代です。1868年に明治時代が始まりました。"},{"id":"his12","genre":"his","level":"normal","q":"大化の改新で中大兄皇子とともに蘇我氏を倒した人物はだれでしょう？","choices":["中臣鎌足","聖徳太子","小野妹子","菅原道真"],"answer":0,"expl":"645年の大化の改新では、中大兄皇子と中臣鎌足が蘇我入鹿を倒しました。中臣鎌足はのちに藤原鎌足と名乗ります。"},{"id":"his13","genre":"his","level":"normal","q":"平安京に都が移されたのは何年でしょう？","choices":["794年","710年","645年","1185年"],"answer":0,"expl":"794年、桓武天皇によって都が平安京（今の京都）に移されました。710年に都が移されたのは平城京です。"},{"id":"his14","genre":"his","level":"normal","q":"平城京に都が移されたのは何年でしょう？","choices":["710年","794年","701年","784年"],"answer":0,"expl":"710年、都が平城京（今の奈良）に移され、奈良時代が始まりました。"},{"id":"his15","genre":"his","level":"normal","q":"源氏と平氏が戦い、平氏がほろびた壇ノ浦の戦いは何年でしょう？","choices":["1185年","1156年","1192年","1221年"],"answer":0,"expl":"1185年の壇ノ浦の戦いで平氏はほろびました。この戦いの舞台は、今の山口県下関市の沖です。"},{"id":"his16","genre":"his","level":"normal","q":"関ヶ原の戦いが起こったのは何年でしょう？","choices":["1600年","1575年","1590年","1615年"],"answer":0,"expl":"関ヶ原の戦いは1600年に起こり、徳川家康が率いる東軍が勝利しました。"},{"id":"his17","genre":"his","level":"normal","q":"江戸幕府が大名を1年おきに江戸と領地に住まわせた制度を何というでしょう？","choices":["参勤交代","刀狩","検地","鎖国"],"answer":0,"expl":"参勤交代は、大名が1年おきに江戸と自分の領地を行き来する制度です。3代将軍徳川家光のときに制度化されました。"},{"id":"his18","genre":"his","level":"normal","q":"鎌倉幕府の執権として元寇に立ち向かった人物はだれでしょう？","choices":["北条時宗","北条泰時","北条政子","北条義時"],"answer":0,"expl":"北条時宗は鎌倉幕府の8代執権で、2度にわたる元の襲来（元寇）に立ち向かいました。"},{"id":"his19","genre":"his","level":"normal","q":"1221年、鎌倉幕府を倒そうとして兵を挙げた上皇はだれでしょう？","choices":["後鳥羽上皇","後白河上皇","後醍醐天皇","白河上皇"],"answer":0,"expl":"1221年の承久の乱で、後鳥羽上皇が鎌倉幕府を倒そうと兵を挙げましたが、幕府に敗れました。"},{"id":"his20","genre":"his","level":"normal","q":"1543年に種子島に伝わったものは何でしょう？","choices":["鉄砲","キリスト教","仏教","活版印刷"],"answer":0,"expl":"1543年、種子島に漂着したポルトガル人によって、日本に鉄砲が伝えられました。"},{"id":"his21","genre":"his","level":"normal","q":"1549年に日本にキリスト教を伝えた宣教師はだれでしょう？","choices":["ザビエル","ペリー","ルイス・フロイス","アダムズ"],"answer":0,"expl":"フランシスコ・ザビエルは1549年に鹿児島に上陸し、日本にキリスト教を伝えました。"},{"id":"his22","genre":"his","level":"normal","q":"明治時代に日本が目指した、西洋に学んで近代国家をつくることを何というでしょう？","choices":["文明開化","鎖国","大政奉還","廃藩置県"],"answer":0,"expl":"明治時代には、西洋の文化や制度を取り入れて近代国家をつくろうとする文明開化が進みました。"},{"id":"his23","genre":"his","level":"hard","q":"1867年、15代将軍徳川慶喜が政権を朝廷に返したことを何というでしょう？","choices":["大政奉還","王政復古","廃藩置県","版籍奉還"],"answer":0,"expl":"1867年、徳川慶喜は政権を朝廷に返す大政奉還を行いました。これにより江戸幕府による政治が終わりました。"},{"id":"his24","genre":"his","level":"hard","q":"1871年に行われた、藩をなくして府や県を置いた改革を何というでしょう？","choices":["廃藩置県","大政奉還","地租改正","秩禄処分"],"answer":0,"expl":"廃藩置県は1871年に行われ、藩がなくなって府と県が置かれました。"},{"id":"his25","genre":"his","level":"hard","q":"645年に始まった、天皇中心の国づくりを目指した政治改革を何というでしょう？","choices":["大化の改新","建武の新政","明治維新","享保の改革"],"answer":0,"expl":"大化の改新は645年に始まり、中大兄皇子らによって進められた政治改革です。"},{"id":"his26","genre":"his","level":"hard","q":"奈良時代に、仏教の力で国を守ろうとした聖武天皇が国ごとに建てさせたお寺を何というでしょう？","choices":["国分寺","国府","国学","国衙"],"answer":0,"expl":"聖武天皇は、国ごとに国分寺と国分尼寺を建てるよう命じました。都には東大寺が建てられました。"},{"id":"his27","genre":"his","level":"hard","q":"平安時代に、唐に渡ることをやめるよう朝廷に意見した人物はだれでしょう？","choices":["菅原道真","小野妹子","空海","最澄"],"answer":0,"expl":"菅原道真は894年、遣唐使として唐へ行く予定でしたが、唐のおとろえなどを理由に、遣唐使を停止するよう意見しました。"},{"id":"his28","genre":"his","level":"hard","q":"鎌倉時代、元寇のあと御家人の生活が苦しくなったため、幕府が出した借金を帳消しにする法令を何というでしょう？","choices":["徳政令","御成敗式目","武家諸法度","刀狩令"],"answer":0,"expl":"1297年、鎌倉幕府は御家人を救うために永仁の徳政令を出しました。"},{"id":"his29","genre":"his","level":"hard","q":"室町時代の1428年に起こった、日本で最初の大きな土一揆とされるものはどれでしょう？","choices":["正長の土一揆","島原の乱","一向一揆","大塩平八郎の乱"],"answer":0,"expl":"1428年の正長の土一揆は、日本で最初の大きな土一揆とされます。"},{"id":"his30","genre":"his","level":"hard","q":"江戸時代に、8代将軍徳川吉宗が行った政治改革を何というでしょう？","choices":["享保の改革","寛政の改革","天保の改革","宝暦の改革"],"answer":0,"expl":"享保の改革は、8代将軍徳川吉宗が行った政治改革です。目安箱を設けたことでも知られます。"},{"id":"his31","genre":"his","level":"hard","q":"1868年に明治天皇が出した、新しい国づくりの方針を示す文書を何というでしょう？","choices":["五箇条の御誓文","五榜の掲示","十七条の憲法","教育勅語"],"answer":0,"expl":"五箇条の御誓文は1868年に出され、広く意見を聞くことなど、新しい政治の方針が示されました。"},{"id":"his32","genre":"his","level":"hard","q":"1894年から1895年にかけて、日本と清が戦った戦争を何というでしょう？","choices":["日清戦争","日露戦争","西南戦争","戊辰戦争"],"answer":0,"expl":"日清戦争は1894年に始まり、1895年の下関条約で終わりました。"},{"id":"sci01","genre":"sci","level":"easy","q":"水が氷になる温度は、セ氏何度でしょう？","choices":["0度","10度","50度","100度"],"answer":0,"expl":"水はセ氏0度で氷になります。セ氏100度では、水は沸騰して水蒸気になります。"},{"id":"sci02","genre":"sci","level":"easy","q":"植物が光を使って、水と二酸化炭素から養分をつくるはたらきを何というでしょう？","choices":["光合成","呼吸","蒸散","消化"],"answer":0,"expl":"光合成は、植物が光のエネルギーを使って養分をつくるはたらきです。このとき酸素が出されます。"},{"id":"sci03","genre":"sci","level":"easy","q":"地球が太陽のまわりを1周するのにかかる時間は、およそどれくらいでしょう？","choices":["1年","1日","1か月","10年"],"answer":0,"expl":"地球は太陽のまわりをおよそ1年かけて1周します。これを公転といいます。"},{"id":"sci04","genre":"sci","level":"easy","q":"地球が1回自転するのにかかる時間は、およそどれくらいでしょう？","choices":["1日","1年","1時間","1か月"],"answer":0,"expl":"地球はおよそ1日（24時間）で1回自転します。昼と夜があるのは、この自転のためです。"},{"id":"sci05","genre":"sci","level":"easy","q":"磁石のN極とS極について、正しいのはどれでしょう？","choices":["同じ極どうしはしりぞけ合う","同じ極どうしは引き合う","N極どうしだけ引き合う","極どうしは関係しない"],"answer":0,"expl":"磁石は、同じ極どうしではしりぞけ合い、違う極どうしでは引き合います。"},{"id":"sci06","genre":"sci","level":"easy","q":"音が伝わる速さについて、正しいのはどれでしょう？","choices":["光よりおそい","光より速い","光と同じ","音は伝わらない"],"answer":0,"expl":"音は空気中を秒速およそ340mで伝わりますが、光はそれよりずっと速く伝わります。雷の光が先に見え、あとから音が聞こえるのはこのためです。"},{"id":"sci07","genre":"sci","level":"easy","q":"人間の体で、血液を全身に送り出すポンプのはたらきをしている臓器はどれでしょう？","choices":["心臓","肺","胃","肝臓"],"answer":0,"expl":"心臓は縮んだり広がったりをくり返し、血液を全身に送り出しています。"},{"id":"sci08","genre":"sci","level":"easy","q":"人間が呼吸で取り入れている、生きるために必要な気体はどれでしょう？","choices":["酸素","二酸化炭素","窒素","水素"],"answer":0,"expl":"人間は呼吸によって酸素を取り入れ、二酸化炭素をはき出しています。"},{"id":"sci09","genre":"sci","level":"easy","q":"太陽系の惑星のうち、太陽にいちばん近いのはどれでしょう？","choices":["水星","金星","地球","火星"],"answer":0,"expl":"太陽にいちばん近い惑星は水星です。地球は太陽から3番目の惑星です。"},{"id":"sci10","genre":"sci","level":"easy","q":"太陽系の惑星のうち、いちばん大きいのはどれでしょう？","choices":["木星","土星","天王星","海王星"],"answer":0,"expl":"木星は太陽系でいちばん大きい惑星です。まわりにはしま模様が見えます。"},{"id":"sci11","genre":"sci","level":"easy","q":"昆虫の成虫のあしは、全部で何本でしょう？","choices":["6本","4本","8本","10本"],"answer":0,"expl":"昆虫の成虫のあしは6本です。クモのあしは8本なので、昆虫とは区別されます。"},{"id":"sci12","genre":"sci","level":"easy","q":"水にとけているものを、水を蒸発させて取り出す方法を何というでしょう？","choices":["蒸発","ろ過","蒸留","沈殿"],"answer":0,"expl":"食塩水などから水を蒸発させると、とけていたものが残ります。これを蒸発といいます。"},{"id":"sci13","genre":"sci","level":"normal","q":"物質が液体から気体に変わることを何というでしょう？","choices":["蒸発","凝固","融解","昇華"],"answer":0,"expl":"液体が気体に変わることを蒸発といいます。固体が液体に変わることは融解といいます。"},{"id":"sci14","genre":"sci","level":"normal","q":"水が沸騰する温度は、1気圧のもとでセ氏何度でしょう？","choices":["100度","0度","80度","120度"],"answer":0,"expl":"1気圧のもとでは、水はセ氏100度で沸騰します。気圧が低くなると、沸騰する温度も低くなります。"},{"id":"sci15","genre":"sci","level":"normal","q":"植物の葉の裏側などにある、気体の出入り口となる小さな穴を何というでしょう？","choices":["気孔","道管","師管","葉緑体"],"answer":0,"expl":"気孔は、植物が酸素や二酸化炭素、水蒸気を出し入れする小さな穴です。"},{"id":"sci16","genre":"sci","level":"normal","q":"リトマス紙を赤から青に変える性質をもつ水溶液を何というでしょう？","choices":["アルカリ性","酸性","中性","酸化性"],"answer":0,"expl":"アルカリ性の水溶液は、赤いリトマス紙を青に変えます。酸性の水溶液は、青いリトマス紙を赤に変えます。"},{"id":"sci17","genre":"sci","level":"normal","q":"電気を通しやすい金属はどれでしょう？","choices":["銅","ガラス","ゴム","木"],"answer":0,"expl":"銅は電気をよく通す金属で、電線などにも使われます。ガラスやゴムは電気をほとんど通しません。"},{"id":"sci18","genre":"sci","level":"normal","q":"月が光って見えるのはなぜでしょう？","choices":["太陽の光を反射しているから","月自身が光っているから","地球の光を反射しているから","星の光を集めているから"],"answer":0,"expl":"月は自分では光っていません。太陽の光を反射しているので、光って見えます。"},{"id":"sci19","genre":"sci","level":"normal","q":"地球から見て、月の形が変わって見える主な理由はどれでしょう？","choices":["太陽・地球・月の位置関係が変わるから","月の大きさが変わるから","雲がかくすから","月が地球の影に入るから"],"answer":0,"expl":"月は太陽に照らされた部分だけが光って見えます。地球から見た太陽・月の位置関係が変わるため、月の形が変わって見えます。"},{"id":"sci20","genre":"sci","level":"normal","q":"空気の成分のうち、いちばん多い気体はどれでしょう？","choices":["窒素","酸素","二酸化炭素","アルゴン"],"answer":0,"expl":"空気の約78%は窒素で、酸素は約21%です。"},{"id":"sci21","genre":"sci","level":"normal","q":"てこの原理で、支点から遠いところを押すとどうなるでしょう？","choices":["小さい力で動かせる","大きな力が必要になる","力は変わらない","動かせなくなる"],"answer":0,"expl":"てこでは、支点から遠いところに力を加えるほど、小さい力で重いものを動かせます。"},{"id":"sci22","genre":"sci","level":"normal","q":"ヒトの血液の成分のうち、酸素を運ぶはたらきをするのはどれでしょう？","choices":["赤血球","白血球","血小板","血しょう"],"answer":0,"expl":"赤血球にふくまれるヘモグロビンが、酸素を全身に運びます。白血球は体内に入った細菌などから体を守ります。"},{"id":"sci23","genre":"sci","level":"hard","q":"光が異なる物質の境目で折れ曲がる現象を何というでしょう？","choices":["屈折","反射","分散","回折"],"answer":0,"expl":"光が空気と水など、異なる物質の境目で進む向きを変えることを屈折といいます。水の中のものが浮いて見えるのはこのためです。"},{"id":"sci24","genre":"sci","level":"hard","q":"物質が固体から、液体を経ずに直接気体になることを何というでしょう？","choices":["昇華","蒸発","融解","凝縮"],"answer":0,"expl":"固体から直接気体になることを昇華といいます。ドライアイスが気体になるのは昇華の例です。"},{"id":"sci25","genre":"sci","level":"hard","q":"電流が流れるときに発生する熱を何というでしょう？","choices":["ジュール熱","摩擦熱","気化熱","潜熱"],"answer":0,"expl":"電流が電気抵抗のある部分を流れると熱が発生します。これをジュール熱といい、電気ストーブなどに利用されています。"},{"id":"sci26","genre":"sci","level":"hard","q":"太陽系の惑星のうち、表面の平均温度がいちばん高いのはどれでしょう？","choices":["金星","水星","火星","木星"],"answer":0,"expl":"金星は厚い大気による温室効果のため、太陽にいちばん近い水星よりも表面温度が高くなっています。"},{"id":"sci27","genre":"sci","level":"hard","q":"地震のゆれのうち、最初に伝わる速いゆれを何というでしょう？","choices":["初期微動","主要動","余震","本震"],"answer":0,"expl":"地震では、はじめに小さなゆれの初期微動（P波）が伝わり、そのあと大きなゆれの主要動（S波）が伝わります。"},{"id":"sci28","genre":"sci","level":"hard","q":"酸性の水溶液とアルカリ性の水溶液を混ぜて、たがいの性質を打ち消し合わせる反応を何というでしょう？","choices":["中和","酸化","還元","燃焼"],"answer":0,"expl":"酸とアルカリが反応して、たがいの性質を打ち消し合うことを中和といいます。このとき水と塩ができます。"},{"id":"sci29","genre":"sci","level":"hard","q":"植物の根から吸い上げられた水が、おもに葉から水蒸気となって出ていくことを何というでしょう？","choices":["蒸散","蒸発","呼吸","光合成"],"answer":0,"expl":"植物の体内の水が水蒸気となって出ていくことを蒸散といいます。おもに葉の気孔から行われます。"},{"id":"sci30","genre":"sci","level":"hard","q":"音の高さは、何によって決まるでしょう？","choices":["振動数","振幅","音速","音の伝わる向き"],"answer":0,"expl":"音の高さは振動数によって決まります。振動数が大きいほど高い音になります。音の大きさは振幅によって変わります。"},{"id":"sci31","genre":"sci","level":"hard","q":"導体の中を電気が流れるとき、電気の流れにくさを表すものを何というでしょう？","choices":["電気抵抗","電圧","電流","電力"],"answer":0,"expl":"電気の流れにくさを電気抵抗といい、単位はオーム（Ω）です。"},{"id":"sci32","genre":"sci","level":"hard","q":"地球の大気の層のうち、私たちが生活している地表にいちばん近い層はどれでしょう？","choices":["対流圏","成層圏","中間圏","熱圏"],"answer":0,"expl":"地表にいちばん近い大気の層は対流圏です。雲ができたり雨が降ったりする天気の変化は、おもに対流圏で起こります。"},{"id":"ani01","genre":"ani","level":"easy","q":"パンダの大好物として知られる植物はどれでしょう？","choices":["竹","松","桜","稲"],"answer":0,"expl":"ジャイアントパンダは、食べるもののほとんどが竹です。1日に長い時間をかけて大量の竹を食べます。"},{"id":"ani02","genre":"ani","level":"easy","q":"カエルの子どもを何というでしょう？","choices":["おたまじゃくし","幼虫","ひな","稚魚"],"answer":0,"expl":"カエルの子どもはおたまじゃくしと呼ばれます。水の中で育ち、成長すると手足が生えてカエルになります。"},{"id":"ani03","genre":"ani","level":"easy","q":"鳥の体をおおっているものはどれでしょう？","choices":["羽毛","うろこ","毛","こうら"],"answer":0,"expl":"鳥の体は羽毛でおおわれています。羽毛は体温を保ったり、飛ぶのを助けたりしています。"},{"id":"ani04","genre":"ani","level":"easy","q":"魚が水中で呼吸するために使う器官はどれでしょう？","choices":["えら","肺","気門","皮膚だけ"],"answer":0,"expl":"魚はえらで水中の酸素を取り込んで呼吸しています。"},{"id":"ani05","genre":"ani","level":"easy","q":"犬や猫のように、子どもを母乳で育てる動物の仲間を何というでしょう？","choices":["哺乳類","鳥類","は虫類","両生類"],"answer":0,"expl":"哺乳類は、子どもを母乳で育てる動物の仲間です。犬、猫、クジラ、人間などが哺乳類です。"},{"id":"ani06","genre":"ani","level":"easy","q":"ラクダが背中に持っているものは何でしょう？","choices":["こぶ","殻","袋","角"],"answer":0,"expl":"ラクダの背中にはこぶがあります。こぶの中には脂肪がたくわえられています。"},{"id":"ani07","genre":"ani","level":"easy","q":"カンガルーのおなかにある、子どもを育てる袋を何というでしょう？","choices":["育児のう","巣","ほら穴","貝がら"],"answer":0,"expl":"カンガルーのメスのおなかには育児のうという袋があり、生まれたばかりの子どもはその中で育ちます。"},{"id":"ani08","genre":"ani","level":"easy","q":"ミツバチが集める、花の甘いしるを何というでしょう？","choices":["花のみつ","花粉だけ","樹液だけ","露"],"answer":0,"expl":"ミツバチは花のみつを集めて巣に運び、はちみつを作ります。花粉も集めて幼虫のえさにします。"},{"id":"ani09","genre":"ani","level":"easy","q":"昆虫のからだは、大きくいくつの部分に分かれているでしょう？","choices":["3つ","2つ","4つ","5つ"],"answer":0,"expl":"昆虫のからだは、頭・胸・腹の3つの部分に分かれています。"},{"id":"ani10","genre":"ani","level":"easy","q":"クモのあしは何本でしょう？","choices":["8本","6本","4本","10本"],"answer":0,"expl":"クモのあしは8本です。あしが6本の昆虫とは別の仲間です。"},{"id":"ani11","genre":"ani","level":"easy","q":"冬の間、活動をやめてじっとしていることを何というでしょう？","choices":["冬眠","夏眠","昼寝","渡り"],"answer":0,"expl":"冬眠は、寒い冬の間、動物が活動を止めてエネルギーを節約することです。クマやカエルなどが冬眠します。"},{"id":"ani12","genre":"ani","level":"normal","q":"コウモリが暗いところでも飛べるのは、何を使っているからでしょう？","choices":["超音波","赤外線","におい","磁力"],"answer":0,"expl":"コウモリは超音波を出し、その反射を聞いて周りの様子を知ります。これを反響定位といいます。"},{"id":"ani13","genre":"ani","level":"normal","q":"ペンギンがおもにすんでいる地域はどこでしょう？","choices":["南半球","北極","赤道直下だけ","北アメリカ内陸"],"answer":0,"expl":"ペンギンは南半球にすんでいます。北極にはペンギンはいません。"},{"id":"ani14","genre":"ani","level":"normal","q":"クジラは何の仲間でしょう？","choices":["哺乳類","魚類","両生類","は虫類"],"answer":0,"expl":"クジラは水の中でくらしますが、肺で呼吸をし、子どもを母乳で育てる哺乳類です。"},{"id":"ani15","genre":"ani","level":"normal","q":"タコのあしは何本でしょう？","choices":["8本","6本","10本","12本"],"answer":0,"expl":"タコのあしは8本です。イカは8本のあしのほかに、2本の長い触腕があります。"},{"id":"ani16","genre":"ani","level":"normal","q":"チョウとガのちがいとして、一般的に正しいのはどれでしょう？","choices":["チョウは昼、ガは夜に活動するものが多い","チョウは夜、ガは昼に活動するものが多い","どちらも水中でくらす","どちらも羽がない"],"answer":0,"expl":"チョウは昼に活動するものが多く、ガは夜に活動するものが多いです。ただし例外もあります。"},{"id":"ani17","genre":"ani","level":"normal","q":"ヘビがなかまの動物はどれでしょう？","choices":["トカゲ","カエル","イモリ","サンショウウオ"],"answer":0,"expl":"ヘビとトカゲは、どちらもは虫類の仲間です。カエルやイモリは両生類です。"},{"id":"ani18","genre":"ani","level":"normal","q":"渡り鳥が季節によって移動するのは、主に何のためでしょう？","choices":["食べ物やすみやすい気候を求めて","迷子になるから","羽が生え変わるから","敵に見つかるから"],"answer":0,"expl":"渡り鳥は、食べ物が豊富で気候のよい場所を求めて、季節ごとに長い距離を移動します。"},{"id":"ani19","genre":"ani","level":"normal","q":"カブトムシの幼虫が育つ場所として多いのはどこでしょう？","choices":["土の中や腐った木","水の中","花の中","岩の上"],"answer":0,"expl":"カブトムシの幼虫は、土の中や腐った木の中で、くさった落ち葉などを食べて育ちます。"},{"id":"ani20","genre":"ani","level":"normal","q":"イルカが呼吸する方法はどれでしょう？","choices":["肺で呼吸する","えらで呼吸する","皮膚だけで呼吸する","呼吸しない"],"answer":0,"expl":"イルカは哺乳類なので、水面に出て肺で呼吸します。頭の上に呼吸のための穴があります。"},{"id":"ani21","genre":"ani","level":"normal","q":"北極グマの毛の色は何色でしょう？","choices":["白","黒","茶色","灰色"],"answer":0,"expl":"北極グマの毛は白っぽく見えます。毛の下の皮膚は黒く、太陽の熱を吸収しやすくなっています。"},{"id":"ani22","genre":"ani","level":"hard","q":"カモノハシは哺乳類ですが、どんな特徴があるでしょう？","choices":["卵を産む","羽で飛ぶ","えらで呼吸する","一生水から出ない"],"answer":0,"expl":"カモノハシは哺乳類ですが、子どもを産むのではなく卵を産みます。オーストラリアなどにすんでいます。"},{"id":"ani23","genre":"ani","level":"hard","q":"アホロートル（ウーパールーパー）は、何の仲間でしょう？","choices":["両生類","は虫類","魚類","哺乳類"],"answer":0,"expl":"アホロートルはメキシコにすむサンショウウオの仲間で、両生類です。大人になってもえらが残ることで知られます。"},{"id":"ani24","genre":"ani","level":"hard","q":"ナマケモノが木の上でゆっくり動くのは、主にどんな暮らし方と関係しているでしょう？","choices":["エネルギーを節約する暮らし","すばやく狩りをする暮らし","水中で泳ぐ暮らし","地中を掘る暮らし"],"answer":0,"expl":"ナマケモノは動きがゆっくりで、少ない食事からとれるエネルギーを節約して暮らしています。"},{"id":"ani25","genre":"ani","level":"hard","q":"ハチドリの特徴として正しいのはどれでしょう？","choices":["羽を高速ではばたかせて空中で止まれる","飛べない鳥である","夜しか飛ばない","水中を泳ぐ"],"answer":0,"expl":"ハチドリは羽を非常に速くはばたかせ、空中の同じ位置にとどまることができます。花のみつを吸って食べます。"},{"id":"ani26","genre":"ani","level":"hard","q":"アリとシロアリのちがいとして正しいのはどれでしょう？","choices":["シロアリはゴキブリに近い仲間","アリとシロアリは同じ昆虫の種類","シロアリはハチの仲間ではない","アリはクモの仲間"],"answer":0,"expl":"アリはハチに近い仲間ですが、シロアリはゴキブリに近い仲間です。名前は似ていますが、別のグループです。"},{"id":"ani27","genre":"ani","level":"hard","q":"タコやイカのなかまを何というでしょう？","choices":["頭足類","甲殻類","二枚貝","棘皮動物"],"answer":0,"expl":"タコやイカは、頭のまわりに足があることから頭足類と呼ばれます。貝のなかまである軟体動物にふくまれます。"},{"id":"ani28","genre":"ani","level":"hard","q":"ヒトデのなかまを何というでしょう？","choices":["棘皮動物","軟体動物","節足動物","環形動物"],"answer":0,"expl":"ヒトデはウニやナマコと同じ棘皮動物の仲間です。体の表面にとげのような突起があります。"},{"id":"ani29","genre":"ani","level":"hard","q":"コウモリは何の仲間でしょう？","choices":["哺乳類","鳥類","は虫類","両生類"],"answer":0,"expl":"コウモリは空を飛びますが、体は毛でおおわれ、子どもを母乳で育てる哺乳類です。"},{"id":"ani30","genre":"ani","level":"hard","q":"カメレオンが体の色を変える理由として知られるのはどれでしょう？","choices":["仲間とのコミュニケーションや体温調節","まわりに完全に透明になるため","飛ぶため","水を飲むため"],"answer":0,"expl":"カメレオンの体色の変化は、仲間への合図や体温の調節などと関係しています。まわりに溶け込むためだけではありません。"},{"id":"ani31","genre":"ani","level":"hard","q":"ハダカデバネズミの特徴として正しいのはどれでしょう？","choices":["ほとんど毛がない","全身が羽毛でおおわれる","空を飛ぶ","海にすむ"],"answer":0,"expl":"ハダカデバネズミは、名前のとおり体にほとんど毛がないネズミの仲間です。地下で集団生活をします。"},{"id":"ani32","genre":"ani","level":"hard","q":"ミミズは何の仲間でしょう？","choices":["環形動物","軟体動物","節足動物","線形動物"],"answer":0,"expl":"ミミズは、体がたくさんの節に分かれている環形動物の仲間です。土の中を動き回り、土をやわらかくします。"},{"id":"food01","genre":"food","level":"easy","q":"しょうゆの主な原料はどれでしょう？","choices":["大豆","米だけ","小麦だけ","とうもろこし"],"answer":0,"expl":"しょうゆは、大豆と小麦などを原料に、麹や食塩を加えて発酵させて作ります。"},{"id":"food02","genre":"food","level":"easy","q":"みそ汁のみその主な原料はどれでしょう？","choices":["大豆","小豆","えんどう豆","そら豆"],"answer":0,"expl":"みそは、大豆を麹と塩で発酵させて作ります。米麹や麦麹を使うものがあります。"},{"id":"food03","genre":"food","level":"easy","q":"豆腐の原料はどれでしょう？","choices":["大豆","米","小麦","ごま"],"answer":0,"expl":"豆腐は、大豆をすりつぶして作った豆乳を、にがりなどで固めて作ります。"},{"id":"food04","genre":"food","level":"easy","q":"パンの主な原料はどれでしょう？","choices":["小麦粉","米粉だけ","片栗粉","大豆粉"],"answer":0,"expl":"パンは、小麦粉に水やイーストなどを加えてこね、発酵させて焼きます。"},{"id":"food05","genre":"food","level":"easy","q":"うどんの主な原料はどれでしょう？","choices":["小麦粉","米粉","そば粉","片栗粉"],"answer":0,"expl":"うどんは小麦粉を原料にした麺です。そばはそば粉を主な原料にします。"},{"id":"food06","genre":"food","level":"easy","q":"チョコレートの主な原料はどれでしょう？","choices":["カカオ","コーヒー豆","バニラ","シナモン"],"answer":0,"expl":"チョコレートは、カカオの実からとれるカカオ豆を原料にして作ります。"},{"id":"food07","genre":"food","level":"easy","q":"日本で米から作られるお酒はどれでしょう？","choices":["日本酒","ワイン","ビール","ウイスキー"],"answer":0,"expl":"日本酒は米を原料に、麹の力で発酵させて作るお酒です。ワインはぶどうから作られます。"},{"id":"food08","genre":"food","level":"easy","q":"カレーに使われる、黄色いうこんなどを混ぜた香辛料を何というでしょう？","choices":["カレー粉","こしょう","わさび","七味"],"answer":0,"expl":"カレー粉は、うこん（ターメリック）など複数の香辛料を混ぜて作られます。"},{"id":"food09","genre":"food","level":"normal","q":"いちごの食べられる赤い部分は、植物のどの部分でしょう？","choices":["花の一部が育ったもの","根","葉","茎の先の種だけ"],"answer":0,"expl":"いちごの赤い部分は、花のつけ根の部分が大きくなったものです。表面のつぶつぶが本当の果実にあたります。"},{"id":"food10","genre":"food","level":"easy","q":"たまごの黄身の色は何色でしょう？","choices":["黄色","白","赤","緑"],"answer":0,"expl":"たまごの黄身は黄色です。まわりの白身は、加熱すると白く固まります。"},{"id":"food11","genre":"food","level":"easy","q":"牛乳から作られる食べ物はどれでしょう？","choices":["チーズ","豆腐","こんにゃく","ところてん"],"answer":0,"expl":"チーズは、牛乳などを乳酸菌や酵素のはたらきで固めて作る食べ物です。"},{"id":"food12","genre":"food","level":"easy","q":"こんにゃくの原料になる植物はどれでしょう？","choices":["こんにゃくいも","じゃがいも","さつまいも","さといも"],"answer":0,"expl":"こんにゃくは、こんにゃくいもからとれる粉を固めて作ります。"},{"id":"food13","genre":"food","level":"normal","q":"わさびの辛み成分は、すりおろすとどうなるでしょう？","choices":["香りや辛みが出やすくなる","甘くなる","色が青くなるだけ","辛みがなくなる"],"answer":0,"expl":"わさびは、すりおろすことで細胞がこわれ、辛みや香りの成分が生まれやすくなります。"},{"id":"food14","genre":"food","level":"normal","q":"ヨーグルトを作るときに使われる微生物はどれでしょう？","choices":["乳酸菌","酵母","麹菌","納豆菌"],"answer":0,"expl":"ヨーグルトは、牛乳に乳酸菌を加えて発酵させて作ります。乳酸菌のはたらきで酸味が出ます。"},{"id":"food15","genre":"food","level":"normal","q":"納豆を作るときに使われる微生物はどれでしょう？","choices":["納豆菌","乳酸菌","酵母","青かび"],"answer":0,"expl":"納豆は、蒸した大豆に納豆菌を加えて発酵させて作ります。"},{"id":"food16","genre":"food","level":"normal","q":"かつお節を作るときに関係する微生物はどれでしょう？","choices":["カビ","納豆菌","乳酸菌だけ","酵母だけ"],"answer":0,"expl":"かつお節は、煮て乾燥させたかつおにカビをつけて熟成させることで、うま味が増します。"},{"id":"food17","genre":"food","level":"normal","q":"オリーブオイルの原料はどれでしょう？","choices":["オリーブの実","オリーブの葉だけ","オリーブの花","オリーブの根"],"answer":0,"expl":"オリーブオイルは、オリーブの実をしぼって作る油です。"},{"id":"food18","genre":"food","level":"normal","q":"メープルシロップの原料はどれでしょう？","choices":["カエデの樹液","サトウキビ","てんさい","はちみつ"],"answer":0,"expl":"メープルシロップは、サトウカエデなどの樹液を煮つめて作られます。"},{"id":"food19","genre":"food","level":"normal","q":"てんぷらの衣に使う粉はどれでしょう？","choices":["小麦粉","米粉だけ","片栗粉だけ","パン粉"],"answer":0,"expl":"てんぷらの衣は、小麦粉を冷たい水でさっと溶いて作ります。パン粉をつけて揚げるのはフライです。"},{"id":"food20","genre":"food","level":"normal","q":"すし飯に使う調味料の組み合わせはどれでしょう？","choices":["酢・砂糖・塩","しょうゆ・みりん","みそ・砂糖","塩だけ"],"answer":0,"expl":"すし飯は、炊いた米に酢・砂糖・塩を合わせたすし酢を混ぜて作ります。"},{"id":"food21","genre":"food","level":"normal","q":"和食のだしとしてよく使われる海藻はどれでしょう？","choices":["昆布","わかめ","ひじき","もずく"],"answer":0,"expl":"昆布は、かつお節と並んで和食のだしによく使われます。昆布にはうま味成分のグルタミン酸がふくまれます。"},{"id":"food22","genre":"food","level":"hard","q":"うま味を発見した日本人科学者はだれでしょう？","choices":["池田菊苗","高峰譲吉","野口英世","北里柴三郎"],"answer":0,"expl":"池田菊苗は1908年、昆布のだしからうま味成分のグルタミン酸を見つけました。"},{"id":"food23","genre":"food","level":"hard","q":"ワインの原料はどれでしょう？","choices":["ぶどう","りんご","米","麦"],"answer":0,"expl":"ワインは、ぶどうの果汁を酵母で発酵させて作るお酒です。"},{"id":"food24","genre":"food","level":"hard","q":"ビールの主な原料として正しい組み合わせはどれでしょう？","choices":["大麦・ホップ","米・大豆","ぶどう・酵母だけ","小麦・塩"],"answer":0,"expl":"ビールは主に大麦の麦芽とホップを使って作られます。ホップはビールに苦みと香りを加えます。"},{"id":"food25","genre":"food","level":"hard","q":"寒天の原料になる海藻はどれでしょう？","choices":["テングサ","昆布","わかめ","アオサ"],"answer":0,"expl":"寒天は、テングサなどの紅藻を煮て、その煮汁を固めて乾燥させて作ります。"},{"id":"food26","genre":"food","level":"hard","q":"みりんの主な原料はどれでしょう？","choices":["もち米","大豆","小麦だけ","そば"],"answer":0,"expl":"みりんは、もち米と米麹、焼酎などを原料にして作られる調味料です。料理に甘みを加えます。"},{"id":"food27","genre":"food","level":"hard","q":"ポン酢に使われる柑橘類はどれでしょう？","choices":["ゆずやすだち","みかんの皮だけ","バナナ","りんご"],"answer":0,"expl":"ポン酢は、しょうゆにゆずやすだちなどの柑橘類のしぼり汁を合わせて作ります。"},{"id":"food28","genre":"food","level":"hard","q":"パスタの主な原料はどれでしょう？","choices":["デュラム小麦","米粉","そば粉","とうもろこしだけ"],"answer":0,"expl":"パスタは、デュラム小麦という種類の小麦をひいた粉を主な原料にして作られます。"},{"id":"food29","genre":"food","level":"hard","q":"アイスクリームが冷たく感じるのは、主に何が関係しているでしょう？","choices":["氷の粒と空気をふくむこと","塩が入っていること","色が白いこと","甘いこと"],"answer":0,"expl":"アイスクリームは、小さな氷の粒と空気をふくみ、口の中で溶けるときに熱をうばうため冷たく感じます。"},{"id":"food30","genre":"food","level":"hard","q":"しょうがの辛み成分の一つはどれでしょう？","choices":["ジンゲロール","カプサイシン","ピペリン","アリシン"],"answer":0,"expl":"しょうがの辛み成分にはジンゲロールがあります。カプサイシンはとうがらしの辛み成分です。"},{"id":"food31","genre":"food","level":"hard","q":"とうがらしの辛み成分はどれでしょう？","choices":["カプサイシン","ジンゲロール","メントール","カフェイン"],"answer":0,"expl":"とうがらしの辛み成分はカプサイシンです。メントールはハッカなどにふくまれる成分です。"},{"id":"food32","genre":"food","level":"hard","q":"コーヒー豆にふくまれる、苦みのもとになる成分はどれでしょう？","choices":["カフェイン","テアニン","カテキンだけ","クエン酸"],"answer":0,"expl":"コーヒー豆にはカフェインがふくまれ、コーヒーの苦みの一部にも関係しています。"},{"id":"mus01","genre":"mus","level":"easy","q":"ピアノは何の仲間の楽器でしょう？","choices":["鍵盤楽器","管楽器","打楽器だけ","弦をはじく楽器だけ"],"answer":0,"expl":"ピアノは鍵盤を押すと、中のハンマーが弦を打って音が出る鍵盤楽器です。"},{"id":"mus02","genre":"mus","level":"easy","q":"バイオリンを演奏するとき、弦をこするのに使うものはどれでしょう？","choices":["弓","ばち","ピック","マレット"],"answer":0,"expl":"バイオリンは、弓で弦をこすって音を出す弦楽器です。指で弦をはじいて演奏することもあります。"},{"id":"mus03","genre":"mus","level":"easy","q":"太鼓は何の仲間の楽器でしょう？","choices":["打楽器","弦楽器","鍵盤楽器","金管楽器"],"answer":0,"expl":"太鼓は、たたいて音を出す打楽器です。"},{"id":"mus04","genre":"mus","level":"easy","q":"リコーダーは何の仲間の楽器でしょう？","choices":["木管楽器","金管楽器","弦楽器","打楽器"],"answer":0,"expl":"リコーダーは、息を吹き込んで音を出す木管楽器です。学校の音楽の授業でもよく使われます。"},{"id":"mus05","genre":"mus","level":"easy","q":"トランペットは何の仲間の楽器でしょう？","choices":["金管楽器","木管楽器","弦楽器","打楽器"],"answer":0,"expl":"トランペットは、くちびるを振動させて音を出す金管楽器です。"},{"id":"mus06","genre":"mus","level":"easy","q":"楽譜で、音の高さを表すために使われる線は何本でしょう？","choices":["5本","4本","6本","3本"],"answer":0,"expl":"楽譜の五線は5本の線でできています。線の上や間に音符を書いて、音の高さを表します。"},{"id":"mus07","genre":"mus","level":"easy","q":"ドレミファソラシドの「ド」の次の音はどれでしょう？","choices":["レ","ミ","シ","ファ"],"answer":0,"expl":"ドレミの順番では、「ド」の次は「レ」です。"},{"id":"mus08","genre":"mus","level":"easy","q":"日本の伝統的な弦楽器で、3本の弦をばちで演奏するものはどれでしょう？","choices":["三味線","琴","尺八","太鼓"],"answer":0,"expl":"三味線は3本の弦をもつ日本の楽器で、ばちを使って演奏します。"},{"id":"mus09","genre":"mus","level":"easy","q":"オーケストラで指揮者が使う棒を何というでしょう？","choices":["タクト","ばち","ピック","弓"],"answer":0,"expl":"指揮者が演奏の速さや強さを示すために使う棒をタクトといいます。"},{"id":"mus10","genre":"mus","level":"easy","q":"歌を歌う人のことを何というでしょう？","choices":["歌手","指揮者","作曲家","調律師"],"answer":0,"expl":"歌を歌う人を歌手といいます。曲を作る人は作曲家です。"},{"id":"mus11","genre":"mus","level":"easy","q":"「ドレミの歌」で知られるミュージカル映画はどれでしょう？","choices":["サウンド・オブ・ミュージック","オズの魔法使い","メリー・ポピンズ","マイ・フェア・レディ"],"answer":0,"expl":"「ドレミの歌」は、ミュージカル映画「サウンド・オブ・ミュージック」の中で歌われる曲です。"},{"id":"mus12","genre":"mus","level":"normal","q":"ベートーベンが作曲した交響曲で、「ダダダダーン」という有名な出だしの曲はどれでしょう？","choices":["交響曲第5番「運命」","交響曲第9番","交響曲第6番「田園」","交響曲第3番「英雄」"],"answer":0,"expl":"ベートーベンの交響曲第5番は「運命」と呼ばれ、「ダダダダーン」という動機で始まります。"},{"id":"mus13","genre":"mus","level":"normal","q":"「エリーゼのために」を作曲したのはだれでしょう？","choices":["ベートーベン","モーツァルト","バッハ","ショパン"],"answer":0,"expl":"「エリーゼのために」は、ベートーベンが作曲したピアノ曲です。"},{"id":"mus14","genre":"mus","level":"normal","q":"「アイネ・クライネ・ナハトムジーク」を作曲したのはだれでしょう？","choices":["モーツァルト","ベートーベン","ハイドン","シューベルト"],"answer":0,"expl":"「アイネ・クライネ・ナハトムジーク」は、モーツァルトが作曲したセレナードです。日本語では「小夜曲」と訳されます。"},{"id":"mus15","genre":"mus","level":"normal","q":"「四季」というバイオリン協奏曲を作曲したのはだれでしょう？","choices":["ヴィヴァルディ","バッハ","ヘンデル","モーツァルト"],"answer":0,"expl":"「四季」は、イタリアの作曲家ヴィヴァルディが作曲したバイオリン協奏曲です。"},{"id":"mus16","genre":"mus","level":"normal","q":"ピアノの鍵盤で、1オクターブの中にある白い鍵盤はいくつでしょう？","choices":["7つ","5つ","8つ","12つ"],"answer":0,"expl":"1オクターブの中には、ドレミファソラシの白い鍵盤が7つと、黒い鍵盤が5つあります。"},{"id":"mus17","genre":"mus","level":"normal","q":"ギターの弦は、一般的に何本でしょう？","choices":["6本","4本","5本","7本"],"answer":0,"expl":"一般的なギターの弦は6本です。ウクレレの弦は4本です。"},{"id":"mus18","genre":"mus","level":"normal","q":"ウクレレの弦は、一般的に何本でしょう？","choices":["4本","6本","3本","5本"],"answer":0,"expl":"ウクレレの弦は一般的に4本です。ハワイで親しまれてきた楽器です。"},{"id":"mus19","genre":"mus","level":"normal","q":"尺八は何の仲間の楽器でしょう？","choices":["管楽器","弦楽器","打楽器","鍵盤楽器"],"answer":0,"expl":"尺八は竹で作られた縦笛で、息を吹き込んで音を出す管楽器です。"},{"id":"mus20","genre":"mus","level":"normal","q":"琴（箏）の弦は、一般的に何本でしょう？","choices":["13本","6本","3本","21本"],"answer":0,"expl":"一般的な箏（琴）の弦は13本です。つめを指にはめて演奏します。"},{"id":"mus21","genre":"mus","level":"normal","q":"音楽の速さのことを何というでしょう？","choices":["テンポ","リズム","メロディ","ハーモニー"],"answer":0,"expl":"音楽の速さのことをテンポといいます。楽譜には「Allegro（速く）」などの言葉で示されることがあります。"},{"id":"mus22","genre":"mus","level":"hard","q":"「白鳥の湖」を作曲したのはだれでしょう？","choices":["チャイコフスキー","ストラヴィンスキー","ラフマニノフ","ショスタコーヴィチ"],"answer":0,"expl":"「白鳥の湖」は、ロシアの作曲家チャイコフスキーが作曲したバレエ音楽です。"},{"id":"mus23","genre":"mus","level":"hard","q":"「くるみ割り人形」を作曲したのはだれでしょう？","choices":["チャイコフスキー","プロコフィエフ","ドビュッシー","ラヴェル"],"answer":0,"expl":"「くるみ割り人形」はチャイコフスキーが作曲したバレエ音楽で、「花のワルツ」などが知られています。"},{"id":"mus24","genre":"mus","level":"hard","q":"「ボレロ」を作曲したのはだれでしょう？","choices":["ラヴェル","ドビュッシー","サティ","ビゼー"],"answer":0,"expl":"「ボレロ」は、フランスの作曲家ラヴェルが作曲した管弦楽曲です。同じリズムがくり返されることで知られます。"},{"id":"mus25","genre":"mus","level":"hard","q":"「月の光」を作曲したのはだれでしょう？","choices":["ドビュッシー","ラヴェル","フォーレ","サティ"],"answer":0,"expl":"「月の光」は、フランスの作曲家ドビュッシーが作曲したピアノ曲です。"},{"id":"mus26","genre":"mus","level":"hard","q":"「幻想即興曲」で知られる、ピアノ曲を多く作曲したのはだれでしょう？","choices":["ショパン","リスト","シューマン","ブラームス"],"answer":0,"expl":"ショパンはポーランド生まれの作曲家で、「幻想即興曲」や多くのノクターンを作曲しました。"},{"id":"mus27","genre":"mus","level":"hard","q":"「G線上のアリア」で知られる作曲家はだれでしょう？","choices":["バッハ","ヘンデル","テレマン","ヴィヴァルディ"],"answer":0,"expl":"「G線上のアリア」は、バッハの管弦楽組曲第3番の第2曲をもとにした曲として知られます。"},{"id":"mus28","genre":"mus","level":"hard","q":"オペラ「カルメン」を作曲したのはだれでしょう？","choices":["ビゼー","ヴェルディ","プッチーニ","ワーグナー"],"answer":0,"expl":"「カルメン」は、フランスの作曲家ビゼーが作曲したオペラです。"},{"id":"mus29","genre":"mus","level":"hard","q":"日本の国歌「君が代」の歌詞のもとになった歌が収められている歌集はどれでしょう？","choices":["古今和歌集","万葉集","新古今和歌集","百人一首"],"answer":0,"expl":"「君が代」の歌詞は、平安時代の「古今和歌集」に収められた和歌をもとにしています。"},{"id":"mus30","genre":"mus","level":"hard","q":"和音のことを音楽用語で何というでしょう？","choices":["コード","メロディ","リズム","テンポ"],"answer":0,"expl":"高さの異なる複数の音が同時に鳴るものを和音といい、コードとも呼ばれます。"},{"id":"mus31","genre":"mus","level":"hard","q":"楽譜で、音を強く演奏することを示す記号はどれでしょう？","choices":["f","p","pp","rit."],"answer":0,"expl":"「f」はイタリア語の「forte（強く）」を表す記号です。「p」は「piano（弱く）」を表します。"},{"id":"mus32","genre":"mus","level":"hard","q":"ト音記号が示す音はどれでしょう？","choices":["ト音（ソ）","ヘ音（ファ）","ハ音（ド）","ニ音（レ）"],"answer":0,"expl":"ト音記号は、五線の第2線がト音（ソ）であることを示す記号です。"},{"id":"spo01","genre":"spo","level":"easy","q":"サッカーで、1チームが試合に出られる人数は何人でしょう？（ゴールキーパーをふくむ）","choices":["11人","9人","7人","15人"],"answer":0,"expl":"サッカーは、ゴールキーパーをふくめて1チーム11人で行うスポーツです。"},{"id":"spo02","genre":"spo","level":"easy","q":"野球で、1チームが守備につく人数は何人でしょう？","choices":["9人","11人","7人","10人"],"answer":0,"expl":"野球は、1チーム9人で守備につきます。投手、捕手、内野手、外野手などがいます。"},{"id":"spo03","genre":"spo","level":"easy","q":"バスケットボールで、1チームがコートに出る人数は何人でしょう？","choices":["5人","6人","7人","11人"],"answer":0,"expl":"バスケットボールは、1チーム5人でコートに出て行うスポーツです。"},{"id":"spo04","genre":"spo","level":"easy","q":"バレーボールで、1チームがコートに出る人数は何人でしょう？","choices":["6人","5人","9人","11人"],"answer":0,"expl":"バレーボールは、1チーム6人でコートに出て行うスポーツです。"},{"id":"spo05","genre":"spo","level":"easy","q":"テニスで、ボールを打つ道具を何というでしょう？","choices":["ラケット","バット","クラブ","スティック"],"answer":0,"expl":"テニスでは、ラケットを使ってボールを打ちます。"},{"id":"spo06","genre":"spo","level":"easy","q":"野球で、ボールを打つ道具を何というでしょう？","choices":["バット","ラケット","クラブ","スティック"],"answer":0,"expl":"野球では、バットを使ってボールを打ちます。"},{"id":"spo07","genre":"spo","level":"easy","q":"ゴルフで、ボールを打つ道具を何というでしょう？","choices":["クラブ","バット","ラケット","スティック"],"answer":0,"expl":"ゴルフでは、クラブを使ってボールを打ち、ホールに入れます。"},{"id":"spo08","genre":"spo","level":"easy","q":"柔道で、相手を投げる技を何というでしょう？","choices":["投げ技","突き技","蹴り技","打ち技"],"answer":0,"expl":"柔道には、相手を投げる投げ技と、おさえこむ技、関節技、しめ技などがあります。"},{"id":"spo09","genre":"spo","level":"easy","q":"相撲で、力士が取り組みを行う場所を何というでしょう？","choices":["土俵","コート","リング","グラウンド"],"answer":0,"expl":"相撲は、土俵の上で力士どうしが取り組みます。土俵の外に出たり、足の裏以外が地面についたりすると負けです。"},{"id":"spo10","genre":"spo","level":"easy","q":"マラソンの距離は、何キロメートルでしょう？","choices":["42.195km","10km","21.0975km","100km"],"answer":0,"expl":"マラソンの距離は42.195kmです。オリンピックの正式種目になっています。"},{"id":"spo11","genre":"spo","level":"easy","q":"水泳の泳法のうち、あおむけになって泳ぐのはどれでしょう？","choices":["背泳ぎ","クロール","平泳ぎ","バタフライ"],"answer":0,"expl":"背泳ぎは、あおむけになって泳ぐ泳法です。クロール、平泳ぎ、バタフライは、うつぶせになって泳ぎます。"},{"id":"spo12","genre":"spo","level":"normal","q":"サッカーで、選手が手を使ってよいのはだれでしょう？","choices":["自分のチームのペナルティーエリア内のゴールキーパー","全員","フォワードだけ","だれも使えない"],"answer":0,"expl":"サッカーで手や腕を使ってよいのは、原則として自分のチームのペナルティーエリア内にいるゴールキーパーだけです。"},{"id":"spo13","genre":"spo","level":"normal","q":"野球で、打者が3回ストライクを取られるとどうなるでしょう？","choices":["アウト","四球","ヒット","セーフ"],"answer":0,"expl":"打者が3回ストライクを取られると三振となり、アウトになります。"},{"id":"spo14","genre":"spo","level":"normal","q":"野球で、打者が4回ボールを見送るとどうなるでしょう？","choices":["一塁へ進める","アウト","三振","やり直し"],"answer":0,"expl":"ボールが4つになると四球となり、打者は一塁へ進むことができます。"},{"id":"spo15","genre":"spo","level":"normal","q":"バスケットボールで、ゴールにボールを入れると何点でしょう？（フリースロー以外の通常のシュートで、ゴールから近い位置）","choices":["2点","1点","3点","4点"],"answer":0,"expl":"バスケットボールでは、通常のシュートが入ると2点です。3ポイントラインの外から入れると3点、フリースローは1点です。"},{"id":"spo16","genre":"spo","level":"normal","q":"バレーボールで、1セットを取るのに必要な点数は、通常何点でしょう？（デュースを除く）","choices":["25点","15点","21点","11点"],"answer":0,"expl":"バレーボールは、通常25点を先に取ったチームが1セットを取ります。最終セットは15点です。ただし2点差が必要です。"},{"id":"spo17","genre":"spo","level":"normal","q":"卓球で、1ゲームを取るのに必要な点数は、通常何点でしょう？（デュースを除く）","choices":["11点","15点","21点","25点"],"answer":0,"expl":"現在の卓球は、11点を先に取ったほうが1ゲームを取ります。2点差が必要です。"},{"id":"spo18","genre":"spo","level":"normal","q":"ラグビーで、相手のゴールラインの向こうにボールを置くことを何というでしょう？","choices":["トライ","タッチダウン","ゴール","シュート"],"answer":0,"expl":"ラグビーでは、相手のインゴールにボールを置くことをトライといいます。"},{"id":"spo19","genre":"spo","level":"normal","q":"陸上競技で、バトンを受け渡しながら走る競技を何というでしょう？","choices":["リレー","ハードル","競歩","マラソン"],"answer":0,"expl":"リレーは、チームの選手がバトンを受け渡しながら走る競技です。"},{"id":"spo20","genre":"spo","level":"normal","q":"剣道で、頭を打つ技を何というでしょう？","choices":["面","胴","小手","突き"],"answer":0,"expl":"剣道では、面・胴・小手・突きなどの打突部位があります。頭を打つ技は「面」です。"},{"id":"spo21","genre":"spo","level":"normal","q":"オリンピックのシンボルマークは、何個の輪でしょう？","choices":["5個","4個","6個","3個"],"answer":0,"expl":"オリンピックのシンボルは5つの輪です。世界の大陸の結びつきを表すとされています。"},{"id":"spo22","genre":"spo","level":"hard","q":"サッカーのワールドカップは、何年ごとに開かれるでしょう？","choices":["4年","2年","3年","5年"],"answer":0,"expl":"サッカーのワールドカップは、原則として4年ごとに開かれます。"},{"id":"spo23","genre":"spo","level":"hard","q":"テニスの四大大会に入っていないのはどれでしょう？","choices":["デビスカップ","ウィンブルドン","全仏オープン","全米オープン"],"answer":0,"expl":"テニスの四大大会は、全豪オープン、全仏オープン、ウィンブルドン、全米オープンです。デビスカップは国別対抗戦です。"},{"id":"spo24","genre":"spo","level":"hard","q":"野球で、走者が一塁・二塁・三塁のすべてにいる状態を何というでしょう？","choices":["満塁","満塁ホームラン","チャンスだけ","併殺"],"answer":0,"expl":"走者が一塁・二塁・三塁のすべてにいる状態を満塁といいます。"},{"id":"spo25","genre":"spo","level":"hard","q":"ゴルフで、基準となる打数より1打少なくホールに入れることを何というでしょう？","choices":["バーディー","イーグル","ボギー","パー"],"answer":0,"expl":"基準打数（パー）より1打少ないのがバーディー、2打少ないのがイーグルです。1打多いのはボギーです。"},{"id":"spo26","genre":"spo","level":"hard","q":"柔道で、試合に勝つために一本を取る技の種類に入らないのはどれでしょう？","choices":["突き技","投げ技","おさえこみ技","関節技"],"answer":0,"expl":"柔道の一本は、投げ技、おさえこみ技、関節技、しめ技などで取ります。柔道に突き技はありません。"},{"id":"spo27","genre":"spo","level":"hard","q":"フィギュアスケートで、氷の上で回転する技を何というでしょう？","choices":["スピン","ジャンプだけ","リフト","ステップだけ"],"answer":0,"expl":"フィギュアスケートのスピンは、氷の上で体を回転させる技です。"},{"id":"spo28","genre":"spo","level":"hard","q":"バドミントンで使う、羽のついた球を何というでしょう？","choices":["シャトル","ボール","パック","ピンポン玉"],"answer":0,"expl":"バドミントンでは、シャトル（シャトルコック）をラケットで打ち合います。"},{"id":"spo29","genre":"spo","level":"hard","q":"ハンドボールで、1チームがコートに出る人数は何人でしょう？（ゴールキーパーをふくむ）","choices":["7人","5人","6人","11人"],"answer":0,"expl":"ハンドボールは、ゴールキーパーをふくめて1チーム7人で行うスポーツです。"},{"id":"spo30","genre":"spo","level":"hard","q":"カーリングで、氷の上をすべらせる石を何というでしょう？","choices":["ストーン","パック","ボール","シャトル"],"answer":0,"expl":"カーリングでは、ストーンと呼ばれる石を氷の上ですべらせ、目標に近づけます。"},{"id":"spo31","genre":"spo","level":"hard","q":"駅伝で、選手が次の走者に渡すものを何というでしょう？","choices":["たすき","バトン","ボール","旗だけ"],"answer":0,"expl":"駅伝では、走者がたすきを次の走者に渡してつなぎます。陸上のリレーで渡すのはバトンです。"},{"id":"spo32","genre":"spo","level":"hard","q":"弓道で、矢を射る的までの距離は、近的で何メートルでしょう？","choices":["28m","50m","18m","70m"],"answer":0,"expl":"弓道の近的競技では、的までの距離は28mです。"},{"id":"lang01","genre":"lang","level":"easy","q":"英語で「ありがとう」はどれでしょう？","choices":["Thank you","Good morning","Good night","Hello"],"answer":0,"expl":"「Thank you」は「ありがとう」という意味です。「Hello」は「こんにちは」です。"},{"id":"lang02","genre":"lang","level":"easy","q":"英語で「りんご」はどれでしょう？","choices":["apple","orange","banana","grape"],"answer":0,"expl":"「apple」はりんごです。orangeはオレンジ、bananaはバナナです。"},{"id":"lang03","genre":"lang","level":"easy","q":"英語で「犬」はどれでしょう？","choices":["dog","cat","bird","fish"],"answer":0,"expl":"「dog」は犬です。「cat」は猫です。"},{"id":"lang04","genre":"lang","level":"easy","q":"英語で「猫」はどれでしょう？","choices":["cat","dog","mouse","rabbit"],"answer":0,"expl":"「cat」は猫です。「dog」は犬です。"},{"id":"lang05","genre":"lang","level":"easy","q":"英語で「水」はどれでしょう？","choices":["water","milk","tea","juice"],"answer":0,"expl":"「water」は水です。「milk」は牛乳です。"},{"id":"lang06","genre":"lang","level":"easy","q":"英語で「本」はどれでしょう？","choices":["book","pen","desk","bag"],"answer":0,"expl":"「book」は本です。「pen」はペンです。"},{"id":"lang07","genre":"lang","level":"easy","q":"英語で「学校」はどれでしょう？","choices":["school","house","park","station"],"answer":0,"expl":"「school」は学校です。「station」は駅です。"},{"id":"lang08","genre":"lang","level":"easy","q":"英語で「赤」はどれでしょう？","choices":["red","blue","green","yellow"],"answer":0,"expl":"「red」は赤です。「blue」は青です。"},{"id":"lang09","genre":"lang","level":"easy","q":"英語で「青」はどれでしょう？","choices":["blue","red","black","white"],"answer":0,"expl":"「blue」は青です。「red」は赤です。"},{"id":"lang10","genre":"lang","level":"easy","q":"英語で「おはよう」はどれでしょう？","choices":["Good morning","Good night","Good evening","Goodbye"],"answer":0,"expl":"「Good morning」は朝のあいさつで、「おはよう」という意味です。"},{"id":"lang11","genre":"lang","level":"easy","q":"「春夏秋冬」の読みはどれでしょう？","choices":["しゅんかしゅうとう","はるなつあきふゆ","しゅんかしゅうふゆ","はるかしゅうとう"],"answer":0,"expl":"「春夏秋冬」は「しゅんかしゅうとう」と読みます。四季のことです。"},{"id":"lang12","genre":"lang","level":"easy","q":"反対の意味のことばの組み合わせで、正しいのはどれでしょう？","choices":["大きい ― 小さい","大きい ― 広い","高い ― 長い","早い ― 強い"],"answer":0,"expl":"「大きい」の反対は「小さい」です。反対の意味をもつことばを対義語といいます。"},{"id":"lang13","genre":"lang","level":"normal","q":"英語で「図書館」はどれでしょう？","choices":["library","bookstore","museum","hospital"],"answer":0,"expl":"「library」は図書館です。本を売る店は bookstore です。"},{"id":"lang14","genre":"lang","level":"normal","q":"英語で「病院」はどれでしょう？","choices":["hospital","hotel","school","station"],"answer":0,"expl":"「hospital」は病院です。「hotel」はホテルです。"},{"id":"lang15","genre":"lang","level":"normal","q":"英語で「昨日」はどれでしょう？","choices":["yesterday","today","tomorrow","tonight"],"answer":0,"expl":"「yesterday」は昨日です。「tomorrow」は明日です。"},{"id":"lang16","genre":"lang","level":"normal","q":"英語で「明日」はどれでしょう？","choices":["tomorrow","yesterday","today","morning"],"answer":0,"expl":"「tomorrow」は明日です。「yesterday」は昨日です。"},{"id":"lang17","genre":"lang","level":"normal","q":"英語の動詞「go」の過去形はどれでしょう？","choices":["went","goed","gone","going"],"answer":0,"expl":"「go」の過去形は「went」です。不規則に変化する動詞です。"},{"id":"lang18","genre":"lang","level":"normal","q":"英語の動詞「eat」の過去形はどれでしょう？","choices":["ate","eated","eaten","eating"],"answer":0,"expl":"「eat」の過去形は「ate」です。「eaten」は過去分詞です。"},{"id":"lang19","genre":"lang","level":"normal","q":"「一期一会」の読みはどれでしょう？","choices":["いちごいちえ","いっきいちえ","いちごいちかい","いちきいちえ"],"answer":0,"expl":"「一期一会」は「いちごいちえ」と読みます。一生に一度の出会いを大切にするという意味です。"},{"id":"lang20","genre":"lang","level":"normal","q":"「矛盾」の意味はどれでしょう？","choices":["話のつじつまが合わないこと","とても強いこと","すばやく動くこと","静かなこと"],"answer":0,"expl":"「矛盾」は、話の前とあとが食い違って、つじつまが合わないことです。中国の故事に由来します。"},{"id":"lang21","genre":"lang","level":"normal","q":"「以心伝心」の意味はどれでしょう？","choices":["言葉にしなくても気持ちが通じること","手紙で伝えること","大声で話すこと","反対の意見を言うこと"],"answer":0,"expl":"「以心伝心」は、言葉に出さなくても、心と心で気持ちが通じ合うことです。"},{"id":"lang22","genre":"lang","level":"normal","q":"英語で「友だち」はどれでしょう？","choices":["friend","family","teacher","student"],"answer":0,"expl":"「friend」は友だちです。「family」は家族です。"},{"id":"lang23","genre":"lang","level":"hard","q":"英語で「環境」はどれでしょう？","choices":["environment","government","development","equipment"],"answer":0,"expl":"「environment」は環境です。「government」は政府です。"},{"id":"lang24","genre":"lang","level":"hard","q":"英語で「必要」を表す形容詞はどれでしょう？","choices":["necessary","natural","national","nervous"],"answer":0,"expl":"「necessary」は「必要な」という意味です。"},{"id":"lang25","genre":"lang","level":"hard","q":"英語の「receive」の意味はどれでしょう？","choices":["受け取る","送る","返す","探す"],"answer":0,"expl":"「receive」は「受け取る」という意味です。送るは「send」です。"},{"id":"lang26","genre":"lang","level":"hard","q":"「推敲」の意味はどれでしょう？","choices":["文章を何度も練り直すこと","人をほめること","急いで書くこと","声に出して読むこと"],"answer":0,"expl":"「推敲」は、文章の字句を何度も考え、練り直すことです。中国の詩人の故事に由来します。"},{"id":"lang27","genre":"lang","level":"hard","q":"「慇懃無礼」の意味はどれでしょう？","choices":["丁寧すぎて、かえって失礼に感じられること","とても親切なこと","乱暴なこと","無口なこと"],"answer":0,"expl":"「慇懃無礼」は、礼儀正しすぎて、かえって相手を見下しているように感じられることです。"},{"id":"lang28","genre":"lang","level":"hard","q":"「情けは人のためならず」の意味はどれでしょう？","choices":["人に親切にすると、めぐりめぐって自分にもよい報いがある","人に親切にしても、その人のためにはならない","情けをかける必要はない","人の世話はしないほうがよい"],"answer":0,"expl":"「情けは人のためならず」は、人に親切にしておけば、やがて自分にもよいことが返ってくるという意味です。"},{"id":"lang29","genre":"lang","level":"hard","q":"英語で「約束」を意味する名詞はどれでしょう？","choices":["promise","problem","purpose","process"],"answer":0,"expl":"「promise」は約束という意味です。「problem」は問題です。"},{"id":"lang30","genre":"lang","level":"hard","q":"英語の複数形で、「child」の複数形はどれでしょう？","choices":["children","childs","childes","childrens"],"answer":0,"expl":"「child（子ども）」の複数形は「children」です。不規則な複数形です。"},{"id":"lang31","genre":"lang","level":"hard","q":"「温故知新」の意味はどれでしょう？","choices":["昔のことを学び、そこから新しい知識や考えを得ること","新しいものだけを大切にすること","古いものを捨てること","寒さを知ること"],"answer":0,"expl":"「温故知新」は、昔の物事を調べ学び、そこから新しい知識や見方を得るという意味です。"},{"id":"lang32","genre":"lang","level":"hard","q":"英語で「しかし」という意味の接続詞はどれでしょう？","choices":["but","and","or","so"],"answer":0,"expl":"「but」は「しかし」「でも」という意味です。「and」は「そして」です。"},{"id":"gen01","genre":"gen","level":"easy","q":"1年は何か月でしょう？","choices":["12か月","10か月","11か月","13か月"],"answer":0,"expl":"1年は12か月です。1月から12月まであります。"},{"id":"gen02","genre":"gen","level":"easy","q":"1週間は何日でしょう？","choices":["7日","5日","6日","10日"],"answer":0,"expl":"1週間は7日です。日曜日から土曜日までの7つの曜日があります。"},{"id":"gen03","genre":"gen","level":"easy","q":"1日は何時間でしょう？","choices":["24時間","12時間","20時間","48時間"],"answer":0,"expl":"1日は24時間です。1時間は60分です。"},{"id":"gen04","genre":"gen","level":"easy","q":"1時間は何分でしょう？","choices":["60分","100分","30分","24分"],"answer":0,"expl":"1時間は60分です。1分は60秒です。"},{"id":"gen05","genre":"gen","level":"easy","q":"信号機の色で、「止まれ」を表すのは何色でしょう？","choices":["赤","青","黄","緑"],"answer":0,"expl":"信号機では、赤は「止まれ」、青（緑）は「進んでもよい」を表します。"},{"id":"gen06","genre":"gen","level":"easy","q":"日本の通貨の単位はどれでしょう？","choices":["円","ドル","ユーロ","ウォン"],"answer":0,"expl":"日本の通貨の単位は円です。"},{"id":"gen07","genre":"gen","level":"easy","q":"三角形の角はいくつでしょう？","choices":["3つ","4つ","5つ","2つ"],"answer":0,"expl":"三角形には角が3つあります。四角形には角が4つあります。"},{"id":"gen08","genre":"gen","level":"easy","q":"1年でいちばん日数が少ない月はどれでしょう？","choices":["2月","4月","6月","9月"],"answer":0,"expl":"2月は通常28日で、うるう年でも29日です。ほかの月は30日か31日です。"},{"id":"gen09","genre":"gen","level":"normal","q":"うるう年は、通常何年に1度あるでしょう？","choices":["4年","2年","3年","5年"],"answer":0,"expl":"うるう年は原則として4年に1度あり、2月が29日になります。ただし例外の年もあります。"},{"id":"gen10","genre":"gen","level":"easy","q":"虹は、一般的に何色に分けて数えられるでしょう？（日本でよく教えられる数）","choices":["7色","3色","5色","10色"],"answer":0,"expl":"日本では、虹は赤・橙・黄・緑・青・藍・紫の7色として教えられることが多いです。"},{"id":"gen11","genre":"gen","level":"easy","q":"時計の長針が1周すると、何分たつでしょう？","choices":["60分","12分","30分","24分"],"answer":0,"expl":"時計の長針は分を表し、1周すると60分、つまり1時間たちます。"},{"id":"gen12","genre":"gen","level":"easy","q":"郵便物に貼る、料金を払ったしるしになるものはどれでしょう？","choices":["切手","はがき","封筒","印鑑"],"answer":0,"expl":"切手は、郵便料金を支払ったことを示すために郵便物に貼ります。"},{"id":"gen13","genre":"gen","level":"normal","q":"日本の元号で、令和の前の元号はどれでしょう？","choices":["平成","昭和","大正","明治"],"answer":0,"expl":"令和の前の元号は平成です。平成の前は昭和です。"},{"id":"gen14","genre":"gen","level":"normal","q":"日本国憲法が施行されたのは何年でしょう？","choices":["1947年","1945年","1946年","1952年"],"answer":0,"expl":"日本国憲法は1946年11月3日に公布され、1947年5月3日に施行されました。"},{"id":"gen15","genre":"gen","level":"normal","q":"1ダースはいくつでしょう？","choices":["12","10","6","20"],"answer":0,"expl":"1ダースは12個のことです。鉛筆などはダース単位で数えられることがあります。"},{"id":"gen16","genre":"gen","level":"normal","q":"直角は何度でしょう？","choices":["90度","45度","180度","360度"],"answer":0,"expl":"直角は90度です。180度は一直線の角度です。"},{"id":"gen17","genre":"gen","level":"normal","q":"円のまわりの長さを求めるとき、直径にかける数を何というでしょう？","choices":["円周率","半径","面積","直径"],"answer":0,"expl":"円周率はおよそ3.14で、円周は直径×円周率で求められます。"},{"id":"gen18","genre":"gen","level":"normal","q":"水が氷になると、体積はどうなるでしょう？","choices":["大きくなる","小さくなる","変わらない","なくなる"],"answer":0,"expl":"水は凍ると体積が大きくなります。そのため、凍った水道管が破裂することがあります。"},{"id":"gen19","genre":"gen","level":"normal","q":"日本で、車は道路のどちら側を走るでしょう？","choices":["左側","右側","どちらでもよい","真ん中"],"answer":0,"expl":"日本では、車は道路の左側を走ります。右側通行の国もあります。"},{"id":"gen20","genre":"gen","level":"normal","q":"地震の大きさを表す、日本でよく使われる尺度はどれでしょう？","choices":["震度","温度","湿度","気圧"],"answer":0,"expl":"震度は、ある場所での地震のゆれの大きさを表します。地震そのものの規模はマグニチュードで表します。"},{"id":"gen21","genre":"gen","level":"normal","q":"体温計で測る、健康な人の体温は、だいたい何度くらいでしょう？","choices":["36度台","30度台","40度台","20度台"],"answer":0,"expl":"健康な人の体温は、だいたい36度台です。ただし個人差があります。"},{"id":"gen22","genre":"gen","level":"hard","q":"日本の国会は、何院制でしょう？","choices":["二院制","一院制","三院制","四院制"],"answer":0,"expl":"日本の国会は、衆議院と参議院の二つの議院からなる二院制です。"},{"id":"gen23","genre":"gen","level":"hard","q":"1世紀は何年でしょう？","choices":["100年","10年","50年","1000年"],"answer":0,"expl":"1世紀は100年です。10年は1年代（ディケイド）と呼ばれることがあります。"},{"id":"gen24","genre":"gen","level":"hard","q":"閏年の2月は何日でしょう？","choices":["29日","28日","30日","31日"],"answer":0,"expl":"うるう年の2月は29日です。ふつうの年の2月は28日です。"},{"id":"gen25","genre":"gen","level":"hard","q":"日本の祝日「成人の日」は、現在いつでしょう？","choices":["1月の第2月曜日","1月15日","3月の第2月曜日","11月の第3月曜日"],"answer":0,"expl":"成人の日は、現在は1月の第2月曜日です。かつては1月15日でした。"},{"id":"gen26","genre":"gen","level":"hard","q":"元素記号「H」が表す元素はどれでしょう？","choices":["水素","ヘリウム","酸素","窒素"],"answer":0,"expl":"元素記号Hは水素（Hydrogen）です。ヘリウムはHeです。"},{"id":"gen27","genre":"gen","level":"hard","q":"元素記号「O」が表す元素はどれでしょう？","choices":["酸素","金","水素","炭素"],"answer":0,"expl":"元素記号Oは酸素（Oxygen）です。"},{"id":"gen28","genre":"gen","level":"hard","q":"元素記号「Au」が表す元素はどれでしょう？","choices":["金","銀","銅","鉄"],"answer":0,"expl":"元素記号Auは金です。ラテン語の aurum に由来します。銀はAgです。"},{"id":"gen29","genre":"gen","level":"hard","q":"日本で、義務教育は小学校と何でしょう？","choices":["中学校","高校","幼稚園","大学"],"answer":0,"expl":"日本の義務教育は、小学校6年間と中学校3年間の合わせて9年間です。"},{"id":"gen30","genre":"gen","level":"hard","q":"世界人権宣言が採択された国際機関はどれでしょう？","choices":["国際連合","世界保健機関","国際オリンピック委員会","赤十字"],"answer":0,"expl":"世界人権宣言は、1948年に国際連合の総会で採択されました。"},{"id":"gen31","genre":"gen","level":"hard","q":"1キロメートルは何メートルでしょう？","choices":["1000メートル","100メートル","10メートル","10000メートル"],"answer":0,"expl":"1キロメートルは1000メートルです。「キロ」は1000倍を表します。"},{"id":"gen32","genre":"gen","level":"hard","q":"光の三原色の組み合わせはどれでしょう？","choices":["赤・緑・青","赤・黄・青","赤・緑・黄","青・黄・白"],"answer":0,"expl":"光の三原色は赤・緑・青です。絵の具などの色の三原色は、シアン・マゼンタ・イエローです。"},{"id":"naz01","genre":"naz","level":"easy","q":"パンはパンでも、食べられないパンはなーんだ？","choices":["フライパン","食パン","メロンパン","あんパン"],"answer":0,"expl":"答えは「フライパン」です。料理に使う道具で、食べるパンではありません。"},{"id":"naz02","genre":"naz","level":"easy","q":"学校の教室にあって、白いチョークで字を書く黒い板はなーんだ？","choices":["黒板","白板","画用紙","障子"],"answer":0,"expl":"答えは「黒板」です。黒板は教室などにある黒い板で、白いチョークで字や絵を書きます。"},{"id":"naz03","genre":"naz","level":"easy","q":"かさをかぶっているのに、雨の日は外に出ないものはなーんだ？","choices":["きのこ","かたつむり","かさ","てるてるぼうず"],"answer":0,"expl":"答えは「きのこ」です。きのこのかさのような部分を「かさ」と呼びます。"},{"id":"naz04","genre":"naz","level":"easy","q":"上を向いているのに、下へ下へと進むものはなーんだ？","choices":["くぎ","エレベーター","雨","階段"],"answer":0,"expl":"答えは「くぎ」です。くぎは頭を上にして、かなづちで打たれると下へ入っていきます。"},{"id":"naz05","genre":"naz","level":"easy","q":"歩けば歩くほど、後ろにたまっていくものはなーんだ？","choices":["あしあと","影","風","声"],"answer":0,"expl":"答えは「あしあと」です。歩くと、通った後ろに足跡が残ります。"},{"id":"naz06","genre":"naz","level":"easy","q":"取れば取るほど増えるものはなーんだ？","choices":["年齢","お金","時間","石"],"answer":0,"expl":"答えは「年齢」です。「年を取る」という言い方から、年を取るほど年齢が増えます。"},{"id":"naz07","genre":"naz","level":"easy","q":"顔があるのに、目も口もないものはなーんだ？","choices":["時計","人形","写真","鏡"],"answer":0,"expl":"答えは「時計」です。時計の文字盤を「顔」と呼ぶことがありますが、目や口はありません。"},{"id":"naz08","genre":"naz","level":"easy","q":"歯があるのに、何も食べないものはなーんだ？","choices":["くし","スプーン","人間","犬"],"answer":0,"expl":"答えは「くし」です。くしの並んだ部分を「歯」と呼びますが、食べることはありません。"},{"id":"naz09","genre":"naz","level":"easy","q":"切っても切っても、血が出ないものはなーんだ？","choices":["紙","指","魚","肉"],"answer":0,"expl":"答えは「紙」です。紙は切っても血は出ません。"},{"id":"naz10","genre":"naz","level":"easy","q":"春に咲いて、お花見をする花はなーんだ？","choices":["さくら","あさがお","ひまわり","きく"],"answer":0,"expl":"答えは「さくら」です。春に咲くさくらを見ながら楽しむのがお花見です。"},{"id":"naz11","genre":"naz","level":"easy","q":"冬になると空から降ってくる、白くて冷たいものはなーんだ？","choices":["雪","雨","ひょうだけ","落ち葉"],"answer":0,"expl":"答えは「雪」です。雪は空から降る氷の結晶で、白く見えます。"},{"id":"naz12","genre":"naz","level":"normal","q":"玄関などにあって、押すと「ピンポーン」と鳴るものはなーんだ？","choices":["チャイム","ドア","窓","引き出し"],"answer":0,"expl":"答えは「チャイム」です。玄関のチャイムは押すと音が鳴ります。"},{"id":"naz13","genre":"naz","level":"normal","q":"自分のことは見えないのに、人のことはよく映すものはなーんだ？","choices":["鏡","眼鏡","窓","写真"],"answer":0,"expl":"答えは「鏡」です。鏡は前にあるものを映しますが、鏡自身の姿を鏡が見ることはできません。"},{"id":"naz14","genre":"naz","level":"normal","q":"朝は4本足、昼は2本足、夜は3本足になるものはなーんだ？","choices":["人間","犬","机","鳥"],"answer":0,"expl":"答えは「人間」です。赤ちゃんの時代ははいはい、大人は2本足、年をとると杖をつく、という有名ななぞなぞです。"},{"id":"naz15","genre":"naz","level":"normal","q":"なくすと困るのに、持っていることに気づきにくいものはなーんだ？","choices":["空気","財布","鍵","時計"],"answer":0,"expl":"答えは「空気」です。空気はいつも周りにありますが、なくなると生きていけません。"},{"id":"naz16","genre":"naz","level":"normal","q":"穴があいているのに、水をためておけるものはなーんだ？","choices":["スポンジ","コップ","バケツ","お皿"],"answer":0,"expl":"答えは「スポンジ」です。スポンジにはたくさんの小さな穴がありますが、水を吸いこんでためておけます。"},{"id":"naz17","genre":"naz","level":"normal","q":"木へんに「春」と書くと何という字でしょう？","choices":["椿","桜","梅","桃"],"answer":0,"expl":"答えは「椿（つばき）」です。木へんに春と書いて椿になります。"},{"id":"naz18","genre":"naz","level":"normal","q":"口が4つある漢字はどれでしょう？","choices":["田","品","回","口"],"answer":0,"expl":"答えは「田」です。「田」は、外側の四角と中の十字で、口のような四角が4つできます。"},{"id":"naz19","genre":"naz","level":"normal","q":"立てば立つほど短くなるものはなーんだ？","choices":["ろうそく","木","背","影"],"answer":0,"expl":"答えは「ろうそく」です。ろうそくは火をつけて立てておくと、燃えて短くなります。"},{"id":"naz20","genre":"naz","level":"normal","q":"いつも人のあとをついてくるのに、暗いところではいなくなるものはなーんだ？","choices":["影","犬","風","音"],"answer":0,"expl":"答えは「影」です。影は光があるときにでき、暗いところでは見えなくなります。"},{"id":"naz21","genre":"naz","level":"normal","q":"たまごを産むのに、鳥ではないものはなーんだ？","choices":["カエル","にわとり","すずめ","ペンギン"],"answer":0,"expl":"答えは「カエル」です。カエルは鳥ではありませんが、水の中などにたまごを産みます。"},{"id":"naz22","genre":"naz","level":"hard","q":"漢字の「森」から木を1本とると、何という字になるでしょう？","choices":["林","本","休","木"],"answer":0,"expl":"答えは「林」です。「森」は木が3つ、「林」は木が2つです。"},{"id":"naz23","genre":"naz","level":"hard","q":"「百」から1をひくと、何という字になるでしょう？","choices":["白","千","十","一"],"answer":0,"expl":"答えは「白」です。「百」の上の一画をとると「白」になります。"},{"id":"naz24","genre":"naz","level":"hard","q":"「田」の上の真ん中から、線を1本つき出すとできる漢字はどれでしょう？","choices":["由","甲","申","旧"],"answer":0,"expl":"答えは「由」です。「田」の上の真ん中から線を出すと「由」になります。下に出すと「甲」、上下に出すと「申」です。"},{"id":"naz25","genre":"naz","level":"hard","q":"世界中の人が持っているのに、自分では見ることができないものはなーんだ？","choices":["自分の顔","手","足","名前"],"answer":0,"expl":"答えは「自分の顔」です。鏡などを使わないと、自分の顔を直接見ることはできません。"},{"id":"naz26","genre":"naz","level":"hard","q":"えんぴつで書いた字を消すための文房具で、使うほど小さくなっていくものはなーんだ？","choices":["消しゴム","定規","筆箱","下じき"],"answer":0,"expl":"答えは「消しゴム」です。字を消すたびに消しゴムは少しずつ削れて、小さくなっていきます。"},{"id":"naz27","genre":"naz","level":"easy","q":"冬に首に巻いて、首をあたためるものはなーんだ？","choices":["マフラー","手袋","ぼうし","くつした"],"answer":0,"expl":"答えは「マフラー」です。マフラーは首に巻いて、寒さから首を守るものです。"},{"id":"naz28","genre":"naz","level":"hard","q":"手紙を入れる口はあるのに、入れた手紙を自分で取り出す口はないものはなーんだ？","choices":["ポスト","郵便受け","宅配ボックス","引き出し"],"answer":0,"expl":"答えは「ポスト」です。ポストは手紙を入れるためのもので、入れた手紙は郵便局の人が集めに来ます。"},{"id":"naz29","genre":"naz","level":"hard","q":"上がったり下がったりするのに、自分では動かないものはなーんだ？","choices":["温度","エレベーター","人","鳥"],"answer":0,"expl":"答えは「温度」です。温度は上がったり下がったりしますが、温度そのものが歩くわけではありません。"},{"id":"naz30","genre":"naz","level":"hard","q":"昼は見えにくく、夜になるとたくさん見えるものはなーんだ？","choices":["星","太陽","雲","虹"],"answer":0,"expl":"答えは「星」です。星は昼は太陽の明るさで見えにくく、夜空にたくさん見えます。"},{"id":"naz31","genre":"naz","level":"hard","q":"丸いのに転がらない、空に浮かぶものはなーんだ？","choices":["月","ボール","すいか","車輪"],"answer":0,"expl":"答えは「月」です。月は丸く見えますが、空にあるので地面を転がりません。"},{"id":"naz32","genre":"naz","level":"hard","q":"水の中にいるのに、ぬれないものはなーんだ？","choices":["影","魚","石","水草"],"answer":0,"expl":"答えは「影」です。水に映った影は水の中にあるように見えますが、影はぬれるものではありません。少し不思議ななぞなぞです。"}];
+  var GENRE_IDS = GENRE_LIST.map(function (g) { return g.id; });
+  var GENRE_NAMES = {};
+  GENRE_LIST.forEach(function (g) { GENRE_NAMES[g.id] = g.name; });
+  var BY_ID = {};
+  QUESTIONS.forEach(function (q) { BY_ID[q.id] = q; });
+
+  function $(id) { return document.getElementById(id); }
+
+  function defaultSave() {
+    var stats = {};
+    GENRE_IDS.forEach(function (g) { stats[g] = { answered: 0, correct: 0 }; });
+    return { sound: true, mode: "genre", genre: "geo", level: "all", mastered: [], weak: [], stats: stats, best: {}, bestMix: null, totalCorrect: 0, totalAnswered: 0 };
+  }
+  function idList(v) {
+    if (!Array.isArray(v)) return [];
+    var seen = {}, out = [];
+    v.forEach(function (id) { if (typeof id === "string" && BY_ID[id] && !seen[id]) { seen[id] = true; out.push(id); } });
+    return out;
+  }
+  function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : 0; }
+  function score10(v) { return typeof v === "number" && v >= 0 && v <= 10 ? Math.floor(v) : null; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (MODES.indexOf(o.mode) >= 0) d.mode = o.mode;
+      if (GENRE_IDS.indexOf(o.genre) >= 0) d.genre = o.genre;
+      if (LEVELS.indexOf(o.level) >= 0) d.level = o.level;
+      d.mastered = idList(o.mastered);
+      d.weak = idList(o.weak);
+      GENRE_IDS.forEach(function (g) {
+        if (o.stats && o.stats[g]) {
+          d.stats[g].answered = num(o.stats[g].answered);
+          d.stats[g].correct = num(o.stats[g].correct);
+        }
+      });
+      if (o.best && typeof o.best === "object") {
+        Object.keys(o.best).forEach(function (k) {
+          var s = score10(o.best[k]);
+          if (s !== null) d.best[k] = s;
+        });
+      }
+      d.bestMix = score10(o.bestMix);
+      d.totalCorrect = num(o.totalCorrect);
+      d.totalAnswered = num(o.totalAnswered);
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    click: function () { tone(520, 0.06, "triangle", 0.08); },
+    correct: function () { tone(784, 0.12, "sine", 0.16); tone(1175, 0.18, "sine", 0.14, 0.09); },
+    wrong: function () { tone(196, 0.22, "sawtooth", 0.08, 0, 140); tone(150, 0.2, "square", 0.05, 0.08, 110); },
+    streak: function () { tone(1319, 0.08, "sine", 0.1); tone(1568, 0.08, "sine", 0.1, 0.07); tone(2093, 0.16, "sine", 0.09, 0.14); },
+    finish: function () { tone(523, 0.14, "triangle", 0.14); tone(659, 0.14, "triangle", 0.14, 0.12); tone(784, 0.14, "triangle", 0.14, 0.24); tone(1047, 0.32, "triangle", 0.16, 0.36); }
+  };
+
+  /* ===== 状態 ===== */
+  var mode = save.mode;
+  var genre = save.genre;
+  var level = save.level;
+  var session = null;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function levelOk(q) { return level === "all" || q.level === level; }
+  function poolGenre(g) { return QUESTIONS.filter(function (q) { return q.genre === g && levelOk(q); }); }
+  function weakList() {
+    return save.weak.filter(function (id) {
+      var q = BY_ID[id];
+      if (!q) return false;
+      if (!levelOk(q)) return false;
+      if (mode === "weak" && genre !== "all" && q.genre !== genre) return false;
+      return true;
+    });
+  }
+  function show(id, on) { $(id).classList.toggle("gq-hidden", !on); }
+
+  function buildGenreButtons() {
+    var box = $("genreButtons");
+    box.innerHTML = "";
+    var list = GENRE_LIST.slice();
+    if (mode === "weak") list.unshift({ id: "all", name: "すべてのジャンル" });
+    list.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gq-btn";
+      b.dataset.genre = g.id;
+      var n = QUESTIONS.filter(function (q) { return g.id === "all" || q.genre === g.id; }).length;
+      b.textContent = g.name + "（" + n + "）";
+      b.addEventListener("click", function () {
+        genre = g.id; save.genre = genre; persist(); sfx.click(); refreshSetup();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  var MODE_NOTES = {
+    genre: "ジャンルを選んで10問：選んだジャンルから10問が出ます。正解数でランク（S・A・B・C）が決まります。",
+    mix: "全ジャンルミックス10問：10ジャンルからまんべんなく10問が出ます。",
+    weak: "苦手な問題の復習：間違えた問題だけを出します。正解すると苦手リストから外れます。ジャンルと難易度でしぼることもできます。"
+  };
+
+  function refreshSetup() {
+    if (mode !== "weak" && genre === "all") genre = "geo";
+    if (mode === "weak" && genre !== "all" && GENRE_IDS.indexOf(genre) < 0) genre = "all";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.level === level ? "true" : "false");
+    });
+    buildGenreButtons();
+    Array.prototype.forEach.call(document.querySelectorAll("#genreButtons [data-genre]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.genre === genre ? "true" : "false");
+    });
+    show("genreBlock", mode !== "mix");
+    $("modeNote").textContent = MODE_NOTES[mode];
+    var wc = save.weak.length;
+    $("btnWeakMode").textContent = "苦手な問題の復習（" + wc + "）";
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    $("btnSound").setAttribute("aria-pressed", save.sound ? "true" : "false");
+  }
+
+  function bestOverall() {
+    var best = save.bestMix;
+    Object.keys(save.best).forEach(function (k) {
+      if (best === null || save.best[k] > best) best = save.best[k];
+    });
+    return best;
+  }
+
+  function renderStats() {
+    $("statMastered").textContent = save.mastered.length + " / " + QUESTIONS.length;
+    $("statWeak").textContent = String(save.weak.length);
+    var bo = bestOverall();
+    $("statBest").textContent = bo === null ? "-" : bo + " / 10";
+    $("statCorrect").textContent = String(save.totalCorrect);
+    $("totalBadge").textContent = "全" + QUESTIONS.length + "問";
+    var tb = $("genreStatsBody");
+    tb.innerHTML = "";
+    GENRE_LIST.forEach(function (g) {
+      var st = save.stats[g.id];
+      var tr = document.createElement("tr");
+      var cells = [
+        g.name,
+        String(QUESTIONS.filter(function (q) { return q.genre === g.id; }).length),
+        String(st.answered),
+        String(st.correct),
+        st.answered ? Math.round(st.correct / st.answered * 100) + "%" : "-",
+        (function () {
+          var b = null;
+          LEVELS.forEach(function (lv) {
+            var v = save.best[g.id + ":" + lv];
+            if (typeof v === "number" && (b === null || v > b)) b = v;
+          });
+          return b === null ? "-" : b + " / 10";
+        })()
+      ];
+      cells.forEach(function (text, i) {
+        var td = document.createElement(i === 0 ? "th" : "td");
+        if (i === 0) td.scope = "row"; else td.className = "num";
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    var trm = document.createElement("tr");
+    var answeredAll = 0, correctAll = 0;
+    GENRE_IDS.forEach(function (g) { answeredAll += save.stats[g].answered; correctAll += save.stats[g].correct; });
+    ["全ジャンルミックス", String(QUESTIONS.length), String(answeredAll), String(correctAll), answeredAll ? Math.round(correctAll / answeredAll * 100) + "%" : "-", save.bestMix === null ? "-" : save.bestMix + " / 10"].forEach(function (text, i) {
+      var td = document.createElement(i === 0 ? "th" : "td");
+      if (i === 0) td.scope = "row"; else td.className = "num";
+      td.textContent = text;
+      trm.appendChild(td);
+    });
+    tb.appendChild(trm);
+    refreshSetup();
+  }
+
+  function pickTen() {
+    if (mode === "mix") {
+      var picked = [];
+      var groups = shuffle(GENRE_IDS);
+      groups.forEach(function (g) {
+        var p = shuffle(poolGenre(g));
+        if (p.length) picked.push(p[0].id);
+      });
+      return picked.slice(0, 10);
+    }
+    return shuffle(poolGenre(genre).map(function (q) { return q.id; })).slice(0, 10);
+  }
+
+  function startSession() {
+    var queue;
+    if (mode === "weak") {
+      var w = weakList();
+      if (!w.length) {
+        $("setupMsg").textContent = save.weak.length ? "選んだジャンル・難易度には、苦手な問題がありません。ほかのジャンルや「すべて」を選んでみてください。" : "まだ苦手な問題はありません（0件）。先に10問クイズに挑戦してみましょう。";
+        return;
+      }
+      queue = shuffle(w);
+    } else {
+      queue = pickTen();
+      if (queue.length < 10) {
+        $("setupMsg").textContent = "この条件では問題が足りません。難易度を「すべて」にしてみてください。";
+        return;
+      }
+    }
+    $("setupMsg").textContent = "";
+    session = { mode: mode, genre: genre, level: level, queue: queue, index: 0, answered: 0, correct: 0, streak: 0, locked: false, log: [], current: null, limit: mode === "weak" ? queue.length : 10 };
+    show("setupPanel", false);
+    show("resultPanel", false);
+    show("playPanel", true);
+    showQuestion();
+    $("playPanel").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function sessionLabel() {
+    var lv = session.level === "all" ? "" : "・" + LEVEL_NAMES[session.level];
+    if (session.mode === "mix") return "全ジャンルミックス" + lv;
+    if (session.mode === "weak") return "苦手復習・" + (session.genre === "all" ? "すべて" : GENRE_NAMES[session.genre]) + lv;
+    return GENRE_NAMES[session.genre] + lv;
+  }
+
+  function showQuestion() {
+    var q = BY_ID[session.queue[session.index]];
+    if (!q) return;
+    session.locked = false;
+    session.current = q;
+    var n = session.answered + 1;
+    $("playInfo").textContent = "第" + n + "問 / " + session.limit + "問　" + sessionLabel();
+    $("playScore").textContent = "正解 " + session.correct;
+    $("playStreak").textContent = "連続正解 " + session.streak;
+    $("playBar").style.width = (session.answered / session.limit * 100) + "%";
+
+    var meta = $("qMeta");
+    meta.innerHTML = "";
+    function chip(text, cls) {
+      var s = document.createElement("span");
+      s.className = "gq-chip" + (cls ? " " + cls : "");
+      s.textContent = text;
+      meta.appendChild(s);
+    }
+    chip(GENRE_NAMES[q.genre]);
+    chip(LEVEL_NAMES[q.level], q.level === "easy" ? "lv-easy" : q.level === "hard" ? "lv-hard" : "");
+    if (save.weak.indexOf(q.id) >= 0) chip("苦手", "weak");
+    $("qPrompt").textContent = q.q;
+
+    var box = $("choices");
+    box.innerHTML = "";
+    session.order = shuffle([0, 1, 2, 3]);
+    session.order.forEach(function (ci, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gq-choice";
+      b.dataset.choice = String(ci);
+      var numEl = document.createElement("span");
+      numEl.className = "gq-num";
+      numEl.textContent = String(i + 1);
+      var tx = document.createElement("span");
+      tx.className = "gq-choice-text";
+      tx.textContent = q.choices[ci];
+      b.appendChild(numEl);
+      b.appendChild(tx);
+      b.addEventListener("click", function () { answer(ci); });
+      box.appendChild(b);
+    });
+    show("feedback", false);
+    show("quitRow", true);
+  }
+
+  function addUnique(list, id) { if (list.indexOf(id) < 0) list.push(id); }
+  function removeId(list, id) { var i = list.indexOf(id); if (i >= 0) list.splice(i, 1); }
+
+  function answer(ci) {
+    if (!session || session.locked) return;
+    var q = session.current;
+    if (!q || ci < 0 || ci > 3) return;
+    session.locked = true;
+    var ok = ci === q.answer;
+    session.answered += 1;
+    var st = save.stats[q.genre];
+    st.answered += 1;
+    save.totalAnswered += 1;
+    if (ok) {
+      session.correct += 1;
+      session.streak += 1;
+      st.correct += 1;
+      save.totalCorrect += 1;
+      addUnique(save.mastered, q.id);
+      removeId(save.weak, q.id);
+    } else {
+      session.streak = 0;
+      addUnique(save.weak, q.id);
+    }
+    persist();
+    session.log.push({ id: q.id, ok: ok, picked: ci });
+
+    var buttons = $("choices").querySelectorAll(".gq-choice");
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.disabled = true;
+      var idx = Number(b.dataset.choice);
+      if (idx === q.answer) b.classList.add("correct");
+      else if (idx === ci) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+
+    var fb = $("feedback");
+    fb.classList.toggle("ok", ok);
+    fb.classList.toggle("ng", !ok);
+    $("fbJudge").textContent = ok ? "正解！" : "不正解…";
+    var line = $("fbAnswer");
+    line.textContent = "";
+    line.appendChild(document.createTextNode("正解は "));
+    var bb = document.createElement("b");
+    bb.textContent = q.choices[q.answer];
+    line.appendChild(bb);
+    if (!ok) line.appendChild(document.createTextNode("（あなたの答え：" + q.choices[ci] + "）"));
+    $("fbExpl").textContent = q.expl;
+    var last = session.answered >= session.limit;
+    $("btnNext").textContent = last ? "結果を見る →" : "次の問題へ →";
+    show("feedback", true);
+    show("quitRow", false);
+    $("playScore").textContent = "正解 " + session.correct;
+    $("playStreak").textContent = "連続正解 " + session.streak;
+    $("playBar").style.width = (session.answered / session.limit * 100) + "%";
+    if (ok) {
+      sfx.correct();
+      if (session.streak >= 3 && session.streak % 3 === 0) setTimeout(function () { sfx.streak(); }, 220);
+    } else {
+      sfx.wrong();
+    }
+    renderStats();
+    fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function nextQuestion() {
+    if (!session || !session.locked) return;
+    if (session.answered >= session.limit) { finish(); return; }
+    session.index += 1;
+    showQuestion();
+  }
+
+  function rankOf(score) {
+    if (score >= 10) return "S";
+    if (score >= 8) return "A";
+    if (score >= 6) return "B";
+    return "C";
+  }
+  function rankComment(rank) {
+    if (rank === "S") return "全問正解です。すばらしい！";
+    if (rank === "A") return "あと少しで全問正解です。解説を読み返して、さらに伸ばしましょう。";
+    if (rank === "B") return "半分以上正解できました。間違えた問題は「苦手な問題の復習」で確認できます。";
+    return "解説を読みながら、少しずつ覚えていきましょう。「苦手な問題の復習」が役立ちます。";
+  }
+  function fillReview() {
+    var listEl = $("resultList");
+    listEl.innerHTML = "";
+    session.log.forEach(function (row, idx) {
+      var q = BY_ID[row.id];
+      var li = document.createElement("li");
+      li.className = row.ok ? "ok" : "ng";
+      li.textContent = (idx + 1) + ". " + (row.ok ? "○ " : "× ") + q.q;
+      var mini = document.createElement("span");
+      mini.className = "gq-mini";
+      var t = "正解：" + q.choices[q.answer];
+      if (!row.ok) t += "　あなたの答え：" + q.choices[row.picked];
+      mini.textContent = t + "　" + q.expl;
+      li.appendChild(mini);
+      listEl.appendChild(li);
+    });
+  }
+
+  function finish() {
+    var score = session.correct;
+    show("playPanel", false);
+    show("resultPanel", true);
+    if (session.mode === "weak") {
+      $("resultTitle").textContent = "苦手な問題の復習 結果";
+      $("resultRank").textContent = score + " / " + session.answered;
+      $("resultScore").textContent = "この復習での正解 " + score + " 問";
+      $("resultRate").textContent = "正答率 " + (session.answered ? Math.round(score / session.answered * 100) : 0) + "%";
+      $("resultBest").textContent = "残っている苦手な問題 " + save.weak.length + " 件";
+      $("resultComment").textContent = "復習おつかれさまでした。正解した問題は苦手リストから外れています。";
+    } else {
+      var key = session.genre + ":" + session.level;
+      var prev, isBest;
+      if (session.mode === "mix") {
+        prev = save.bestMix;
+        isBest = prev === null || score > prev;
+        if (isBest) save.bestMix = score;
+      } else {
+        prev = typeof save.best[key] === "number" ? save.best[key] : null;
+        isBest = prev === null || score > prev;
+        if (isBest) save.best[key] = score;
+      }
+      persist();
+      var rank = rankOf(score);
+      $("resultTitle").textContent = sessionLabel() + " 10問 結果";
+      $("resultRank").textContent = rank;
+      $("resultScore").textContent = "スコア " + score + " / 10";
+      $("resultRate").textContent = "正答率 " + Math.round(score / 10 * 100) + "%";
+      var bestNow = session.mode === "mix" ? save.bestMix : save.best[key];
+      $("resultBest").textContent = "この条件でのベスト " + bestNow + " / 10" + (isBest ? "（更新！）" : "");
+      $("resultComment").textContent = rankComment(rank);
+    }
+    fillReview();
+    sfx.finish();
+    renderStats();
+    $("resultPanel").focus();
+  }
+
+  function quitSession() {
+    session = null;
+    show("playPanel", false);
+    show("resultPanel", false);
+    show("setupPanel", true);
+    renderStats();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+    b.addEventListener("click", function () {
+      mode = b.dataset.mode;
+      if (mode === "weak" && save.genreWeak) genre = save.genreWeak;
+      if (mode === "weak" && !save.genreWeak) genre = "all";
+      if (mode !== "weak" && genre === "all") genre = save.genrePick || "geo";
+      save.mode = mode; persist(); sfx.click(); $("setupMsg").textContent = ""; refreshSetup();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { level = b.dataset.level; save.level = level; persist(); sfx.click(); refreshSetup(); });
+  });
+  $("btnStart").addEventListener("click", function () { sfx.click(); startSession(); });
+  $("btnNext").addEventListener("click", function () { sfx.click(); nextQuestion(); });
+  $("btnQuit").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnQuitEarly").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnAgain").addEventListener("click", function () { sfx.click(); show("resultPanel", false); startSession(); });
+  $("btnBackSetup").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSetup();
+    if (save.sound) sfx.click();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (!session || $("playPanel").classList.contains("gq-hidden")) return;
+    if (e.key >= "1" && e.key <= "4") {
+      if (!session.locked) {
+        e.preventDefault();
+        var pos = Number(e.key) - 1;
+        if (session.order && session.order[pos] !== undefined) answer(session.order[pos]);
+      }
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (session.locked) { e.preventDefault(); nextQuestion(); }
+    }
+  });
+
+  window.__genreQuizDebug = function () {
+    return {
+      save: JSON.parse(JSON.stringify(save)),
+      session: session ? { mode: session.mode, genre: session.genre, level: session.level, answered: session.answered, correct: session.correct, locked: session.locked, limit: session.limit, queue: session.queue.slice(), order: session.order ? session.order.slice() : null, current: session.current ? { id: session.current.id, genre: session.current.genre, answer: session.current.answer, choices: session.current.choices } : null } : null,
+      questions: QUESTIONS,
+      count: QUESTIONS.length
+    };
+  };
+
+  renderStats();
+})();
+</script>
+<script src="favorites.js" defer></script>
+</body>
+</html>

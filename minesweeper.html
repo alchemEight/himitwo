@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>マインスイーパー（地雷探し）無料ゲーム | ひみつの空間</title>
+<meta name="description" content="数字を手がかりに爆弾を避ける定番パズル「マインスイーパー」を無料で遊べます。初級・中級・上級、初手の安全保証、旗モード、ヒント機能つき。スマートフォン・タブレット・パソコンで遊べます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { margin: 0; background: #0c1428; color: #f5f5ff; font-size: 16px; line-height: 1.6; font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif; overflow-x: hidden; }
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f5ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+.header { padding: 18px 16px; border-bottom: 1px solid #2a3a66; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a { display: block; text-align: center; padding: 9px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap; }
+.menu a.active { border-color: #f5f5ff; color: #b9c8ee; background: #22325a; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0; }
+.footer { margin-top: 32px; padding: 18px 16px; border-top: 1px solid #2a3a66; background: #101833; text-align: center; color: #d5def0; }
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== マインスイーパー UI ===== */
+.ms-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 10px; padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a; }
+.ms-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ms-title { margin: 0; font-size: 1.25rem; }
+.ms-badge { display: inline-flex; align-items: center; padding: 3px 10px; border: 1px solid #4c6396; border-radius: 999px; background: #22325a; color: #dbe6ff; font-size: 0.85rem; font-weight: bold; }
+.ms-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+.ms-panel { margin: 0 0 12px; padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92); }
+.ms-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .ms-setup { grid-template-columns: 1.3fr 1fr; } }
+.ms-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.ms-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; flex-shrink: 0; min-height: 40px; padding: 4px 14px; border: 1px solid #3d4d73; border-radius: 9px; background: #18243f; color: #f5f5ff; font-size: 0.92rem; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.ms-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.ms-btn:active { transform: translateY(1px); }
+.ms-btn[aria-pressed="false"] { color: #c3cdea; }
+.ms-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.ms-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.ms-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.ms-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.ms-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.ms-seg .ms-btn { flex: 1 1 auto; padding: 4px 10px; }
+.ms-seg .ms-btn[aria-pressed="true"] { background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold; box-shadow: inset 0 0 0 1px #8fb0f0; }
+.ms-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.ms-hidden { display: none !important; }
+
+/* HUD */
+.ms-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a; }
+.ms-counter { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 4px 8px; border: 1px solid #2a3a66; border-radius: 8px; background: #0b1224; }
+.ms-counter .k { color: #b9c8ee; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+.ms-counter .v { font-family: "Courier New", Consolas, monospace; font-size: 1.6rem; font-weight: bold; line-height: 1.15; color: #ff6b6b; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+.ms-counter.time .v { color: #7fe0c0; }
+.ms-hud-left { justify-self: start; }
+.ms-hud-right { justify-self: end; }
+.ms-face { width: 52px; height: 52px; padding: 0; border: 2px solid #6f95ea; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3a5490, #22325a 70%); font-size: 1.8rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #16213f; }
+.ms-face:active { transform: translateY(2px); box-shadow: 0 1px 0 #16213f; }
+
+/* モード切替 */
+.ms-modebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.ms-mode { flex: 1 1 140px; max-width: 220px; min-height: 46px; font-size: 1rem; font-weight: bold; }
+.ms-mode[aria-pressed="true"].open-mode { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #8fb0f0; color: #fff; box-shadow: 0 0 0 2px rgba(143,176,240,0.35); }
+.ms-mode[aria-pressed="true"].flag-mode { background: linear-gradient(180deg, #c9534f, #9c3532); border-color: #ff9a94; color: #fff; box-shadow: 0 0 0 2px rgba(255,154,148,0.35); }
+.ms-mode[aria-pressed="false"] { color: #c3cdea; }
+.ms-hintbtn { min-height: 46px; }
+.ms-status { margin: 0 0 10px; padding: 7px 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); text-align: center; font-weight: bold; min-height: 42px; display: flex; align-items: center; justify-content: center; }
+
+/* 盤 */
+.ms-board-outer { margin: 0 0 12px; }
+.ms-frame { position: relative; max-width: 100%; padding: 8px; border: 1px solid #3d4d73; border-radius: 12px; background: #101833; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.ms-scroll { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; border-radius: 6px; }
+.ms-scroll-inner { display: flex; justify-content: center; width: max-content; min-width: 100%; }
+.ms-board { --cell: 32px; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); gap: 0; width: max-content; padding: 3px; border-radius: 6px; background: #0a1122; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ms-cell { position: relative; width: var(--cell); height: var(--cell); margin: 0; padding: 0; border: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: calc(var(--cell) * 0.6); line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ms-cell.closed { background: linear-gradient(145deg, #5b74b3, #3d5389); border-top: max(2px, calc(var(--cell) * 0.08)) solid #7d95cc; border-left: max(2px, calc(var(--cell) * 0.08)) solid #7d95cc; border-right: max(2px, calc(var(--cell) * 0.08)) solid #26365e; border-bottom: max(2px, calc(var(--cell) * 0.08)) solid #26365e; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); }
+.ms-cell.closed:hover { filter: brightness(1.1); }
+.ms-cell.closed.pressed { filter: brightness(0.85); }
+.ms-cell.open { background: #dfe6f3; border: 1px solid #b3bed6; color: #33405c; cursor: default; }
+.ms-cell.open.n1 { color: #1558d6; }
+.ms-cell.open.n2 { color: #1b7d34; }
+.ms-cell.open.n3 { color: #d3261e; }
+.ms-cell.open.n4 { color: #2a2f9e; }
+.ms-cell.open.n5 { color: #8a4b12; }
+.ms-cell.open.n6 { color: #0b7f8c; }
+.ms-cell.open.n7 { color: #7b2cbf; }
+.ms-cell.open.n8 { color: #4a4f5c; }
+.ms-cell.open.chordable { cursor: pointer; }
+.ms-cell .ico { font-size: calc(var(--cell) * 0.58); line-height: 1; pointer-events: none; }
+.ms-cell.flag .ico { animation: msFlag 0.18s ease-out; }
+@keyframes msFlag { from { transform: scale(0.3) rotate(-20deg); } to { transform: scale(1) rotate(0); } }
+.ms-cell.reveal-anim { animation: msReveal 0.26s ease-out both; }
+@keyframes msReveal { 0% { transform: scale(0.55); filter: brightness(1.6); } 100% { transform: scale(1); filter: brightness(1); } }
+.ms-cell.mine-cell { background: #c9d2e6; }
+.ms-cell.mine-hit { background: #f28b82 !important; border-color: #c0392b; }
+.ms-cell.wrong-flag { background: #f6c9c4; }
+.ms-cell.wrong-flag::after { content: ""; position: absolute; left: 12%; right: 12%; top: 48%; height: max(2px, calc(var(--cell) * 0.08)); background: #c0392b; transform: rotate(-45deg); border-radius: 2px; }
+.ms-cell.hint-safe { box-shadow: 0 0 0 3px #ffd23f inset, 0 0 10px #ffd23f; z-index: 2; animation: msPulse 0.9s ease-in-out infinite; }
+.ms-cell.hint-mine { box-shadow: 0 0 0 3px #ff7a6b inset, 0 0 10px #ff7a6b; z-index: 2; animation: msPulse 0.9s ease-in-out infinite; }
+.ms-cell.chord-src { outline: 3px solid #ffd23f; outline-offset: -3px; }
+@keyframes msPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+
+/* 結果 */
+.ms-result { margin: 0 0 12px; padding: 14px 14px; border: 2px solid #6f95ea; border-radius: 12px; background: #141f3a; text-align: center; animation: msPop 0.3s ease-out; }
+.ms-result.win { border-color: #ffd23f; }
+.ms-result.lose { border-color: #f28b82; }
+@keyframes msPop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ms-result h3 { margin: 0 0 6px; font-size: 1.35rem; }
+.ms-result.win h3 { color: #ffd23f; }
+.ms-result.lose h3 { color: #ffb3ad; }
+.ms-result p { margin: 0 0 10px; color: #d5def0; }
+.ms-record { display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 999px; background: #ffd23f; color: #2a2300; font-weight: bold; }
+.ms-result-actions .ms-btn { min-width: 190px; padding-left: 18px; padding-right: 18px; }
+.ms-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.ms-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.ms-actions .ms-btn { flex: 1 1 140px; max-width: 240px; }
+.ms-tip { margin: 0 0 12px; color: #aebbe0; font-size: 0.85rem; text-align: center; }
+
+/* 成績 */
+.ms-stats-wrap { overflow-x: auto; max-width: 100%; }
+.ms-stats { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ms-stats th, .ms-stats td { padding: 6px 4px; border: 1px solid #2a3a66; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-stats th { background: #18243f; color: #dbe6ff; }
+.ms-stats td.lv { font-weight: bold; background: #101833; }
+.ms-stats tr.current td { background: rgba(63,111,216,0.18); }
+.ms-streak { margin: 10px 0 0; text-align: center; color: #d5def0; }
+.ms-streak strong { color: #ffd23f; }
+
+@media (max-width: 420px) {
+  .ms-title { font-size: 1.1rem; }
+  .ms-frame { padding: 5px; }
+  .ms-btn { padding: 4px 10px; font-size: 0.88rem; }
+  .ms-counter .v { font-size: 1.35rem; }
+  .ms-face { width: 46px; height: 46px; font-size: 1.55rem; }
+  .ms-hud { padding: 6px 8px; gap: 6px; }
+  .ms-stats { font-size: 0.78rem; }
+  .ms-stats th, .ms-stats td { padding: 5px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-cell.reveal-anim, .ms-cell.flag .ico, .ms-cell.hint-safe, .ms-cell.hint-mine, .ms-result { animation-duration: 0.01s; animation-iteration-count: 1; }
+}
+
+/* ===== 解説 ===== */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f5ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f5ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f5ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f5ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; max-width: 100%; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f5ff; white-space: nowrap; }
+.pat { display: inline-block; margin: 4px 8px 6px 0; padding: 4px; border: 1px solid #3d4d73; border-radius: 6px; background: #0a1122; vertical-align: top; }
+.pat-row { display: flex; }
+.pat span.c { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.95rem; background: linear-gradient(145deg, #5b74b3, #3d5389); border: 1px solid #26365e; color: #fff; }
+.pat span.c.o { background: #dfe6f3; color: #33405c; border-color: #b3bed6; }
+.pat span.c.o.p1 { color: #1558d6; }
+.pat span.c.o.p2 { color: #1b7d34; }
+.pat span.c.m { background: #ffe9a8; color: #8a1c12; border-color: #d9b85a; }
+.pat span.c.s { background: #c8f0d4; color: #14532d; border-color: #7cc494; }
+.pat-cap { display: block; margin-top: 3px; color: #b9c8ee; font-size: 0.78rem; text-align: center; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<div id="pageRoot">
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="ms-topbar">
+    <div class="ms-title-group">
+      <h2 class="ms-title">マインスイーパー</h2>
+      <span class="ms-badge">💣 地雷探しパズル</span>
+    </div>
+    <div class="ms-seg">
+      <button type="button" class="ms-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+    </div>
+  </div>
+  <p class="ms-lead">数字を手がかりに、かくれた爆弾をよけながらマスをすべて開いていく定番パズルです。最初の1手は必ず安全なので、安心してスタートできます。</p>
+
+  <div class="ms-panel">
+    <div class="ms-setup">
+      <div>
+        <span class="ms-label" id="lblLevel">むずかしさ</span>
+        <div class="ms-seg" role="group" aria-labelledby="lblLevel">
+          <button type="button" class="ms-btn" data-level="beginner" aria-pressed="true">初級 9×9</button>
+          <button type="button" class="ms-btn" data-level="intermediate" aria-pressed="false">中級 16×16</button>
+          <button type="button" class="ms-btn" data-level="expert" aria-pressed="false">上級 16×30</button>
+        </div>
+      </div>
+      <div>
+        <span class="ms-label" id="lblZoom">盤面サイズ</span>
+        <div class="ms-seg" role="group" aria-labelledby="lblZoom">
+          <button type="button" class="ms-btn" data-zoom="small" aria-pressed="false">小</button>
+          <button type="button" class="ms-btn" data-zoom="medium" aria-pressed="true">中</button>
+          <button type="button" class="ms-btn" data-zoom="large" aria-pressed="false">大</button>
+        </div>
+      </div>
+    </div>
+    <p class="ms-note" id="levelNote"></p>
+  </div>
+
+  <div class="ms-hud">
+    <div class="ms-counter ms-hud-left" aria-label="残り爆弾の数"><span class="k">💣 残り爆弾</span><span class="v" id="mineCount">010</span></div>
+    <button type="button" class="ms-face" id="btnFace" title="新しいゲーム" aria-label="新しいゲーム">🙂</button>
+    <div class="ms-counter time ms-hud-right" aria-label="経過時間"><span class="k">⏱ タイム</span><span class="v" id="timeCount">000</span></div>
+  </div>
+
+  <div class="ms-modebar" role="group" aria-label="タップしたときの動作">
+    <button type="button" class="ms-btn ms-mode open-mode" id="modeOpen" aria-pressed="true">⛏️ 開く</button>
+    <button type="button" class="ms-btn ms-mode flag-mode" id="modeFlag" aria-pressed="false">🚩 旗を立てる</button>
+    <button type="button" class="ms-btn gold ms-hintbtn" id="btnHint">💡 ヒント</button>
+  </div>
+
+  <div class="ms-status" id="status" role="status" aria-live="polite">好きなマスを開いてスタート！最初の1手は必ず安全です。</div>
+
+  <div class="ms-board-outer">
+    <div class="ms-frame" id="boardFrame">
+      <div class="ms-scroll" id="boardScroll">
+        <div class="ms-scroll-inner">
+          <div class="ms-board" id="board" role="grid" aria-label="マインスイーパーの盤面"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ms-tip" id="scrollTip"></p>
+
+  <div class="ms-result ms-hidden" id="result" role="status" aria-live="polite">
+    <h3 id="resultTitle">クリア！</h3>
+    <p id="resultText"></p>
+    <div id="recordBadge" class="ms-hidden"><span class="ms-record">🏆 自己ベスト更新！</span></div>
+    <div class="ms-result-actions">
+      <button type="button" class="ms-btn primary" id="btnRetry">🔄 もう一度あそぶ</button>
+    </div>
+  </div>
+
+  <div class="ms-actions">
+    <button type="button" class="ms-btn primary" id="btnNew">🆕 新しいゲーム</button>
+  </div>
+
+  <div class="ms-panel">
+    <span class="ms-label">成績（この端末に保存されます）</span>
+    <div class="ms-stats-wrap">
+      <table class="ms-stats" id="statsTable">
+        <thead><tr><th>レベル</th><th>プレイ</th><th>クリア</th><th>勝率</th><th>ベスト</th><th>連続</th><th>最高連続</th></tr></thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </div>
+    <p class="ms-streak" id="streakLine"></p>
+  </div>
+
+  <section class="ed-guide" aria-labelledby="msGuideTitle">
+    <h2 class="ed-title" id="msGuideTitle">マインスイーパーの遊び方と推理のコツ</h2>
+    <p class="ed-intro">マインスイーパーは、盤面にかくされた爆弾をよけながら、爆弾のないマスをすべて開いていくパズルゲームです。開いたマスに表示される数字が「まわりに爆弾がいくつあるか」を教えてくれるので、その数字を手がかりに論理的に推理していくのが醍醐味です。運に頼る場面もありますが、基本のパターンを覚えるほどクリアしやすくなり、タイムも縮んでいきます。ここでは、このページのゲームの操作方法、初心者でもすぐに使える推理パターン、レベルごとのステップアップ、よくある質問をまとめました。</p>
+
+    <section class="ed-sec">
+      <h3>基本ルールと操作方法</h3>
+      <p>爆弾のないマスをすべて開くとクリアです。開いたマスに書かれた数字は、そのマスを囲む上下左右と斜めの最大8マスのうち、爆弾があるマスの数を表しています。たとえば「1」なら、まわりの8マスのうち爆弾は1つだけです。爆弾のあるマスを開いてしまうとゲームオーバーになります。</p>
+      <p>このゲームでは、最初に開いたマスとそのまわりのマスには爆弾が置かれないようになっています。そのため、最初の1手でいきなりゲームオーバーになることはなく、多くの場合まとまった範囲が開いてスタートできます。</p>
+      <h4>パソコン・スマートフォン・タブレットでの操作</h4>
+      <ul>
+        <li><b>開く：</b>「⛏️ 開く」モードでマスをタップまたはクリックすると、そのマスが開きます。</li>
+        <li><b>旗を立てる：</b>爆弾があると思うマスには旗を立てて目印にできます。「🚩 旗を立てる」モードに切り替えてタップするか、マスを少し長押しすると旗が立ちます。もう一度同じ操作をすると旗が外れます。パソコンでは、マスを右クリックしても旗を立てたり外したりできます。</li>
+        <li><b>数字をタップして一括オープン：</b>開いた数字のマスのまわりに、その数字と同じ数の旗が立っているとき、その数字をタップすると、残りのまわりのマスがまとめて開きます。旗の位置が間違っていると爆弾を開いてしまうので、推理に自信があるときに使いましょう。</li>
+        <li><b>ヒント：</b>「💡 ヒント」を押すと、安全に開けるマスが金色で、爆弾が確定しているマスが赤色で光ります。</li>
+        <li><b>盤面サイズ：</b>「小・中・大」でマスの大きさを変えられます。盤面が画面より広いときは、盤面を横にスクロールして動かせます。</li>
+        <li><b>新しいゲーム：</b>上の顔のボタン「🙂」か「🆕 新しいゲーム」で、いつでも最初からやり直せます。</li>
+      </ul>
+    </section>
+
+    <section class="ed-sec">
+      <h3>初心者でもすぐ使える推理パターン4選</h3>
+      <p>下の図で、<b>青いマス</b>は開いた数字、<b>赤い「💣」</b>は爆弾が確定するマス、<b>緑の「✓」</b>は安全に開けられるマスです。</p>
+      <h4>1. 角の「1」</h4>
+      <p>開いた範囲の角に「1」があり、そのまわりで閉じているマスが1つだけなら、そのマスが爆弾です。旗を立てておきましょう。</p>
+      <div class="pat" aria-label="角の1のパターン図">
+        <div class="pat-row"><span class="c m">💣</span><span class="c o">　</span><span class="c o">　</span></div>
+        <div class="pat-row"><span class="c o">　</span><span class="c o p1">1</span><span class="c o">　</span></div>
+        <div class="pat-row"><span class="c o">　</span><span class="c o">　</span><span class="c o">　</span></div>
+        <span class="pat-cap">角の「1」のとなりが爆弾</span>
+      </div>
+      <h4>2. 数字と同じ数だけ閉じたマスがある</h4>
+      <p>ある数字のまわりに残っている閉じたマスの数が、その数字と同じなら、残りの閉じたマスはすべて爆弾です。たとえば「2」のまわりに閉じたマスが2つだけなら、その2つは爆弾です。反対に、数字と同じ数の旗がすでにあるなら、残りの閉じたマスはすべて安全なので開けられます。</p>
+      <div class="pat" aria-label="数字と同じ数の閉じたマスのパターン図">
+        <div class="pat-row"><span class="c m">💣</span><span class="c m">💣</span><span class="c o">　</span></div>
+        <div class="pat-row"><span class="c o">　</span><span class="c o p2">2</span><span class="c o">　</span></div>
+        <div class="pat-row"><span class="c o">　</span><span class="c o">　</span><span class="c o">　</span></div>
+        <span class="pat-cap">「2」のまわりに閉じたマスが2つ</span>
+      </div>
+      <h4>3. 「1-2-1」パターン</h4>
+      <p>壁ぎわや開いた範囲のふちに「1・2・1」と数字が並んでいたら、両はしの「1」の外側にあるマスが爆弾で、真ん中の「2」の正面のマスは安全です。爆弾が真ん中寄りにあると両側の「1」が成り立たなくなるためです。</p>
+      <div class="pat" aria-label="1-2-1パターンの図">
+        <div class="pat-row"><span class="c m">💣</span><span class="c s">✓</span><span class="c m">💣</span></div>
+        <div class="pat-row"><span class="c o p1">1</span><span class="c o p2">2</span><span class="c o p1">1</span></div>
+        <span class="pat-cap">「1-2-1」の両はしの外側が爆弾</span>
+      </div>
+      <h4>4. 「1-2-2-1」パターン</h4>
+      <p>「1・2・2・1」と並んでいたら、「2」の正面の2マスが爆弾で、両はしの「1」の外側のマスは安全です。「1-2-1」とセットで覚えておくと、上級でも役立ちます。</p>
+      <div class="pat" aria-label="1-2-2-1パターンの図">
+        <div class="pat-row"><span class="c s">✓</span><span class="c m">💣</span><span class="c m">💣</span><span class="c s">✓</span></div>
+        <div class="pat-row"><span class="c o p1">1</span><span class="c o p2">2</span><span class="c o p2">2</span><span class="c o p1">1</span></div>
+        <span class="pat-cap">「1-2-2-1」の真ん中2つが爆弾</span>
+      </div>
+      <h4>推理の進め方</h4>
+      <p>まずは「安全だとわかっているマス」を開くことを優先しましょう。爆弾の位置がわかったら旗を立てておくと、まわりの数字を読みやすくなります。どうしても判断できないときは、閉じたマスがたくさん残っている広い場所より、数字の近くのほうが情報が多く、推理しやすい傾向があります。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>レベルごとのステップアップ</h3>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <tr><th>レベル</th><th>盤面</th><th>爆弾</th><th>おすすめの進め方</th></tr>
+          <tr><td>初級</td><td>9×9</td><td>10個</td><td>操作と基本パターンに慣れるのに最適です。まずは時間を気にせず、確実に推理してクリアを目指しましょう。</td></tr>
+          <tr><td>中級</td><td>16×16</td><td>40個</td><td>盤面が広くなり、数字をタップした一括オープンが時短に役立ちます。旗を上手に使って情報を整理しましょう。</td></tr>
+          <tr><td>上級</td><td>16×30</td><td>99個</td><td>長い勝負になります。盤面サイズを調整し、横にスクロールしながら、端から順番に推理を広げていくのがおすすめです。</td></tr>
+        </table>
+      </div>
+      <p>初級で基本パターンを覚えたら中級へ、中級で安定してクリアできるようになったら上級へ進むと、無理なく楽しめます。慣れてきたら、クリアまでのタイムを縮めることにも挑戦してみてください。成績欄には、レベルごとのベストタイムや連続クリア数が記録されます。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>よくある質問</h3>
+      <dl class="ed-qa">
+        <dt>最初の1手で爆弾を踏むことはありますか？</dt>
+        <dd>ありません。最初に開いたマスとそのまわりのマスには爆弾が置かれないので、最初の1手は必ず安全です。</dd>
+        <dt>スマートフォンで旗を立てるにはどうすればいいですか？</dt>
+        <dd>「🚩 旗を立てる」モードに切り替えてマスをタップするか、マスを少し長押しすると旗が立ちます。長押しのあとは指を離しても、マスが開くことはありません。</dd>
+        <dt>旗を立てなくてもクリアできますか？</dt>
+        <dd>できます。クリアの条件は「爆弾のないマスをすべて開くこと」なので、旗はあくまで目印です。ただし、旗を立てておくと数字を読みやすくなり、数字をタップした一括オープンも使えるようになります。</dd>
+        <dt>残り爆弾の数がマイナスになるのはなぜですか？</dt>
+        <dd>爆弾の数より多くの旗を立てると、残り爆弾の表示がマイナスになります。どこかの旗が間違っている合図なので、見直してみましょう。</dd>
+        <dt>タイムはいつから数え始めますか？</dt>
+        <dd>最初のマスを開いたときから数え始め、クリアまたはゲームオーバーで止まります。999秒を超えると999で止まったまま表示されますが、ゲームはそのまま続けられます。</dd>
+        <dt>成績はどこに保存されますか？</dt>
+        <dd>お使いのブラウザの中に保存されます。同じ端末の同じブラウザで開けば、前回の成績が引き継がれます。ブラウザのデータを消去すると成績も消えるのでご注意ください。</dd>
+        <dt>音が出ません。</dt>
+        <dd>画面上部の「🔊 音 ON」がオフになっていないか、端末の音量や消音モードを確認してください。音は、最初に画面を操作したあとに鳴るようになります。</dd>
+      </dl>
+    </section>
+
+    <section class="ed-sec">
+      <h3>関連ゲーム</h3>
+      <ul class="ed-links">
+        <li><a href="game.html">ゲームコーナー</a></li>
+        <li><a href="puzzle.html">ジグソーパズル</a></li>
+        <li><a href="memory-game.html">記憶ゲーム</a></li>
+        <li><a href="calc-game.html">四則計算トレーニング</a></li>
+        <li><a href="nazo-button.html">謎ボタン</a></li>
+      </ul>
+    </section>
+  </section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div>Copyright &copy; 2026 himitsu.</div>
+</div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-minesweeper-v1";
+  var LEVELS = {
+    beginner: { name: "初級", rows: 9, cols: 9, mines: 10 },
+    intermediate: { name: "中級", rows: 16, cols: 16, mines: 40 },
+    expert: { name: "上級", rows: 16, cols: 30, mines: 99 }
+  };
+  var LEVEL_KEYS = ["beginner", "intermediate", "expert"];
+  var ZOOMS = ["small", "medium", "large"];
+  var CELL_SIZE = {
+    beginner: { small: 30, medium: 36, large: 44 },
+    intermediate: { small: 22, medium: 28, large: 36 },
+    expert: { small: 22, medium: 28, large: 36 }
+  };
+  var LONG_PRESS_MS = 350;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    var st = {};
+    LEVEL_KEYS.forEach(function (k) { st[k] = { played: 0, cleared: 0, best: null, streak: 0, bestStreak: 0 }; });
+    return { sound: true, zoom: "medium", level: "beginner", stats: st };
+  }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (ZOOMS.indexOf(o.zoom) >= 0) d.zoom = o.zoom;
+      if (LEVEL_KEYS.indexOf(o.level) >= 0) d.level = o.level;
+      if (o.stats && typeof o.stats === "object") {
+        LEVEL_KEYS.forEach(function (k) {
+          var s = o.stats[k];
+          if (!s || typeof s !== "object") return;
+          ["played", "cleared", "streak", "bestStreak"].forEach(function (f) {
+            if (typeof s[f] === "number" && isFinite(s[f]) && s[f] >= 0) d.stats[k][f] = Math.floor(s[f]);
+          });
+          if (typeof s.best === "number" && isFinite(s.best) && s.best > 0) d.stats[k].best = Math.floor(s.best);
+        });
+      }
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰（interrupted 対応） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); } catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function installAudioRecovery() {
+    var opts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, opts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { actx = new C(); } catch (e) { return null; }
+      audioWatch(actx);
+    }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.03);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var noiseBuf = null, noiseCtx = null;
+  function noise(dur, freq, vol, delay) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      if (!noiseBuf || noiseCtx !== c) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.4), c.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        noiseCtx = c;
+      }
+      var t = c.currentTime + (delay || 0);
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = noiseBuf;
+      f.type = "lowpass"; f.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+      s.onended = function () { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    open: function () { tone(880, 0.07, "triangle", 0.16, 0, 1320); noise(0.03, 3000, 0.08); },
+    flood: function (n) {
+      var k = Math.min(5, Math.max(1, Math.floor(n / 4)));
+      for (var i = 0; i < k; i++) tone(700 + i * 120, 0.06, "triangle", 0.1, i * 0.035, 1000 + i * 140);
+    },
+    flag: function () { tone(1200, 0.05, "square", 0.06); tone(1600, 0.04, "sine", 0.06, 0.04); },
+    unflag: function () { tone(900, 0.05, "sine", 0.06, 0, 600); },
+    chord: function () { [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { tone(f, 0.16, "sine", 0.1, i * 0.05); }); },
+    boom: function () { noise(0.38, 420, 0.5); tone(140, 0.4, "sine", 0.3, 0, 45); },
+    win: function () { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) { tone(f, i === 4 ? 0.5 : 0.16, "triangle", 0.15, i * 0.1); }); [2093, 2637, 3136].forEach(function (f, i) { tone(f, 0.2, "sine", 0.05, 0.5 + i * 0.07); }); },
+    hint: function () { tone(1318.5, 0.12, "sine", 0.1); tone(1760, 0.18, "sine", 0.08, 0.1); },
+    click: function () { tone(660, 0.05, "sine", 0.07); },
+    nope: function () { tone(300, 0.08, "triangle", 0.07); }
+  };
+
+  /* ===== ゲーム状態 ===== */
+  var level = save.level;
+  var rows = 9, cols = 9, mineTotal = 10;
+  var cells = [];      // { mine, adj, open, flag }
+  var cellEls = [];
+  var placed = false;  // 爆弾を配置済みか
+  var started = false; // プレイ開始（成績カウント対象）
+  var over = false, won = false;
+  var flags = 0, opened = 0;
+  var mode = "open";
+  var elapsed = 0, timerId = 0, startStamp = 0;
+  var hintIdx = -1, hintTimer = 0;
+  var gameCounted = false;
+
+  function idx(r, c) { return r * cols + c; }
+  function neighbors(i) {
+    var r = Math.floor(i / cols), c = i % cols, out = [];
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      var nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) out.push(idx(nr, nc));
+    }
+    return out;
+  }
+
+  function setStatus(t) { $("status").textContent = t; }
+  function pad3(n) { n = Math.max(-99, Math.min(999, n)); var s = String(Math.abs(n)); while (s.length < 3) s = "0" + s; return (n < 0 ? "-" : "") + s; }
+  function updateHud() {
+    $("mineCount").textContent = pad3(mineTotal - flags);
+    $("timeCount").textContent = pad3(Math.min(999, elapsed));
+    var face = "🙂";
+    if (won) face = "😎"; else if (over) face = "😵";
+    $("btnFace").textContent = face;
+  }
+  function startTimer() {
+    if (timerId) return;
+    startStamp = Date.now() - elapsed * 1000;
+    timerId = setInterval(function () {
+      elapsed = Math.floor((Date.now() - startStamp) / 1000);
+      $("timeCount").textContent = pad3(Math.min(999, elapsed));
+    }, 250);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = 0; } }
+
+  function buildBoard() {
+    var L = LEVELS[level];
+    rows = L.rows; cols = L.cols; mineTotal = L.mines;
+    var board = $("board");
+    board.innerHTML = "";
+    board.style.setProperty("--cols", cols);
+    board.style.setProperty("--cell", CELL_SIZE[level][save.zoom] + "px");
+    cells = []; cellEls = [];
+    for (var i = 0; i < rows * cols; i++) {
+      cells.push({ mine: false, adj: 0, open: false, flag: false });
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ms-cell closed";
+      b.dataset.i = String(i);
+      b.setAttribute("role", "gridcell");
+      b.setAttribute("aria-label", "閉じたマス");
+      board.appendChild(b);
+      cellEls.push(b);
+    }
+  }
+
+  function renderCell(i) {
+    var c = cells[i], el = cellEls[i];
+    var cls = "ms-cell";
+    el.innerHTML = "";
+    if (c.open) {
+      cls += " open";
+      if (c.mine) {
+        cls += " mine-cell";
+        var m = document.createElement("span"); m.className = "ico"; m.textContent = "💣"; el.appendChild(m);
+      } else if (c.adj > 0) {
+        cls += " n" + c.adj + " chordable";
+        el.textContent = String(c.adj);
+      }
+      el.setAttribute("aria-label", c.mine ? "爆弾" : (c.adj > 0 ? "数字 " + c.adj : "空きマス"));
+    } else {
+      cls += " closed";
+      if (c.flag) {
+        cls += " flag";
+        var f = document.createElement("span"); f.className = "ico"; f.textContent = "🚩"; el.appendChild(f);
+        el.setAttribute("aria-label", "旗の立ったマス");
+      } else {
+        el.setAttribute("aria-label", "閉じたマス");
+      }
+      if (over && !won && c.mine && !c.flag) {
+        cls = "ms-cell open mine-cell";
+        el.innerHTML = "";
+        var mm = document.createElement("span"); mm.className = "ico"; mm.textContent = "💣"; el.appendChild(mm);
+      }
+      if (over && !won && c.flag && !c.mine) cls += " wrong-flag";
+    }
+    if (i === hintIdx) cls += (hintKind === "mine" ? " hint-mine" : " hint-safe");
+    el.className = cls;
+  }
+  function renderAll() { for (var i = 0; i < cells.length; i++) renderCell(i); }
+
+  function newGame(silent) {
+    stopTimer();
+    clearHint();
+    var L = LEVELS[level];
+    // 途中でやめたゲームは敗北として数える
+    if (started && !over && gameCounted) recordLoss();
+    buildBoard();
+    placed = false; started = false; over = false; won = false; flags = 0; opened = 0; elapsed = 0; gameCounted = false;
+    $("result").classList.add("ms-hidden");
+    renderAll();
+    updateHud();
+    updateLevelNote();
+    setStatus("好きなマスを開いてスタート！最初の1手は必ず安全です。");
+    if (!silent) { /* noop */ }
+    renderStats();
+  }
+
+  function placeMines(first) {
+    var banned = {};
+    banned[first] = true;
+    neighbors(first).forEach(function (n) { banned[n] = true; });
+    var pool = [];
+    for (var i = 0; i < cells.length; i++) if (!banned[i]) pool.push(i);
+    // 念のため：空きが足りなければ最初のマス以外を候補に
+    if (pool.length < mineTotal) { pool = []; for (var j = 0; j < cells.length; j++) if (j !== first) pool.push(j); }
+    for (var k = pool.length - 1; k > 0; k--) {
+      var r = Math.floor(Math.random() * (k + 1));
+      var t = pool[k]; pool[k] = pool[r]; pool[r] = t;
+    }
+    for (var m = 0; m < mineTotal; m++) cells[pool[m]].mine = true;
+    for (var q = 0; q < cells.length; q++) {
+      var n = 0;
+      neighbors(q).forEach(function (nb) { if (cells[nb].mine) n++; });
+      cells[q].adj = n;
+    }
+    placed = true;
+  }
+
+  function clearHint() {
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = 0; }
+    if (hintIdx >= 0) { var old = hintIdx; hintIdx = -1; if (cellEls[old]) renderCell(old); }
+  }
+  var hintKind = "safe";
+
+  // マスを開く（flood fill）。戻り値：開いたマス数 / -1 なら爆弾
+  function openCell(i, opts) {
+    opts = opts || {};
+    if (over) return 0;
+    var c = cells[i];
+    if (c.open || c.flag) return 0;
+    if (!placed) {
+      placeMines(i);
+      started = true;
+      gameCounted = true;
+      save.stats[level].played++;
+      persist();
+      startTimer();
+    }
+    clearHint();
+    if (c.mine) { lose(i); return -1; }
+    var revealed = [];
+    var queue = [[i, 0]];
+    c.open = true;
+    while (queue.length) {
+      var cur = queue.shift();
+      var ci = cur[0], dist = cur[1];
+      revealed.push([ci, dist]);
+      opened++;
+      if (cells[ci].adj === 0) {
+        neighbors(ci).forEach(function (nb) {
+          var n = cells[nb];
+          if (!n.open && !n.flag && !n.mine) { n.open = true; queue.push([nb, dist + 1]); }
+        });
+      }
+    }
+    revealed.forEach(function (p) {
+      renderCell(p[0]);
+      var el = cellEls[p[0]];
+      el.style.animationDelay = Math.min(p[1] * 35, 700) + "ms";
+      el.classList.add("reveal-anim");
+    });
+    if (!opts.silent) {
+      if (revealed.length > 3) sfx.flood(revealed.length); else sfx.open();
+    }
+    if (checkWin()) return revealed.length;
+    if (!opts.keepStatus) {
+      setStatus(mode === "flag" ? "旗モード：タップで旗を立てたり外したりできます。" : "数字は、まわり8マスにある爆弾の数です。");
+    }
+    return revealed.length;
+  }
+
+  function toggleFlag(i) {
+    if (over) return;
+    var c = cells[i];
+    if (c.open) return;
+    clearHint();
+    c.flag = !c.flag;
+    flags += c.flag ? 1 : -1;
+    renderCell(i);
+    if (c.flag) sfx.flag(); else sfx.unflag();
+    updateHud();
+  }
+
+  function chord(i) {
+    if (over) return;
+    var c = cells[i];
+    if (!c.open || c.adj === 0) return;
+    var nb = neighbors(i);
+    var f = 0, closed = [];
+    nb.forEach(function (n) { if (cells[n].flag) f++; else if (!cells[n].open) closed.push(n); });
+    if (f !== c.adj || !closed.length) {
+      cellEls[i].classList.add("chord-src");
+      setTimeout(function () { cellEls[i].classList.remove("chord-src"); }, 250);
+      if (closed.length) setStatus("まわりの旗が " + f + " 本です。数字（" + c.adj + "）と同じ数の旗があると、残りをまとめて開けます。");
+      return;
+    }
+    clearHint();
+    var hit = -1;
+    closed.forEach(function (n) { if (cells[n].mine && hit < 0) hit = n; });
+    if (hit >= 0) { sfx.chord(); lose(hit); return; }
+    var total = 0;
+    closed.forEach(function (n) {
+      if (over) return;
+      var r = openCell(n, { silent: true, keepStatus: true });
+      if (r > 0) total += r;
+    });
+    if (!over) {
+      sfx.chord();
+      setStatus("数字をタップして、まわりの " + total + " マスをまとめて開きました。");
+    }
+  }
+
+  function checkWin() {
+    if (opened !== rows * cols - mineTotal) return false;
+    over = true; won = true;
+    stopTimer();
+    cells.forEach(function (c, i) { if (c.mine && !c.flag) { c.flag = true; flags++; } });
+    renderAll();
+    updateHud();
+    sfx.win();
+    var st = save.stats[level];
+    st.cleared++;
+    st.streak++;
+    if (st.streak > st.bestStreak) st.bestStreak = st.streak;
+    var t = Math.max(1, elapsed);
+    var isRecord = st.best === null || t < st.best;
+    if (isRecord) st.best = t;
+    persist();
+    renderStats();
+    setStatus("クリア！おめでとうございます 🎉");
+    showResult(true, t, isRecord);
+    return true;
+  }
+
+  function recordLoss() {
+    save.stats[level].streak = 0;
+    persist();
+  }
+
+  function lose(hitIdx) {
+    over = true; won = false;
+    stopTimer();
+    clearHint();
+    recordLoss();
+    renderAll();
+    if (cellEls[hitIdx]) cellEls[hitIdx].classList.add("mine-hit");
+    updateHud();
+    sfx.boom();
+    renderStats();
+    setStatus("爆弾を開いてしまいました… 顔のボタンで再挑戦できます。");
+    showResult(false, elapsed, false);
+  }
+
+  function showResult(isWin, t, isRecord) {
+    var box = $("result");
+    box.classList.remove("ms-hidden", "win", "lose");
+    box.classList.add(isWin ? "win" : "lose");
+    $("resultTitle").textContent = isWin ? "🎉 クリア！" : "💥 ゲームオーバー";
+    if (isWin) {
+      $("resultText").textContent = LEVELS[level].name + "を " + t + " 秒でクリアしました！";
+    } else {
+      $("resultText").textContent = "爆弾を開いてしまいました。爆弾の位置を確認して、もう一度挑戦してみましょう。（" + elapsed + " 秒）";
+    }
+    $("recordBadge").classList.toggle("ms-hidden", !(isWin && isRecord));
+    setTimeout(function () { try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }, 350);
+  }
+
+  /* ===== ヒント ===== */
+  function findHint() {
+    // 1) 論理的に安全なマス
+    var safe = -1, mine = -1;
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      if (!c.open || c.adj === 0) continue;
+      var nb = neighbors(i), f = 0, closed = [];
+      nb.forEach(function (n) { if (cells[n].flag) f++; else if (!cells[n].open) closed.push(n); });
+      if (!closed.length) continue;
+      if (f === c.adj && safe < 0) safe = closed[0];
+      if (closed.length + f === c.adj && mine < 0) {
+        for (var k = 0; k < closed.length; k++) if (!cells[closed[k]].flag) { mine = closed[k]; break; }
+      }
+    }
+    if (safe >= 0) return { i: safe, kind: "safe", logic: true };
+    if (mine >= 0) return { i: mine, kind: "mine", logic: true };
+    // 2) 実際の配置から安全なマス
+    var cand = [];
+    for (var j = 0; j < cells.length; j++) if (!cells[j].open && !cells[j].flag && !cells[j].mine) cand.push(j);
+    // 開いたマスに隣接するものを優先
+    var near = cand.filter(function (x) { return neighbors(x).some(function (n) { return cells[n].open; }); });
+    var pick = near.length ? near : cand;
+    if (pick.length) return { i: pick[Math.floor(Math.random() * pick.length)], kind: "safe", logic: false };
+    return null;
+  }
+  function hint() {
+    if (over) { sfx.nope(); setStatus("ゲームは終了しています。新しいゲームを始めてください。"); return; }
+    if (!placed) {
+      hintIdx = idx(Math.floor(rows / 2), Math.floor(cols / 2)); hintKind = "safe";
+      renderCell(hintIdx);
+      sfx.hint();
+      setStatus("💡 金色のマスから始めるのがおすすめです。最初の1手は必ず安全です。");
+      scheduleHintClear();
+      scrollToCell(hintIdx);
+      return;
+    }
+    clearHint();
+    var h = findHint();
+    if (!h) { sfx.nope(); setStatus("ヒントを出せるマスが見つかりませんでした。"); return; }
+    hintIdx = h.i; hintKind = h.kind;
+    renderCell(hintIdx);
+    sfx.hint();
+    if (h.kind === "mine") setStatus("💡 赤く光っているマスは爆弾です。「🚩 旗を立てる」で旗を立てましょう。");
+    else if (h.logic) setStatus("💡 金色に光っているマスは安全です。開いてみましょう。");
+    else setStatus("💡 金色に光っているマスは安全です。開いてみましょう。");
+    scrollToCell(hintIdx);
+    scheduleHintClear();
+  }
+  function scheduleHintClear() {
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { hintTimer = 0; clearHint(); }, 6000);
+  }
+  function scrollToCell(i) {
+    var sc = $("boardScroll"), el = cellEls[i];
+    if (!sc || !el) return;
+    var left = el.offsetLeft - sc.clientWidth / 2 + el.offsetWidth / 2;
+    try { sc.scrollTo({ left: Math.max(0, left), behavior: "smooth" }); } catch (e) { sc.scrollLeft = Math.max(0, left); }
+  }
+
+  /* ===== 入力 ===== */
+  var press = null; // { id, i, x, y, timer, long, type }
+  var suppressClickUntil = 0;
+  var suppressCtxUntil = 0;
+  var lastPointerType = "mouse";
+
+  function cellFromEvent(e) {
+    var t = e.target;
+    while (t && t !== $("board")) { if (t.classList && t.classList.contains("ms-cell")) return t; t = t.parentNode; }
+    return null;
+  }
+
+  function handleTap(i) {
+    if (over) return;
+    var c = cells[i];
+    if (c.open) { chord(i); return; }
+    if (mode === "flag") { toggleFlag(i); return; }
+    if (c.flag) { sfx.nope(); setStatus("旗の立ったマスは開けません。旗を外すと開けられます。"); return; }
+    openCell(i);
+  }
+
+  var board = $("board");
+  board.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+    var el = cellFromEvent(e);
+    if (!el || over) return;
+    if (Date.now() < suppressCtxUntil) return;
+    var i = Number(el.dataset.i);
+    if (press && press.long) return;
+    if (lastPointerType && lastPointerType !== "mouse") return;
+    if (cells[i].open) { chord(i); return; }
+    toggleFlag(i);
+  });
+  board.addEventListener("pointerdown", function (e) {
+    var el = cellFromEvent(e);
+    if (!el) return;
+    lastPointerType = e.pointerType || "mouse";
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    var i = Number(el.dataset.i);
+    press = { id: e.pointerId, i: i, x: e.clientX, y: e.clientY, timer: 0, long: false, type: e.pointerType, moved: false };
+    if (!over && !cells[i].open) el.classList.add("pressed");
+    if (e.pointerType !== "mouse") {
+      press.timer = setTimeout(function () {
+        if (!press || press.i !== i || press.moved) return;
+        press.long = true;
+        el.classList.remove("pressed");
+        suppressClickUntil = Date.now() + 800;
+        suppressCtxUntil = Date.now() + 1200;
+        if (!over && !cells[i].open) {
+          toggleFlag(i);
+          if (navigator.vibrate) { try { navigator.vibrate(20); } catch (er) {} }
+        }
+      }, LONG_PRESS_MS);
+    }
+  });
+  function endPress(e, cancelled) {
+    if (!press) return;
+    if (e && e.pointerId !== undefined && press.id !== e.pointerId) return;
+    var p = press;
+    press = null;
+    if (p.timer) clearTimeout(p.timer);
+    if (cellEls[p.i]) cellEls[p.i].classList.remove("pressed");
+    if (cancelled || p.moved) return;
+    if (p.long) { suppressClickUntil = Date.now() + 800; return; }
+    // 指が別のマスの上で離れた場合は、離した位置のマスを対象にする
+    var target = p.i;
+    if (e && typeof e.clientX === "number" && p.type !== "mouse") {
+      var upEl = document.elementFromPoint(e.clientX, e.clientY);
+      while (upEl && upEl !== board) { if (upEl.classList && upEl.classList.contains("ms-cell")) break; upEl = upEl.parentNode; }
+      if (upEl && upEl !== board && upEl.dataset) target = Number(upEl.dataset.i);
+      else if (!upEl || upEl === board) return;
+    }
+    suppressClickUntil = Date.now() + 500;
+    handleTap(target);
+  }
+  board.addEventListener("pointermove", function (e) {
+    if (!press || press.id !== e.pointerId) return;
+    var dx = e.clientX - press.x, dy = e.clientY - press.y;
+    if (dx * dx + dy * dy > 100) {
+      press.moved = true;
+      if (press.timer) { clearTimeout(press.timer); press.timer = 0; }
+      if (cellEls[press.i]) cellEls[press.i].classList.remove("pressed");
+    }
+  });
+  window.addEventListener("pointerup", function (e) { endPress(e, false); });
+  window.addEventListener("pointercancel", function (e) { endPress(e, true); });
+  board.addEventListener("click", function (e) {
+    // キーボード操作（Enter / Space）のみここで処理。ポインター操作は pointerup で処理済み
+    if (Date.now() < suppressClickUntil) { e.preventDefault(); return; }
+    if (e.detail !== 0) return;
+    var el = cellFromEvent(e);
+    if (!el) return;
+    handleTap(Number(el.dataset.i));
+  });
+
+  /* ===== 表示更新 ===== */
+  function updateLevelNote() {
+    var L = LEVELS[level];
+    var sc = $("boardScroll");
+    var wide = sc.scrollWidth > sc.clientWidth + 2;
+    $("levelNote").textContent = L.name + "：たて" + L.rows + " × よこ" + L.cols + "、爆弾" + L.mines + "個。" + (wide ? "盤面は横にスクロールできます。" : "");
+    $("scrollTip").textContent = wide ? "↔ 盤面は横にスクロールして動かせます。マスが小さいときは「盤面サイズ」を大きくできます。" : "";
+  }
+  function refreshZoom() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.zoom === save.zoom ? "true" : "false");
+    });
+    $("board").style.setProperty("--cell", CELL_SIZE[level][save.zoom] + "px");
+    updateLevelNote();
+  }
+  function refreshLevel() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.level === level ? "true" : "false");
+    });
+  }
+  function refreshMode() {
+    $("modeOpen").setAttribute("aria-pressed", mode === "open" ? "true" : "false");
+    $("modeFlag").setAttribute("aria-pressed", mode === "flag" ? "true" : "false");
+  }
+  function refreshSound() {
+    var b = $("btnSound");
+    b.setAttribute("aria-pressed", save.sound ? "true" : "false");
+    b.textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+  }
+  function fmtBest(v) { return v === null ? "—" : v + "秒"; }
+  function renderStats() {
+    var body = $("statsBody");
+    body.innerHTML = "";
+    LEVEL_KEYS.forEach(function (k) {
+      var s = save.stats[k];
+      var tr = document.createElement("tr");
+      if (k === level) tr.className = "current";
+      var rate = s.played ? Math.round(s.cleared / s.played * 100) + "%" : "—";
+      [LEVELS[k].name, s.played, s.cleared, rate, fmtBest(s.best), s.streak, s.bestStreak].forEach(function (v, j) {
+        var td = document.createElement("td");
+        if (j === 0) td.className = "lv";
+        td.textContent = String(v);
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    var cur = save.stats[level];
+    $("streakLine").innerHTML = "";
+    $("streakLine").appendChild(document.createTextNode(LEVELS[level].name + "の連続クリア："));
+    var a = document.createElement("strong"); a.textContent = cur.streak; $("streakLine").appendChild(a);
+    $("streakLine").appendChild(document.createTextNode(" ／ 最高連続："));
+    var b = document.createElement("strong"); b.textContent = cur.bestStreak; $("streakLine").appendChild(b);
+  }
+
+  /* ===== ボタン ===== */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.level === level) return;
+      if (started && !over && gameCounted) recordLoss();
+      started = false;
+      level = b.dataset.level; save.level = level; persist();
+      sfx.click();
+      refreshLevel();
+      newGame();
+      refreshZoom();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function (b) {
+    b.addEventListener("click", function () {
+      save.zoom = b.dataset.zoom; persist(); sfx.click(); refreshZoom();
+    });
+  });
+  $("modeOpen").addEventListener("click", function () { mode = "open"; refreshMode(); sfx.click(); setStatus("開くモード：マスをタップすると開きます。"); });
+  $("modeFlag").addEventListener("click", function () { mode = "flag"; refreshMode(); sfx.click(); setStatus("旗モード：タップで旗を立てたり外したりできます。"); });
+  $("btnHint").addEventListener("click", hint);
+  $("btnNew").addEventListener("click", function () { sfx.click(); newGame(); });
+  $("btnFace").addEventListener("click", function () { sfx.click(); newGame(); });
+  $("btnRetry").addEventListener("click", function () { sfx.click(); newGame(); });
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSound();
+    if (save.sound) sfx.click();
+  });
+  window.addEventListener("resize", function () { updateLevelNote(); });
+  window.addEventListener("beforeunload", function () { stopTimer(); });
+
+  /* ===== 動作確認用 ===== */
+  window.__msDebug = function () {
+    return {
+      level: level, rows: rows, cols: cols, mines: mineTotal, placed: placed, started: started, over: over, won: won,
+      flags: flags, opened: opened, mode: mode, elapsed: elapsed,
+      cells: cells.map(function (c) { return { mine: c.mine, adj: c.adj, open: c.open, flag: c.flag }; }),
+      save: JSON.parse(JSON.stringify(save))
+    };
+  };
+  window.__msAct = {
+    open: function (i) { return openCell(i); },
+    flag: function (i) { toggleFlag(i); },
+    chord: function (i) { chord(i); },
+    hint: function () { hint(); },
+    newGame: function () { newGame(); }
+  };
+
+  /* ===== 初期化 ===== */
+  refreshSound();
+  refreshLevel();
+  refreshMode();
+  newGame(true);
+  refreshZoom();
+  setTimeout(updateLevelNote, 50);
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

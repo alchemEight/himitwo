@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>動画から画像切り出し（フレーム抽出） | ひみつの空間</title>
+<meta name="description" content="動画の好きな瞬間を1枚の画像として保存したり、一定の間隔や決めた枚数でまとめて画像を切り出したりできる、ブラウザの中だけで動く無料ツールです。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== サイト共通デザイン（style.css と同じ雰囲気） ===== */
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #0c1428; color: #f5f7ff; font-size: 16px; line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+img { max-width: 100%; height: auto; }
+.header { padding: 20px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.8em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a { display: block; text-align: center; padding: 10px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap; }
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.section-title { margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; }
+.lead { color: #d5def0; line-height: 1.8; margin: 18px 0 0; }
+.footer { margin-top: 32px; padding: 18px 16px; border-top: #2a3a66 solid 1px; background: #101833; text-align: center; color: #d5def0; }
+.backlink { margin: 24px 0 0; }
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== ツール ===== */
+.safe-box { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #3f7d5a; border-left: 5px solid #6fd39a; border-radius: 10px; background: rgba(20,52,40,0.85); color: #e6f7ee; line-height: 1.8; }
+.safe-box strong { color: #9ff0bd; }
+.safe-box p { margin: 0; }
+
+.card-box { margin: 20px 0 0; padding: 18px 16px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 8px; }
+.tab-btn { min-width: 0; min-height: 64px; padding: 10px 8px; border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; color: #d5def0; font: inherit; font-size: 1.05rem; font-weight: bold; cursor: pointer; line-height: 1.4; }
+.tab-btn[aria-selected="true"] { background: #22325a; border-color: #b9c8ee; color: #ffffff; box-shadow: inset 0 -4px 0 #6fd39a; }
+.panel { padding: 18px 16px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+[hidden] { display: none !important; }
+label.btn { position: relative; }
+label.btn input { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+.step-label { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; font-size: 1.08rem; font-weight: bold; }
+.step-label:first-child { margin-top: 0; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #b9c8ee; color: #0c1428; font-size: 0.95rem; flex: none; }
+.shared-note { margin: 0 0 10px; color: #b9c8ee; font-size: 0.9rem; }
+
+.drop { padding: 20px 14px; border: 2px dashed #5a6d9c; border-radius: 12px; background: rgba(12,20,40,0.6); text-align: center; }
+.drop.over { border-color: #9ff0bd; background: rgba(20,52,40,0.6); }
+.drop p { margin: 10px 0 0; color: #b9c8ee; font-size: 0.92rem; }
+.file-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; min-width: 220px; max-width: 100%; padding: 12px 24px; border: 1px solid #b9c8ee; border-radius: 12px; background: #2c3f70; color: #ffffff; font-size: 1.15rem; font-weight: bold; cursor: pointer; }
+.file-btn:hover { background: #36508c; }
+.file-btn:focus-within { outline: 3px solid #9ff0bd; outline-offset: 2px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.file-name { margin: 10px 0 0; color: #d5def0; word-break: break-all; font-size: 0.95rem; }
+
+.opts { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); }
+.opt > .opt-title { display: block; margin: 0 0 8px; font-weight: bold; color: #f5f7ff; }
+.opt small { display: block; margin-top: 6px; color: #b9c8ee; font-size: 0.85rem; line-height: 1.6; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; cursor: pointer; }
+.choices label:has(input:checked) { border-color: #b9c8ee; background: #2c3f70; color: #fff; }
+.choices input { width: 18px; height: 18px; margin: 0; accent-color: #9ff0bd; }
+input[type="number"] { min-height: 44px; padding: 6px 10px; border: 1px solid #3d4d73; border-radius: 8px; background: #0f1830; color: #f5f7ff; font: inherit; max-width: 100%; width: 7.5em; }
+input[type="range"] { width: 100%; height: 36px; accent-color: #9ff0bd; }
+.inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.is-disabled { opacity: 0.45; }
+.range-val { font-weight: bold; color: #9ff0bd; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border: 1px solid #b9c8ee; border-radius: 12px; background: #2c3f70; color: #fff; font: inherit; font-size: 1.15rem; font-weight: bold; cursor: pointer; max-width: 100%; }
+.btn:hover { background: #36508c; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-main { background: #2f7a52; border-color: #6fd39a; }
+.btn-main:hover { background: #38905f; }
+.btn-sub { background: #18243f; font-size: 1rem; min-height: 46px; padding: 8px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 0; }
+a.dl { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 28px; border: 1px solid #6fd39a; border-radius: 12px; background: #2f7a52; color: #fff !important; font-size: 1.15rem; font-weight: bold; }
+a.dl-sm { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border: 1px solid #6fd39a; border-radius: 10px; background: #2f7a52; color: #fff !important; font-weight: bold; font-size: 0.98rem; }
+
+.msg { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; line-height: 1.7; }
+.msg.err { border: 1px solid #c86b6b; background: rgba(80,30,30,0.6); color: #ffd9d9; }
+.msg.info { border: 1px solid #3d4d73; background: rgba(16,24,51,0.8); color: #d5def0; }
+
+.result { margin-top: 18px; padding-top: 6px; border-top: 1px dotted #3d4d73; }
+.pv { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); text-align: center; }
+.pv h4 { margin: 0 0 8px; font-size: 1rem; }
+.checker { background-color: #0b1122; background-image: linear-gradient(45deg,#1b2644 25%,transparent 25%),linear-gradient(-45deg,#1b2644 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2644 75%),linear-gradient(-45deg,transparent 75%,#1b2644 75%); background-size: 20px 20px; background-position: 0 0,0 10px,10px -10px,-10px 0; }
+.pv-img { display: flex; align-items: center; justify-content: center; min-height: 120px; padding: 6px; border-radius: 8px; }
+.pv-img img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; }
+.pv dl, .info-dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 10px 0 0; text-align: left; font-size: 0.95rem; }
+.pv dt, .info-dl dt { color: #b9c8ee; }
+.pv dd, .info-dl dd { margin: 0; word-break: break-all; }
+.info-dl { grid-template-columns: repeat(3, auto 1fr); }
+@media (max-width: 520px) { .info-dl { grid-template-columns: auto 1fr; } }
+.save-tip { margin: 10px 0 0; color: #b9c8ee; font-size: 0.9rem; text-align: center; line-height: 1.7; }
+
+video.src-video { display: block; width: 100%; max-height: 420px; background: #000; border-radius: 8px; }
+.nudge { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 0; }
+.nudge button { min-width: 0; min-height: 52px; padding: 6px 2px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; color: #fff; font: inherit; font-size: 0.98rem; font-weight: bold; cursor: pointer; line-height: 1.25; }
+.nudge button:hover { background: #22325a; }
+.nudge button:disabled { opacity: 0.45; cursor: default; }
+.nudge button small { display: block; font-weight: normal; font-size: 0.72rem; color: #b9c8ee; }
+@media (max-width: 520px) { .nudge { grid-template-columns: repeat(3, 1fr); } }
+.now-time { margin: 8px 0 0; text-align: center; font-size: 1.05rem; }
+.now-time strong { color: #9ff0bd; font-size: 1.25rem; }
+
+.progress-wrap { margin: 16px 0 0; }
+.progress { height: 18px; border: 1px solid #3d4d73; border-radius: 9px; background: #0b1122; overflow: hidden; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg,#3f9d6a,#6fd39a); transition: width 0.15s; }
+.progress-text { margin: 6px 0 0; text-align: center; color: #d5def0; font-size: 0.95rem; }
+
+.grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.grid li { min-width: 0; padding: 8px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); text-align: center; }
+.grid .thumb { display: flex; align-items: center; justify-content: center; height: 150px; border-radius: 8px; overflow: hidden; }
+.grid .thumb img { display: block; max-width: 100%; max-height: 150px; width: auto; height: auto; }
+.grid .cap { margin: 6px 0 8px; font-size: 0.88rem; color: #d5def0; line-height: 1.5; word-break: break-all; }
+.grid .cap b { color: #f5f7ff; }
+.sub-note { margin: 10px 0 0; color: #b9c8ee; font-size: 0.9rem; line-height: 1.7; }
+.estimate { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid #3d4d73; background: rgba(16,24,51,0.8); color: #d5def0; text-align: center; line-height: 1.7; }
+
+/* ===== 説明 ===== */
+.guide h3 { margin: 22px 0 8px; font-size: 1.12rem; color: #f5f7ff; }
+.guide ol, .guide ul { margin: 6px 0; padding-left: 1.4em; color: #d5def0; line-height: 1.9; }
+.guide p { color: #d5def0; line-height: 1.9; }
+.steps3 { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps3 li { position: relative; margin: 8px 0; padding: 10px 12px 10px 48px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.steps3 li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: #b9c8ee; color: #0c1428; font-weight: bold; text-align: center; line-height: 26px; }
+.faq { margin: 8px 0; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.faq summary { padding: 12px 14px; cursor: pointer; font-weight: bold; color: #f5f7ff; min-height: 44px; }
+.faq[open] summary { border-bottom: 1px dotted #3d4d73; }
+.faq > div { padding: 4px 14px 10px; }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html" class="active">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">動画から画像切り出し（フレーム抽出）</h2>
+<p class="lead">動画の好きな瞬間を1枚の画像（PNG・JPG・WebP）として保存したり、一定の間隔や決めた枚数でまとめて画像を切り出したりできるツールです。動画のサムネイルや、お気に入りのベストショットを取り出すのに便利です。</p>
+
+<div class="safe-box">
+<p>🔒 <strong>安心してお使いください。</strong><br>動画はサーバーに送信されず、お使いの端末（ブラウザ）の中だけで処理されます。動画や切り出した画像がどこかに保存されたり、他の人に見られたりすることはありません。</p>
+</div>
+
+<!-- ===================== 共通：動画を選ぶ ===================== -->
+<div class="card-box" id="video-box">
+  <div class="step-label"><span class="step-num">1</span>動画を選ぶ</div>
+  <p class="shared-note">ここで選んだ動画は、「1枚切り出し」と「連続切り出し」の両方でそのまま使えます（タブを切り替えても選び直す必要はありません）。</p>
+  <div class="drop" id="drop">
+    <label class="file-btn">🎬 <span id="pick-label">動画を選ぶ</span><input type="file" id="file" class="sr-only" accept="video/*,.mp4,.mov,.m4v,.webm"></label>
+    <p>スマホ・タブレットでは、写真アプリやファイルから動画を選べます。<br>パソコンでは、ここに動画をドラッグ＆ドロップしても選べます。</p>
+    <p class="file-name" id="file-name"></p>
+  </div>
+  <div class="msg err" id="load-err" hidden></div>
+
+  <div id="video-area" hidden>
+    <div class="pv" style="margin-top:14px">
+      <video id="video" class="src-video" controls playsinline muted preload="auto"></video>
+      <dl class="info-dl">
+        <dt>長さ</dt><dd id="v-dur">-</dd>
+        <dt>解像度</dt><dd id="v-dim">-</dd>
+        <dt>現在の再生位置</dt><dd id="v-cur">0.00 秒</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="切り出し方">
+<button type="button" class="tab-btn" id="tab-single" role="tab" aria-selected="true" aria-controls="panel-single">📸 1枚切り出し<br><span style="font-weight:normal;font-size:0.85rem">ねらった瞬間を保存</span></button>
+<button type="button" class="tab-btn" id="tab-batch" role="tab" aria-selected="false" aria-controls="panel-batch">🎞 連続切り出し<br><span style="font-weight:normal;font-size:0.85rem">まとめて複数枚</span></button>
+</div>
+
+<!-- ===================== タブ1：1枚切り出し ===================== -->
+<section class="panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+  <p class="msg info" id="single-need" style="margin-top:0">はじめに、上の「動画を選ぶ」で動画を選んでください。</p>
+  <div id="single-settings" hidden>
+    <div class="step-label"><span class="step-num">2</span>切り出したい瞬間に合わせる</div>
+    <p class="sub-note" style="margin-top:0">動画を再生・一時停止したり、再生バーを動かしたりして、だいたいの位置に合わせてから、下のボタンで細かく調整できます。</p>
+    <div class="nudge" id="nudge">
+      <button type="button" data-step="-1">-1秒</button>
+      <button type="button" data-step="-0.1">-0.1秒</button>
+      <button type="button" data-step="-frame">-1コマ<small>（約0.03秒）</small></button>
+      <button type="button" data-step="frame">+1コマ<small>（約0.03秒）</small></button>
+      <button type="button" data-step="0.1">+0.1秒</button>
+      <button type="button" data-step="1">+1秒</button>
+    </div>
+    <p class="now-time">現在の位置：<strong id="now-big">0.00</strong> 秒</p>
+    <div class="inline" style="justify-content:center;margin-top:8px">
+      <label for="goto-time">秒数を入力して移動</label>
+      <input type="number" id="goto-time" min="0" step="0.01" inputmode="decimal" placeholder="例：3.5"><span>秒</span>
+      <button type="button" class="btn btn-sub" id="goto-btn">移動</button>
+    </div>
+
+    <div class="step-label"><span class="step-num">3</span>画像の設定</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">画像の形式</span>
+        <div class="choices">
+          <label><input type="radio" name="s-fmt" value="image/png" checked> PNG</label>
+          <label><input type="radio" name="s-fmt" value="image/jpeg"> JPG</label>
+          <label><input type="radio" name="s-fmt" value="image/webp"> WebP</label>
+        </div>
+        <small id="s-fmt-note">PNG：画質が落ちない形式です。文字やイラストもくっきり残ります。</small>
+      </div>
+      <div class="opt" id="s-quality-wrap">
+        <span class="opt-title">画質：<span class="range-val" id="s-quality-val">90%</span></span>
+        <input type="range" id="s-quality" min="10" max="100" step="1" value="90" aria-label="画質">
+        <small>JPG・WebPのときに使います。数字を小さくすると容量が軽くなります。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">画像の横幅</span>
+        <div class="choices">
+          <label><input type="radio" name="s-size" value="keep" checked> そのまま</label>
+          <label><input type="radio" name="s-size" value="width"> 横幅を指定</label>
+        </div>
+        <div class="inline" style="margin-top:8px" id="s-width-wrap" hidden>
+          <span>横幅</span><input type="number" id="s-width" min="1" max="10000" step="1" inputmode="numeric" aria-label="横幅（ピクセル）"><span>px</span>
+          <span id="s-width-h" style="color:#b9c8ee"></span>
+        </div>
+        <small>縦横の比率は自動で保たれます。</small>
+      </div>
+    </div>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="single-capture">📸 この瞬間を切り出す</button></div>
+    <div class="msg err" id="single-err" hidden></div>
+
+    <div class="result" id="single-result" hidden>
+      <div class="step-label"><span class="step-num">4</span>切り出した画像を保存する</div>
+      <div class="pv">
+        <h4>切り出した画像</h4>
+        <div class="pv-img checker"><img id="single-img" alt="切り出した画像"></div>
+        <dl>
+          <dt>切り出し位置</dt><dd id="r-time"></dd>
+          <dt>形式</dt><dd id="r-type"></dd>
+          <dt>解像度</dt><dd id="r-dim"></dd>
+          <dt>ファイルサイズ</dt><dd id="r-size"></dd>
+        </dl>
+      </div>
+      <div class="btn-row"><a class="dl" id="single-dl" download>⬇ 保存（ダウンロード）</a></div>
+      <p class="save-tip">スマホ・タブレットでボタンから保存できないときは、上の画像を長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+      <div class="btn-row"><button type="button" class="btn btn-sub" id="single-again">別の瞬間も続けて切り出す</button></div>
+    </div>
+
+    <div class="result" id="history-wrap" hidden>
+      <div class="step-label">🗂 切り出した画像の履歴（新しい順・最大10枚）</div>
+      <p class="sub-note" style="margin-top:0">続けて切り出した画像を並べて見比べられます。気に入った1枚を「保存」で保存してください。</p>
+      <ul class="grid" id="history"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== タブ2：連続切り出し ===================== -->
+<section class="panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
+  <p class="msg info" id="batch-need" style="margin-top:0">はじめに、上の「動画を選ぶ」で動画を選んでください。</p>
+  <div id="batch-settings" hidden>
+    <div class="step-label"><span class="step-num">2</span>切り出す範囲と方法を決める</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">開始位置</span>
+        <div class="inline"><input type="number" id="b-start" min="0" step="0.1" value="0" inputmode="decimal" aria-label="開始位置（秒）"><span>秒から</span>
+        <button type="button" class="btn btn-sub" id="b-use-start">今の再生位置を使う</button></div>
+        <small>上の動画を見たい位置で止めてから押すと、その位置が入ります。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">終了位置</span>
+        <div class="inline"><input type="number" id="b-end" min="0" step="0.1" value="0" inputmode="decimal" aria-label="終了位置（秒）"><span>秒まで</span>
+        <button type="button" class="btn btn-sub" id="b-use-end">今の再生位置を使う</button></div>
+      </div>
+      <div class="opt">
+        <span class="opt-title">切り出し方法</span>
+        <div class="choices">
+          <label><input type="radio" name="b-mode" value="interval" checked> 間隔で指定</label>
+          <label><input type="radio" name="b-mode" value="count"> 枚数で指定</label>
+        </div>
+        <div class="choices" id="b-interval" style="margin-top:8px">
+          <label><input type="radio" name="b-int" value="0.2"> 0.2秒おき</label>
+          <label><input type="radio" name="b-int" value="0.5"> 0.5秒おき</label>
+          <label><input type="radio" name="b-int" value="1" checked> 1秒おき</label>
+          <label><input type="radio" name="b-int" value="2"> 2秒おき</label>
+          <label><input type="radio" name="b-int" value="5"> 5秒おき</label>
+        </div>
+        <div class="choices" id="b-count" style="margin-top:8px" hidden>
+          <label><input type="radio" name="b-cnt" value="4"> 4枚</label>
+          <label><input type="radio" name="b-cnt" value="6" checked> 6枚</label>
+          <label><input type="radio" name="b-cnt" value="9"> 9枚</label>
+          <label><input type="radio" name="b-cnt" value="12"> 12枚</label>
+          <label><input type="radio" name="b-cnt" value="20"> 20枚</label>
+        </div>
+        <small id="b-mode-note">開始位置から、決めた間隔ごとに切り出します（最大30枚まで）。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">画像の形式</span>
+        <div class="choices">
+          <label><input type="radio" name="b-fmt" value="image/png"> PNG</label>
+          <label><input type="radio" name="b-fmt" value="image/jpeg" checked> JPG</label>
+          <label><input type="radio" name="b-fmt" value="image/webp"> WebP</label>
+        </div>
+        <div id="b-quality-wrap" style="margin-top:8px">
+          <span class="opt-title" style="font-weight:normal">画質：<span class="range-val" id="b-quality-val">90%</span></span>
+          <input type="range" id="b-quality" min="10" max="100" step="1" value="90" aria-label="画質">
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-title">画像の横幅</span>
+        <div class="choices">
+          <label><input type="radio" name="b-size" value="keep" checked> そのまま</label>
+          <label><input type="radio" name="b-size" value="640"> 640px</label>
+          <label><input type="radio" name="b-size" value="480"> 480px</label>
+          <label><input type="radio" name="b-size" value="320"> 320px</label>
+        </div>
+        <small>縦横の比率は自動で保たれます。小さくすると1枚あたりの容量が軽くなります。</small>
+      </div>
+    </div>
+    <p class="estimate" id="b-estimate"></p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="batch-go">🎞 まとめて切り出す</button></div>
+    <div class="msg err" id="batch-err" hidden></div>
+    <div class="progress-wrap" id="batch-progress" hidden>
+      <div class="progress" id="batch-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="batch-bar"></div></div>
+      <p class="progress-text" id="batch-progress-text"></p>
+      <div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-sub" id="batch-cancel">キャンセル</button></div>
+    </div>
+
+    <div class="result" id="batch-result" hidden>
+      <div class="step-label"><span class="step-num">3</span>切り出した画像を保存する</div>
+      <p class="sub-note" id="batch-summary" style="margin-top:0"></p>
+      <ul class="grid" id="batch-grid"></ul>
+      <p class="save-tip">それぞれの画像の「保存」ボタンで1枚ずつ保存できます。<br>スマホ・タブレットでボタンから保存できないときは、画像を長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 説明 ===================== -->
+<div class="guide">
+<h2 class="section-title">使い方</h2>
+<h3>📸 1枚切り出し（ねらった瞬間を保存）</h3>
+<ol class="steps3">
+<li>「動画を選ぶ」を押して、画像を切り出したい動画を選びます。</li>
+<li>動画を再生して止めたり、再生バーを動かしたりして、だいたいの位置に合わせます。そのあと「-0.1秒」「+1コマ」などのボタンで、切り出したい瞬間にぴったり合わせます。秒数を直接入力して「移動」を押すこともできます。</li>
+<li>画像の形式（PNG・JPG・WebP）や、必要なら画質・横幅を決めて、「この瞬間を切り出す」を押します。</li>
+<li>切り出した画像を確かめて、「保存（ダウンロード）」を押します。「別の瞬間も続けて切り出す」を押すと、続けて何枚も切り出せて、下の履歴で見比べられます。</li>
+</ol>
+<h3>🎞 連続切り出し（まとめて複数枚）</h3>
+<ol class="steps3">
+<li>「動画を選ぶ」で動画を選び、「連続切り出し」タブを押します（動画は選び直さなくてもそのまま使えます）。</li>
+<li>開始位置と終了位置を決めます。動画を見たい位置で止めてから「今の再生位置を使う」を押すと、かんたんに入力できます。</li>
+<li>「間隔で指定」（0.2秒おき〜5秒おき）か「枚数で指定」（4枚〜20枚・等間隔）を選び、形式・画質・横幅を決めます。</li>
+<li>「まとめて切り出す」を押します。切り出された画像が並ぶので、ほしい画像の「保存」を押して1枚ずつ保存します。</li>
+</ol>
+
+<h2 class="section-title">よくある質問・きれいに切り出すコツ</h2>
+
+<details class="faq"><summary>Q. 動画がどこかに送られることはありますか？</summary><div>
+<p>ありません。切り出しはすべて、お使いの端末（ブラウザ）の中だけで行われます。インターネットにつながっていなくても使えます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. PNG・JPG・WebPは、どう使い分ければいいですか？</summary><div>
+<ul>
+<li><strong>PNG</strong>：画質が落ちない形式です。文字やイラストが入った場面、あとで編集する画像に向いています。写真のような場面では容量が大きくなりがちです。</li>
+<li><strong>JPG</strong>：写真のような場面に向いています。容量を小さくできます。迷ったらJPGで大丈夫です。</li>
+<li><strong>WebP</strong>：きれいで軽い新しい形式です。対応していない古いアプリでは開けないことがあります。</li>
+</ul>
+</div></details>
+
+<details class="faq"><summary>Q. ベストショットを切り出すコツは？</summary><div>
+<ul>
+<li>まず再生バーでだいたいの位置に合わせ、一時停止してから「-0.1秒」「+0.1秒」で近づけます。</li>
+<li>最後は「-1コマ」「+1コマ」で1コマずつ動かすと、まばたきの前後やジャンプの最高点など、ねらった瞬間を見つけやすくなります（1コマは約0.03秒として動かします）。</li>
+<li>動きの速い場面は、映像がぶれていることがあります。少し前後の位置も切り出して、履歴で見比べると、いちばんきれいな1枚を選べます。</li>
+<li>範囲の中からまとめて候補を出したいときは、「連続切り出し」で短い間隔（0.2秒おき・0.5秒おき）を選ぶと便利です。</li>
+</ul>
+</div></details>
+
+<details class="faq"><summary>Q. 「1コマ」は本当に1コマずつ動きますか？</summary><div>
+<p>「1コマ」は、1秒に30コマの動画を基準にした約0.03秒ずつ動かします。動画のコマ数によっては、同じ絵のまま少しだけ位置が変わることもあります。そのときは、もう一度押すか「+0.1秒」などを使ってください。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 連続切り出しは何枚まで切り出せますか？</summary><div>
+<p>端末への負担を考えて、1回に最大30枚までです。「間隔で指定」で30枚を超えるときは、最初の30枚までを切り出します。もっと先の場面がほしいときは、開始位置を後ろにずらしてください。「枚数で指定」では、開始位置から終了位置までを等間隔に分けて切り出します。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 切り出した画像は、動画と同じきれいさですか？</summary><div>
+<p>「そのまま」を選ぶと、動画の解像度のまま切り出します。動画はもともと圧縮されているので、動画より高画質になることはありません。PNGを選ぶと、切り出した瞬間の絵をそのままの画質で保存できます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 切り出した画像はどこに保存されますか？</summary><div>
+<p>「保存（ダウンロード）」を押すと、ファイルの保存が始まります。</p>
+<ul>
+<li><strong>パソコン</strong>：ふつうは「ダウンロード」フォルダに保存されます。ブラウザのダウンロード一覧からも確認できます。</li>
+<li><strong>スマホ・タブレット</strong>：ブラウザのダウンロード一覧や、「ファイル」アプリなどの保存先に入ります。写真アプリに入れたいときは、切り出した画像を長押しして「写真に保存」「画像を保存」などを選んでください。</li>
+</ul>
+<p>ボタンからうまく保存できないときも、長押し（パソコンでは右クリック）して保存できます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 動画が読み込めない・切り出せないときは？</summary><div>
+<p>スマホ・タブレット・パソコンでよく使われる動画（MP4・MOV・WebM など）に対応しています。読み込めない場合は、別の動画で試すか、動画を短くしてからお試しください。とても長い動画や大きな動画は、読み込みや切り出しに時間がかかることがあります。</p>
+</div></details>
+
+<p class="backlink"><a href="tool.html">← 便利ツール一覧へ戻る</a>　｜　<a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+'use strict';
+function $(id) { return document.getElementById(id); }
+var video = $('video');
+var FRAME = 1 / 30;
+var MAX_BATCH = 30;
+var MAX_HISTORY = 10;
+var state = { url: null, duration: 0, w: 0, h: 0, base: '', token: 0, ready: false };
+var busy = false; /* 切り出し中（シークの取り合いを防ぐ） */
+
+function fmtSize(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1024 / 1024).toFixed(2) + ' MB';
+}
+function typeName(t) { return { 'image/png': 'PNG', 'image/jpeg': 'JPG', 'image/webp': 'WebP' }[t] || t; }
+function extName(t) { return { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[t] || 'png'; }
+function sec2(t) { return (Math.round(t * 100) / 100).toFixed(2); }
+function showMsg(el, text) { el.textContent = text; el.hidden = !text; }
+function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+function clampTime(t) {
+  if (!isFinite(t)) t = 0;
+  var max = Math.max(0, state.duration - 0.001);
+  return Math.min(max, Math.max(0, t));
+}
+function baseName(name) {
+  var b = (name || 'video').replace(/\.[^.]+$/, '').replace(/[\\\/:*?"<>|\s]+/g, '_');
+  return b || 'video';
+}
+
+/* ---------- 現在位置の表示 ---------- */
+function updateTime() {
+  var t = sec2(video.currentTime || 0);
+  $('v-cur').textContent = t + ' 秒';
+  $('now-big').textContent = t;
+}
+['timeupdate', 'seeked', 'seeking', 'pause', 'play', 'loadeddata'].forEach(function (ev) { video.addEventListener(ev, updateTime); });
+var rafId = null;
+function loopTime() { updateTime(); if (!video.paused && !video.ended) rafId = requestAnimationFrame(loopTime); }
+video.addEventListener('play', function () { if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loopTime); });
+
+/* ---------- 動画の読み込み ---------- */
+function handleFile(file) {
+  if (!file) return;
+  var isVideo = /^video\//.test(file.type) || /\.(mp4|mov|m4v|webm|ogv|3gp)$/i.test(file.name || '');
+  if (!isVideo) { showMsg($('load-err'), '動画ファイルを選んでください（MP4・MOV・WebM など）。'); return; }
+  showMsg($('load-err'), '');
+  var token = ++state.token;
+  if (state.url) URL.revokeObjectURL(state.url);
+  state.url = URL.createObjectURL(file);
+  state.ready = false;
+  state.base = baseName(file.name);
+  $('file-name').textContent = '選んだ動画：' + (file.name || '動画') + '（' + fmtSize(file.size) + '）';
+  $('pick-label').textContent = '別の動画を選ぶ';
+  clearResults();
+  video.pause();
+
+  var done = false;
+  function onMeta() {
+    if (done || token !== state.token) return;
+    var d = video.duration;
+    if (!(isFinite(d) && d > 0 && d < 1e7) || !video.videoWidth) return;
+    done = true; cleanup();
+    state.duration = d; state.w = video.videoWidth; state.h = video.videoHeight; state.ready = true;
+    $('v-dur').textContent = sec2(d) + ' 秒';
+    $('v-dim').textContent = state.w + ' × ' + state.h + ' px';
+    $('video-area').hidden = false;
+    $('single-need').hidden = true; $('single-settings').hidden = false;
+    $('batch-need').hidden = true; $('batch-settings').hidden = false;
+    $('b-start').value = '0';
+    $('b-end').value = (Math.floor(d * 10) / 10).toFixed(1);
+    $('s-width').value = state.w;
+    updateWidthHint();
+    updateEstimate();
+    updateTime();
+    /* 一部のブラウザでも最初のコマを描けるように、一度だけ再生→停止しておく */
+    try { var pr = video.play(); if (pr && pr.then) pr.then(function () { video.pause(); }).catch(function () {}); } catch (e) {}
+  }
+  function onErr() {
+    if (done || token !== state.token) return;
+    done = true; cleanup();
+    showMsg($('load-err'), 'この動画は読み込めませんでした。MP4・MOV・WebM などの動画で試してください。');
+  }
+  var timer = setTimeout(function () {
+    if (done || token !== state.token) return;
+    if (isFinite(video.duration) && video.duration > 1e7) {
+      var onSeek = function () {
+        video.removeEventListener('seeked', onSeek);
+        var d = video.duration;
+        if (isFinite(d) && d > 0 && d < 1e7) { video.currentTime = 0; onMeta(); }
+      };
+      video.addEventListener('seeked', onSeek);
+      try { video.currentTime = 1e9; } catch (e) {}
+      setTimeout(function () { if (!done) onErr(); }, 5000);
+    } else onErr();
+  }, 15000);
+  function cleanup() { clearTimeout(timer); video.removeEventListener('loadedmetadata', onMeta); video.removeEventListener('durationchange', onMeta); video.removeEventListener('loadeddata', onMeta); video.removeEventListener('error', onErr); }
+  video.addEventListener('loadedmetadata', onMeta);
+  video.addEventListener('durationchange', onMeta);
+  video.addEventListener('loadeddata', onMeta);
+  video.addEventListener('error', onErr);
+  video.src = state.url;
+  video.load();
+}
+$('file').addEventListener('change', function () { if (this.files && this.files[0]) handleFile(this.files[0]); this.value = ''; });
+
+(function setupDrop() {
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+})();
+
+/* ---------- 指定した時間へ移動し、そのコマが表示されるまで待つ ---------- */
+function seekTo(t) {
+  return new Promise(function (resolve) {
+    var finished = false, timer = null;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      video.removeEventListener('seeked', onSeeked);
+      clearTimeout(timer);
+      if (video.requestVideoFrameCallback) {
+        var rvDone = false;
+        video.requestVideoFrameCallback(function () { if (!rvDone) { rvDone = true; resolve(); } });
+        setTimeout(function () { if (!rvDone) { rvDone = true; resolve(); } }, 250);
+      } else {
+        requestAnimationFrame(function () { setTimeout(resolve, 30); });
+      }
+    }
+    function onSeeked() {
+      if (video.readyState >= 2) finish();
+      else video.addEventListener('loadeddata', function once() { video.removeEventListener('loadeddata', once); finish(); });
+    }
+    timer = setTimeout(finish, 4000);
+    video.addEventListener('seeked', onSeeked);
+    try {
+      if (Math.abs(video.currentTime - t) < 0.0005 && video.readyState >= 2) finish();
+      else video.currentTime = t;
+    } catch (e) { finish(); }
+  });
+}
+
+/* シークを順番に行う（連打しても順番が崩れないように） */
+var seekChain = Promise.resolve();
+function queueSeek(t) {
+  seekChain = seekChain.then(function () {
+    if (busy) return;
+    video.pause();
+    return seekTo(clampTime(t)).then(updateTime);
+  }).catch(function () {});
+  return seekChain;
+}
+
+/* ---------- 画像にする ---------- */
+function canvasToBlob(canvas, type, q) {
+  return new Promise(function (resolve, reject) {
+    if (canvas.toBlob) canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('toBlob')); }, type, q);
+    else {
+      try {
+        var data = canvas.toDataURL(type, q);
+        var bin = atob(data.split(',')[1]); var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: data.substring(5, data.indexOf(';')) }));
+      } catch (e) { reject(e); }
+    }
+  });
+}
+function grabFrame(opt) {
+  var sw = state.w, sh = state.h;
+  var w = sw, h = sh;
+  if (opt.width && opt.width > 0) { w = Math.round(opt.width); h = Math.max(1, Math.round(sh * w / sw)); }
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  var ctx = c.getContext('2d');
+  if (opt.type === 'image/jpeg') { ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(video, 0, 0, sw, sh, 0, 0, w, h);
+  var t = video.currentTime;
+  return canvasToBlob(c, opt.type, opt.type === 'image/png' ? undefined : opt.quality).then(function (blob) {
+    var type = blob.type || opt.type;
+    return { blob: blob, type: type, w: w, h: h, time: t, fellBack: type !== opt.type };
+  });
+}
+function fileNameFor(time, type) { return state.base + '_' + sec2(time).replace('.', '-') + 's.' + extName(type); }
+
+/* ---------- タブ ---------- */
+function selectTab(which) {
+  var s = which === 'single';
+  $('tab-single').setAttribute('aria-selected', s ? 'true' : 'false');
+  $('tab-batch').setAttribute('aria-selected', s ? 'false' : 'true');
+  $('panel-single').hidden = !s;
+  $('panel-batch').hidden = s;
+}
+$('tab-single').addEventListener('click', function () { selectTab('single'); });
+$('tab-batch').addEventListener('click', function () { selectTab('batch'); });
+
+/* ---------- 1枚切り出し：微調整 ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('#nudge button'), function (b) {
+  b.addEventListener('click', function () {
+    if (!state.ready || busy) return;
+    var s = b.getAttribute('data-step');
+    var d = s === 'frame' ? FRAME : s === '-frame' ? -FRAME : parseFloat(s);
+    queueSeek(video.currentTime + d);
+  });
+});
+function gotoInput() {
+  if (!state.ready || busy) return;
+  var v = parseFloat($('goto-time').value);
+  if (!isFinite(v)) { $('goto-time').focus(); return; }
+  queueSeek(v);
+}
+$('goto-btn').addEventListener('click', gotoInput);
+$('goto-time').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); gotoInput(); } });
+
+/* ---------- 1枚切り出し：設定 ---------- */
+var FMT_NOTES = {
+  'image/png': 'PNG：画質が落ちない形式です。文字やイラストもくっきり残ります。',
+  'image/jpeg': 'JPG：写真のような場面に向いています。容量を小さくできます。',
+  'image/webp': 'WebP：きれいで軽い新しい形式です。'
+};
+function syncSingleFormat() {
+  var f = radioVal('s-fmt');
+  $('s-fmt-note').textContent = FMT_NOTES[f] || '';
+  $('s-quality-wrap').classList.toggle('is-disabled', f === 'image/png');
+  $('s-quality').disabled = f === 'image/png';
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="s-fmt"]'), function (r) { r.addEventListener('change', syncSingleFormat); });
+$('s-quality').addEventListener('input', function () { $('s-quality-val').textContent = this.value + '%'; });
+function updateWidthHint() {
+  var w = parseInt($('s-width').value, 10);
+  $('s-width-h').textContent = (state.ready && w > 0) ? '→ 高さ ' + Math.max(1, Math.round(state.h * w / state.w)) + ' px' : '';
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="s-size"]'), function (r) {
+  r.addEventListener('change', function () { $('s-width-wrap').hidden = radioVal('s-size') !== 'width'; updateWidthHint(); });
+});
+$('s-width').addEventListener('input', updateWidthHint);
+syncSingleFormat();
+
+/* ---------- 1枚切り出し：切り出す ---------- */
+var history = [];
+var singleOutUrl = null;
+function addHistory(item) {
+  history.unshift(item);
+  while (history.length > MAX_HISTORY) { var old = history.pop(); URL.revokeObjectURL(old.url); }
+  renderHistory();
+}
+function renderHistory() {
+  var ul = $('history');
+  ul.innerHTML = '';
+  history.forEach(function (it, i) {
+    var li = document.createElement('li');
+    var th = document.createElement('div'); th.className = 'thumb checker';
+    var img = document.createElement('img'); img.src = it.url; img.alt = sec2(it.time) + '秒の画像';
+    th.appendChild(img);
+    var cap = document.createElement('div'); cap.className = 'cap';
+    cap.innerHTML = '<b>' + sec2(it.time) + ' 秒</b><br>' + typeName(it.type) + '・' + it.w + ' × ' + it.h + ' px・' + fmtSize(it.blob.size);
+    var a = document.createElement('a'); a.className = 'dl-sm'; a.href = it.url; a.download = it.name; a.textContent = '⬇ 保存';
+    li.appendChild(th); li.appendChild(cap); li.appendChild(a);
+    ul.appendChild(li);
+  });
+  $('history-wrap').hidden = history.length === 0;
+}
+function clearHistory() { history.forEach(function (it) { URL.revokeObjectURL(it.url); }); history = []; renderHistory(); }
+function clearResults() {
+  $('single-result').hidden = true;
+  clearHistory();
+  clearBatch();
+  showMsg($('single-err'), ''); showMsg($('batch-err'), '');
+}
+
+$('single-capture').addEventListener('click', function () {
+  if (!state.ready || busy) return;
+  var type = radioVal('s-fmt');
+  var width = null;
+  if (radioVal('s-size') === 'width') {
+    width = parseInt($('s-width').value, 10);
+    if (!(width > 0)) { showMsg($('single-err'), '横幅を数字で入力してください。'); return; }
+  }
+  showMsg($('single-err'), '');
+  busy = true;
+  var btn = this; btn.disabled = true;
+  video.pause();
+  seekChain = seekChain.then(function () { return seekTo(clampTime(video.currentTime)); }).then(function () {
+    return grabFrame({ type: type, quality: parseInt($('s-quality').value, 10) / 100, width: width });
+  }).then(function (res) {
+    var url = URL.createObjectURL(res.blob);
+    if (singleOutUrl) URL.revokeObjectURL(singleOutUrl);
+    singleOutUrl = url;
+    var name = fileNameFor(res.time, res.type);
+    $('single-img').src = url;
+    $('r-time').textContent = sec2(res.time) + ' 秒';
+    $('r-type').textContent = typeName(res.type) + (res.fellBack ? '（このブラウザでは ' + typeName(type) + ' で保存できないため）' : '');
+    $('r-dim').textContent = res.w + ' × ' + res.h + ' px';
+    $('r-size').textContent = fmtSize(res.blob.size) + '（' + res.blob.size.toLocaleString() + ' バイト）';
+    $('single-dl').href = url;
+    $('single-dl').download = name;
+    $('single-result').hidden = false;
+    addHistory({ url: URL.createObjectURL(res.blob), blob: res.blob, type: res.type, w: res.w, h: res.h, time: res.time, name: name });
+    updateTime();
+    try { $('single-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }).catch(function () {
+    showMsg($('single-err'), '切り出しに失敗しました。少し位置を動かしてから、もう一度お試しください。');
+  }).then(function () { busy = false; btn.disabled = false; });
+});
+$('single-again').addEventListener('click', function () {
+  try { $('video-box').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+});
+
+/* ---------- 連続切り出し ---------- */
+var batchItems = [];
+var batchCancel = false;
+function clearBatch() {
+  batchItems.forEach(function (it) { URL.revokeObjectURL(it.url); });
+  batchItems = [];
+  $('batch-grid').innerHTML = '';
+  $('batch-result').hidden = true;
+}
+function syncBatchMode() {
+  var m = radioVal('b-mode');
+  $('b-interval').hidden = m !== 'interval';
+  $('b-count').hidden = m !== 'count';
+  $('b-mode-note').textContent = m === 'interval' ? '開始位置から、決めた間隔ごとに切り出します（最大30枚まで）。' : '開始位置から終了位置までを等間隔に分けて、決めた枚数を切り出します。';
+  var f = radioVal('b-fmt');
+  $('b-quality-wrap').classList.toggle('is-disabled', f === 'image/png');
+  $('b-quality').disabled = f === 'image/png';
+  updateEstimate();
+}
+function planTimes() {
+  var s = parseFloat($('b-start').value), e = parseFloat($('b-end').value);
+  if (!isFinite(s)) s = 0;
+  if (!isFinite(e)) e = state.duration;
+  s = Math.min(state.duration, Math.max(0, s));
+  e = Math.min(state.duration, Math.max(0, e));
+  var times = [], note = '';
+  if (e < s) return { times: [], error: '終了位置は、開始位置より後ろの秒数にしてください。' };
+  if (radioVal('b-mode') === 'interval') {
+    var iv = parseFloat(radioVal('b-int'));
+    for (var t = s; t <= e + 1e-6; t += iv) {
+      if (times.length >= MAX_BATCH) { note = '（最大' + MAX_BATCH + '枚のため、最初の' + MAX_BATCH + '枚まで）'; break; }
+      times.push(t);
+    }
+  } else {
+    var n = parseInt(radioVal('b-cnt'), 10);
+    if (n === 1 || e - s < 1e-6) times.push(s);
+    else for (var i = 0; i < n; i++) times.push(s + (e - s) * i / (n - 1));
+  }
+  return { times: times, note: note, start: s, end: e };
+}
+function updateEstimate() {
+  if (!state.ready) return;
+  var p = planTimes();
+  if (p.error) { $('b-estimate').textContent = p.error; return; }
+  var txt = '切り出す枚数：' + p.times.length + ' 枚' + (p.note || '');
+  if (p.times.length) txt += '　（' + sec2(p.times[0]) + ' 秒 〜 ' + sec2(p.times[p.times.length - 1]) + ' 秒）';
+  $('b-estimate').textContent = txt;
+}
+['b-start', 'b-end'].forEach(function (id) { $(id).addEventListener('input', updateEstimate); });
+Array.prototype.forEach.call(document.querySelectorAll('input[name="b-mode"], input[name="b-int"], input[name="b-cnt"], input[name="b-fmt"]'), function (r) { r.addEventListener('change', syncBatchMode); });
+$('b-quality').addEventListener('input', function () { $('b-quality-val').textContent = this.value + '%'; });
+$('b-use-start').addEventListener('click', function () { $('b-start').value = sec2(video.currentTime); updateEstimate(); });
+$('b-use-end').addEventListener('click', function () { $('b-end').value = sec2(video.currentTime); updateEstimate(); });
+syncBatchMode();
+
+function setProgress(done, total, text) {
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $('batch-bar').style.width = pct + '%';
+  $('batch-bar-wrap').setAttribute('aria-valuenow', pct);
+  $('batch-progress-text').textContent = text;
+}
+$('batch-cancel').addEventListener('click', function () { batchCancel = true; $('batch-progress-text').textContent = 'キャンセルしています…'; });
+
+function renderBatchItem(it, idx) {
+  var li = document.createElement('li');
+  var th = document.createElement('div'); th.className = 'thumb checker';
+  var img = document.createElement('img'); img.src = it.url; img.alt = sec2(it.time) + '秒の画像';
+  th.appendChild(img);
+  var cap = document.createElement('div'); cap.className = 'cap';
+  cap.innerHTML = '<b>' + idx + '枚目：' + sec2(it.time) + ' 秒</b><br>' + typeName(it.type) + '・' + it.w + ' × ' + it.h + ' px・' + fmtSize(it.blob.size);
+  var a = document.createElement('a'); a.className = 'dl-sm'; a.href = it.url; a.download = it.name; a.textContent = '⬇ 保存';
+  li.appendChild(th); li.appendChild(cap); li.appendChild(a);
+  $('batch-grid').appendChild(li);
+}
+
+$('batch-go').addEventListener('click', function () {
+  if (!state.ready || busy) return;
+  var p = planTimes();
+  if (p.error) { showMsg($('batch-err'), p.error); return; }
+  if (!p.times.length) { showMsg($('batch-err'), '切り出す位置がありません。開始位置と終了位置を確かめてください。'); return; }
+  showMsg($('batch-err'), '');
+  var type = radioVal('b-fmt');
+  var q = parseInt($('b-quality').value, 10) / 100;
+  var sz = radioVal('b-size');
+  var width = sz === 'keep' ? null : parseInt(sz, 10);
+  var times = p.times;
+  busy = true; batchCancel = false;
+  var btn = this; btn.disabled = true;
+  clearBatch();
+  video.pause();
+  $('batch-progress').hidden = false;
+  setProgress(0, times.length, '準備しています…');
+  var total = 0, cancelled = false;
+  seekChain = seekChain.then(function () {
+    var chain = Promise.resolve();
+    times.forEach(function (t, i) {
+      chain = chain.then(function () {
+        if (batchCancel) { cancelled = true; return; }
+        setProgress(i, times.length, (i + 1) + ' / ' + times.length + ' 枚目を切り出しています…');
+        return seekTo(clampTime(t)).then(function () {
+          return grabFrame({ type: type, quality: q, width: width });
+        }).then(function (res) {
+          var it = { url: URL.createObjectURL(res.blob), blob: res.blob, type: res.type, w: res.w, h: res.h, time: t, name: (i + 1 < 10 ? '0' : '') + (i + 1) + '_' + fileNameFor(t, res.type) };
+          batchItems.push(it); total += res.blob.size;
+          renderBatchItem(it, i + 1);
+          setProgress(i + 1, times.length, (i + 1) + ' / ' + times.length + ' 枚目を切り出しました');
+        });
+      });
+    });
+    return chain;
+  }).then(function () {
+    $('batch-progress').hidden = true;
+    if (batchItems.length) {
+      $('batch-result').hidden = false;
+      $('batch-summary').textContent = (cancelled ? 'キャンセルしたので、途中までの ' : '') + batchItems.length + ' 枚を切り出しました（合計 ' + fmtSize(total) + '）。' + (p.note && !cancelled ? p.note : '');
+      try { $('batch-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    } else if (cancelled) {
+      showMsg($('batch-err'), 'キャンセルしました。');
+    }
+  }).catch(function () {
+    $('batch-progress').hidden = true;
+    showMsg($('batch-err'), '切り出しに失敗しました。範囲や設定を変えて、もう一度お試しください。');
+  }).then(function () { busy = false; btn.disabled = false; updateTime(); });
+});
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

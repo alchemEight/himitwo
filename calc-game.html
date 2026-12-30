@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>四則計算トレーニング | ひみつの空間</title>
+<meta name="description" content="たし算・ひき算・かけ算・わり算をテンキーでどんどん解く計算トレーニングゲームです。60秒タイムアタック、20問スピード、のんびり練習の3モードと4段階の難易度で、計算のスピードアップに挑戦できます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 1020px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== 四則計算トレーニング UI ===== */
+[hidden] { display: none !important; }
+.cg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 38px; padding: 6px 13px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff;
+  font-size: 0.9rem; font-family: inherit; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.cg-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.cg-btn:active { transform: translateY(1px); }
+.cg-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.cg-btn-primary { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #60a5fa; font-weight: bold; }
+.cg-btn-primary:hover { background: linear-gradient(180deg, #4f8ff8, #2f6ff0); }
+.cg-btn-sm { min-height: 32px; padding: 3px 10px; font-size: 0.82rem; }
+
+.cg-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 14px 0 10px;
+  padding: 11px 14px; border: 1px solid #2a3a66; border-radius: 12px;
+  background: #141f3a;
+}
+.cg-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.cg-title { margin: 0; font-size: 1.25rem; color: #f5f7ff; }
+.cg-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; font-size: 0.8rem; color: #dbe6ff;
+}
+.cg-top-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.cg-panel {
+  border: 1px solid #2a3a66; border-radius: 14px; background: #141f3a;
+  padding: 16px; margin: 0 0 14px;
+}
+.cg-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+.cg-setup-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.cg-group { min-width: 0; }
+.cg-group-label { display: block; margin: 0 0 6px; font-size: 0.86rem; color: #b9c8ee; font-weight: bold; }
+.cg-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.cg-seg button {
+  flex: 1 1 auto; min-width: 0;
+  min-height: 42px; padding: 6px 12px;
+  border: 1px solid #3d4d73; border-radius: 10px;
+  background: #18243f; color: #f5f7ff; font-family: inherit; font-size: 0.92rem; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cg-seg button:hover { border-color: #b9c8ee; }
+.cg-seg button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2f5fd0, #24479f); border-color: #93c5fd; color: #ffffff; font-weight: bold;
+  box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.35) inset;
+}
+.cg-seg button small { display: block; font-size: 0.72rem; font-weight: normal; color: #c7d5f5; line-height: 1.3; }
+.cg-seg button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.cg-opts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.cg-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; user-select: none; -webkit-user-select: none; }
+.cg-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cg-switch .cg-track {
+  position: relative; width: 44px; height: 24px; border-radius: 999px; background: #2a3a66; border: 1px solid #4c6396;
+  transition: background 0.15s; flex: 0 0 auto;
+}
+.cg-switch .cg-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #dbe6ff; transition: transform 0.15s;
+}
+.cg-switch input:checked + .cg-track { background: #2563eb; border-color: #60a5fa; }
+.cg-switch input:checked + .cg-track::after { transform: translateX(20px); }
+.cg-switch input:focus-visible + .cg-track { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.cg-start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.cg-start-btn { min-height: 50px; padding: 8px 30px; font-size: 1.1rem; border-radius: 12px; }
+.cg-best-line { color: #fde68a; font-size: 0.9rem; }
+
+.cg-howto { margin-top: 14px; border-top: 1px dashed #2a3a66; padding-top: 10px; }
+.cg-howto summary { cursor: pointer; color: #b9c8ee; font-size: 0.9rem; }
+.cg-howto ul { margin: 8px 0 0; padding-left: 1.3em; color: #d5def0; font-size: 0.88rem; }
+.cg-howto li { margin: 3px 0; }
+
+/* プレイ画面 */
+.cg-play { margin: 0 0 14px; }
+.cg-hud {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px;
+}
+.cg-hud-cell {
+  min-width: 0; padding: 6px 8px; text-align: center;
+  border: 1px solid #2a3a66; border-radius: 10px; background: #141f3a;
+}
+.cg-hud-cell small { display: block; font-size: 0.72rem; color: #b9c8ee; line-height: 1.3; }
+.cg-hud-cell strong { display: block; font-size: 1.25rem; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cg-hud-cell.combo strong { color: #fbbf24; }
+.cg-timebar { height: 8px; border-radius: 999px; background: #18243f; border: 1px solid #2a3a66; overflow: hidden; margin-bottom: 10px; }
+.cg-timebar span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #34d399, #60a5fa); transition: width 0.1s linear; }
+.cg-timebar.low span { background: linear-gradient(90deg, #fb7185, #f59e0b); }
+
+.cg-stage { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+@media (min-width: 860px) {
+  .cg-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+}
+.cg-question-card {
+  position: relative;
+  border: 1px solid #2a3a66; border-radius: 16px; background: radial-gradient(circle at 50% 0%, #1b2a4e, #111b34 70%);
+  padding: 16px 14px 14px; text-align: center; min-width: 0;
+}
+.cg-q-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 6px; }
+.cg-q-meta span { font-size: 0.76rem; color: #c7d5f5; padding: 2px 9px; border-radius: 999px; background: #1c2a4d; border: 1px solid #34477a; }
+.cg-equation {
+  font-size: clamp(2rem, 7.2vw, 3.6rem); font-weight: bold; letter-spacing: 0.02em;
+  line-height: 1.25; margin: 6px 0 10px; color: #ffffff;
+  font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: anywhere;
+}
+.cg-equation .op { color: #93c5fd; padding: 0 0.08em; }
+.cg-answer-box {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 74px; margin: 0 auto; max-width: 340px; padding: 6px 16px;
+  border: 2px solid #4c6396; border-radius: 14px; background: #0b1326;
+  font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: bold; line-height: 1.2;
+  font-variant-numeric: tabular-nums; color: #fde68a;
+  transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+}
+.cg-answer-box.empty { color: #4b5c85; }
+.cg-answer-box.ok { border-color: #34d399; box-shadow: 0 0 22px rgba(52, 211, 153, 0.55); background: #0c241d; color: #6ee7b7; }
+.cg-answer-box.ng { border-color: #fb7185; box-shadow: 0 0 18px rgba(251, 113, 133, 0.5); background: #2a1018; color: #fda4af; animation: cgShake 0.35s; }
+@keyframes cgShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.cg-feedback { min-height: 1.6em; margin: 8px 0 0; font-size: 0.95rem; color: #b9c8ee; }
+.cg-feedback.ok { color: #6ee7b7; font-weight: bold; }
+.cg-feedback.ng { color: #fda4af; font-weight: bold; }
+.cg-feedback.skip { color: #fcd34d; }
+.cg-combo-pop {
+  position: absolute; right: 12px; top: 10px; font-weight: bold; font-size: 1.05rem; color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.7); opacity: 0; pointer-events: none;
+}
+.cg-combo-pop.show { animation: cgComboPop 0.8s ease-out; }
+@keyframes cgComboPop { 0% { opacity: 0; transform: scale(0.5) translateY(8px); } 30% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1) translateY(-14px); } }
+.cg-play-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.cg-key-hint { margin: 10px 0 0; font-size: 0.78rem; color: #8ea2d4; }
+
+.cg-keypad {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  padding: 10px; border: 1px solid #2a3a66; border-radius: 16px; background: #141f3a;
+  max-width: 460px; margin: 0 auto; width: 100%;
+}
+.cg-key {
+  min-height: 66px; border: 1px solid #4c6396; border-radius: 12px;
+  background: linear-gradient(180deg, #22325a, #1a2746); color: #ffffff;
+  font-family: inherit; font-size: 1.9rem; font-weight: bold; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 3px 0 #0b1326; transition: transform 0.05s, background 0.1s;
+}
+.cg-key:hover { background: linear-gradient(180deg, #2a3d6c, #203056); }
+.cg-key.pressed, .cg-key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b1326; background: #2f4680; }
+.cg-key.fn { font-size: 1.25rem; color: #dbe6ff; background: linear-gradient(180deg, #1b2847, #16213c); }
+.cg-key.enter {
+  grid-column: 1 / -1; min-height: 58px; font-size: 1.3rem;
+  background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #60a5fa; box-shadow: 0 3px 0 #15306e;
+}
+.cg-key.enter:hover { background: linear-gradient(180deg, #4f8ff8, #2f6ff0); }
+.cg-key:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+@media (max-width: 420px) {
+  .cg-key { min-height: 60px; font-size: 1.7rem; }
+  .cg-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* リザルト */
+.pg-modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(6, 10, 22, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.pg-modal {
+  width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+  border: 1px solid #3d4d73; border-radius: 16px; background: #141f3a;
+  padding: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.pg-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.pg-modal-head h2 { margin: 0; font-size: 1.15rem; }
+.pm-celeb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#resultModal .pg-modal { position: relative; z-index: 1; }
+#resultModal.celeb-S { background: rgba(6, 10, 22, 0.62); }
+.pm-celeb-ribbon {
+  display: inline-block; margin: 8px 0 0; padding: 4px 14px;
+  border-radius: 999px; font-weight: bold; font-size: 0.9rem; letter-spacing: 0.06em;
+  color: #1e1b4b;
+  background: linear-gradient(90deg, #fde68a, #fbbf24, #f472b6, #a78bfa, #fde68a);
+  background-size: 200% 100%;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+  animation: pmRibbonShine 2.2s linear infinite, pmPopIn 0.6s cubic-bezier(.2,1.6,.4,1) both;
+}
+.pm-celeb-msg { margin: 8px 0 0; font-size: 0.88rem; color: #dbe6ff; }
+@keyframes pmRibbonShine { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes pmPopIn { 0% { transform: scale(0.2) rotate(-20deg); opacity: 0; } 70% { transform: scale(1.15) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes pmBounceIn { 0% { transform: translateY(-40px) scale(0.6); opacity: 0; } 55% { transform: translateY(8px) scale(1.08); opacity: 1; } 75% { transform: translateY(-4px) scale(0.98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes pmSoftIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pmGlowPulse { 0%, 100% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.45); } 50% { box-shadow: 0 0 38px rgba(251, 191, 36, 0.9), 0 0 60px rgba(244, 114, 182, 0.45); } }
+.pm-res-rank-badge.celeb-anim-S { animation: pmPopIn 0.75s cubic-bezier(.2,1.6,.4,1) both, pmGlowPulse 1.8s ease-in-out 0.75s infinite; }
+.pm-res-rank-badge.celeb-anim-A { animation: pmBounceIn 0.8s ease-out both; }
+.pm-res-rank-badge.celeb-anim-B, .pm-res-rank-badge.celeb-anim-P { animation: pmPopIn 0.6s ease-out both; }
+.pm-res-rank-badge.celeb-anim-C { animation: pmSoftIn 1.1s ease-out both; box-shadow: 0 0 26px rgba(148, 163, 184, 0.55); }
+@media (prefers-reduced-motion: reduce) {
+  .pm-res-rank-badge[class*="celeb-anim-"], .pm-celeb-ribbon { animation: none; }
+}
+.pm-res-rank { text-align: center; margin: 6px 0 10px; }
+.pm-res-rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 92px; height: 92px; border-radius: 50%;
+  font-size: 3.2rem; font-weight: bold; color: #fff;
+  border: 3px solid rgba(255,255,255,0.35);
+}
+.rank-S { background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 60%, #b45309); color: #3b2600; }
+.rank-A { background: radial-gradient(circle at 35% 30%, #bfdbfe, #3b82f6 60%, #1e3a8a); }
+.rank-B { background: radial-gradient(circle at 35% 30%, #a7f3d0, #10b981 60%, #065f46); }
+.rank-C { background: radial-gradient(circle at 35% 30%, #e2e8f0, #94a3b8 60%, #475569); }
+.cg-newrecord {
+  display: inline-block; margin: 8px 6px 0; padding: 3px 12px; border-radius: 999px;
+  font-weight: bold; font-size: 0.86rem; color: #3b2600; background: linear-gradient(90deg, #fde68a, #fbbf24);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
+}
+.cg-res-sub { text-align: center; color: #b9c8ee; font-size: 0.86rem; }
+.pm-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.pm-res-cell { min-width: 0; text-align: center; padding: 7px 6px; border: 1px solid #2a3a66; border-radius: 10px; background: #101a33; }
+.pm-res-cell small { display: block; font-size: 0.72rem; color: #b9c8ee; }
+.pm-res-cell strong { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cg-review { margin: 10px 0; border: 1px solid #2a3a66; border-radius: 10px; background: #101a33; }
+.cg-review summary { cursor: pointer; padding: 8px 12px; color: #dbe6ff; font-size: 0.92rem; font-weight: bold; }
+.cg-review ul { list-style: none; margin: 0; padding: 0 12px 10px; max-height: 220px; overflow-y: auto; }
+.cg-review li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 5px 0; border-top: 1px dashed #2a3a66; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.cg-review li .ans { color: #6ee7b7; font-weight: bold; }
+.cg-review li .tag { font-size: 0.74rem; color: #fcd34d; border: 1px solid #6b5a2a; border-radius: 999px; padding: 0 7px; margin-left: 6px; }
+.cg-review .none { padding: 0 12px 10px; color: #6ee7b7; font-size: 0.9rem; }
+.pm-res-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.cg-records { margin-top: 4px; }
+.cg-records table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.cg-records th, .cg-records td { padding: 5px 6px; border-bottom: 1px solid #22325a; text-align: center; font-variant-numeric: tabular-nums; }
+.cg-records th { color: #b9c8ee; font-weight: bold; }
+.cg-records td:first-child, .cg-records th:first-child { text-align: left; }
+.cg-records-scroll { overflow-x: auto; }
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="cg-topbar">
+    <div class="cg-title-group">
+      <h2 class="cg-title">四則計算トレーニング</h2>
+      <span class="cg-pill" id="topPill">たし算・ひき算・かけ算・わり算</span>
+    </div>
+    <div class="cg-top-actions">
+      <button type="button" class="cg-btn cg-btn-sm" id="btnSoundTop" aria-pressed="true">🔊 効果音 ON</button>
+    </div>
+  </div>
+
+  <!-- 設定 -->
+  <section class="cg-panel" id="setupPanel" aria-labelledby="setupHeading">
+    <h3 id="setupHeading" style="margin:0 0 6px;font-size:1.05rem;">あそびかたを選ぶ</h3>
+    <p class="cg-lead">画面のテンキーやキーボードで答えを入力して、計算のスピードに挑戦しよう！「自動判定」がONなら、正しい答えを打ち込んだ瞬間に次の問題へ進みます。</p>
+    <div class="cg-setup-grid">
+      <div class="cg-group">
+        <span class="cg-group-label" id="lblMode">モード</span>
+        <div class="cg-seg" role="group" aria-labelledby="lblMode" id="segMode">
+          <button type="button" data-mode="time">⏱️ 60秒タイムアタック<small>60秒で何問解けるか</small></button>
+          <button type="button" data-mode="speed">🎯 20問スピード<small>20問正解までの速さ</small></button>
+          <button type="button" data-mode="practice">♾️ のんびり練習<small>時間を気にせず自分のペースで</small></button>
+        </div>
+      </div>
+      <div class="cg-group">
+        <span class="cg-group-label" id="lblOp">種目</span>
+        <div class="cg-seg" role="group" aria-labelledby="lblOp" id="segOp">
+          <button type="button" data-op="mix">🎲 ミックス</button>
+          <button type="button" data-op="add">＋ たし算</button>
+          <button type="button" data-op="sub">− ひき算</button>
+          <button type="button" data-op="mul">× かけ算</button>
+          <button type="button" data-op="div">÷ わり算</button>
+        </div>
+      </div>
+      <div class="cg-group">
+        <span class="cg-group-label" id="lblDiff">難易度</span>
+        <div class="cg-seg" role="group" aria-labelledby="lblDiff" id="segDiff">
+          <button type="button" data-diff="easy">かんたん<small>1けた中心</small></button>
+          <button type="button" data-diff="normal">ふつう<small>2けた・九九</small></button>
+          <button type="button" data-diff="hard">むずかしい<small>2〜3けた</small></button>
+          <button type="button" data-diff="extreme">げきむず<small>3つの数の混合計算</small></button>
+        </div>
+      </div>
+      <div class="cg-group">
+        <span class="cg-group-label">オプション</span>
+        <div class="cg-opts">
+          <label class="cg-switch"><input type="checkbox" id="optAuto" checked><span class="cg-track" aria-hidden="true"></span><span>自動判定（正解を打つとすぐ次へ）</span></label>
+          <label class="cg-switch"><input type="checkbox" id="optSound" checked><span class="cg-track" aria-hidden="true"></span><span>効果音</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="cg-start-row">
+      <button type="button" class="cg-btn cg-btn-primary cg-start-btn" id="btnStart">▶ スタート</button>
+      <span class="cg-best-line" id="setupBest"></span>
+    </div>
+    <details class="cg-howto">
+      <summary>操作方法・ルール</summary>
+      <ul>
+        <li>画面のテンキー、またはキーボードの数字キー（テンキーも使えます）で答えを入力します。「⌫」や Backspace で1文字消し、「C」や Delete / Esc で全部消せます。</li>
+        <li>「自動判定」がONのときは、正しい答えを入力した瞬間に正解になります。まちがえたときは「決定」（Enter）で答え合わせをします。自動判定をOFFにすると、毎回「決定」で答え合わせをします。</li>
+        <li>むずかしい問題は「パス / スキップ」で次へ進めます（スキップは不正解あつかいです）。</li>
+        <li>わり算は必ず割り切れる問題、ひき算は答えが0以上になる問題が出ます。「げきむず」のミックスでは、かけ算・わり算を先に計算する順番（かっこのある式はかっこの中が先）で考えます。</li>
+        <li>結果画面ではランク（S〜C）と、まちがえた問題・スキップした問題のふりかえりが見られます。ベスト記録はこの端末のブラウザに保存されます。</li>
+      </ul>
+    </details>
+    <details class="cg-howto cg-records">
+      <summary>ベスト記録の一覧</summary>
+      <div class="cg-records-scroll"><table id="recordsTable"></table></div>
+    </details>
+  </section>
+
+  <!-- プレイ -->
+  <section class="cg-play" id="playPanel" hidden aria-label="計算プレイ中">
+    <div class="cg-hud">
+      <div class="cg-hud-cell"><small id="hudMainLabel">のこり時間</small><strong id="hudMain">60.0</strong></div>
+      <div class="cg-hud-cell"><small id="hudScoreLabel">スコア</small><strong id="hudScore">0</strong></div>
+      <div class="cg-hud-cell"><small>正解数</small><strong id="hudSolved">0</strong></div>
+      <div class="cg-hud-cell combo"><small>コンボ</small><strong id="hudCombo">0</strong></div>
+    </div>
+    <div class="cg-timebar" id="timeBar" aria-hidden="true"><span id="timeBarFill"></span></div>
+    <div class="cg-stage">
+      <div class="cg-question-card">
+        <div class="cg-combo-pop" id="comboPop" aria-hidden="true"></div>
+        <div class="cg-q-meta"><span id="qMetaMode"></span><span id="qMetaOp"></span><span id="qMetaDiff"></span></div>
+        <div class="cg-equation" id="equation" aria-live="polite">7 ＋ 5 ＝ ?</div>
+        <div class="cg-answer-box empty" id="answerBox" aria-label="入力した答え">?</div>
+        <p class="cg-feedback" id="feedback" aria-live="polite"></p>
+        <div class="cg-play-actions">
+          <button type="button" class="cg-btn" id="btnSkip">パス / スキップ ⏭</button>
+          <button type="button" class="cg-btn" id="btnFinish" hidden>終了して結果を見る</button>
+          <button type="button" class="cg-btn" id="btnQuit">やめる</button>
+        </div>
+        <p class="cg-key-hint">キーボード：数字キーで入力 ／ Backspace で1文字消す ／ Enter で決定</p>
+      </div>
+      <div class="cg-keypad" id="keypad" role="group" aria-label="数字テンキー">
+        <button type="button" class="cg-key" data-k="7">7</button>
+        <button type="button" class="cg-key" data-k="8">8</button>
+        <button type="button" class="cg-key" data-k="9">9</button>
+        <button type="button" class="cg-key" data-k="4">4</button>
+        <button type="button" class="cg-key" data-k="5">5</button>
+        <button type="button" class="cg-key" data-k="6">6</button>
+        <button type="button" class="cg-key" data-k="1">1</button>
+        <button type="button" class="cg-key" data-k="2">2</button>
+        <button type="button" class="cg-key" data-k="3">3</button>
+        <button type="button" class="cg-key fn" data-k="clear" aria-label="全部消す">C</button>
+        <button type="button" class="cg-key" data-k="0">0</button>
+        <button type="button" class="cg-key fn" data-k="back" aria-label="1文字消す">⌫</button>
+        <button type="button" class="cg-key enter" data-k="enter">決定</button>
+      </div>
+    </div>
+  </section>
+
+<section class="ed-guide" aria-labelledby="cgGuideTitle">
+<h2 class="ed-title" id="cgGuideTitle">四則計算トレーニングの遊び方と計算のコツ</h2>
+<p class="ed-intro">「四則計算トレーニング」は、たし算・ひき算・かけ算・わり算をテンキーでどんどん解いて、計算のスピードと正確さに挑戦するゲームです。遊び方やモード・難易度の特徴、暗算のコツ。</p>
+
+<section class="ed-sec">
+<h3>四則計算トレーニングの遊び方</h3>
+<p>「あそびかたを選ぶ」でモード・種目・難易度を選び、「▶ スタート」を押します。画面のテンキー、またはキーボードの数字キーで答えを入力します。「自動判定」がオンなら、正しい答えを入力した瞬間に次の問題へ進みます。オフのときは「決定」（Enter）で答え合わせをします。むずかしい問題は「パス / スキップ」で次へ進めますが、スキップは不正解あつかいです。終わると結果画面で、ランク（S〜C）と、まちがえた問題・スキップした問題のふりかえりが見られます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>モード・難易度別の特徴</h3>
+<ul>
+<li><b>⏱️ 60秒タイムアタック</b>：60秒のあいだに何問正解できるかを競います。</li>
+<li><b>🎯 20問スピード</b>：20問正解するまでの速さを競います。少ないミスで解き切ることが大切です。</li>
+<li><b>♾️ のんびり練習</b>：時間を気にせず、自分のペースで解けます。苦手な種目の練習に向いています。</li>
+</ul>
+<p>種目はミックス・たし算・ひき算・かけ算・わり算から選べます。難易度は、「かんたん」（1けた中心）、「ふつう」（2けた・九九）、「むずかしい」（2〜3けた）、「げきむず」（3つの数の混合計算）の4段階です。げきむずでは、かけ算・わり算を先に計算し、かっこがある式はかっこの中を先に計算します。ベスト記録は、モード・種目・難易度の組み合わせごとに保存されます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>暗算スピードと正確さを上げるコツ</h3>
+<h4>補数を使う</h4>
+<p>補数とは、ある数にたすと10になる数のことです。たとえば8＋7は、7を2と5に分けて「8＋2＝10」「10＋5＝15」と考えると、くり上がりを意識しやすくなります。13−8も「13−3＝10」「10−5＝5」のように、いったん10を通して考えると計算しやすくなります。</p>
+<h4>分配法則を使う</h4>
+<p>7×14は、「7×10＝70」と「7×4＝28」に分けて、70＋28＝98と考えられます。6×99なら、「6×100＝600」から6をひいて594です。きりのいい数に分けると、ミスを減らせます。</p>
+<h4>九九をすぐに思い出せるようにする</h4>
+<p>かけ算とわり算のスピードは、九九をどれだけ早く思い出せるかで大きく変わります。</p>
+<h4>正確さを先に、スピードはあとから</h4>
+<p>速く解こうとしてミスが増えると、かえって遅くなります。最初は「のんびり練習」で正確に解き、慣れてきたらタイムアタックで速さを上げていきましょう。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>ベスト記録はどこに保存されますか？</dt>
+<dd>お使いの端末のブラウザの中に保存され、サーバーには送られません。「ベスト記録の一覧」から確認できます。別のブラウザや別の端末では引き継がれません。</dd>
+<dt>答えを入力したのに、次の問題に進みません。</dt>
+<dd>「自動判定」がオフのときは、「決定」を押すまで答え合わせをしません。自動判定がオンでも、答えが正しくない場合は自動では進みません。</dd>
+<dt>音が出ません。</dt>
+<dd>「🔊 効果音 ON」や設定の「効果音」がオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。</dd>
+<dt>どのモードから始めるのがおすすめですか？</dt>
+<dd>はじめての方は、「のんびり練習」の「かんたん」から始めると、操作と問題の形式に慣れやすいです。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="eisakubun.html">英作文トレーニング</a></li>
+<li><a href="piano.html">ピアノ譜読み練習</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<!-- リザルトモーダル -->
+<div class="pg-modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+  <canvas class="pm-celeb-canvas" id="celebCanvas" aria-hidden="true"></canvas>
+  <div class="pg-modal">
+    <div class="pg-modal-head">
+      <h2 id="resultTitle">結果</h2>
+      <button type="button" class="cg-btn cg-btn-sm" id="btnCloseResult">✕ 閉じる</button>
+    </div>
+    <div class="cg-res-sub" id="resCond"></div>
+    <div class="pm-res-rank">
+      <div class="pm-res-rank-badge" id="resRankBadge">S</div>
+      <div><span class="cg-newrecord" id="resNewRecord" hidden>★ NEW RECORD ★</span></div>
+      <div class="pm-celeb-ribbon" id="resPerfect" hidden>★ パーフェクト ★</div>
+      <p class="pm-celeb-msg" id="resCelebMsg"></p>
+    </div>
+    <div class="pm-res-grid" id="resGrid"></div>
+    <details class="cg-review" id="reviewBox" open>
+      <summary id="reviewTitle">間違えた問題のふりかえり</summary>
+      <ul id="reviewList"></ul>
+      <p class="none" id="reviewNone" hidden>まちがえた問題はありません。すばらしい！</p>
+    </details>
+    <div class="pm-res-actions">
+      <button type="button" class="cg-btn cg-btn-primary" id="btnRetry">もう一度プレイ</button>
+      <button type="button" class="cg-btn" id="btnResultSetup">設定を変える</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== 設定・記録（localStorage: himitu-calc-v1） =====
+  const STORAGE_KEY = "himitu-calc-v1";
+  const MODES = {
+    time: "⏱️ 60秒タイムアタック",
+    speed: "🎯 20問スピード",
+    practice: "♾️ のんびり練習"
+  };
+  const OPS = { mix: "🎲 ミックス", add: "＋ たし算", sub: "− ひき算", mul: "× かけ算", div: "÷ わり算" };
+  const DIFFS = { easy: "かんたん", normal: "ふつう", hard: "むずかしい", extreme: "げきむず" };
+  const settings = { mode: "time", op: "mix", diff: "normal", auto: true, sound: true };
+  let records = {}; // key "mode|op|diff" -> { best, rank, acc }
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const s = data && data.settings;
+      if (s) {
+        if (MODES[s.mode]) settings.mode = s.mode;
+        if (OPS[s.op]) settings.op = s.op;
+        if (DIFFS[s.diff]) settings.diff = s.diff;
+        if (typeof s.auto === "boolean") settings.auto = s.auto;
+        if (typeof s.sound === "boolean") settings.sound = s.sound;
+      }
+      if (data && data.records && typeof data.records === "object") records = data.records;
+    } catch (_) {}
+  }
+  function saveStorage() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings: settings, records: records })); } catch (_) {}
+  }
+
+  // ===== 問題づくり =====
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  const OPSYM = { "+": "＋", "-": "−", "*": "×", "/": "÷" };
+
+  // 式（数字・+ - * /・かっこ のみ）を計算の順番どおりに評価する
+  function evalExpr(src) {
+    const toks = String(src).match(/\d+|[+\-*/()]/g) || [];
+    let i = 0;
+    function factor() {
+      const t = toks[i++];
+      if (t === "(") { const v = expr(); i++; return v; }
+      if (t === "-") return -factor();
+      return Number(t);
+    }
+    function term() {
+      let v = factor();
+      while (toks[i] === "*" || toks[i] === "/") { const op = toks[i++]; const r = factor(); v = op === "*" ? v * r : v / r; }
+      return v;
+    }
+    function expr() {
+      let v = term();
+      while (toks[i] === "+" || toks[i] === "-") { const op = toks[i++]; const r = term(); v = op === "+" ? v + r : v - r; }
+      return v;
+    }
+    return expr();
+  }
+
+  function q(src, kind) {
+    const answer = evalExpr(src);
+    const text = src.replace(/[+\-*/]/g, function (m) { return " " + OPSYM[m] + " "; }).replace(/\( /g, "(").replace(/ \)/g, ")");
+    return { src: src, text: text, answer: answer, kind: kind };
+  }
+
+  function genAdd(diff) {
+    if (diff === "easy") return q(ri(1, 9) + "+" + ri(1, 9), "add");
+    if (diff === "normal") return q(ri(10, 99) + "+" + ri(10, 99), "add");
+    if (diff === "hard") {
+      const three = Math.random() < 0.5;
+      return q(ri(three ? 100 : 25, three ? 899 : 99) + "+" + ri(three ? 100 : 25, three ? 899 : 99), "add");
+    }
+    // げきむず：3けた＋3けた＋2けた、または3つの数
+    if (Math.random() < 0.5) return q(ri(100, 999) + "+" + ri(100, 999), "add");
+    return q(ri(100, 899) + "+" + ri(100, 899) + "+" + ri(15, 99), "add");
+  }
+  function genSub(diff) {
+    let a, b;
+    if (diff === "easy") { a = ri(2, 9); b = ri(1, a); return q(a + "-" + b, "sub"); }
+    if (diff === "normal") { a = ri(20, 99); b = ri(10, a); return q(a + "-" + b, "sub"); }
+    if (diff === "hard") {
+      const three = Math.random() < 0.5;
+      a = ri(three ? 200 : 40, three ? 999 : 99); b = ri(three ? 100 : 15, a);
+      return q(a + "-" + b, "sub");
+    }
+    if (Math.random() < 0.5) { a = ri(300, 999); b = ri(100, a); return q(a + "-" + b, "sub"); }
+    a = ri(300, 999); b = ri(50, 300); let c = ri(20, 200);
+    if (a - b - c < 0) c = Math.max(0, a - b - ri(0, 20));
+    return q(a + "-" + b + "-" + c, "sub");
+  }
+  function genMul(diff) {
+    if (diff === "easy") return q(ri(1, 9) + "*" + ri(1, 5), "mul");
+    if (diff === "normal") {
+      if (Math.random() < 0.5) return q(ri(2, 9) + "*" + ri(2, 9), "mul");
+      const a = ri(11, 99), b = ri(2, 9);
+      return Math.random() < 0.5 ? q(a + "*" + b, "mul") : q(b + "*" + a, "mul");
+    }
+    if (diff === "hard") {
+      const a = ri(12, 99);
+      const b = Math.random() < 0.45 ? ri(3, 9) : ri(11, 29);
+      return Math.random() < 0.5 ? q(a + "*" + b, "mul") : q(b + "*" + a, "mul");
+    }
+    if (Math.random() < 0.6) return q(ri(13, 99) + "*" + ri(12, 49), "mul");
+    return q(ri(12, 40) + "*" + ri(3, 9) + "*" + ri(2, 6), "mul");
+  }
+  function genDiv(diff) {
+    let d, qt;
+    if (diff === "easy") { d = ri(2, 5); qt = ri(1, 9); }
+    else if (diff === "normal") { d = ri(2, 9); qt = ri(2, 9); while (d * qt > 99) qt = ri(2, 9); }
+    else if (diff === "hard") { d = ri(3, 15); qt = ri(3, 20); while (d * qt > 300) qt = ri(3, 20); }
+    else {
+      if (Math.random() < 0.6) { d = ri(6, 25); qt = ri(11, 40); }
+      else { d = ri(11, 29); qt = ri(4, 15); }
+    }
+    return q((d * qt) + "/" + d, "div");
+  }
+
+  // げきむず（ミックス）：3つの数の混合計算
+  function genExtremeMix() {
+    const p = ri(0, 12);
+    let a, b, c;
+    switch (p) {
+      case 0: a = ri(6, 19); b = ri(3, 12); c = ri(11, 89); return q(a + "*" + b + "+" + c, "mix");
+      case 1: b = ri(3, 12); c = ri(4, 12); a = ri(11, 89); return q(a + "+" + b + "*" + c, "mix");
+      case 2: b = ri(2, 9); c = ri(2, 9); a = b * c + ri(0, 60); return q(a + "-" + b + "*" + c, "mix");
+      case 3: a = ri(4, 15); b = ri(3, 12); c = ri(1, a * b); return q(a + "*" + b + "-" + c, "mix");
+      case 4: b = ri(2, 12); a = b * ri(2, 15); c = ri(5, 80); return q(a + "/" + b + "+" + c, "mix");
+      case 5: c = ri(2, 12); b = c * ri(2, 15); a = ri(5, 80); return q(a + "+" + b + "/" + c, "mix");
+      case 6: b = ri(2, 12); a = b * ri(4, 20); c = ri(0, a / b); return q(a + "/" + b + "-" + c, "mix");
+      case 7: c = ri(2, 12); b = c * ri(2, 12); a = b / c + ri(0, 70); return q(a + "-" + b + "/" + c, "mix");
+      case 8: a = ri(6, 30); b = ri(4, 25); c = ri(2, 9); return q("(" + a + "+" + b + ")*" + c, "mix");
+      case 9: b = ri(3, 20); a = b + ri(2, 25); c = ri(2, 9); return q("(" + a + "-" + b + ")*" + c, "mix");
+      case 10: c = ri(2, 9); { const sum = c * ri(3, 20); a = ri(1, sum - 1); b = sum - a; } return q("(" + a + "+" + b + ")/" + c, "mix");
+      case 11: a = ri(2, 9); b = ri(5, 20); c = ri(2, b - 1); return q(a + "*(" + b + "+" + c + ")", "mix");
+      default: a = ri(2, 9); c = ri(2, 12); b = c + ri(2, 12); return q(a + "*(" + b + "-" + c + ")", "mix");
+    }
+  }
+
+  function generateQuestion(op, diff, prevText) {
+    let out = null;
+    for (let tries = 0; tries < 60; tries++) {
+      const kind = op === "mix" ? pick(["add", "sub", "mul", "div"]) : op;
+      if (diff === "extreme" && op === "mix") out = genExtremeMix();
+      else if (kind === "add") out = genAdd(diff);
+      else if (kind === "sub") out = genSub(diff);
+      else if (kind === "mul") out = genMul(diff);
+      else out = genDiv(diff);
+      if (!prevText || out.text !== prevText) break;
+    }
+    return out;
+  }
+
+  // ===== Web Audio =====
+  let audioCtx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;   // バックグラウンド・中断・ファイル選択などから戻った直後
+  var audioGestureActive = false;  // いまユーザー操作の処理中か
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = audioCtx;
+    audioCtx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    // iOS Safari のロック解除用：無音の1サンプルを操作中に再生する
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    audioCtx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    // resume() しても動かない・時計（currentTime）が進まない場合に備えて確認する
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (audioCtx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true; // 次のタップ／クリックで作り直す
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = audioCtx;
+    if (!c) return; // まだ音を使っていない：通常の初回生成に任せる
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") {
+      // Safari の interrupted は resume() だけでは無音のまま残ることが多いので作り直す
+      audioMakeFresh();
+      return;
+    }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      // running 表示でも時計が止まっていることがあるので確認する
+      audioCheckLater(c);
+      setTimeout(function () { if (audioCtx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (audioCtx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = audioCtx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function ensureAudio() {
+    if (audioCtx && audioCtx.state === "closed") audioCtx = null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      audioWatch(audioCtx);
+    }
+    if (audioCtx.state !== "running") {
+      // suspended だけでなく Safari の interrupted でも再開を試みる
+      if (audioGestureActive && (audioCtx.state === "interrupted" || audioNeedsRecover)) {
+        audioMakeFresh();
+      } else {
+        audioResumeSafe(audioCtx);
+        if (audioNeedsRecover) audioCheckLater(audioCtx);
+      }
+    }
+    return audioCtx;
+  }
+
+  function tone(opt) {
+    if (!settings.sound) return;
+    try {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + (opt.at || 0);
+      const osc = ctx.createOscillator();
+      osc.type = opt.type || "sine";
+      osc.frequency.setValueAtTime(opt.freq, t0);
+      if (opt.to) osc.frequency.exponentialRampToValueAtTime(opt.to, t0 + opt.dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(opt.vol || 0.1, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0006, t0 + opt.dur);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + opt.dur + 0.03);
+    } catch (_) {}
+  }
+  function sfxTap() { tone({ freq: 880, to: 1180, dur: 0.07, vol: 0.07, type: "triangle" }); }
+  function sfxCorrect(combo) {
+    const step = Math.min(combo, 12);
+    const f = 660 * Math.pow(2, step / 12);
+    tone({ freq: f, dur: 0.16, vol: 0.13, type: "sine" });
+    tone({ freq: f * 1.5, at: 0.06, dur: 0.22, vol: 0.1, type: "sine" });
+    if (combo > 0 && combo % 5 === 0) {
+      tone({ freq: f * 2, at: 0.12, dur: 0.3, vol: 0.09, type: "triangle" });
+      tone({ freq: f * 2.5, at: 0.18, dur: 0.34, vol: 0.07, type: "sine" });
+    }
+  }
+  function sfxWrong() {
+    tone({ freq: 180, to: 110, dur: 0.22, vol: 0.16, type: "triangle" });
+    tone({ freq: 140, to: 90, at: 0.02, dur: 0.2, vol: 0.08, type: "sine" });
+  }
+  function sfxSkip() { tone({ freq: 520, to: 330, dur: 0.14, vol: 0.08, type: "sine" }); }
+  function sfxStart() { tone({ freq: 523.25, dur: 0.12, vol: 0.1 }); tone({ freq: 783.99, at: 0.1, dur: 0.2, vol: 0.1 }); }
+
+  // ===== DOM =====
+  const $ = function (id) { return document.getElementById(id); };
+  const elSetup = $("setupPanel"), elPlay = $("playPanel");
+  const elEquation = $("equation"), elAnswer = $("answerBox"), elFeedback = $("feedback");
+  const elHudMain = $("hudMain"), elHudMainLabel = $("hudMainLabel"), elHudScore = $("hudScore");
+  const elHudScoreLabel = $("hudScoreLabel"), elHudSolved = $("hudSolved"), elHudCombo = $("hudCombo");
+  const elTimeBar = $("timeBar"), elTimeFill = $("timeBarFill"), elComboPop = $("comboPop");
+  const elResult = $("resultModal");
+
+  // ===== ゲーム状態 =====
+  const TIME_LIMIT = 60;
+  const SPEED_GOAL = 20;
+  let playing = false;
+  let cur = null;
+  let prevText = "";
+  let input = "";
+  let locked = false; // 正解演出中
+  let startAt = 0;
+  let timerId = 0;
+  let advanceTimer = 0;
+  let stats = null;
+  let sessionCfg = null;
+
+  function newStats() {
+    return { solved: 0, wrong: 0, skipped: 0, score: 0, combo: 0, maxCombo: 0, missed: [], elapsed: 0 };
+  }
+
+  function fmtSec(s) { return (Math.round(s * 10) / 10).toFixed(1) + "秒"; }
+
+  function renderAnswer() {
+    elAnswer.textContent = input === "" ? "?" : input;
+    elAnswer.classList.toggle("empty", input === "");
+  }
+  function setFeedback(text, cls) {
+    elFeedback.textContent = text || "";
+    elFeedback.className = "cg-feedback" + (cls ? " " + cls : "");
+  }
+
+  function renderHud() {
+    if (!stats) return;
+    const now = performance.now();
+    const el = playing ? (now - startAt) / 1000 : stats.elapsed;
+    if (sessionCfg.mode === "time") {
+      const left = Math.max(0, TIME_LIMIT - el);
+      elHudMainLabel.textContent = "のこり時間";
+      elHudMain.textContent = left.toFixed(1);
+      elTimeFill.style.width = (left / TIME_LIMIT * 100) + "%";
+      elTimeBar.classList.toggle("low", left <= 10);
+      elHudScoreLabel.textContent = "スコア";
+      elHudScore.textContent = String(stats.score);
+    } else if (sessionCfg.mode === "speed") {
+      elHudMainLabel.textContent = "タイム";
+      elHudMain.textContent = el.toFixed(1);
+      elTimeFill.style.width = Math.min(100, stats.solved / SPEED_GOAL * 100) + "%";
+      elTimeBar.classList.remove("low");
+      elHudScoreLabel.textContent = "目標";
+      elHudScore.textContent = stats.solved + "/" + SPEED_GOAL;
+    } else {
+      elHudMainLabel.textContent = "経過時間";
+      const m = Math.floor(el / 60), s = Math.floor(el % 60);
+      elHudMain.textContent = m + ":" + String(s).padStart(2, "0");
+      const total = stats.solved + stats.wrong + stats.skipped;
+      elTimeFill.style.width = "100%";
+      elTimeBar.classList.remove("low");
+      elHudScoreLabel.textContent = "正答率";
+      elHudScore.textContent = total ? Math.round(stats.solved / total * 100) + "%" : "—";
+    }
+    elHudSolved.textContent = String(stats.solved);
+    elHudCombo.textContent = String(stats.combo);
+  }
+
+  function nextQuestion() {
+    cur = generateQuestion(sessionCfg.op, sessionCfg.diff, prevText);
+    prevText = cur.text;
+    elEquation.textContent = cur.text + " ＝ ?";
+    input = "";
+    locked = false;
+    elAnswer.classList.remove("ok", "ng");
+    renderAnswer();
+  }
+
+  function popCombo() {
+    if (stats.combo < 2) return;
+    elComboPop.textContent = stats.combo + " COMBO!";
+    elComboPop.classList.remove("show");
+    void elComboPop.offsetWidth;
+    elComboPop.classList.add("show");
+  }
+
+  function addMissed(kind) {
+    if (!cur) return;
+    const found = stats.missed.find(function (m) { return m.text === cur.text && m.answer === cur.answer && !m.done; });
+    if (found) { if (kind === "skip") found.kind = "skip"; found.count++; return; }
+    stats.missed.push({ text: cur.text, answer: cur.answer, kind: kind, count: 1, done: false });
+  }
+
+  function markCorrect() {
+    locked = true;
+    stats.solved++;
+    stats.combo++;
+    stats.maxCombo = Math.max(stats.maxCombo, stats.combo);
+    stats.score += 100 + Math.min(stats.combo - 1, 20) * 10;
+    stats.missed.forEach(function (m) { if (m.text === cur.text && m.answer === cur.answer) m.done = true; });
+    elAnswer.classList.remove("ng");
+    elAnswer.classList.add("ok");
+    setFeedback(stats.combo >= 5 ? "正解！ " + stats.combo + "コンボ！" : "正解！", "ok");
+    sfxCorrect(stats.combo);
+    popCombo();
+    renderHud();
+    if (sessionCfg.mode === "speed" && stats.solved >= SPEED_GOAL) {
+      advanceTimer = setTimeout(function () { finishGame(false); }, 260);
+      return;
+    }
+    advanceTimer = setTimeout(function () {
+      if (!playing) return;
+      setFeedback("");
+      nextQuestion();
+    }, 230);
+  }
+
+  function submitAnswer() {
+    if (!playing || locked || input === "") return;
+    const val = Number(input);
+    if (val === cur.answer) { markCorrect(); return; }
+    stats.wrong++;
+    stats.combo = 0;
+    addMissed("wrong");
+    elAnswer.classList.add("ng");
+    setFeedback("ざんねん、ちがうみたい。もう一度どうぞ！", "ng");
+    sfxWrong();
+    const shown = input;
+    setTimeout(function () {
+      if (!playing || locked) return;
+      elAnswer.classList.remove("ng");
+      if (input === shown) { input = ""; renderAnswer(); }
+    }, 450);
+    renderHud();
+  }
+
+  function checkAuto() {
+    if (!settings.auto || !playing || locked || input === "") return;
+    const norm = input.replace(/^0+(?=\d)/, "");
+    if (Number(norm) === cur.answer) markCorrect();
+  }
+
+  function typeDigit(d) {
+    if (!playing || locked) return;
+    if (input.length >= 6) return;
+    if (input === "0") input = d; else input += d;
+    elAnswer.classList.remove("ng");
+    renderAnswer();
+    sfxTap();
+    checkAuto();
+  }
+  function backspace() {
+    if (!playing || locked) return;
+    input = input.slice(0, -1);
+    elAnswer.classList.remove("ng");
+    renderAnswer();
+  }
+  function clearInput() {
+    if (!playing || locked) return;
+    input = "";
+    elAnswer.classList.remove("ng");
+    renderAnswer();
+  }
+  function skipQuestion() {
+    if (!playing || locked) return;
+    stats.skipped++;
+    stats.combo = 0;
+    addMissed("skip");
+    const ans = cur.answer;
+    sfxSkip();
+    setFeedback("スキップ：答えは " + ans + " でした", "skip");
+    renderHud();
+    nextQuestionKeepFeedback();
+  }
+  function nextQuestionKeepFeedback() {
+    const msg = elFeedback.textContent, cls = elFeedback.className;
+    nextQuestion();
+    elFeedback.textContent = msg; elFeedback.className = cls;
+  }
+
+  function tick() {
+    if (!playing) return;
+    const el = (performance.now() - startAt) / 1000;
+    if (sessionCfg.mode === "time" && el >= TIME_LIMIT) { stats.elapsed = TIME_LIMIT; finishGame(false); return; }
+    renderHud();
+  }
+
+  function startGame() {
+    stopCelebration();
+    elResult.hidden = true;
+    clearTimeout(advanceTimer);
+    sessionCfg = { mode: settings.mode, op: settings.op, diff: settings.diff };
+    stats = newStats();
+    prevText = "";
+    playing = true;
+    elSetup.hidden = true;
+    elPlay.hidden = false;
+    $("btnFinish").hidden = sessionCfg.mode !== "practice";
+    $("qMetaMode").textContent = MODES[sessionCfg.mode];
+    $("qMetaOp").textContent = OPS[sessionCfg.op];
+    $("qMetaDiff").textContent = DIFFS[sessionCfg.diff];
+    setFeedback(settings.auto ? "正しい答えを入れると、すぐに次の問題へ進みます" : "答えを入れて「決定」を押してください");
+    nextQuestion();
+    sfxStart();
+    startAt = performance.now();
+    clearInterval(timerId);
+    timerId = setInterval(tick, 100);
+    renderHud();
+    try { elPlay.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {}
+  }
+
+  function quitGame() {
+    if (!playing) return;
+    if (sessionCfg.mode === "practice" && stats && (stats.solved + stats.wrong + stats.skipped) > 0) { finishGame(false); return; }
+    playing = false;
+    clearInterval(timerId);
+    clearTimeout(advanceTimer);
+    elPlay.hidden = true;
+    elSetup.hidden = false;
+    renderSetup();
+  }
+
+  // ===== ランク =====
+  const DIFF_FACTOR = { easy: 1.25, normal: 1, hard: 0.72, extreme: 0.5 };
+  function computeRank() {
+    const total = stats.solved + stats.wrong + stats.skipped;
+    const acc = total ? stats.solved / total : 0;
+    const f = DIFF_FACTOR[sessionCfg.diff];
+    if (sessionCfg.mode === "time") {
+      const n = stats.solved / f;
+      if (n >= 30 && acc >= 0.9) return "S";
+      if (n >= 20 && acc >= 0.8) return "A";
+      if (n >= 10) return "B";
+      return "C";
+    }
+    if (sessionCfg.mode === "speed") {
+      if (stats.solved < SPEED_GOAL) return "C";
+      const t = stats.elapsed * f;
+      if (t <= 45 && acc >= 0.9) return "S";
+      if (t <= 75 && acc >= 0.8) return "A";
+      if (t <= 130) return "B";
+      return "C";
+    }
+    if (stats.solved >= 20 && acc >= 0.95) return "S";
+    if (stats.solved >= 10 && acc >= 0.85) return "A";
+    if (stats.solved >= 5 && acc >= 0.7) return "B";
+    return "C";
+  }
+
+  function recordKey(cfg) { return cfg.mode + "|" + cfg.op + "|" + cfg.diff; }
+  function bestText(cfg, rec) {
+    if (!rec) return "ベスト記録：まだありません";
+    if (cfg.mode === "speed") return "ベスト記録：" + fmtSec(rec.best) + "（ランク " + rec.rank + "）";
+    if (cfg.mode === "time") return "ベスト記録：" + rec.best.toLocaleString("ja-JP") + " 点（ランク " + rec.rank + "）";
+    return "ベスト記録：" + rec.best + "問正解（ランク " + rec.rank + "）";
+  }
+
+  function cell(label, value) {
+    return '<div class="pm-res-cell"><small>' + label + "</small><strong>" + value + "</strong></div>";
+  }
+
+  function finishGame(quit) {
+    if (!playing) return;
+    playing = false;
+    clearInterval(timerId);
+    clearTimeout(advanceTimer);
+    stats.elapsed = sessionCfg.mode === "time" ? Math.min(TIME_LIMIT, (performance.now() - startAt) / 1000) : (performance.now() - startAt) / 1000;
+    locked = true;
+    const rank = computeRank();
+    const total = stats.solved + stats.wrong + stats.skipped;
+    const acc = total ? Math.round(stats.solved / total * 100) : 0;
+    const key = recordKey(sessionCfg);
+    const prev = records[key];
+    let isNew = false;
+    let metric;
+    if (sessionCfg.mode === "speed") metric = stats.solved >= SPEED_GOAL ? Math.round(stats.elapsed * 10) / 10 : null;
+    else if (sessionCfg.mode === "time") metric = stats.score;
+    else metric = stats.solved;
+    if (metric != null && metric > 0) {
+      if (!prev || (sessionCfg.mode === "speed" ? metric < prev.best : metric > prev.best)) {
+        isNew = true; // 初回記録、または前回の記録を上回ったとき NEW RECORD
+        records[key] = { best: metric, rank: rank, acc: acc };
+        saveStorage();
+      } else if (prev && "SABC".indexOf(rank) < "SABC".indexOf(prev.rank)) {
+        prev.rank = rank; saveStorage();
+      }
+    }
+    renderHud();
+    showResult(rank, acc, isNew, key);
+  }
+
+  function showResult(rank, acc, isNew, key) {
+    $("resultTitle").textContent = "結果（" + MODES[sessionCfg.mode].replace(/^\S+\s/, "") + "）";
+    $("resCond").textContent = OPS[sessionCfg.op] + " ／ " + DIFFS[sessionCfg.diff];
+    const badge = $("resRankBadge");
+    badge.textContent = rank;
+    badge.className = "pm-res-rank-badge rank-" + rank;
+    $("resNewRecord").hidden = !isNew;
+    const perfect = stats.solved > 0 && stats.wrong === 0 && stats.skipped === 0;
+    $("resPerfect").hidden = !(perfect && rank === "S");
+    const grid = [];
+    if (sessionCfg.mode === "time") {
+      grid.push(cell("スコア", stats.score.toLocaleString("ja-JP")));
+      grid.push(cell("正解数", stats.solved + "問"));
+    } else if (sessionCfg.mode === "speed") {
+      grid.push(cell("クリアタイム", stats.solved >= SPEED_GOAL ? fmtSec(stats.elapsed) : "未クリア"));
+      grid.push(cell("正解数", stats.solved + " / " + SPEED_GOAL));
+    } else {
+      grid.push(cell("正解数", stats.solved + "問"));
+      grid.push(cell("練習時間", fmtSec(stats.elapsed)));
+    }
+    grid.push(cell("正答率", acc + "%"));
+    grid.push(cell("最大コンボ", String(stats.maxCombo)));
+    grid.push(cell("ミス", stats.wrong + "回"));
+    grid.push(cell("スキップ", stats.skipped + "回"));
+    const rec = records[key];
+    grid.push(cell("ベスト記録", rec ? (sessionCfg.mode === "speed" ? fmtSec(rec.best) : sessionCfg.mode === "time" ? rec.best.toLocaleString("ja-JP") + "点" : rec.best + "問") : "—"));
+    $("resGrid").innerHTML = grid.join("");
+
+    const list = $("reviewList");
+    list.innerHTML = "";
+    const missed = stats.missed;
+    missed.forEach(function (m) {
+      const li = document.createElement("li");
+      const tag = m.kind === "skip" ? '<span class="tag">スキップ</span>' : (m.count > 1 ? '<span class="tag">ミス' + m.count + "回</span>" : "");
+      li.innerHTML = "<span>" + m.text + " ＝ ?" + tag + '</span><span class="ans">答え ' + m.answer + "</span>";
+      list.appendChild(li);
+    });
+    $("reviewNone").hidden = missed.length > 0;
+    $("reviewTitle").textContent = "間違えた問題のふりかえり" + (missed.length ? "（" + missed.length + "問）" : "");
+    $("reviewBox").open = missed.length > 0;
+
+    elResult.hidden = false;
+    startCelebration(rank, perfect);
+  }
+
+  function closeResult(toSetup) {
+    stopCelebration();
+    elResult.hidden = true;
+    elPlay.hidden = true;
+    elSetup.hidden = false;
+    renderSetup();
+    if (!toSetup) return;
+  }
+
+  // ===== 設定UI =====
+  function setSeg(containerId, attr, value) {
+    Array.prototype.forEach.call($(containerId).querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === value ? "true" : "false");
+    });
+  }
+  function renderSetup() {
+    setSeg("segMode", "data-mode", settings.mode);
+    setSeg("segOp", "data-op", settings.op);
+    setSeg("segDiff", "data-diff", settings.diff);
+    $("optAuto").checked = settings.auto;
+    $("optSound").checked = settings.sound;
+    const sb = $("btnSoundTop");
+    sb.textContent = settings.sound ? "🔊 効果音 ON" : "🔇 効果音 OFF";
+    sb.setAttribute("aria-pressed", settings.sound ? "true" : "false");
+    $("setupBest").textContent = bestText(settings, records[recordKey(settings)]);
+    renderRecordsTable();
+  }
+  function renderRecordsTable() {
+    const rows = ['<tr><th>モード</th><th>種目</th><th>難易度</th><th>ベスト</th><th>ランク</th></tr>'];
+    let any = false;
+    Object.keys(MODES).forEach(function (m) {
+      Object.keys(OPS).forEach(function (o) {
+        Object.keys(DIFFS).forEach(function (d) {
+          const r = records[m + "|" + o + "|" + d];
+          if (!r) return;
+          any = true;
+          const best = m === "speed" ? fmtSec(r.best) : m === "time" ? r.best.toLocaleString("ja-JP") + "点" : r.best + "問";
+          rows.push("<tr><td>" + MODES[m] + "</td><td>" + OPS[o] + "</td><td>" + DIFFS[d] + "</td><td>" + best + "</td><td>" + r.rank + "</td></tr>");
+        });
+      });
+    });
+    if (!any) rows.push('<tr><td colspan="5" style="color:#8ea2d4;">まだ記録がありません</td></tr>');
+    $("recordsTable").innerHTML = rows.join("");
+  }
+  function bindSeg(containerId, attr, prop) {
+    $(containerId).addEventListener("click", function (e) {
+      const b = e.target.closest("button");
+      if (!b) return;
+      settings[prop] = b.getAttribute(attr);
+      saveStorage();
+      renderSetup();
+    });
+  }
+
+  // ===== リザルト祝福エフェクト（ランク別の演出＆拍手・歓声・ファンファーレ） =====
+  const celeb = {
+    raf: 0, running: false, tier: null, start: 0, last: 0,
+    particles: [], bursts: [], nextBurst: 0,
+    audioBus: null, audioNodes: [], audioTimers: [], noiseBuf: null, noiseCtx: null,
+    w: 0, h: 0
+  };
+  const elCelebCanvas = document.getElementById("celebCanvas");
+  const elPerfect = document.getElementById("resPerfect");
+  const elCelebMsg = document.getElementById("resCelebMsg");
+
+  function celebRand(a, b) { return a + Math.random() * (b - a); }
+  function celebPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function celebResize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = window.innerWidth, hgt = window.innerHeight;
+    celeb.w = w; celeb.h = hgt;
+    if (elCelebCanvas.width !== Math.round(w * dpr) || elCelebCanvas.height !== Math.round(hgt * dpr)) {
+      elCelebCanvas.width = Math.round(w * dpr);
+      elCelebCanvas.height = Math.round(hgt * dpr);
+    }
+    const ctx = elCelebCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const CELEB_COLORS = {
+    S: ["#fbbf24", "#fde68a", "#f472b6", "#a78bfa", "#38bdf8", "#34d399", "#fb7185", "#ffffff"],
+    A: ["#fbbf24", "#fde68a", "#3b82f6", "#60a5fa", "#93c5fd", "#ffffff"],
+    B: ["#fde68a", "#fef3c7", "#ffffff", "#a7f3d0"],
+    C: ["#fcd9a6", "#fde9c8", "#e2e8f0"],
+    P: ["#fde68a", "#bae6fd", "#ffffff", "#c4b5fd"]
+  };
+
+  function celebSpawnConfetti(n, fromSides) {
+    const cols = CELEB_COLORS[celeb.tier] || CELEB_COLORS.B;
+    for (let i = 0; i < n; i++) {
+      const ribbon = Math.random() < 0.45;
+      let x, y, vx, vy;
+      if (fromSides) {
+        const left = Math.random() < 0.5;
+        x = left ? -10 : celeb.w + 10;
+        y = celeb.h * celebRand(0.45, 0.8);
+        vx = (left ? 1 : -1) * celebRand(180, 420);
+        vy = -celebRand(380, 680);
+      } else {
+        x = celebRand(0, celeb.w);
+        y = -celebRand(10, 80);
+        vx = celebRand(-40, 40);
+        vy = celebRand(60, 160);
+      }
+      celeb.particles.push({
+        kind: ribbon ? "ribbon" : "confetti", x, y, vx, vy,
+        w: ribbon ? celebRand(5, 8) : celebRand(6, 10), h: ribbon ? celebRand(14, 24) : celebRand(6, 10),
+        rot: celebRand(0, Math.PI * 2), vr: celebRand(-6, 6),
+        sway: celebRand(0, Math.PI * 2), color: celebPick(cols), life: 0, ttl: celebRand(5, 8)
+      });
+    }
+  }
+
+  function celebSpawnSparkles(n, rising) {
+    const cols = CELEB_COLORS[celeb.tier] || CELEB_COLORS.B;
+    for (let i = 0; i < n; i++) {
+      celeb.particles.push({
+        kind: "star", x: celebRand(0, celeb.w), y: rising ? celeb.h + celebRand(0, 40) : celebRand(0, celeb.h),
+        vx: celebRand(-15, 15), vy: rising ? -celebRand(25, 70) : celebRand(-12, 12),
+        size: celebRand(3, 8), rot: celebRand(0, Math.PI), vr: celebRand(-2, 2),
+        color: celebPick(cols), life: 0, ttl: celebRand(2.5, 5), twinkle: celebRand(0, Math.PI * 2)
+      });
+    }
+  }
+
+  function celebFirework(x, y) {
+    const cols = CELEB_COLORS.S;
+    const base = celebPick(cols);
+    const n = Math.round(celebRand(34, 52));
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + celebRand(-0.1, 0.1);
+      const sp = celebRand(90, 230);
+      celeb.particles.push({
+        kind: "spark", x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        size: celebRand(1.6, 3.2), color: Math.random() < 0.7 ? base : celebPick(cols),
+        life: 0, ttl: celebRand(0.9, 1.6)
+      });
+    }
+    celeb.bursts.push({ x, y, life: 0 });
+  }
+
+  function celebDrawStar(ctx, x, y, r, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 === 0 ? r : r * 0.45;
+      const a = rot + (i * Math.PI) / 5 - Math.PI / 2;
+      const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function celebFrame(now) {
+    if (!celeb.running) return;
+    const dt = Math.min(0.05, (now - celeb.last) / 1000 || 0.016);
+    celeb.last = now;
+    const t = (now - celeb.start) / 1000;
+    const ctx = elCelebCanvas.getContext("2d");
+    ctx.clearRect(0, 0, celeb.w, celeb.h);
+    const tier = celeb.tier;
+
+    // 背景の光（S：金色の放射オーラ、C：やわらかな暖色の光）
+    if (tier === "S") {
+      const pulse = 0.55 + 0.2 * Math.sin(t * 2.2);
+      const cx = celeb.w / 2, cy = celeb.h * 0.38;
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(celeb.w, celeb.h) * 0.6);
+      g.addColorStop(0, "rgba(251, 191, 36, " + (0.32 * pulse + 0.1).toFixed(3) + ")");
+      g.addColorStop(0.45, "rgba(244, 114, 182, " + (0.12 * pulse).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, celeb.w, celeb.h);
+    } else if (tier === "C" || tier === "P") {
+      const fade = Math.min(1, t / 1.2);
+      const cx = celeb.w / 2, cy = celeb.h * 0.45;
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(celeb.w, celeb.h) * 0.55);
+      g.addColorStop(0, "rgba(253, 224, 171, " + (0.22 * fade).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, celeb.w, celeb.h);
+    }
+
+    // 花火（S）
+    if (tier === "S" && t >= celeb.nextBurst) {
+      celebFirework(celebRand(celeb.w * 0.12, celeb.w * 0.88), celebRand(celeb.h * 0.1, celeb.h * 0.45));
+      celeb.nextBurst = t + celebRand(0.55, 1.0);
+    }
+    // 紙吹雪の追加投入
+    if ((tier === "S" || tier === "A") && t < 4.5 && Math.random() < (tier === "S" ? 0.35 : 0.2)) {
+      celebSpawnConfetti(tier === "S" ? 4 : 3, false);
+    }
+    if ((tier === "B" || tier === "P" || tier === "C" || tier === "A") && Math.random() < (tier === "C" ? 0.08 : 0.25)) {
+      celebSpawnSparkles(1, tier !== "A");
+    }
+
+    const keep = [];
+    for (const p of celeb.particles) {
+      p.life += dt;
+      if (p.life > p.ttl) continue;
+      if (p.kind === "confetti" || p.kind === "ribbon") {
+        p.vy += 260 * dt;
+        p.vy = Math.min(p.vy, 190);
+        p.sway += dt * 4;
+        p.x += (p.vx + Math.sin(p.sway) * 30) * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.992;
+        p.rot += p.vr * dt;
+        if (p.y > celeb.h + 40) continue;
+        const alpha = Math.min(1, (p.ttl - p.life) / 1.2);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        const flip = Math.abs(Math.cos(p.sway * 1.3));
+        if (p.kind === "ribbon") ctx.fillRect(-p.w / 2, -p.h / 2 * (0.4 + 0.6 * flip), p.w, p.h * (0.4 + 0.6 * flip));
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.3 + 0.7 * flip));
+        ctx.restore();
+      } else if (p.kind === "star") {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        p.twinkle += dt * 5;
+        if (p.y < -20) continue;
+        const alpha = Math.max(0, Math.min(1, p.life / 0.4, (p.ttl - p.life) / 0.8)) * (0.55 + 0.45 * Math.sin(p.twinkle));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+        celebDrawStar(ctx, p.x, p.y, p.size, p.rot);
+        ctx.restore();
+      } else if (p.kind === "spark") {
+        p.vy += 70 * dt;
+        p.vx *= 0.985; p.vy *= 0.985;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const alpha = Math.max(0, 1 - p.life / p.ttl);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color; ctx.shadowBlur = 6;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      keep.push(p);
+    }
+    celeb.particles = keep;
+    celeb.bursts = celeb.bursts.filter(b => (b.life += dt) < 0.35);
+    for (const b of celeb.bursts) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - b.life / 0.35) * 0.6;
+      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(b.x, b.y, 8 + b.life * 160, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    celeb.raf = requestAnimationFrame(celebFrame);
+  }
+
+  // ---------- 効果音（既存の ensureAudio() を使用：Safari 復帰対策はそのまま） ----------
+  function celebNoiseBuffer(ctx) {
+    if (celeb.noiseBuf && celeb.noiseCtx === ctx) return celeb.noiseBuf;
+    const len = Math.floor(ctx.sampleRate * 2);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    celeb.noiseBuf = buf; celeb.noiseCtx = ctx;
+    return buf;
+  }
+
+  function celebMakeBus(ctx) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-14, ctx.currentTime);
+    comp.knee.setValueAtTime(18, ctx.currentTime);
+    comp.ratio.setValueAtTime(6, ctx.currentTime);
+    comp.attack.setValueAtTime(0.004, ctx.currentTime);
+    comp.release.setValueAtTime(0.18, ctx.currentTime);
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 0.06);
+    master.connect(comp).connect(ctx.destination);
+    celeb.audioBus = { ctx, master, comp };
+    celeb.audioNodes.push(master, comp);
+    return master;
+  }
+
+  function celebPan(ctx, node, pan) {
+    if (ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner();
+      p.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), ctx.currentTime);
+      node.connect(p);
+      celeb.audioNodes.push(p);
+      return p;
+    }
+    return node;
+  }
+
+  function celebTone(ctx, bus, opt) {
+    const t0 = ctx.currentTime + opt.at;
+    const osc = ctx.createOscillator();
+    osc.type = opt.type || "triangle";
+    osc.frequency.setValueAtTime(opt.freq, t0);
+    const g = ctx.createGain();
+    const vol = opt.vol == null ? 0.16 : opt.vol;
+    const dur = opt.dur || 0.5;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + (opt.attack || 0.015));
+    g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+    const panned = celebPan(ctx, g, opt.pan || 0);
+    osc.connect(g);
+    panned.connect(bus);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+    celeb.audioNodes.push(osc, g);
+    if (opt.harmonic) {
+      const o2 = ctx.createOscillator();
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(opt.freq * 2, t0);
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.linearRampToValueAtTime(vol * 0.25, t0 + 0.015);
+      g2.gain.exponentialRampToValueAtTime(0.0008, t0 + dur * 0.7);
+      o2.connect(g2).connect(panned);
+      o2.start(t0); o2.stop(t0 + dur);
+      celeb.audioNodes.push(o2, g2);
+    }
+  }
+
+  function celebFanfare(ctx, bus, tier) {
+    if (tier === "S") {
+      const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      seq.forEach((f, i) => celebTone(ctx, bus, { freq: f, at: i * 0.11, dur: 0.42, vol: 0.15, type: "triangle", harmonic: true, pan: (i - 2) * 0.15 }));
+      [523.25, 659.25, 783.99, 1046.5, 1567.98].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: 0.62, dur: 1.6, vol: 0.1, type: i % 2 ? "sine" : "triangle", harmonic: true, pan: (i - 2) * 0.2 }));
+      celebTone(ctx, bus, { freq: 130.81, at: 0.62, dur: 1.6, vol: 0.12, type: "sine" });
+    } else if (tier === "A") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: i * 0.12, dur: 0.4, vol: 0.14, type: "triangle", harmonic: true }));
+      [659.25, 783.99, 1046.5].forEach(f => celebTone(ctx, bus, { freq: f, at: 0.52, dur: 1.2, vol: 0.09, type: "triangle" }));
+    } else if (tier === "B") {
+      [659.25, 783.99, 987.77].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: i * 0.14, dur: 0.55, vol: 0.12, type: "sine", harmonic: true }));
+      celebTone(ctx, bus, { freq: 1318.5, at: 0.42, dur: 0.9, vol: 0.07, type: "sine" });
+    } else if (tier === "P") {
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: i * 0.1, dur: 0.7, vol: 0.09, type: "sine" }));
+    } else {
+      // C：やさしい締めのピアノ風和音
+      [261.63, 329.63, 392.0, 493.88].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: i * 0.06, dur: 2.0, vol: 0.1, type: "triangle", attack: 0.02 }));
+    }
+  }
+
+  // 拍手：一人ひとりの手拍子（バンドパスした短いノイズ）を時間差・定位をばらして重ねる
+  function celebApplause(ctx, bus, opt) {
+    const buf = celebNoiseBuffer(ctx);
+    const people = opt.people, dur = opt.dur, level = opt.level;
+    for (let p = 0; p < people; p++) {
+      const pan = celebRand(-0.85, 0.85);
+      const center = celebRand(1100, 3200);
+      const rate = celebRand(3.2, 5.2);
+      const offset = celebRand(0, 0.3);
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(center, ctx.currentTime);
+      bp.Q.setValueAtTime(celebRand(0.9, 1.6), ctx.currentTime);
+      const pg = ctx.createGain();
+      pg.gain.setValueAtTime(1, ctx.currentTime);
+      bp.connect(pg);
+      celebPan(ctx, pg, pan).connect(bus);
+      celeb.audioNodes.push(bp, pg);
+      let t = offset;
+      while (t < dur) {
+        const env = Math.min(1, t / 0.35) * Math.min(1, (dur - t) / 0.9);
+        const amp = level * env * celebRand(0.55, 1.0) / Math.sqrt(people / 6);
+        if (amp > 0.002) {
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const eg = ctx.createGain();
+          const t0 = ctx.currentTime + t;
+          eg.gain.setValueAtTime(0.0001, t0);
+          eg.gain.linearRampToValueAtTime(amp, t0 + 0.003);
+          eg.gain.exponentialRampToValueAtTime(0.0005, t0 + celebRand(0.035, 0.07));
+          src.connect(eg).connect(bp);
+          src.start(t0, celebRand(0, 1.5), 0.1);
+          celeb.audioNodes.push(src, eg);
+        }
+        t += (1 / rate) * celebRand(0.75, 1.25);
+      }
+    }
+    // 客席全体のざわめき（低めの帯域を薄く）
+    const bed = ctx.createBufferSource();
+    bed.buffer = buf; bed.loop = true;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "bandpass"; lp.frequency.setValueAtTime(1800, ctx.currentTime); lp.Q.setValueAtTime(0.6, ctx.currentTime);
+    const bg = ctx.createGain();
+    const t0 = ctx.currentTime;
+    bg.gain.setValueAtTime(0.0001, t0);
+    bg.gain.linearRampToValueAtTime(level * 0.35, t0 + 0.5);
+    bg.gain.setValueAtTime(level * 0.35, t0 + Math.max(0.6, dur - 1.0));
+    bg.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    bed.connect(lp).connect(bg).connect(bus);
+    bed.start(t0); bed.stop(t0 + dur + 0.05);
+    celeb.audioNodes.push(bed, lp, bg);
+  }
+
+  // 歓声：声の帯域（約500 / 1200 / 2400Hz）に寄せたノイズのうねり＋きらめき
+  function celebCheer(ctx, bus, opt) {
+    const buf = celebNoiseBuffer(ctx);
+    const t0 = ctx.currentTime + (opt.at || 0.2);
+    const dur = opt.dur, level = opt.level;
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t0);
+    out.gain.linearRampToValueAtTime(level, t0 + dur * 0.28);
+    out.gain.setValueAtTime(level, t0 + dur * 0.6);
+    out.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
+    out.connect(bus);
+    celeb.audioNodes.push(out);
+    [[500, 2.2, 0.9], [1200, 2.8, 1.0], [2400, 3.2, 0.55]].forEach(([f, q, g], i) => {
+      const src = ctx.createBufferSource();
+      src.buffer = buf; src.loop = true;
+      src.playbackRate.setValueAtTime(celebRand(0.9, 1.1), t0);
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.setValueAtTime(f, t0); bp.Q.setValueAtTime(q, t0);
+      const fg = ctx.createGain();
+      fg.gain.setValueAtTime(g, t0);
+      // 声のゆらぎ
+      const lfo = ctx.createOscillator();
+      lfo.frequency.setValueAtTime(celebRand(3.5, 6.5), t0);
+      const lfoG = ctx.createGain();
+      lfoG.gain.setValueAtTime(g * 0.35, t0);
+      lfo.connect(lfoG).connect(fg.gain);
+      src.connect(bp).connect(fg);
+      celebPan(ctx, fg, (i - 1) * 0.4).connect(out);
+      src.start(t0, celebRand(0, 1)); src.stop(t0 + dur + 0.05);
+      lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+      celeb.audioNodes.push(src, bp, fg, lfo, lfoG);
+    });
+    if (opt.shimmer) {
+      [2093, 2637, 3136].forEach((f, i) => celebTone(ctx, bus, { freq: f, at: (opt.at || 0.2) + 0.3 + i * 0.18, dur: 1.1, vol: 0.025, type: "sine", pan: (i - 1) * 0.5 }));
+    }
+  }
+
+  function celebPlaySound(tier) {
+    if (!settings.sound) return;
+    try {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const bus = celebMakeBus(ctx);
+      celebFanfare(ctx, bus, tier);
+      if (tier === "S") {
+        celebApplause(ctx, bus, { people: 16, dur: 5.2, level: 0.16 });
+        celebCheer(ctx, bus, { at: 0.35, dur: 4.2, level: 0.13, shimmer: true });
+      } else if (tier === "A") {
+        celebApplause(ctx, bus, { people: 11, dur: 4.0, level: 0.13 });
+        celebCheer(ctx, bus, { at: 0.4, dur: 2.8, level: 0.07, shimmer: false });
+      } else if (tier === "B") {
+        celebApplause(ctx, bus, { people: 7, dur: 2.8, level: 0.1 });
+      } else if (tier === "P") {
+        celebApplause(ctx, bus, { people: 6, dur: 2.6, level: 0.09 });
+      }
+    } catch (_) {}
+  }
+
+  function celebStopAudio() {
+    const busInfo = celeb.audioBus;
+    celeb.audioTimers.forEach(id => clearTimeout(id));
+    celeb.audioTimers = [];
+    if (busInfo) {
+      try {
+        const now = busInfo.ctx.currentTime;
+        busInfo.master.gain.cancelScheduledValues(now);
+        busInfo.master.gain.setValueAtTime(busInfo.master.gain.value, now);
+        busInfo.master.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+      } catch (_) {}
+      const nodes = celeb.audioNodes;
+      setTimeout(() => {
+        nodes.forEach(n => { try { if (n.stop) n.stop(); } catch (_) {} try { n.disconnect(); } catch (_) {} });
+      }, 180);
+    }
+    celeb.audioBus = null;
+    celeb.audioNodes = [];
+  }
+
+  function stopCelebration() {
+    celeb.running = false;
+    if (celeb.raf) { cancelAnimationFrame(celeb.raf); celeb.raf = 0; }
+    celeb.particles = [];
+    celeb.bursts = [];
+    try {
+      const ctx = elCelebCanvas.getContext("2d");
+      ctx.clearRect(0, 0, celeb.w, celeb.h);
+    } catch (_) {}
+    celebStopAudio();
+    elResult.classList.remove("celeb-S");
+    const badge = document.getElementById("resRankBadge");
+    badge.className = badge.className.replace(/\s*celeb-anim-\w/g, "");
+  }
+
+  // tier: "S" | "A" | "B" | "C" | "P"（練習モードのクリア）
+  function startCelebration(tier, fullCombo) {
+    stopCelebration();
+    celeb.tier = tier;
+    celeb.running = true;
+    celebResize();
+    const now = performance.now();
+    celeb.start = now; celeb.last = now; celeb.nextBurst = 0.15;
+    if (tier === "S") { celebSpawnConfetti(90, true); celebSpawnConfetti(50, false); }
+    else if (tier === "A") { celebSpawnConfetti(60, true); celebSpawnSparkles(14, true); }
+    else if (tier === "B") celebSpawnSparkles(18, true);
+    else if (tier === "P") celebSpawnSparkles(16, true);
+    else celebSpawnSparkles(6, true);
+    elResult.classList.toggle("celeb-S", tier === "S");
+    const badge = document.getElementById("resRankBadge");
+    badge.classList.add("celeb-anim-" + tier);
+    elPerfect.hidden = !(tier === "S" && fullCombo);
+    const msgs = {
+      S: fullCombo ? "ミスなしのパーフェクト！すばらしい計算力です！" : "すばらしい計算力です！",
+      A: "とても良い結果です！",
+      B: "いい感じです！この調子でがんばろう！",
+      C: "おつかれさまです！次はもっと速く解けますよ。",
+      P: "おつかれさまです！"
+    };
+    elCelebMsg.textContent = msgs[tier] || "";
+    elCelebMsg.hidden = false;
+    celeb.raf = requestAnimationFrame(celebFrame);
+    celebPlaySound(tier);
+  }
+
+  window.addEventListener("resize", () => { if (celeb.running) celebResize(); });
+
+
+
+  // ===== 入力 =====
+  function handleKeyAction(k) {
+    if (/^\d$/.test(k)) typeDigit(k);
+    else if (k === "back") backspace();
+    else if (k === "clear") clearInput();
+    else if (k === "enter") submitAnswer();
+  }
+  (function bindKeypad() {
+    const pad = $("keypad");
+    let usedPointer = false;
+    pad.addEventListener("pointerdown", function (e) {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault(); // フォーカス移動・ダブルタップ拡大・選択を防ぐ
+      usedPointer = true;
+      b.classList.add("pressed");
+      handleKeyAction(b.getAttribute("data-k"));
+    });
+    const unpress = function () { Array.prototype.forEach.call(pad.querySelectorAll(".pressed"), function (b) { b.classList.remove("pressed"); }); };
+    window.addEventListener("pointerup", unpress);
+    window.addEventListener("pointercancel", unpress);
+    pad.addEventListener("click", function (e) {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      // キーボード操作（Enter/Space）でボタンを押した場合だけ click で処理する
+      if (usedPointer && e.detail !== 0) { usedPointer = false; return; }
+      handleKeyAction(b.getAttribute("data-k"));
+    });
+    // 長押しでの選択・コンテキストメニューを防ぐ
+    pad.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  })();
+
+  document.addEventListener("keydown", function (e) {
+    if (!playing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!elResult.hidden) return;
+    let k = null;
+    if (/^[0-9]$/.test(e.key)) k = e.key;
+    else if (/^Numpad[0-9]$/.test(e.code || "")) k = e.code.slice(6);
+    else if (e.key === "Backspace") k = "back";
+    else if (e.key === "Delete" || e.key === "Escape") k = "clear";
+    else if (e.key === "Enter") {
+      const t = e.target;
+      // プレイ中の Enter は常に「決定」（スキップ等のボタンにフォーカスが残っていても誤作動しない）
+      if (t && t.blur && t.tagName === "BUTTON") { try { t.blur(); } catch (_) {} }
+      k = "enter";
+    }
+    if (k == null) return;
+    e.preventDefault();
+    if (e.repeat && k !== "back") return;
+    handleKeyAction(k);
+    const btn = $("keypad").querySelector('[data-k="' + k + '"]');
+    if (btn) { btn.classList.add("pressed"); setTimeout(function () { btn.classList.remove("pressed"); }, 90); }
+  });
+
+  $("btnStart").addEventListener("click", startGame);
+  $("btnSkip").addEventListener("click", skipQuestion);
+  $("btnFinish").addEventListener("click", function () { finishGame(false); });
+  $("btnQuit").addEventListener("click", quitGame);
+  $("btnCloseResult").addEventListener("click", function () { closeResult(true); });
+  $("btnResultSetup").addEventListener("click", function () { closeResult(true); });
+  $("btnRetry").addEventListener("click", function () { startGame(); });
+  $("optAuto").addEventListener("change", function () { settings.auto = this.checked; saveStorage(); });
+  function toggleSound(v) { settings.sound = v; saveStorage(); renderSetup(); if (v) sfxTap(); }
+  $("optSound").addEventListener("change", function () { toggleSound(this.checked); });
+  $("btnSoundTop").addEventListener("click", function () { toggleSound(!settings.sound); });
+  bindSeg("segMode", "data-mode", "mode");
+  bindSeg("segOp", "data-op", "op");
+  bindSeg("segDiff", "data-diff", "diff");
+
+  // ページを離れる・バックグラウンドになったらタイマー表示を更新
+  document.addEventListener("visibilitychange", function () { if (playing) tick(); });
+
+  loadStorage();
+  renderSetup();
+
+  // 動作確認用（ゲームの動きには影響しません）
+  window.__calcGame = {
+    generateQuestion: generateQuestion,
+    evalExpr: evalExpr,
+    getState: function () {
+      return {
+        playing: playing, cur: cur, input: input, locked: locked, stats: stats, cfg: sessionCfg,
+        settings: JSON.parse(JSON.stringify(settings)), records: JSON.parse(JSON.stringify(records)),
+        audioState: audioCtx ? audioCtx.state : null
+      };
+    },
+    finish: function () { finishGame(false); }
+  };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

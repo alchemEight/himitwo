@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>文字数・原稿用紙カウンター＆テキスト整形ツール | ひみつの空間</title>
+<meta name="description" content="入力した文章の文字数・行数・UTF-8バイト数・400字詰め原稿用紙の枚数・読了時間をその場で数え、全角半角変換や空白・空行の整理もできる無料ツールです。文章はサーバーに送られず、ブラウザの中だけで処理されます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+.safe-box { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #3f7d5a; border-left: 5px solid #6fd39a; border-radius: 10px; background: rgba(20,52,40,0.85); color: #e6f7ee; line-height: 1.8; }
+.safe-box strong { color: #9ff0bd; }
+.safe-box p { margin: 0; }
+.panel { margin: 20px 0 0; padding: 18px 16px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.step-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: bold; color: #f5f7ff; font-size: 1.05rem; }
+textarea, input[type="text"], input[type="number"], select { max-width: 100%; padding: 10px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #0b1122; color: #f5f7ff; font: inherit; }
+textarea:focus, input:focus, select:focus, button:focus-visible { outline: 2px solid #b9c8ee; outline-offset: 1px; }
+#tc-text { display: block; width: 100%; min-height: 240px; resize: vertical; line-height: 1.8; font-size: 1rem; }
+.btn-row, .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row { margin: 12px 0 0; }
+.btn { min-height: 46px; padding: 10px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; color: #f5f7ff; font: inherit; cursor: pointer; }
+.btn:hover { border-color: #b9c8ee; }
+.btn-main { background: #2c4a86; border-color: #8fa6dd; font-weight: bold; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stat { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); }
+.stat dt { margin: 0 0 4px; color: #b9c8ee; font-size: 0.88rem; line-height: 1.5; }
+.stat dd { margin: 0; color: #ffffff; font-size: 1.45rem; font-weight: bold; line-height: 1.3; word-break: break-all; }
+.stat dd small { font-size: 0.85rem; font-weight: normal; color: #d5def0; margin-left: 2px; }
+.stat.wide { grid-column: 1 / -1; }
+@media (min-width: 700px) { .stat.wide { grid-column: span 1; } }
+.limit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.limit-row select { flex: 1 1 180px; }
+.limit-row input[type="number"] { width: 130px; }
+.bar { position: relative; height: 16px; margin: 12px 0 6px; border-radius: 8px; background: #0b1122; border: 1px solid #2a3a66; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: #6fd39a; transition: width 0.15s; }
+.bar.near > span { background: #e6c35c; }
+.bar.over > span { background: #e06c6c; }
+.limit-text { margin: 0; color: #d5def0; line-height: 1.7; }
+.limit-text.over { color: #ffb3b3; font-weight: bold; }
+.sub-note { margin: 8px 0 0; color: #b9c8ee; font-size: 0.9rem; line-height: 1.7; }
+.status { min-height: 1.6em; margin: 10px 0 0; color: #9ff0bd; line-height: 1.6; }
+.save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 0; }
+.save-row label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.save-row input[type="checkbox"] { width: 22px; height: 22px; }
+.tool-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .tool-grid { grid-template-columns: 1fr 1fr; } }
+.tool-grid .btn { text-align: left; }
+/* 解説 */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+  .panel { padding: 14px 12px; }
+  .stat dd { font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html" class="active">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">文字数・原稿用紙カウンター＆テキスト整形ツール</h2>
+<p class="lead">文章を入力したり貼り付けたりすると、文字数・行数・バイト数・400字詰め原稿用紙の枚数・読了時間の目安をその場で数えます。全角と半角の変換や、余分な空白・空行の整理もワンクリックでできます。</p>
+
+<div class="safe-box">
+<p>🔒 <strong>安心してお使いください。</strong><br>入力した文章はサーバーに送信されず、お使いの端末（ブラウザ）の中だけで数えます。「下書きを自動保存する」をオンにしたときだけ、文章がこの端末のブラウザの中に保存されます。</p>
+</div>
+
+<div class="panel">
+  <div class="step-label"><label for="tc-text">文章を入力・貼り付け</label></div>
+  <textarea id="tc-text" placeholder="ここに文章を入力するか、貼り付けてください。" spellcheck="false"></textarea>
+  <div class="btn-row">
+    <button type="button" class="btn btn-main" id="tc-copy">📋 文章をコピー</button>
+    <button type="button" class="btn" id="tc-undo" disabled>↩ 1つ前に戻す</button>
+    <button type="button" class="btn" id="tc-clear">🗑 クリア</button>
+  </div>
+  <div class="save-row">
+    <label><input type="checkbox" id="tc-autosave"> 下書きを自動保存する（この端末のブラウザ内）</label>
+    <button type="button" class="btn" id="tc-forget">保存した下書きを消す</button>
+  </div>
+  <p class="status" id="tc-status" role="status" aria-live="polite"></p>
+</div>
+
+<div class="panel">
+  <div class="step-label">文字数などの集計</div>
+  <dl class="stats">
+    <div class="stat"><dt>総文字数（改行・空白含む）</dt><dd id="st-total">0<small>文字</small></dd></div>
+    <div class="stat"><dt>空白・改行を除いた文字数</dt><dd id="st-nospace">0<small>文字</small></dd></div>
+    <div class="stat"><dt>改行のみ除いた文字数</dt><dd id="st-nonewline">0<small>文字</small></dd></div>
+    <div class="stat"><dt>行数</dt><dd id="st-lines">0<small>行</small></dd></div>
+    <div class="stat"><dt>段落数</dt><dd id="st-paras">0<small>段落</small></dd></div>
+    <div class="stat"><dt>単語数（空白区切り）</dt><dd id="st-words">0<small>語</small></dd></div>
+    <div class="stat"><dt>UTF-8バイト数</dt><dd id="st-bytes">0<small>バイト</small></dd></div>
+    <div class="stat"><dt>400字詰め原稿用紙</dt><dd id="st-genko">0<small>枚</small></dd></div>
+    <div class="stat"><dt>読了時間の目安（500文字/分）</dt><dd id="st-read">0<small>分</small></dd></div>
+  </dl>
+  <p class="sub-note">文字数は、絵文字などを1文字として数えます（書記素単位）。原稿用紙の枚数は「空白・改行を除いた文字数」で計算し、読了時間は「改行のみ除いた文字数」で計算しています。</p>
+</div>
+
+<div class="panel">
+  <div class="step-label"><label for="tc-limit">目標の文字数（上限）</label></div>
+  <div class="limit-row">
+    <select id="tc-limit">
+      <option value="0" selected>上限なし</option>
+      <option value="140">140文字</option>
+      <option value="400">400文字</option>
+      <option value="800">800文字</option>
+      <option value="2000">2000文字</option>
+      <option value="custom">カスタム</option>
+    </select>
+    <input type="number" id="tc-custom" min="1" max="1000000" step="1" inputmode="numeric" placeholder="例：600" aria-label="カスタムの上限文字数" hidden>
+    <select id="tc-limit-mode" aria-label="上限と比べる文字数">
+      <option value="total" selected>総文字数で比べる</option>
+      <option value="nospace">空白・改行を除いた文字数で比べる</option>
+      <option value="nonewline">改行のみ除いた文字数で比べる</option>
+    </select>
+  </div>
+  <div id="tc-limit-area" hidden>
+    <div class="bar" id="tc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="tc-bar-fill"></span></div>
+    <p class="limit-text" id="tc-limit-text"></p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="step-label">文章の整形・変換</div>
+  <div class="tool-grid">
+    <button type="button" class="btn" data-op="tohalf">英数字・記号・カタカナを半角に変換</button>
+    <button type="button" class="btn" data-op="tofull">英数字・記号を全角に変換</button>
+    <button type="button" class="btn" data-op="trim">行頭・行末の余分な空白を削除</button>
+    <button type="button" class="btn" data-op="blanklines">連続する空行を1行に整理</button>
+    <button type="button" class="btn" data-op="nonewlines">すべての改行を削除</button>
+    <button type="button" class="btn" data-op="spaces">連続する空白を1つに整理</button>
+  </div>
+  <p class="sub-note">変換や整形のあとは、「1つ前に戻す」で直前の文章に戻せます。半角カタカナへの変換では、濁点・半濁点は半角のまま残します（例：「ガ」→「ｶﾞ」）。</p>
+</div>
+
+<div class="ed-guide">
+<h2 class="ed-title">文字数カウントの使い方と、SNS・レポート・原稿用紙の文字数の考え方</h2>
+<p class="ed-intro">文章を書くとき、「あと何文字書けるか」「原稿用紙なら何枚分か」を知りたい場面はよくあります。このページでは、文字数カウンターの使い方と、SNS・レポート・エントリーシートの文字数の目安、400字詰め原稿用紙の数え方、ブラウザ内だけで処理する仕組みをまとめました。</p>
+
+<section class="ed-sec">
+<h3>基本の使い方</h3>
+<ol>
+<li>入力欄に文章を入力するか、ほかのアプリやページからコピーした文章を貼り付けます。</li>
+<li>入力すると同時に、総文字数、空白を除いた文字数、行数、原稿用紙の枚数などが更新されます。</li>
+<li>文字数の上限がある場合は、「目標の文字数」で上限を選ぶと、残りの文字数や超過した文字数がバーで表示されます。</li>
+<li>全角・半角の変換や空白の整理をしたいときは、下の整形ボタンを押します。結果が思ったものと違えば「1つ前に戻す」で戻せます。</li>
+</ol>
+<p>同じ文章でも、数え方によって文字数は変わります。提出先の指定に合わせて確認しましょう。</p>
+</section>
+
+<section class="ed-sec">
+<h3>それぞれの数字の意味</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>項目</th><th>数え方</th></tr>
+<tr><td>総文字数</td><td>改行や空白も含めた、すべての文字の数です。</td></tr>
+<tr><td>空白・改行を除いた文字数</td><td>半角スペース、全角スペース、タブ、改行を除いた文字の数です。</td></tr>
+<tr><td>改行のみ除いた文字数</td><td>改行だけを除き、空白は数に含めた文字数です。</td></tr>
+<tr><td>行数</td><td>改行で区切られた行の数です。文章の最後が改行で終わっている場合、その後ろの空の行は数えません。</td></tr>
+<tr><td>段落数</td><td>空行で区切られた文章のかたまりの数です。空行がない文章は1段落として数えます。</td></tr>
+<tr><td>単語数</td><td>空白や改行で区切られた部分の数です。英語のように単語を空白で区切る文章の目安になります。</td></tr>
+<tr><td>UTF-8バイト数</td><td>文章をUTF-8で保存したときのデータ量です。半角英数字は1文字1バイト、ひらがな・漢字は多くが1文字3バイトです。</td></tr>
+</table>
+</div>
+<p>日本語の文章は単語の間に空白を入れないため、単語数は英語の文章ほど意味を持ちません。英語の作文やレポートの語数を確かめたいときに使うと便利です。</p>
+</section>
+
+<section class="ed-sec">
+<h3>SNS・レポート・エントリーシートの文字数目安</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>場面</th><th>文字数の目安</th></tr>
+<tr><td>SNSの短い投稿</td><td>サービスによって上限が決まっています。140文字前後を上限とするサービスもあります。</td></tr>
+<tr><td>ブログやサイトの紹介文</td><td>検索結果に表示される説明文は、おおむね80〜120文字程度が目安です。</td></tr>
+<tr><td>読書感想文・レポート</td><td>400字詰め原稿用紙で2〜5枚（800〜2,000文字）程度がよく使われます。</td></tr>
+<tr><td>エントリーシートの自己PR・志望動機</td><td>200文字、400文字、600文字など、設問ごとに上限が決められていることが多いです。</td></tr>
+</table>
+</div>
+<p>上限がある文章では、上限の9割前後にまとめると読みやすくなります。数え方（空白や改行を含むかどうか）は提出先によって違うので、募集要項を確かめてから「上限と比べる文字数」を選んでください。</p>
+</section>
+
+<section class="ed-sec">
+<h3>400字詰め原稿用紙の数え方</h3>
+<p>400字詰め原稿用紙は、縦20マス×横20マスで、1枚に400文字入ります。このツールでは、「空白・改行を除いた文字数」を400で割り、何枚分かと残りの文字数を表示します。たとえば1,250文字なら「3枚と50文字」です。</p>
+<p>実際の原稿用紙では、次のような書き方の決まりがあるため、単純な文字数とは少しずれることがあります。</p>
+<ul>
+<li>段落の最初の文字は、1マス下げて書きます。</li>
+<li>句読点や「」（かぎかっこ）も、それぞれ1マスを使います。</li>
+<li>行の終わりに句読点や閉じかっこが来る場合は、前の文字と同じマスに入れることがあります。</li>
+<li>数字やアルファベットは、1マスに2文字入れる書き方もあります。</li>
+</ul>
+<p>そのため、原稿用紙に手書きするときは、このツールの枚数を目安として使い、最後は実際の原稿用紙で確かめるのがおすすめです。</p>
+</section>
+
+<section class="ed-sec">
+<h3>読了時間の目安について</h3>
+<p>読了時間は、日本語を1分間に500文字読むと仮定して計算しています。読む速さは人によって違い、内容の難しさや読み方によっても変わります。声に出して読む場合は、1分間に300文字前後になることが多いため、読み上げ用の原稿では表示より長めに見積もるとよいでしょう。ブログ記事や発表原稿の長さを考えるときの、おおよその目安としてお使いください。</p>
+</section>
+
+<section class="ed-sec">
+<h3>全角と半角の変換・文章の整理</h3>
+<p>コピーした文章には、全角の英数字や余分な空白、不要な空行が混ざっていることがあります。このツールでは、次のような整理がワンクリックでできます。</p>
+<ul>
+<li><strong>半角に変換</strong>：全角の英数字・記号（ＡＢＣ、１２３、！など）と全角スペースを半角にし、全角カタカナを半角カタカナにします。</li>
+<li><strong>全角に変換</strong>：半角の英数字・記号と半角スペースを全角にします。</li>
+<li><strong>行頭・行末の空白を削除</strong>：各行の始めと終わりにある空白やタブを取り除きます。</li>
+<li><strong>連続する空行を1行に整理</strong>：2行以上続く空行を、1行の空行にまとめます。</li>
+<li><strong>すべての改行を削除</strong>：改行を取り除いて、文章をひと続きにします。</li>
+</ul>
+
+</section>
+
+<section class="ed-sec">
+<h3>下書きの自動保存とプライバシー</h3>
+<p>文字数を数える処理は、すべてお使いの端末（ブラウザ）の中で行われます。入力した文章がサーバーに送られることはありません。「下書きを自動保存する」をオンにすると、入力中の文章がこの端末のブラウザ内（localStorage）に保存され、ページを閉じたあとで開き直しても続きから編集できます。保存した内容は、同じ端末の同じブラウザでだけ読み込まれ、ほかの端末には引き継がれません。</p>
+<p>共有の端末で使ったときや、保存を残したくないときは、「保存した下書きを消す」を押すか、自動保存をオフにしてください。自動保存をオフにすると、保存されていた下書きも削除されます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>絵文字は何文字として数えられますか？</dt>
+<dd>見た目で1つに見える絵文字は、1文字として数えます。肌の色や家族の絵文字のように、複数の絵文字を組み合わせたものは、組み合わせによって数え方が変わることがあります。サービスによっては、絵文字を2文字として数える場合もあります。</dd>
+<dt>「1つ前に戻す」は何回でもできますか？</dt>
+<dd>戻せるのは、直前に行った変換・整形・クリアの1回分です。文章を直接入力して書き換えた場合は、端末の入力機能の取り消し操作をお使いください。</dd>
+<dt>コピーボタンが使えないときは？</dt>
+<dd>ブラウザの設定によっては、ボタンからのコピーが許可されないことがあります。その場合は、入力欄の文章を選択して、コピーしてください。</dd>
+<dt>長い文章でも使えますか？</dt>
+<dd>数万文字程度の文章でも数えられますが、とても長い文章では、入力のたびに少し時間がかかることがあります。</dd>
+<dt>料金はかかりますか？</dt>
+<dd>無料で、会員登録も必要ありません。パソコン・スマートフォン・タブレットのブラウザで使えます。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>ほかの便利ツール</h3>
+<ul class="ed-links">
+<li><a href="tool.html">便利ツール一覧</a></li>
+<li><a href="qr-tool.html">QRコード作成ツール</a></li>
+<li><a href="metronome-tuner.html">メトロノーム＆基準音チューナー</a></li>
+<li><a href="typing-game.html">タイピング練習</a></li>
+<li><a href="guide-typing-speed.html">タイピング＆フリック練習法ガイド</a></li>
+</ul>
+</section>
+</div>
+
+<p class="backlink"><a href="tool.html">← 便利ツール一覧へ戻る</a></p>
+</div>
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'himitu-text-counter-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var ta = $('tc-text');
+  var undoBtn = $('tc-undo');
+  var statusEl = $('tc-status');
+  var autosave = $('tc-autosave');
+  var undoStack = null;
+  var seg = null;
+  try { if (window.Intl && Intl.Segmenter) seg = new Intl.Segmenter('ja', { granularity: 'grapheme' }); } catch (e) { seg = null; }
+
+  function chars(s) {
+    if (!s) return 0;
+    if (seg) { var n = 0, it = seg.segment(s)[Symbol.iterator](); while (!it.next().done) n++; return n; }
+    return Array.from(s).length;
+  }
+  function fmt(n) { return n.toLocaleString('ja-JP'); }
+  function setStat(id, value, unit) { $(id).innerHTML = ''; $(id).appendChild(document.createTextNode(fmt(value))); var s = document.createElement('small'); s.textContent = unit; $(id).appendChild(s); }
+  function setText(id, text) { $(id).textContent = text; }
+
+  var WS = /[\s\u3000\u00a0]/;
+  function stats(text) {
+    var norm = text.replace(/\r\n?/g, '\n');
+    var total = chars(norm);
+    var noSpace = chars(norm.replace(/[\s\u3000\u00a0]/g, ''));
+    var noNewline = chars(norm.replace(/\n/g, ''));
+    var lines = 0;
+    if (norm.length) {
+      var parts = norm.split('\n');
+      if (parts[parts.length - 1] === '') parts.pop();
+      lines = parts.length;
+    }
+    var paras = norm.split(/\n[\s\u3000]*\n[\s\u3000\n]*/).filter(function (p) { return p.replace(/[\s\u3000]/g, '').length > 0; }).length;
+    var words = norm.split(/[\s\u3000\u00a0]+/).filter(function (w) { return w.length > 0; }).length;
+    var bytes = new TextEncoder().encode(norm).length;
+    return { total: total, noSpace: noSpace, noNewline: noNewline, lines: lines, paras: paras, words: words, bytes: bytes };
+  }
+
+  function limitValue() {
+    var v = $('tc-limit').value;
+    if (v === 'custom') { var c = parseInt($('tc-custom').value, 10); return c > 0 ? c : 0; }
+    return parseInt(v, 10) || 0;
+  }
+
+  var current = null;
+  function update() {
+    var st = stats(ta.value);
+    current = st;
+    setStat('st-total', st.total, '文字');
+    setStat('st-nospace', st.noSpace, '文字');
+    setStat('st-nonewline', st.noNewline, '文字');
+    setStat('st-lines', st.lines, '行');
+    setStat('st-paras', st.paras, '段落');
+    setStat('st-words', st.words, '語');
+    setStat('st-bytes', st.bytes, 'バイト');
+    var sheets = Math.floor(st.noSpace / 400), rest = st.noSpace % 400;
+    var g = $('st-genko'); g.innerHTML = '';
+    g.appendChild(document.createTextNode(fmt(sheets))); var sm = document.createElement('small'); sm.textContent = '枚'; g.appendChild(sm);
+    g.appendChild(document.createTextNode(' と ' + fmt(rest))); var sm2 = document.createElement('small'); sm2.textContent = '文字'; g.appendChild(sm2);
+    var r = $('st-read'); r.innerHTML = '';
+    if (st.noNewline === 0) { r.appendChild(document.createTextNode('0')); var z = document.createElement('small'); z.textContent = '分'; r.appendChild(z); }
+    else {
+      var sec = Math.ceil(st.noNewline / 500 * 60);
+      if (sec < 60) { r.appendChild(document.createTextNode('約' + sec)); var a = document.createElement('small'); a.textContent = '秒'; r.appendChild(a); }
+      else { var m = Math.floor(sec / 60), s2 = sec % 60; r.appendChild(document.createTextNode('約' + m)); var b = document.createElement('small'); b.textContent = '分'; r.appendChild(b); if (s2) { r.appendChild(document.createTextNode(String(s2))); var c = document.createElement('small'); c.textContent = '秒'; r.appendChild(c); } }
+    }
+    updateLimit(st);
+    saveDraft();
+  }
+
+  function updateLimit(st) {
+    var lim = limitValue();
+    var area = $('tc-limit-area');
+    if (!lim) { area.hidden = true; return; }
+    area.hidden = false;
+    var mode = $('tc-limit-mode').value;
+    var n = mode === 'nospace' ? st.noSpace : mode === 'nonewline' ? st.noNewline : st.total;
+    var pct = Math.min(100, n / lim * 100);
+    var bar = $('tc-bar');
+    $('tc-bar-fill').style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', String(Math.round(pct)));
+    bar.classList.toggle('over', n > lim);
+    bar.classList.toggle('near', n <= lim && n >= lim * 0.9);
+    var t = $('tc-limit-text');
+    if (n > lim) { t.textContent = fmt(n) + ' / ' + fmt(lim) + '文字：' + fmt(n - lim) + '文字オーバーしています。'; t.classList.add('over'); }
+    else { t.textContent = fmt(n) + ' / ' + fmt(lim) + '文字：あと' + fmt(lim - n) + '文字書けます。'; t.classList.remove('over'); }
+  }
+
+  function status(msg) { statusEl.textContent = msg; }
+
+  function pushUndo() { undoStack = ta.value; undoBtn.disabled = false; }
+  function replaceText(next, msg) {
+    if (next === ta.value) { status('変更はありませんでした。'); return; }
+    pushUndo();
+    ta.value = next;
+    update();
+    status(msg);
+  }
+
+  // ---- 変換 ----
+  var KANA = {
+    'ガ':'ｶﾞ','ギ':'ｷﾞ','グ':'ｸﾞ','ゲ':'ｹﾞ','ゴ':'ｺﾞ','ザ':'ｻﾞ','ジ':'ｼﾞ','ズ':'ｽﾞ','ゼ':'ｾﾞ','ゾ':'ｿﾞ','ダ':'ﾀﾞ','ヂ':'ﾁﾞ','ヅ':'ﾂﾞ','デ':'ﾃﾞ','ド':'ﾄﾞ','バ':'ﾊﾞ','ビ':'ﾋﾞ','ブ':'ﾌﾞ','ベ':'ﾍﾞ','ボ':'ﾎﾞ','パ':'ﾊﾟ','ピ':'ﾋﾟ','プ':'ﾌﾟ','ペ':'ﾍﾟ','ポ':'ﾎﾟ','ヴ':'ｳﾞ',
+    'ア':'ｱ','イ':'ｲ','ウ':'ｳ','エ':'ｴ','オ':'ｵ','カ':'ｶ','キ':'ｷ','ク':'ｸ','ケ':'ｹ','コ':'ｺ','サ':'ｻ','シ':'ｼ','ス':'ｽ','セ':'ｾ','ソ':'ｿ','タ':'ﾀ','チ':'ﾁ','ツ':'ﾂ','テ':'ﾃ','ト':'ﾄ','ナ':'ﾅ','ニ':'ﾆ','ヌ':'ﾇ','ネ':'ﾈ','ノ':'ﾉ','ハ':'ﾊ','ヒ':'ﾋ','フ':'ﾌ','ヘ':'ﾍ','ホ':'ﾎ','マ':'ﾏ','ミ':'ﾐ','ム':'ﾑ','メ':'ﾒ','モ':'ﾓ','ヤ':'ﾔ','ユ':'ﾕ','ヨ':'ﾖ','ラ':'ﾗ','リ':'ﾘ','ル':'ﾙ','レ':'ﾚ','ロ':'ﾛ','ワ':'ﾜ','ヲ':'ｦ','ン':'ﾝ',
+    'ァ':'ｧ','ィ':'ｨ','ゥ':'ｩ','ェ':'ｪ','ォ':'ｫ','ッ':'ｯ','ャ':'ｬ','ュ':'ｭ','ョ':'ｮ','ヮ':'ﾜ','ー':'ｰ','。':'｡','「':'｢','」':'｣','、':'､','・':'･','゛':'ﾞ','゜':'ﾟ'
+  };
+  function toHalf(s) {
+    s = s.replace(/[\uFF01-\uFF5E]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/\u3000/g, ' ');
+    return s.replace(/[\u30A1-\u30F6\u3002\u300C\u300D\u3001\u30FB\u309B\u309C\u30FD\u30FE]?/g, function (ch) { return ch && KANA[ch] ? KANA[ch] : ch; })
+            .replace(/ヷ/g, 'ﾜﾞ').replace(/ヺ/g, 'ｦﾞ');
+  }
+  function toFull(s) {
+    s = s.replace(/[\u0021-\u007E]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0xFEE0); });
+    return s.replace(/ /g, '\u3000');
+  }
+  var ops = {
+    tohalf: [toHalf, '英数字・記号・カタカナを半角に変換しました。'],
+    tofull: [toFull, '英数字・記号を全角に変換しました。'],
+    trim: [function (s) { return s.replace(/\r\n?/g, '\n').split('\n').map(function (l) { return l.replace(/^[\s\u3000]+|[\s\u3000]+$/g, ''); }).join('\n'); }, '行頭・行末の余分な空白を削除しました。'],
+    blanklines: [function (s) { return s.replace(/\r\n?/g, '\n').replace(/\n(?:[ \t\u3000]*\n){2,}/g, '\n\n'); }, '連続する空行を1行に整理しました。'],
+    nonewlines: [function (s) { return s.replace(/\r\n|\r|\n/g, ''); }, 'すべての改行を削除しました。'],
+    spaces: [function (s) { return s.replace(/[ \t\u3000]{2,}/g, function (m) { return m.indexOf('\u3000') >= 0 ? '\u3000' : ' '; }); }, '連続する空白を1つに整理しました。']
+  };
+  document.querySelectorAll('[data-op]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var op = ops[b.getAttribute('data-op')];
+      if (!ta.value) { status('文章が入力されていません。'); return; }
+      replaceText(op[0](ta.value), op[1]);
+    });
+  });
+
+  undoBtn.addEventListener('click', function () {
+    if (undoStack === null) return;
+    ta.value = undoStack;
+    undoStack = null;
+    undoBtn.disabled = true;
+    update();
+    status('1つ前の文章に戻しました。');
+  });
+  $('tc-clear').addEventListener('click', function () {
+    if (!ta.value) { status('文章はすでに空です。'); return; }
+    replaceText('', '文章をクリアしました。「1つ前に戻す」で元に戻せます。');
+    ta.focus();
+  });
+  $('tc-copy').addEventListener('click', function () {
+    if (!ta.value) { status('コピーする文章がありません。'); return; }
+    var done = function () { status('文章をコピーしました。'); };
+    var fail = function () {
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      status(ok ? '文章をコピーしました。' : 'コピーできませんでした。文章を選択してコピーしてください。');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fail);
+    else fail();
+  });
+
+  // ---- 自動保存 ----
+  function readStore() { try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function saveDraft() {
+    if (!autosave.checked) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ autosave: true, text: ta.value, limit: $('tc-limit').value, custom: $('tc-custom').value, mode: $('tc-limit-mode').value })); } catch (e) {}
+  }
+  autosave.addEventListener('change', function () {
+    if (autosave.checked) { saveDraft(); status('下書きの自動保存をオンにしました。'); }
+    else { try { localStorage.removeItem(KEY); } catch (e) {} status('自動保存をオフにし、保存した下書きを消しました。'); }
+  });
+  $('tc-forget').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    status('保存した下書きを消しました。');
+  });
+
+  ta.addEventListener('input', function () { update(); });
+  $('tc-limit').addEventListener('change', function () {
+    $('tc-custom').hidden = $('tc-limit').value !== 'custom';
+    if ($('tc-limit').value === 'custom') $('tc-custom').focus();
+    update();
+  });
+  $('tc-custom').addEventListener('input', update);
+  $('tc-limit-mode').addEventListener('change', update);
+
+  var saved = readStore();
+  if (saved && saved.autosave) {
+    autosave.checked = true;
+    if (typeof saved.text === 'string') ta.value = saved.text;
+    if (saved.limit) $('tc-limit').value = saved.limit;
+    if (saved.custom) $('tc-custom').value = saved.custom;
+    if (saved.mode) $('tc-limit-mode').value = saved.mode;
+    $('tc-custom').hidden = $('tc-limit').value !== 'custom';
+    if (ta.value) status('前回の下書きを読み込みました。');
+  }
+  update();
+  window.__tc = { stats: stats, toHalf: toHalf, toFull: toFull, ops: ops };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

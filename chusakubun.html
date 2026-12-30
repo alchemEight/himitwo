@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>中国語作文トレーニング - ひみつの空間</title>
+<meta name="description" content="日本語を見て単語カードを並べ、中国語の文を作る無料の学習ページ。全60問、ピンインと音声つき。簡体字と台湾の繁体字を切り替えて練習できます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+.ks-app {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid #2a3a66;
+  border-radius: 14px;
+  background: rgba(16, 24, 51, 0.94);
+}
+.ks-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.ks-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #d5def0;
+}
+.ks-stat-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #3d4d73;
+  background: #18243f;
+}
+.ks-stat-pill strong { color: #f5f7ff; }
+
+.ks-levels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (min-width: 700px) {
+  .ks-levels { grid-template-columns: repeat(4, 1fr); }
+}
+.ks-level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 12px;
+  border: 1px solid #3d4d73;
+  border-radius: 10px;
+  background: #18243f;
+  color: #f5f7ff;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ks-level-btn:hover { border-color: #b9c8ee; }
+.ks-level-btn.is-active {
+  border-color: #7dd3fc;
+  background: #223562;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.35);
+}
+.ks-level-name { font-weight: bold; font-size: 0.98rem; }
+.ks-level-sub { font-size: 0.78rem; color: #b9c8ee; }
+.ks-level-prog { font-size: 0.78rem; color: #93c5fd; margin-top: 2px; }
+
+.ks-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ks-stage-btn {
+  padding: 8px 13px;
+  border: 1px solid #3d4d73;
+  border-radius: 8px;
+  background: #14203d;
+  color: #d5def0;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ks-stage-btn:hover { border-color: #b9c8ee; color: #f5f7ff; }
+.ks-stage-btn.is-active {
+  border-color: #f5f7ff;
+  background: #263a6b;
+  color: #f5f7ff;
+  font-weight: bold;
+}
+
+.ks-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #121c38;
+  border: 1px solid #26355c;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+  color: #d5def0;
+}
+.ks-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.ks-options select {
+  background: #18243f;
+  color: #f5f7ff;
+  border: 1px solid #3d4d73;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.ks-progress-wrap {
+  margin-bottom: 14px;
+}
+.ks-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #b9c8ee;
+  margin-bottom: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ks-style-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  background: #223562;
+  border: 1px solid #5b78b8;
+  color: #dbeafe;
+}
+.ks-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #14203d;
+  overflow: hidden;
+  border: 1px solid #2a3a66;
+}
+.ks-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transition: width 0.25s ease;
+}
+
+.ks-question-box {
+  padding: 18px 16px;
+  border-radius: 12px;
+  background: #18243f;
+  border: 1px solid #354978;
+  margin-bottom: 14px;
+}
+.ks-ja-label {
+  font-size: 0.8rem;
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+.ks-ja-text {
+  font-size: 1.24rem;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.55;
+  margin: 0;
+}
+.ks-kana-hint {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.ks-answer-area {
+  min-height: 76px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px dashed #3d4d73;
+  background: #101933;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ks-answer-area.is-correct {
+  border-style: solid;
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+}
+.ks-answer-area.is-wrong {
+  border-style: solid;
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+.ks-placeholder {
+  color: #8fa3cc;
+  font-size: 0.92rem;
+}
+.ks-end-punct {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #b9c8ee;
+  margin-left: 2px;
+}
+
+.ks-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 52px;
+}
+.ks-chip {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #4e6396;
+  background: #1e2e54;
+  color: #f5f7ff;
+  font-size: 1.05rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.08s, background 0.15s, border-color 0.15s;
+  touch-action: manipulation;
+}
+.ks-chip:hover { border-color: #93c5fd; background: #283c6b; }
+.ks-chip:active { transform: translateY(1px); }
+.ks-chip.is-used {
+  opacity: 0.28;
+  pointer-events: none;
+}
+.ks-chip.is-placed {
+  background: #2b447c;
+  border-color: #7dd3fc;
+}
+
+.ks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ks-btn {
+  padding: 10px 15px;
+  border-radius: 9px;
+  border: 1px solid #4b6091;
+  background: #1c2b4f;
+  color: #f5f7ff;
+  font-size: 0.94rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ks-btn:hover { border-color: #b9c8ee; background: #253864; }
+.ks-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ks-btn-primary {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.ks-btn-primary:hover { background: #1d4ed8; }
+.ks-btn-success {
+  background: #059669;
+  border-color: #34d399;
+  color: #ffffff;
+}
+.ks-btn-success:hover { background: #047857; }
+
+.ks-voice-status {
+  font-size: 0.82rem;
+  color: #fbbf24;
+  margin: 4px 0 10px;
+}
+
+.ks-feedback {
+  display: none;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #3d4d73;
+  background: #14203d;
+  margin-top: 12px;
+}
+.ks-feedback.is-show { display: block; }
+.ks-feedback.is-ok { border-color: #34d399; background: rgba(16, 185, 129, 0.12); }
+.ks-feedback.is-ng { border-color: #f87171; background: rgba(248, 113, 113, 0.12); }
+.ks-fb-title {
+  font-size: 1.08rem;
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+.ks-fb-ko {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+.ks-fb-kana {
+  font-size: 0.92rem;
+  color: #bfdbfe;
+  margin: 0 0 8px;
+}
+.ks-fb-note {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.ks-fb-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ks-summary {
+  display: none;
+  padding: 22px 18px;
+  border-radius: 12px;
+  border: 1px solid #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  text-align: center;
+}
+.ks-summary.is-show { display: block; }
+.ks-summary h3 { margin: 0 0 8px; font-size: 1.3rem; }
+.ks-summary p { margin: 0 0 14px; color: #d5def0; }
+
+/* 解説セクション */
+.ed-guide { margin: 36px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+
+@media (max-width: 480px) {
+  .ks-app { padding: 14px 12px; }
+  .ks-ja-text { font-size: 1.1rem; }
+  .ks-chip { padding: 9px 12px; font-size: 0.98rem; }
+  .ed-sec { padding: 16px 14px 12px; }
+}
+
+[hidden]{display:none!important}
+.zh-region{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;color:#d5def0}
+.ks-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;max-width:100%}
+[lang="zh-Hans"]{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+[lang="zh-Hant"]{font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.zh-card-word{font-size:1.15rem}
+.zh-card-pin{font-size:.78rem;color:#c1cce5;font-weight:normal}
+.zh-tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.zh-tones button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;text-align:center;overflow-wrap:anywhere}
+.zh-tones .zh-word{font-size:1.5rem;font-weight:bold}
+.zh-tones small{color:#d5def0;font-size:.8rem;line-height:1.5}
+.zh-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ks-stage-btn:disabled{opacity:.5;cursor:default}
+#fbKo,#fbKana,#fbAlt{overflow-wrap:anywhere}
+@media(min-width:700px){.ks-levels{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.zh-tones{grid-template-columns:repeat(2,minmax(0,1fr))}.zh-region button{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html" class="active">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">中国語作文トレーニング</h2>
+<p class="lead">日本語の文を見て、中国語の単語カードを正しい語順に並べるトレーニングです。入門から初中級まで全60問を収録しています。簡体字（中国大陸）と繁体字（台湾）を切り替えて、ピンインと音声で発音を確認できます。</p>
+<p><a href="#speechComparison" style="color:#b9c8ee;text-decoration:underline;">四声と中国大陸・台湾の言葉の違いを音声で確認する</a></p>
+
+<div class="ks-app" id="ksApp">
+  <div class="ks-top-bar">
+    <div class="ks-stats">
+      <span class="ks-stat-pill">クリア合計：<strong id="statCleared">0</strong> / 60問</span>
+      <span class="ks-stat-pill">連続正解：<strong id="statStreak">0</strong></span>
+      <span class="ks-stat-pill">苦手：<strong id="statMissed">0</strong>問</span>
+    </div>
+    <button type="button" class="ks-btn" id="btnResetProgress" style="font-size:0.8rem;padding:6px 10px;">記録をリセット</button>
+  </div>
+
+  <div class="zh-region" role="group" aria-label="文字と音声の切り替え">
+<span>文字と音声：</span>
+<button type="button" class="ks-stage-btn" id="modeCN" aria-pressed="true">簡体字・中国大陸の音声</button>
+<button type="button" class="ks-stage-btn" id="modeTW" aria-pressed="false">繁体字・台湾華語の音声</button>
+</div>
+  <div class="ks-levels" id="levelTabs" role="tablist" aria-label="レベル選択"></div>
+  <div class="ks-stages" id="stageTabs" aria-label="ステージ選択"></div>
+
+  <div class="ks-options">
+    <label><input type="checkbox" id="optDummy"> ダミーカード（ひっかけ）を混ぜる</label>
+    <label><input type="checkbox" id="optKana" checked> カードにピンインを表示する</label>
+    <label><input type="checkbox" id="optAutoSpeak" checked> 正解時に自動読み上げ</label>
+    <label><input type="checkbox" id="optSfx" checked> 効果音</label>
+    <label>読み上げ速度：
+      <select id="optRate">
+        <option value="0.95" selected>ふつう</option>
+        <option value="0.72">ゆっくり</option>
+        <option value="1.1">少し速め</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="quizPanel">
+    <div class="ks-progress-wrap">
+      <div class="ks-progress-head">
+        <span id="qCounter">第 1 / 10 問</span>
+        <span class="ks-style-badge" id="styleBadge">ハムニダ体（-ㅂ니다/-습니다）</span>
+      </div>
+      <div class="ks-progress-bar"><div class="ks-progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="ks-question-box">
+      <div class="ks-ja-label">次の日本語を中国語にしてください</div>
+      <p class="ks-ja-text" id="qJa">読み込み中...</p>
+      <p class="ks-kana-hint" id="qKana"></p>
+    </div>
+
+    <div class="ks-answer-area" id="answerArea" aria-label="解答欄">
+      <span class="ks-placeholder">下の単語カードをタップまたはクリックして並べてください</span>
+    </div>
+
+    <div class="ks-bank" id="wordBank" aria-label="単語カード"></div>
+
+    <div class="ks-actions">
+      <button type="button" class="ks-btn ks-btn-primary" id="btnCheck">判定する</button>
+      <button type="button" class="ks-btn" id="btnUndo">1つ戻す</button>
+      <button type="button" class="ks-btn" id="btnClear">やり直す</button>
+      <button type="button" class="ks-btn" id="btnHint">ヒント（1語入れる）</button>
+      <button type="button" class="ks-btn" id="btnGiveUp">答えを見る</button>
+      <button type="button" class="ks-btn" id="btnSpeakPrompt">🔊 音声を聞く</button>
+    </div>
+    <div class="ks-voice-status" id="voiceStatus" aria-live="polite"></div>
+
+    <div class="ks-feedback" id="feedbackBox" aria-live="polite">
+      <p class="ks-fb-title" id="fbTitle"></p>
+      <p class="ks-fb-ko" id="fbKo"></p>
+      <p class="ks-fb-kana" id="fbKana"></p>
+      <p class="ks-fb-kana" id="fbAlt"></p>
+      <p class="ks-fb-note" id="fbNote"></p>
+      <div class="ks-fb-btns">
+        <button type="button" class="ks-btn" id="btnSpeakNormal">🔊 もう一回聞く</button>
+        <button type="button" class="ks-btn" id="btnSpeakSlow">🐢 ゆっくり聞く</button>
+        <button type="button" class="ks-btn ks-btn-success" id="btnNext">次の問題へ →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ks-summary" id="summaryPanel">
+    <h3 id="sumTitle">ステージクリア！</h3>
+    <p id="sumText"></p>
+    <div class="ks-fb-btns" style="justify-content:center;">
+      <button type="button" class="ks-btn ks-btn-primary" id="btnRetryStage">このステージをもう一度</button>
+      <button type="button" class="ks-btn ks-btn-success" id="btnNextStage">次のステージへ →</button>
+    </div>
+  </div>
+</div>
+<div class="ed-guide" id="studyGuide">
+<h2 class="ed-title">中国語作文トレーニングの使い方とポイント</h2>
+<section class="ed-sec">
+<h3>練習の進め方</h3>
+<p>レベルとステージを選び、日本語に合うように単語カードを並べて「判定する」を押してください。並べたカードをもう一度押すと、元に戻せます。1ステージは10問で、間違えた問題や答えを見た問題は「苦手を復習」から練習できます。</p>
+<p>レベル1では「主語＋動詞＋目的語」の基本文、レベル2では時間・場所・疑問文、レベル3では経験や条件などを練習します。ピンインは中国語の発音をアルファベットで表したものです。漢字だけで読めるようになってきたら、カードのピンイン表示を外して挑戦してみてください。</p>
+</section>
+<section class="ed-sec" id="speechComparison">
+<h3>四声を聞いてみましょう</h3>
+<p>中国語では、同じ発音でも声の上がり下がりによって意味が変わります。この声の変化を「四声」と呼びます。ボタンを押すと、上で選んでいる地域の音声で再生します。</p>
+<div class="zh-tones">
+<button type="button" class="ks-btn zh-listen" data-s="妈" data-t="媽"><span class="zh-word">妈</span><small>mā・第一声</small><small>高い音を平らに保つ（母）</small></button>
+<button type="button" class="ks-btn zh-listen" data-s="麻" data-t="麻"><span class="zh-word">麻</span><small>má・第二声</small><small>下から上へ上げる（麻）</small></button>
+<button type="button" class="ks-btn zh-listen" data-s="马" data-t="馬"><span class="zh-word">马</span><small>mǎ・第三声</small><small>低く下げて上げる（馬）</small></button>
+<button type="button" class="ks-btn zh-listen" data-s="骂" data-t="罵"><span class="zh-word">骂</span><small>mà・第四声</small><small>上から下へ一気に下げる（叱る）</small></button>
+</div>
+<p>声調記号がない音節は、軽く短く読む「軽声」です。例えば「我的」の「的」は wǒ de と読みます。「不」や「一」は、後ろに続く音によって声調が変わることがあります。このページでは、そうした変化の一部を実際の発音に合わせて表示しています。</p>
+<p>第三声が2つ続くと、前の第三声は第二声のように発音します。例えば「你好」（nǐ hǎo）は、実際には ní hǎo に近い音になります。この変化はピンインの表記どおりに書き残しています。</p>
+</section>
+<section class="ed-sec">
+<h3>簡体字と繁体字、台湾で使う言葉</h3>
+<p>中国大陸では主に簡体字、台湾では繁体字が使われています。例えば「学習する」は簡体字で「学习」、繁体字で「學習」です。ページ上部で文字と音声を切り替えても、練習中のカードと学習記録はそのまま残ります。</p>
+<p>このページの台湾向け表示は、台湾で使われる標準中国語（台湾華語）です。台湾語（台湾ホーロー語）とは別の言語です。文字だけでなく、使う単語が異なることもあります。</p>
+<div class="zh-tones zh-two">
+<button type="button" class="ks-btn zh-listen" data-s="出租车" data-t="計程車"><span class="zh-word">出租车</span><small class="zh-pin" data-s="chū zū chē" data-t="jì chéng chē">chū zū chē</small><small>タクシー</small><small>中国大陸：出租车 ／ 台湾：計程車</small></button>
+<button type="button" class="ks-btn zh-listen" data-s="公交车" data-t="公車"><span class="zh-word">公交车</span><small class="zh-pin" data-s="gōng jiāo chē" data-t="gōng chē">gōng jiāo chē</small><small>バス</small><small>中国大陸：公交车 ／ 台湾：公車</small></button>
+</div>
+<p id="listenStatus" class="ks-voice-status" aria-live="polite"></p>
+</section>
+<section class="ed-sec">
+<h3>中国語の基本的な語順</h3>
+<p>日本語は動詞が文の最後に来ることが多いですが、中国語は「主語＋動詞＋目的語」が基本です。例えば「私は中国語を勉強します」は「我学习中文」（wǒ xuéxí zhōngwén）となります。</p>
+<p>「いつ」「どこで」「何を使って」を表す言葉は、通常、動詞の前に置きます。「私は週末に家で休みます」なら「我周末在家休息」です。時間を表す言葉は文頭にも置けるため、このトレーニングでは自然な別の語順も正解にしています。</p>
+<ul class="ed-links">
+<li><a href="study.html">学習コーナー一覧へ</a></li>
+<li><a href="kansakubun.html">韓国語作文トレーニングへ</a></li>
+</ul>
+</section>
+</div>
+
+<p class="backlink"><a href="study.html">← 学習コーナーへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var STORAGE_KEY="himitu-chusakubun-v1";
+var QUESTIONS=[{"id": "z1-01", "level": 1, "stage": 1, "ja": "私は日本人です。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "日本人", "t": "日本人", "p": "rì běn rén"}], "punct": "。", "note": "我（私）＋是（〜です）＋日本人。中国語では「〜です」にあたる「是」を主語の後ろに置きます。", "alts": []}, {"id": "z1-02", "level": 1, "stage": 1, "ja": "彼女は私の姉です。", "tokens": [{"s": "她", "t": "她", "p": "tā"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "我的", "t": "我的", "p": "wǒ de"}, {"s": "姐姐", "t": "姐姐", "p": "jiě jie"}], "punct": "。", "note": "「她」は女性を表す「彼女」です。「我的」は「私の」という意味で、「的」が前の言葉と後ろの名詞をつなぎます。", "alts": []}, {"id": "z1-03", "level": 1, "stage": 1, "ja": "これは私の本です。", "tokens": [{"s": "这", "t": "這", "p": "zhè"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "我的", "t": "我的", "p": "wǒ de"}, {"s": "书", "t": "書", "p": "shū"}], "punct": "。", "note": "「这」は「これ」、「书」は「本」です。", "alts": []}, {"id": "z1-04", "level": 1, "stage": 1, "ja": "私は先生ではありません。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "不是", "t": "不是", "p": "bú shì"}, {"s": "老师", "t": "老師", "p": "lǎo shī"}], "punct": "。", "note": "「是」の前に「不」を置くと、「〜ではありません」という否定になります。", "alts": []}, {"id": "z1-05", "level": 1, "stage": 1, "ja": "彼は中国語を勉強します。", "tokens": [{"s": "他", "t": "他", "p": "tā"}, {"s": "学习", "t": "學習", "p": "xué xí"}, {"s": "中文", "t": "中文", "p": "zhōng wén"}], "punct": "。", "note": "中国語の基本語順は「主語＋動詞＋目的語」です。「他」は男性を表す「彼」です。", "alts": []}, {"id": "z1-06", "level": 1, "stage": 1, "ja": "私は温かいお茶を飲みます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "喝", "t": "喝", "p": "hē"}, {"s": "一杯", "t": "一杯", "p": "yī bēi"}, {"s": "热茶", "t": "熱茶", "p": "rè chá"}], "punct": "。", "note": "「一杯热茶」は「一杯の温かいお茶」です。「喝」は「飲む」という意味です。", "alts": []}, {"id": "z1-07", "level": 1, "stage": 1, "ja": "私たちは音楽が好きです。", "tokens": [{"s": "我们", "t": "我們", "p": "wǒ men"}, {"s": "喜欢", "t": "喜歡", "p": "xǐ huan"}, {"s": "音乐", "t": "音樂", "p": "yīn yuè"}], "punct": "。", "note": "人を表す代名詞に「们」を付けると複数になります。「我们」は「私たち」です。", "alts": []}, {"id": "z1-08", "level": 1, "stage": 1, "ja": "私には弟が一人います。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "有", "t": "有", "p": "yǒu"}, {"s": "一个", "t": "一個", "p": "yí gè"}, {"s": "弟弟", "t": "弟弟", "p": "dì di"}], "punct": "。", "note": "「有」は持っていることやいることを表します。「一个」は「一人、一つ」です。", "alts": []}, {"id": "z1-09", "level": 1, "stage": 1, "ja": "今日はとても寒いです。", "tokens": [{"s": "今天", "t": "今天", "p": "jīn tiān"}, {"s": "很", "t": "很", "p": "hěn"}, {"s": "冷", "t": "冷", "p": "lěng"}], "punct": "。", "note": "形容詞を述語にするときは、普通「是」を使わず「很」などを入れます。ここの「很」は強調が弱いこともあります。", "alts": []}, {"id": "z1-10", "level": 1, "stage": 1, "ja": "このコーヒーはおいしいです。", "tokens": [{"s": "这杯", "t": "這杯", "p": "zhè bēi"}, {"s": "咖啡", "t": "咖啡", "p": "kā fēi"}, {"s": "很", "t": "很", "p": "hěn"}, {"s": "好喝", "t": "好喝", "p": "hǎo hē"}], "punct": "。", "note": "飲み物を数えるときは「杯」を使います。「好喝」は飲み物の味がおいしいことを表します。", "alts": []}, {"id": "z1-11", "level": 1, "stage": 2, "ja": "彼は肉を食べません。", "tokens": [{"s": "他", "t": "他", "p": "tā"}, {"s": "不", "t": "不", "p": "bù"}, {"s": "吃", "t": "吃", "p": "chī"}, {"s": "肉", "t": "肉", "p": "ròu"}], "punct": "。", "note": "習慣や普段の否定には「不」を使い、動詞の前に置きます。", "alts": []}, {"id": "z1-12", "level": 1, "stage": 2, "ja": "私の母は毎日料理をします。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "妈妈", "t": "媽媽", "p": "mā ma"}, {"s": "每天", "t": "每天", "p": "měi tiān"}, {"s": "做饭", "t": "做飯", "p": "zuò fàn"}], "punct": "。", "note": "「每天」（毎日）のような時間を表す言葉は、動詞より前に置きます。", "alts": ["每天 我 妈妈 做饭"]}, {"id": "z1-13", "level": 1, "stage": 2, "ja": "彼女はピアノを弾くのが好きです。", "tokens": [{"s": "她", "t": "她", "p": "tā"}, {"s": "喜欢", "t": "喜歡", "p": "xǐ huan"}, {"s": "弹", "t": "彈", "p": "tán"}, {"s": "钢琴", "t": "鋼琴", "p": "gāng qín"}], "punct": "。", "note": "ピアノを弾くときは「弹钢琴」と言います。「喜欢＋動詞」で「〜するのが好き」となります。", "alts": []}, {"id": "z1-14", "level": 1, "stage": 2, "ja": "私はこのお店を知っています。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "知道", "t": "知道", "p": "zhī dao"}, {"s": "这家", "t": "這家", "p": "zhè jiā"}, {"s": "商店", "t": "商店", "p": "shāng diàn"}], "punct": "。", "note": "「知道」は「知っている」です。店を数えるときは助数詞「家」を使います。", "alts": []}, {"id": "z1-15", "level": 1, "stage": 2, "ja": "あの人は誰ですか？", "tokens": [{"s": "那个人", "t": "那個人", "p": "nà ge rén"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "谁", "t": "誰", "p": "shuí"}], "punct": "？", "note": "「谁」は「誰」です。疑問詞は文の中の知りたい位置にそのまま置きます。", "alts": []}, {"id": "z1-16", "level": 1, "stage": 2, "ja": "あなたは大学生ですか？", "tokens": [{"s": "你", "t": "你", "p": "nǐ"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "大学生", "t": "大學生", "p": "dà xué shēng"}, {"s": "吗", "t": "嗎", "p": "ma"}], "punct": "？", "note": "文末に「吗」を付けると、「はい」か「いいえ」で答える疑問文になります。", "alts": []}, {"id": "z1-17", "level": 1, "stage": 2, "ja": "ここにはトイレがあります。", "tokens": [{"s": "这里", "t": "這裡", "p": "zhè lǐ"}, {"s": "有", "t": "有", "p": "yǒu"}, {"s": "洗手间", "t": "洗手間", "p": "xǐ shǒu jiān"}], "punct": "。", "note": "「場所＋有＋もの」で、その場所に何かがあることを表します。", "alts": []}, {"id": "z1-18", "level": 1, "stage": 2, "ja": "私は水を飲みたいです。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "想", "t": "想", "p": "xiǎng"}, {"s": "喝", "t": "喝", "p": "hē"}, {"s": "水", "t": "水", "p": "shuǐ"}], "punct": "。", "note": "「想＋動詞」で「〜したい」という意味になります。", "alts": []}, {"id": "z1-19", "level": 1, "stage": 2, "ja": "この部屋はとても静かです。", "tokens": [{"s": "这个", "t": "這個", "p": "zhè ge"}, {"s": "房间", "t": "房間", "p": "fáng jiān"}, {"s": "很", "t": "很", "p": "hěn"}, {"s": "安静", "t": "安靜", "p": "ān jìng"}], "punct": "。", "note": "「这个」は「この」です。「个」はいろいろなものを数えられる、よく使われる助数詞です。", "alts": []}, {"id": "z1-20", "level": 1, "stage": 2, "ja": "私は友達と一緒に行きます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "和", "t": "和", "p": "hé"}, {"s": "朋友", "t": "朋友", "p": "péng you"}, {"s": "一起", "t": "一起", "p": "yì qǐ"}, {"s": "去", "t": "去", "p": "qù"}], "punct": "。", "note": "「和〜一起」は「〜と一緒に」です。誰と一緒かを表す部分は動詞の前に置きます。", "alts": []}, {"id": "z2-01", "level": 2, "stage": 1, "ja": "私は明日、東京へ行きます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "明天", "t": "明天", "p": "míng tiān"}, {"s": "去", "t": "去", "p": "qù"}, {"s": "东京", "t": "東京", "p": "dōng jīng"}], "punct": "。", "note": "時間を表す言葉は、主語の後ろにも文の先頭にも置けます。「去」は「行く」です。", "alts": ["明天 我 去 东京"]}, {"id": "z2-02", "level": 2, "stage": 1, "ja": "私は昨日、映画を見ました。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "昨天", "t": "昨天", "p": "zuó tiān"}, {"s": "看了", "t": "看了", "p": "kàn le"}, {"s": "电影", "t": "電影", "p": "diàn yǐng"}], "punct": "。", "note": "動詞の後ろの「了」は、動作が完了したことを表します。", "alts": ["昨天 我 看了 电影"]}, {"id": "z2-03", "level": 2, "stage": 1, "ja": "彼は図書館で勉強します。", "tokens": [{"s": "他", "t": "他", "p": "tā"}, {"s": "在", "t": "在", "p": "zài"}, {"s": "图书馆", "t": "圖書館", "p": "tú shū guǎn"}, {"s": "学习", "t": "學習", "p": "xué xí"}], "punct": "。", "note": "「在＋場所」は動作をする場所を表し、動詞の前に置きます。", "alts": []}, {"id": "z2-04", "level": 2, "stage": 1, "ja": "すみません、駅はどこですか？", "tokens": [{"s": "请问", "t": "請問", "p": "qǐng wèn"}, {"s": "车站", "t": "車站", "p": "chē zhàn"}, {"s": "在", "t": "在", "p": "zài"}, {"s": "哪里", "t": "哪裡", "p": "nǎ lǐ"}], "punct": "？", "note": "「请问」は人に尋ねるときの「すみません、お尋ねします」です。「在」が述語になると「〜にある」という意味になります。", "alts": []}, {"id": "z2-05", "level": 2, "stage": 1, "ja": "これはいくらですか？", "tokens": [{"s": "请问", "t": "請問", "p": "qǐng wèn"}, {"s": "这个", "t": "這個", "p": "zhè ge"}, {"s": "多少钱", "t": "多少錢", "p": "duō shao qián"}], "punct": "？", "note": "「多少钱」は値段を尋ねる表現です。", "alts": []}, {"id": "z2-06", "level": 2, "stage": 1, "ja": "私は毎朝7時に起きます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "每天早上", "t": "每天早上", "p": "měi tiān zǎo shàng"}, {"s": "七点", "t": "七點", "p": "qī diǎn"}, {"s": "起床", "t": "起床", "p": "qǐ chuáng"}], "punct": "。", "note": "時間が2つあるときは、大きい単位から小さい単位へ並べます。「每天早上」は毎朝、「起床」は起きる、です。", "alts": ["每天早上 我 七点 起床", "每天早上 七点 我 起床"]}, {"id": "z2-07", "level": 2, "stage": 1, "ja": "あなたは中国語が話せますか？", "tokens": [{"s": "你", "t": "你", "p": "nǐ"}, {"s": "会", "t": "會", "p": "huì"}, {"s": "说", "t": "說", "p": "shuō"}, {"s": "中文", "t": "中文", "p": "zhōng wén"}, {"s": "吗", "t": "嗎", "p": "ma"}], "punct": "？", "note": "「会」は、学んで身につけた能力を表す「〜できる」です。", "alts": []}, {"id": "z2-08", "level": 2, "stage": 1, "ja": "私は少し中国語がわかります。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "懂", "t": "懂", "p": "dǒng"}, {"s": "一点", "t": "一點", "p": "yì diǎn"}, {"s": "中文", "t": "中文", "p": "zhōng wén"}], "punct": "。", "note": "「懂」は「理解する」、「一点」は「少し」です。", "alts": []}, {"id": "z2-09", "level": 2, "stage": 1, "ja": "もう一度言ってください。", "tokens": [{"s": "请", "t": "請", "p": "qǐng"}, {"s": "你", "t": "你", "p": "nǐ"}, {"s": "再", "t": "再", "p": "zài"}, {"s": "说", "t": "說", "p": "shuō"}, {"s": "一遍", "t": "一遍", "p": "yí biàn"}], "punct": "。", "note": "「请」で丁寧な依頼を表します。「再」はこれから繰り返すとき、「一遍」は一通り行うことを表します。", "alts": []}, {"id": "z2-10", "level": 2, "stage": 1, "ja": "私はまだ昼ごはんを食べていません。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "还", "t": "還", "p": "hái"}, {"s": "没", "t": "沒", "p": "méi"}, {"s": "吃", "t": "吃", "p": "chī"}, {"s": "午饭", "t": "午飯", "p": "wǔ fàn"}], "punct": "。", "note": "「还没」は「まだ〜していない」です。過去や完了を否定するときは「没」を使います。", "alts": []}, {"id": "z2-11", "level": 2, "stage": 2, "ja": "私たちは週末に公園へ行きます。", "tokens": [{"s": "我们", "t": "我們", "p": "wǒ men"}, {"s": "周末", "t": "週末", "p": "zhōu mò"}, {"s": "去", "t": "去", "p": "qù"}, {"s": "公园", "t": "公園", "p": "gōng yuán"}], "punct": "。", "note": "「周末」は週末です。時間を表す言葉を動詞の前に置いています。", "alts": ["周末 我们 去 公园"]}, {"id": "z2-12", "level": 2, "stage": 2, "ja": "彼は今、電話をしています。", "tokens": [{"s": "他", "t": "他", "p": "tā"}, {"s": "正在", "t": "正在", "p": "zhèng zài"}, {"s": "打", "t": "打", "p": "dǎ"}, {"s": "电话", "t": "電話", "p": "diàn huà"}], "punct": "。", "note": "「正在」は「今まさに〜している」という進行中の動作を表します。", "alts": []}, {"id": "z2-13", "level": 2, "stage": 2, "ja": "私は電車で学校へ行きます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "坐", "t": "坐", "p": "zuò"}, {"s": "火车", "t": "火車", "p": "huǒ chē"}, {"s": "去", "t": "去", "p": "qù"}, {"s": "学校", "t": "學校", "p": "xué xiào"}], "punct": "。", "note": "「坐＋乗り物」は移動の手段を表し、「去」などの動詞の前に置きます。「火车」は鉄道の列車です。", "alts": []}, {"id": "z2-14", "level": 2, "stage": 2, "ja": "今日は昨日より寒いです。", "tokens": [{"s": "今天", "t": "今天", "p": "jīn tiān"}, {"s": "比", "t": "比", "p": "bǐ"}, {"s": "昨天", "t": "昨天", "p": "zuó tiān"}, {"s": "冷", "t": "冷", "p": "lěng"}], "punct": "。", "note": "「A＋比＋B＋形容詞」で「AはBより〜だ」と比べます。", "alts": []}, {"id": "z2-15", "level": 2, "stage": 2, "ja": "あなたは何を食べたいですか？", "tokens": [{"s": "你", "t": "你", "p": "nǐ"}, {"s": "想", "t": "想", "p": "xiǎng"}, {"s": "吃", "t": "吃", "p": "chī"}, {"s": "什么", "t": "什麼", "p": "shén me"}], "punct": "？", "note": "「什么」は「何」です。「想吃」の後ろに置いて、食べたいものを尋ねます。", "alts": []}, {"id": "z2-16", "level": 2, "stage": 2, "ja": "テーブルの上にりんごが一つあります。", "tokens": [{"s": "桌子", "t": "桌子", "p": "zhuō zi"}, {"s": "上", "t": "上", "p": "shàng"}, {"s": "有", "t": "有", "p": "yǒu"}, {"s": "一个", "t": "一個", "p": "yí gè"}, {"s": "苹果", "t": "蘋果", "p": "píng guǒ"}], "punct": "。", "note": "「桌子上」は「テーブルの上」です。「上」（〜の上）は、名詞の後ろに付けます。", "alts": []}, {"id": "z2-17", "level": 2, "stage": 2, "ja": "あなたはどこから来たのですか？", "tokens": [{"s": "你", "t": "你", "p": "nǐ"}, {"s": "是", "t": "是", "p": "shì"}, {"s": "从", "t": "從", "p": "cóng"}, {"s": "哪里", "t": "哪裡", "p": "nǎ lǐ"}, {"s": "来的", "t": "來的", "p": "lái de"}], "punct": "？", "note": "「从〜来」は「〜から来る」です。「是〜的」で、どこから来たのかを尋ねています。", "alts": []}, {"id": "z2-18", "level": 2, "stage": 2, "ja": "私は週末に家で休みます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "周末", "t": "週末", "p": "zhōu mò"}, {"s": "在家", "t": "在家", "p": "zài jiā"}, {"s": "休息", "t": "休息", "p": "xiū xi"}], "punct": "。", "note": "時間と場所が両方あるときは、普通「時間→場所→動詞」の順に並べます。", "alts": ["周末 我 在家 休息"]}, {"id": "z2-19", "level": 2, "stage": 2, "ja": "この店の料理はとても有名です。", "tokens": [{"s": "这家店", "t": "這家店", "p": "zhè jiā diàn"}, {"s": "的", "t": "的", "p": "de"}, {"s": "菜", "t": "菜", "p": "cài"}, {"s": "很", "t": "很", "p": "hěn"}, {"s": "有名", "t": "有名", "p": "yǒu míng"}], "punct": "。", "note": "「这家店的菜」は「この店の料理」です。「有名」は日本語と同じ意味で使えます。", "alts": []}, {"id": "z2-20", "level": 2, "stage": 2, "ja": "一緒に写真を撮りませんか？", "tokens": [{"s": "我们", "t": "我們", "p": "wǒ men"}, {"s": "一起", "t": "一起", "p": "yì qǐ"}, {"s": "拍", "t": "拍", "p": "pāi"}, {"s": "照片", "t": "照片", "p": "zhào piàn"}, {"s": "吧", "t": "吧", "p": "ba"}], "punct": "？", "note": "文末の「吧」は、誘ったり提案したりするときに使えます。「拍照片」は写真を撮ることです。", "alts": []}, {"id": "z3-01", "level": 3, "stage": 1, "ja": "私は台湾に行ったことがあります。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "去过", "t": "去過", "p": "qù guò"}, {"s": "台湾", "t": "臺灣", "p": "tái wān"}], "punct": "。", "note": "動詞の後ろの「过」は「〜したことがある」という経験を表します。", "alts": []}, {"id": "z3-02", "level": 3, "stage": 1, "ja": "この窓を開けてください。", "tokens": [{"s": "请", "t": "請", "p": "qǐng"}, {"s": "把", "t": "把", "p": "bǎ"}, {"s": "窗户", "t": "窗戶", "p": "chuāng hù"}, {"s": "打开", "t": "打開", "p": "dǎ kāi"}], "punct": "。", "note": "「把＋目的語＋動詞」は、あるものに働きかけて変化させるときに使います。", "alts": []}, {"id": "z3-03", "level": 3, "stage": 1, "ja": "私は切符をなくしてしまいました。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "把", "t": "把", "p": "bǎ"}, {"s": "车票", "t": "車票", "p": "chē piào"}, {"s": "弄丢了", "t": "弄丟了", "p": "nòng diū le"}], "punct": "。", "note": "「弄丢了」は「なくしてしまった」です。なくしたもの「车票」を「把」の後ろに置いています。", "alts": []}, {"id": "z3-04", "level": 3, "stage": 1, "ja": "彼は私より少し背が高いです。", "tokens": [{"s": "他", "t": "他", "p": "tā"}, {"s": "比", "t": "比", "p": "bǐ"}, {"s": "我", "t": "我", "p": "wǒ"}, {"s": "高", "t": "高", "p": "gāo"}, {"s": "一点", "t": "一點", "p": "yì diǎn"}], "punct": "。", "note": "「比」を使った比較文では、差の大きさを形容詞の後ろに置きます。「高一点」は「少し高い」です。", "alts": []}, {"id": "z3-05", "level": 3, "stage": 1, "ja": "私はここに2年間住みました。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "在", "t": "在", "p": "zài"}, {"s": "这里", "t": "這裡", "p": "zhè lǐ"}, {"s": "住了", "t": "住了", "p": "zhù le"}, {"s": "两年", "t": "兩年", "p": "liǎng nián"}], "punct": "。", "note": "動作や状態が続いた長さは、動詞の後ろに置きます。「两年」は2年間です。", "alts": []}, {"id": "z3-06", "level": 3, "stage": 1, "ja": "雨が降っているので、私は出かけません。", "tokens": [{"s": "因为", "t": "因為", "p": "yīn wèi"}, {"s": "下雨", "t": "下雨", "p": "xià yǔ"}, {"s": "所以", "t": "所以", "p": "suǒ yǐ"}, {"s": "我", "t": "我", "p": "wǒ"}, {"s": "不出门", "t": "不出門", "p": "bù chū mén"}], "punct": "。", "note": "「因为〜所以〜」は「〜なので〜です」と理由と結果をつなぎます。", "alts": [], "comma": "下雨"}, {"id": "z3-07", "level": 3, "stage": 1, "ja": "明日が休みなら、一緒に買い物に行きましょう。", "tokens": [{"s": "如果", "t": "如果", "p": "rú guǒ"}, {"s": "明天", "t": "明天", "p": "míng tiān"}, {"s": "放假", "t": "放假", "p": "fàng jià"}, {"s": "我们", "t": "我們", "p": "wǒ men"}, {"s": "就", "t": "就", "p": "jiù"}, {"s": "一起", "t": "一起", "p": "yì qǐ"}, {"s": "去", "t": "去", "p": "qù"}, {"s": "买东西", "t": "買東西", "p": "mǎi dōng xi"}], "punct": "。", "note": "「如果〜就〜」は「もし〜なら〜する」という条件を表します。", "alts": [], "comma": "放假"}, {"id": "z3-08", "level": 3, "stage": 1, "ja": "この服は私には少し大きいです。", "tokens": [{"s": "这件", "t": "這件", "p": "zhè jiàn"}, {"s": "衣服", "t": "衣服", "p": "yī fú"}, {"s": "对", "t": "對", "p": "duì"}, {"s": "我", "t": "我", "p": "wǒ"}, {"s": "来说", "t": "來說", "p": "lái shuō"}, {"s": "有点", "t": "有點", "p": "yǒu diǎn"}, {"s": "大", "t": "大", "p": "dà"}], "punct": "。", "note": "服には助数詞「件」を使います。「对我来说」は「私にとって」、「有点」は少し望ましくない状態を表すことが多い言葉です。", "alts": ["对 我 来说 这件 衣服 有点 大"]}, {"id": "z3-09", "level": 3, "stage": 1, "ja": "私は中国語を一年間勉強しました。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "学了", "t": "學了", "p": "xué le"}, {"s": "一年", "t": "一年", "p": "yì nián"}, {"s": "中文", "t": "中文", "p": "zhōng wén"}], "punct": "。", "note": "「学了＋期間＋中文」で、中国語を勉強した期間を表します。別の語順「我学中文学了一年」も使われます。", "alts": []}, {"id": "z3-10", "level": 3, "stage": 1, "ja": "この問題は思っていたより難しいです。", "tokens": [{"s": "这个问题", "t": "這個問題", "p": "zhè ge wèn tí"}, {"s": "比", "t": "比", "p": "bǐ"}, {"s": "我", "t": "我", "p": "wǒ"}, {"s": "想的", "t": "想的", "p": "xiǎng de"}, {"s": "难", "t": "難", "p": "nán"}], "punct": "。", "note": "「比我想的难」で「思っていたより難しい」となります。", "alts": []}, {"id": "z3-11", "level": 3, "stage": 2, "ja": "私は音楽を聞きながら勉強します。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "一边", "t": "一邊", "p": "yī biān"}, {"s": "听", "t": "聽", "p": "tīng"}, {"s": "音乐", "t": "音樂", "p": "yīn yuè"}, {"s": "一边", "t": "一邊", "p": "yī biān"}, {"s": "学习", "t": "學習", "p": "xué xí"}], "punct": "。", "note": "「一边〜一边〜」は、2つの動作を同時に行うことを表します。", "alts": ["我 一边 学习 一边 听 音乐"]}, {"id": "z3-12", "level": 3, "stage": 2, "ja": "私は彼が来るのを待っています。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "在", "t": "在", "p": "zài"}, {"s": "等", "t": "等", "p": "děng"}, {"s": "他", "t": "他", "p": "tā"}, {"s": "来", "t": "來", "p": "lái"}], "punct": "。", "note": "「等」は「待つ」です。「我在等他来」で「私は彼が来るのを待っている」となります。", "alts": []}, {"id": "z3-13", "level": 3, "stage": 2, "ja": "ここから駅まで歩くと10分かかります。", "tokens": [{"s": "从", "t": "從", "p": "cóng"}, {"s": "这里", "t": "這裡", "p": "zhè lǐ"}, {"s": "走路", "t": "走路", "p": "zǒu lù"}, {"s": "到", "t": "到", "p": "dào"}, {"s": "车站", "t": "車站", "p": "chē zhàn"}, {"s": "要", "t": "要", "p": "yào"}, {"s": "十分钟", "t": "十分鐘", "p": "shí fēn zhōng"}], "punct": "。", "note": "「从A到B」は「AからBまで」です。「走路」は歩くこと、「要」はここでは時間がかかることを表します。", "alts": ["从 这里 到 车站 走路 要 十分钟"]}, {"id": "z3-14", "level": 3, "stage": 2, "ja": "明日から新しい仕事を始めます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "从", "t": "從", "p": "cóng"}, {"s": "明天", "t": "明天", "p": "míng tiān"}, {"s": "开始", "t": "開始", "p": "kāi shǐ"}, {"s": "新工作", "t": "新工作", "p": "xīn gōng zuò"}], "punct": "。", "note": "「从明天开始」は「明日から始める」です。", "alts": []}, {"id": "z3-15", "level": 3, "stage": 2, "ja": "あなたが送ってくれた本はとても面白いです。", "tokens": [{"s": "你", "t": "你", "p": "nǐ"}, {"s": "送给", "t": "送給", "p": "sòng gěi"}, {"s": "我的", "t": "我的", "p": "wǒ de"}, {"s": "书", "t": "書", "p": "shū"}, {"s": "很", "t": "很", "p": "hěn"}, {"s": "有意思", "t": "有意思", "p": "yǒu yì si"}], "punct": "。", "note": "名詞を説明する言葉は、名詞の前に置きます。「你送给我的」が「书」を説明しています。", "alts": []}, {"id": "z3-16", "level": 3, "stage": 2, "ja": "私はまだ決めていません。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "还", "t": "還", "p": "hái"}, {"s": "没有", "t": "沒有", "p": "méi yǒu"}, {"s": "决定", "t": "決定", "p": "jué dìng"}], "punct": "。", "note": "「还没有」は「まだ〜していない」です。文末に「了」は付けません。", "alts": []}, {"id": "z3-17", "level": 3, "stage": 2, "ja": "ここから空港までタクシーで行けますか？", "tokens": [{"s": "从", "t": "從", "p": "cóng"}, {"s": "这里", "t": "這裡", "p": "zhè lǐ"}, {"s": "可以", "t": "可以", "p": "kě yǐ"}, {"s": "坐", "t": "坐", "p": "zuò"}, {"s": "出租车", "t": "計程車", "p": "chū zū chē", "tp": "jì chéng chē"}, {"s": "去", "t": "去", "p": "qù"}, {"s": "机场", "t": "機場", "p": "jī chǎng"}, {"s": "吗", "t": "嗎", "p": "ma"}], "punct": "？", "note": "「可以」は「〜してもよい、〜できる」です。台湾ではタクシーを「計程車」ということが多く、この文は台湾向け表示では「計程車」になります。", "alts": []}, {"id": "z3-18", "level": 3, "stage": 2, "ja": "私は彼に住所を伝えるのを忘れました。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "忘了", "t": "忘了", "p": "wàng le"}, {"s": "告诉", "t": "告訴", "p": "gào sù"}, {"s": "他", "t": "他", "p": "tā"}, {"s": "地址", "t": "地址", "p": "dì zhǐ"}], "punct": "。", "note": "「忘了＋動詞」は「〜するのを忘れた」です。「告诉＋人＋内容」で、人に内容を伝えることを表します。", "alts": []}, {"id": "z3-19", "level": 3, "stage": 2, "ja": "この言葉は中国語で何と言いますか？", "tokens": [{"s": "这句话", "t": "這句話", "p": "zhè jù huà"}, {"s": "用", "t": "用", "p": "yòng"}, {"s": "中文", "t": "中文", "p": "zhōng wén"}, {"s": "怎么说", "t": "怎麼說", "p": "zěn me shuō"}], "punct": "？", "note": "「用中文」は「中国語で」、「怎么说」は「何と言う、どう言う」です。", "alts": []}, {"id": "z3-20", "level": 3, "stage": 2, "ja": "私は宿題を終えてから休みます。", "tokens": [{"s": "我", "t": "我", "p": "wǒ"}, {"s": "做完", "t": "做完", "p": "zuò wán"}, {"s": "作业", "t": "作業", "p": "zuò yè"}, {"s": "以后", "t": "以後", "p": "yǐ hòu"}, {"s": "休息", "t": "休息", "p": "xiū xi"}], "punct": "。", "note": "「〜以后」は「〜したあとで」です。「做完」の「完」は、動作が終わることを表します。", "alts": ["做完 作业 以后 我 休息"]}];
+var LEVELS=[
+{name:"レベル1：入門",sub:"基本の語順・否定・好み"},
+{name:"レベル2：初級",sub:"時間・場所・疑問文"},
+{name:"レベル3：初中級",sub:"経験・比較・条件"}
+];
+var defaults={cleared:{},missed:{},streak:0,settings:{dummy:false,kana:true,autoSpeak:true,sfx:true,rate:"0.95",region:"cn"}};
+var state;
+try{
+ var raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+ state=raw&&typeof raw==="object"?raw:{};
+}catch(e){state={};}
+state={
+ cleared:state.cleared&&typeof state.cleared==="object"?state.cleared:{},
+ missed:state.missed&&typeof state.missed==="object"?state.missed:{},
+ streak:Number(state.streak)||0,
+ settings:Object.assign({},defaults.settings,state.settings&&typeof state.settings==="object"?state.settings:{})
+};
+if(state.settings.region!=="tw")state.settings.region="cn";
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+var level=1,stage=1,mode="stage",queue=[],qIndex=0,bank=[],placed=[],answered=false,correctCount=0,helped=false;
+  // ===== AudioContext (iPadOS/iOS Safari interrupted/resume safe) =====
+  var audioCtx = null;
+  function ensureAudioCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (audioCtx && (audioCtx.state === "closed" || audioCtx.state === "interrupted")) {
+        try { audioCtx.close(); } catch (_) {}
+        audioCtx = null;
+      }
+      if (!audioCtx) {
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+        var p = audioCtx.resume();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        // Silent unlock buffer for iOS/iPadOS Safari
+        var buf = audioCtx.createBuffer(1, 1, 22050);
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      }
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && audioCtx && audioCtx.state !== "running") {
+      try { audioCtx.resume(); } catch (_) {}
+    }
+  });
+
+  function playSfx(type) {
+    if (!state.settings.sfx) return;
+    var ctx = ensureAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (type === "tap") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      } else if (type === "ok") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      } else if (type === "ng") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(185, now + 0.11);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.27);
+      }
+    } catch (_) {}
+  }
+
+
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function tw(){return state.settings.region==="tw";}
+function word(t){return tw()?t.t:t.s;}
+function pin(t){return tw()&&t.tp?t.tp:t.p;}
+function lang(){return tw()?"zh-Hant":"zh-Hans";}
+function tokenById(id){return bank.find(function(t){return t.id===id;});}
+function joinTokens(tokens,q){
+ var out="";
+ tokens.forEach(function(t,i){
+   if(q.id==="z3-06"||q.id==="z3-07"){
+     if(t.s===q.comma && i<tokens.length-1){out+=word(t)+"，";return;}
+   }
+   out+=word(t);
+ });
+ return out+q.punct;
+}
+function pinyinOf(tokens,q){
+ return tokens.map(function(t,i){return pin(t)+(t.s===q.comma&&i<tokens.length-1?",":"");}).join(" ");
+}
+function tokensFor(q,s){
+ var used=[];
+ return s.split(" ").map(function(w){
+   var idx=q.tokens.findIndex(function(t,i){return t.s===w&&used.indexOf(i)<0;});
+   used.push(idx);return q.tokens[idx];
+ });
+}
+
+var hasSpeech=false;
+try{hasSpeech=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);}catch(e){}
+function voices(){try{return hasSpeech?(window.speechSynthesis.getVoices()||[]):[];}catch(e){return [];}}
+function norm(v){return String(v.lang||"").replace("_","-").toLowerCase();}
+function findVoice(){
+ var list=voices();
+ var desired=tw()?"zh-tw":"zh-cn";
+ var exact=list.find(function(v){return norm(v)===desired||norm(v)===(tw()?"cmn-tw":"cmn-cn")||norm(v)===(tw()?"zh-hant-tw":"zh-hans-cn");});
+ if(exact)return {voice:exact,fallback:false};
+ var other=list.find(function(v){var l=norm(v);return l==="zh"||l==="zh-cn"||l==="zh-tw"||l==="zh-sg"||l==="cmn"||l.indexOf("zh-hans")===0||l.indexOf("zh-hant-tw")===0||l==="cmn-cn"||l==="cmn-tw";});
+ return other?{voice:other,fallback:true}:null;
+}
+function setVoiceMessage(msg){$("voiceStatus").textContent=msg;$("listenStatus").textContent=msg;}
+function voiceNotice(){
+ if(!hasSpeech){setVoiceMessage("このブラウザは音声読み上げに対応していません。ピンインを見ながら練習できます。");return;}
+ var list=voices();
+ if(!list.length){setVoiceMessage("");return;}
+ var v=findVoice();
+ if(!v){setVoiceMessage("この端末には中国語の音声が見つかりません。ピンインを見ながら練習できます。");return;}
+ if(v.fallback){setVoiceMessage((tw()?"台湾華語":"中国大陸の中国語")+"の音声がないため、別の地域の中国語音声で読み上げます。");return;}
+ setVoiceMessage("");
+}
+function stopSpeech(){try{if(hasSpeech)window.speechSynthesis.cancel();}catch(e){}}
+function speak(text,rate){
+ if(!hasSpeech){voiceNotice();return false;}
+ var v=findVoice();
+ if(!v){setVoiceMessage("この端末には中国語の音声が見つかりません。ピンインを見ながら練習できます。");return false;}
+ voiceNotice();
+ try{
+  stopSpeech();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=v.voice.lang;u.voice=v.voice;
+  u.rate=rate||parseFloat(state.settings.rate)||0.95;
+  window.speechSynthesis.speak(u);
+  return true;
+ }catch(e){setVoiceMessage("音声の再生に失敗しました。");return false;}
+}
+if(hasSpeech){
+ if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",voiceNotice);
+ else window.speechSynthesis.onvoiceschanged=voiceNotice;
+}
+
+function updateUI(){
+ $("statCleared").textContent=QUESTIONS.filter(function(q){return state.cleared[q.id];}).length;
+ var miss=QUESTIONS.filter(function(q){return state.missed[q.id];}).length;
+ $("statMissed").textContent=miss;
+ $("statStreak").textContent=state.streak;
+ [["modeCN","cn"],["modeTW","tw"]].forEach(function(a){
+   var active=state.settings.region===a[1];
+   $(a[0]).classList.toggle("is-active",active);
+   $(a[0]).setAttribute("aria-pressed",String(active));
+ });
+ var lv=$("levelTabs");lv.innerHTML="";
+ LEVELS.forEach(function(l,i){
+   var n=i+1,b=el("button","ks-level-btn"+(level===n&&mode==="stage"?" is-active":""));
+   b.type="button";b.setAttribute("aria-pressed",String(level===n&&mode==="stage"));
+   b.appendChild(el("span","ks-level-name",l.name));
+   b.appendChild(el("span","ks-level-sub",l.sub));
+   var list=QUESTIONS.filter(function(q){return q.level===n;});
+   b.appendChild(el("span","ks-level-prog",list.filter(function(q){return state.cleared[q.id];}).length+" / "+list.length+"問"));
+   b.addEventListener("click",function(){level=n;stage=1;mode="stage";start();});
+   lv.appendChild(b);
+ });
+ var st=$("stageTabs");st.innerHTML="";
+ [[1,"ステージ1（1〜10問）"],[2,"ステージ2（11〜20問）"]].forEach(function(a){
+   var b=el("button","ks-stage-btn"+(mode==="stage"&&stage===a[0]?" is-active":""),a[1]);
+   b.type="button";b.setAttribute("aria-pressed",String(mode==="stage"&&stage===a[0]));
+   b.addEventListener("click",function(){stage=a[0];mode="stage";start();});st.appendChild(b);
+ });
+ var rb=el("button","ks-stage-btn"+(mode==="missed"?" is-active":""),"苦手を復習（"+miss+"問）");
+ rb.type="button";rb.id="btnReview";rb.disabled=!miss&&mode!=="missed";
+ rb.addEventListener("click",function(){if(miss){mode="missed";start();}});st.appendChild(rb);
+ document.querySelectorAll(".zh-listen").forEach(function(b){
+   var w=b.querySelector(".zh-word");w.textContent=tw()?b.dataset.t:b.dataset.s;w.lang=lang();
+   var p=b.querySelector(".zh-pin");if(p)p.textContent=tw()?p.dataset.t:p.dataset.s;
+ });
+}
+function start(){
+ stopSpeech();
+ queue=mode==="missed"?QUESTIONS.filter(function(q){return state.missed[q.id];}):QUESTIONS.filter(function(q){return q.level===level&&q.stage===stage;});
+ qIndex=0;correctCount=0;
+ updateUI();load();
+}
+function load(){
+ stopSpeech();
+ if(qIndex>=queue.length){summary();return;}
+ var q=queue[qIndex];
+ answered=false;helped=false;placed=[];
+ $("quizPanel").style.display="";$("summaryPanel").classList.remove("is-show");
+ $("qCounter").textContent="第 "+(qIndex+1)+" / "+queue.length+" 問";
+ $("styleBadge").textContent=mode==="missed"?"苦手を復習":LEVELS[q.level-1].name;
+ $("progressFill").style.width=Math.round(qIndex/queue.length*100)+"%";
+ $("qJa").textContent=q.ja;
+ bank=q.tokens.map(function(t,i){return Object.assign({},t,{id:"w"+i});});
+ if(state.settings.dummy){
+   var dummies=[
+    {s:"猫",t:"貓",p:"māo"},{s:"红色",t:"紅色",p:"hóng sè"},
+    {s:"苹果",t:"蘋果",p:"píng guǒ"},{s:"蓝色",t:"藍色",p:"lán sè"},
+    {s:"铅笔",t:"鉛筆",p:"qiān bǐ"}
+   ].filter(function(d){return !q.tokens.some(function(t){return t.s.indexOf(d.s)>=0||d.s.indexOf(t.s)>=0;});});
+   shuffle(dummies).slice(0,2).forEach(function(d,i){bank.push(Object.assign({},d,{id:"d"+i,dummy:true}));});
+ }
+ bank=shuffle(bank);
+ for(var tries=0;tries<10&&accepted(bank.filter(function(t){return !t.dummy;}),q);tries++)bank=shuffle(bank);
+ $("answerArea").classList.remove("is-correct","is-wrong");
+ $("feedbackBox").classList.remove("is-show","is-ok","is-ng");
+ $("qKana").textContent="";$("qKana").style.display="none";
+ render();
+}
+function accepted(tokens,q){
+ var s=tokens.map(function(t){return t.dummy?"__dummy__":t.s;}).join(" ");
+ return s===q.tokens.map(function(t){return t.s;}).join(" ")||q.alts.indexOf(s)>=0;
+}
+function chip(t,isPlaced,pos){
+ var b=el("button","ks-chip"+(isPlaced?" is-placed":(!answered&&placed.indexOf(t.id)>=0?" is-used":"")));
+ b.type="button";b.dataset.id=t.id;
+ var w=el("span","zh-card-word",word(t));w.lang=lang();b.appendChild(w);
+ if(state.settings.kana)b.appendChild(el("small","zh-card-pin",pin(t)));
+ b.disabled=answered||(!isPlaced&&placed.indexOf(t.id)>=0);
+ b.addEventListener("click",function(){
+  if(answered)return;
+  playSfx("tap");
+  if(isPlaced)placed.splice(placed.indexOf(t.id),1);
+  else if(placed.indexOf(t.id)<0)placed.push(t.id);
+  render();
+ });
+ return b;
+}
+function render(){
+ var q=queue[qIndex];if(!q)return;
+ var a=$("answerArea"),b=$("wordBank");a.innerHTML="";b.innerHTML="";
+ if(!placed.length)a.appendChild(el("span","ks-placeholder","下の単語カードをタップまたはクリックして並べてください"));
+ placed.forEach(function(id,i){a.appendChild(chip(tokenById(id),true,i));});
+ if(placed.length)a.appendChild(el("span","ks-end-punct",q.punct));
+ bank.forEach(function(t,i){b.appendChild(chip(t,false,i));});
+ ["btnCheck","btnUndo","btnClear","btnHint","btnGiveUp"].forEach(function(id){$(id).disabled=answered;});
+}
+function feedback(tokens){
+ var q=queue[qIndex];
+ $("fbKo").textContent=joinTokens(tokens,q);$("fbKo").lang=lang();
+ $("fbKana").textContent=pinyinOf(tokens,q);
+ var alts=[q.tokens].concat(q.alts.map(function(a){return tokensFor(q,a);}));
+ var main=joinTokens(tokens,q);
+ var others=alts.map(function(a){return joinTokens(a,q);}).filter(function(s){return s!==main;});
+ $("fbAlt").textContent=others.length?"別の正解："+others.join(" ／ "):"";
+ $("fbAlt").lang=lang();
+}
+var feedbackTokens=[];
+function check(giveUp){
+ if(!answered){
+  var q=queue[qIndex];
+  if(!giveUp&&!placed.length)return;
+  answered=true;
+  var chosen=placed.map(tokenById);
+  var ok=!giveUp&&accepted(chosen,q);
+  $("answerArea").classList.add(ok?"is-correct":"is-wrong");
+  if(ok){
+    state.cleared[q.id]=true;
+    if(!helped){delete state.missed[q.id];correctCount++;}
+    else state.missed[q.id]=true;
+    state.streak++;
+    playSfx("ok");
+  }else{
+    state.missed[q.id]=true;state.streak=0;playSfx("ng");
+  }
+  feedbackTokens=ok?chosen:q.tokens;
+  $("fbTitle").textContent=ok?(helped?"⭕ 正解！（ヒントを使いました）":"⭕ 正解！"):(giveUp?"📖 正解の確認":"❌ 正しい語順を確認しましょう");
+  $("fbNote").textContent=q.note;
+  feedback(feedbackTokens);
+  $("feedbackBox").classList.add("is-show",ok?"is-ok":"is-ng");
+  $("btnNext").textContent=qIndex+1>=queue.length?"結果を見る →":"次の問題へ →";
+  save();updateUI();render();
+  if(ok&&state.settings.autoSpeak)speak(joinTokens(feedbackTokens,q));
+ }
+}
+function hint(){
+ if(answered)return;
+ var q=queue[qIndex];helped=true;
+ var current=placed.map(tokenById),prefix=0;
+ while(prefix<current.length&&prefix<q.tokens.length&&!current[prefix].dummy&&current[prefix].s===q.tokens[prefix].s)prefix++;
+ placed=placed.slice(0,prefix);
+ if(prefix<q.tokens.length){
+   var wanted=q.tokens[prefix].s;
+   var t=bank.find(function(t){return !t.dummy&&t.s===wanted&&placed.indexOf(t.id)<0;});
+   if(t)placed.push(t.id);
+ }
+ render();
+}
+function summary(){
+ $("quizPanel").style.display="none";
+ $("summaryPanel").classList.add("is-show");
+ $("sumTitle").textContent=mode==="missed"?"苦手の復習が終わりました":"ステージ終了！";
+ $("sumText").textContent=queue.length+"問中、ヒントなしで正解したのは"+correctCount+"問です。";
+ var next=mode==="stage"&&!(level===3&&stage===2);
+ $("btnNextStage").style.display=next?"":"none";
+}
+$("btnCheck").addEventListener("click",function(){check(false);});
+$("btnGiveUp").addEventListener("click",function(){check(true);});
+$("btnHint").addEventListener("click",hint);
+$("btnUndo").addEventListener("click",function(){if(!answered){placed.pop();render();}});
+$("btnClear").addEventListener("click",function(){if(!answered){placed=[];render();}});
+$("btnNext").addEventListener("click",function(){if(answered){qIndex++;load();}});
+$("btnRetryStage").addEventListener("click",function(){
+ if(mode==="missed"&&!QUESTIONS.some(function(q){return state.missed[q.id];})){mode="stage";}
+ start();
+});
+$("btnNextStage").addEventListener("click",function(){
+ if(stage===1)stage=2;else if(level<3){level++;stage=1;}
+ mode="stage";start();
+});
+$("btnSpeakPrompt").addEventListener("click",function(){var q=queue[qIndex];if(!q)return;var played=speak(joinTokens(answered?feedbackTokens:q.tokens,q));if(played&&!answered){helped=true;}});
+$("btnSpeakNormal").addEventListener("click",function(){speak(joinTokens(feedbackTokens,queue[qIndex]));});
+$("btnSpeakSlow").addEventListener("click",function(){speak(joinTokens(feedbackTokens,queue[qIndex]),0.72);});
+function setRegion(r){
+ if(state.settings.region===r)return;
+ stopSpeech();state.settings.region=r;save();updateUI();
+ if(queue[qIndex]){render();if(answered)feedback(feedbackTokens);}
+ voiceNotice();
+}
+$("modeCN").addEventListener("click",function(){setRegion("cn");});
+$("modeTW").addEventListener("click",function(){setRegion("tw");});
+[["optDummy","dummy"],["optKana","kana"],["optAutoSpeak","autoSpeak"],["optSfx","sfx"]].forEach(function(a){
+ var input=$(a[0]),key=a[1];input.checked=!!state.settings[key];
+ input.addEventListener("change",function(){
+   state.settings[key]=input.checked;save();
+   if(key==="dummy"&&!answered&&queue[qIndex]){
+     var q=queue[qIndex];
+     if(input.checked){
+       var candidates=[{s:"猫",t:"貓",p:"māo"},{s:"红色",t:"紅色",p:"hóng sè"},{s:"铅笔",t:"鉛筆",p:"qiān bǐ"},{s:"蓝色",t:"藍色",p:"lán sè"}];
+       candidates=shuffle(candidates.filter(function(d){return !q.tokens.some(function(t){return t.s.indexOf(d.s)>=0||d.s.indexOf(t.s)>=0;});}));
+       candidates.slice(0,2).forEach(function(d,i){bank.push(Object.assign({},d,{id:"d"+i,dummy:true}));});
+       bank=shuffle(bank);
+     }else{
+       bank=bank.filter(function(t){return !t.dummy;});
+       placed=placed.filter(function(id){return bank.some(function(t){return t.id===id;});});
+     }
+   }
+   if(queue[qIndex])render();
+ });
+});
+$("optRate").value=state.settings.rate;
+$("optRate").addEventListener("change",function(){state.settings.rate=this.value;save();});
+$("btnResetProgress").addEventListener("click",function(){
+ if(!window.confirm("中国語作文トレーニングの学習記録をリセットしますか？"))return;
+ state.cleared={};state.missed={};state.streak=0;save();start();
+});
+document.querySelectorAll(".zh-listen").forEach(function(b){
+ b.addEventListener("click",function(){speak(tw()?b.dataset.t:b.dataset.s);});
+});
+start();voiceNotice();
+window.chuSakubunInfo={total:QUESTIONS.length};
+})();
+
+</script>
+<script src="favorites.js" defer></script>
+</body>
+</html>

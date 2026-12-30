@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>記憶ゲーム | ひみつの空間</title>
+<meta name="description" content="光と音の順番記憶、神経衰弱、瞬間数字記憶、光ったマス記憶、注文記憶、色の並び記憶の6種類の記憶ゲームを1ページで遊べます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== 記憶ゲーム UI ===== */
+.mg-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.mg-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mg-title { margin: 0; font-size: 1.25rem; }
+.mg-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.mg-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 0 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mg-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.mg-btn:active { transform: translateY(1px); }
+.mg-btn[aria-pressed="false"] { color: #9aa8cc; }
+.mg-btn:disabled { opacity: 0.45; cursor: default; }
+.mg-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.mg-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.mg-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+/* タブ */
+.mg-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.mg-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 74px; padding: 8px 4px;
+  border: 1px solid #3d4d73; border-radius: 12px; background: #141f3a; color: #d5def0;
+  cursor: pointer; text-align: center; transition: border-color 0.15s, background 0.15s;
+}
+.mg-tab:hover { border-color: #b9c8ee; background: #1b2a4c; }
+.mg-tab[aria-selected="true"] { border-color: #ffd23f; background: #22325a; color: #fff; box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.35), 0 6px 16px rgba(0, 0, 0, 0.3); }
+.mg-tab .mg-tab-icon { font-size: 1.45rem; line-height: 1.2; }
+.mg-tab .mg-tab-name { font-size: 0.86rem; font-weight: bold; line-height: 1.25; }
+.mg-tab .mg-tab-best { font-size: 0.74rem; color: #aebbe0; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.mg-tab[aria-selected="true"] .mg-tab-best { color: #ffe9a3; }
+
+/* ゲームパネル */
+.mg-panel {
+  border: 1px solid #2a3a66; border-radius: 14px; background: #141f3a;
+  padding: 14px 16px 18px;
+}
+.mg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+.mg-game-title { margin: 0; font-size: 1.15rem; }
+.mg-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.9rem; color: #d5def0; }
+.mg-status b { color: #fff; font-variant-numeric: tabular-nums; font-size: 1.02rem; }
+.mg-lives { letter-spacing: 2px; font-size: 1.05rem; }
+.mg-msg {
+  min-height: 2.6em; margin: 0 0 12px; padding: 8px 12px; border-radius: 10px;
+  background: #101a33; border: 1px solid #2a3a66; color: #e6ecff; text-align: center; font-size: 0.98rem;
+}
+.mg-msg.ok { border-color: #4fbf7a; color: #b9f5cf; }
+.mg-msg.ng { border-color: #e0666f; color: #ffc2c6; }
+.mg-msg.best { border-color: #ffd23f; color: #ffe9a3; font-weight: bold; }
+.mg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.mg-sub { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; }
+.mg-sub .mg-label { font-size: 0.9rem; color: #d5def0; }
+.mg-chip {
+  min-height: 34px; padding: 0 12px; border: 1px solid #3d4d73; border-radius: 999px;
+  background: #18243f; color: #d5def0; font-size: 0.88rem; cursor: pointer;
+}
+.mg-chip[aria-pressed="true"] { border-color: #ffd23f; background: #2a3b66; color: #fff; font-weight: bold; }
+
+/* 1. サイモン */
+.simon-board {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  width: min(100%, 380px); margin: 0 auto; padding: 12px;
+  border-radius: 22px; background: #0d1530; border: 1px solid #2a3a66;
+}
+.simon-pad {
+  position: relative; aspect-ratio: 1 / 1; border: 0; border-radius: 18px; cursor: pointer;
+  opacity: 0.8; filter: saturate(0.95); transition: opacity 0.08s, filter 0.08s, transform 0.08s;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.25), 0 4px 10px rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.85); font-weight: bold; font-size: 1.1rem;
+}
+.simon-pad .k { position: absolute; right: 10px; bottom: 6px; font-size: 0.85rem; opacity: 0.8; }
+.simon-pad.lit { opacity: 1; filter: brightness(1.35) saturate(1.2); transform: scale(1.02); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2), 0 0 26px var(--glow); }
+.simon-pad:disabled { cursor: default; }
+.simon-pad.p0 { background: #e0413f; --glow: rgba(255, 90, 80, 0.9); border-top-left-radius: 120px; }
+.simon-pad.p1 { background: #2f6fe0; --glow: rgba(90, 150, 255, 0.9); border-top-right-radius: 120px; }
+.simon-pad.p2 { background: #f0c425; --glow: rgba(255, 220, 80, 0.9); border-bottom-left-radius: 120px; color: rgba(60, 40, 0, 0.8); }
+.simon-pad.p3 { background: #2ea85a; --glow: rgba(90, 230, 140, 0.9); border-bottom-right-radius: 120px; }
+
+/* 2. 神経衰弱 */
+.conc-board { display: grid; gap: 8px; width: 100%; margin: 0 auto; }
+.conc-board.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 440px; }
+.conc-board.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 620px; }
+.conc-card {
+  position: relative; aspect-ratio: 3 / 4; padding: 0; border: 0; background: transparent; cursor: pointer;
+  perspective: 700px;
+}
+.conc-card .in {
+  position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(.2,.7,.3,1);
+}
+.conc-card.open .in, .conc-card.matched .in { transform: rotateY(180deg); }
+.conc-card .face {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.conc-card .back {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.10) 0 18%, transparent 19%),
+    repeating-linear-gradient(45deg, #2a3c6b 0 8px, #24345e 8px 16px);
+  border: 2px solid #4c6396; color: #b9c8ee; font-size: 1.3rem;
+}
+.conc-card .front {
+  transform: rotateY(180deg); background: #f3f0e6; border: 2px solid #c9c2ae; font-size: clamp(1.4rem, 6vw, 2.4rem);
+}
+.conc-card.matched .front { background: #e3f3e6; border-color: #6fbf86; }
+.conc-card.miss .front { background: #fbe3e3; border-color: #d98a8a; }
+.conc-card:hover .back { border-color: #b9c8ee; }
+
+/* 3. チンパンジー */
+.chimp-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: min(100%, 520px); margin: 0 auto; }
+.chimp-cell { aspect-ratio: 1 / 1; border-radius: 10px; border: 1px dashed #24345c; background: rgba(16, 26, 51, 0.55); }
+.chimp-tile {
+  aspect-ratio: 1 / 1; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 2px solid #8fa6dc; background: linear-gradient(180deg, #f7f8ff, #d9e0f5); color: #1a2550;
+  font-size: clamp(1.2rem, 5vw, 1.9rem); font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+}
+.chimp-tile.hidden-num { background: linear-gradient(180deg, #33477c, #263763); border-color: #5a72ad; color: transparent; }
+.chimp-tile.done { visibility: hidden; }
+.chimp-tile.wrong { background: #f3b3b3; border-color: #e0666f; color: #5a0d12; }
+.chimp-tile.reveal { background: linear-gradient(180deg, #f7f8ff, #d9e0f5); color: #1a2550; }
+
+/* 4. 光ったマス */
+.lit-board { display: grid; gap: 8px; width: min(100%, 440px); margin: 0 auto; }
+.lit-cell {
+  aspect-ratio: 1 / 1; padding: 0; border-radius: 12px; cursor: pointer;
+  border: 2px solid #3d4d73; background: #1a2748;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.lit-cell:disabled { cursor: default; }
+.lit-cell.show { background: #ffe066; border-color: #fff3b0; box-shadow: 0 0 22px rgba(255, 224, 102, 0.85); }
+.lit-cell.picked { background: #5aa9ff; border-color: #a9d0ff; }
+.lit-cell.good { background: #4fd183; border-color: #a8f0c4; }
+.lit-cell.bad { background: #e0666f; border-color: #ffb3b8; }
+.lit-cell.missed { background: #b58a2a; border-color: #ffe066; }
+
+/* 5. 注文 */
+.order-stage {
+  min-height: 150px; padding: 12px; border-radius: 12px; background: #101a33; border: 1px solid #2a3a66;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+.order-who { font-size: 0.95rem; color: #d5def0; }
+.order-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.order-item {
+  display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 6px 8px;
+  border-radius: 10px; background: #fff8ea; color: #3a2a10; border: 2px solid #e6c98a; font-size: 0.82rem; font-weight: bold;
+}
+.order-item .e { font-size: 1.9rem; line-height: 1.2; }
+.order-hidden { font-size: 1.05rem; color: #ffe9a3; font-weight: bold; text-align: center; }
+.order-menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.order-pick {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px;
+  border-radius: 10px; border: 2px solid #3d4d73; background: #18243f; color: #e6ecff; cursor: pointer; font-size: 0.78rem;
+}
+.order-pick .e { font-size: 1.7rem; line-height: 1.2; }
+.order-pick[aria-pressed="true"] { border-color: #ffd23f; background: #34497c; box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.35); }
+.order-pick.ans-good { border-color: #4fd183; }
+.order-pick.ans-bad { border-color: #e0666f; }
+.order-pick:disabled { cursor: default; opacity: 0.8; }
+.order-count { text-align: center; font-size: 0.9rem; color: #d5def0; margin-top: 8px; }
+
+/* 6. 色の並び */
+.color-stage {
+  min-height: 120px; padding: 12px; border-radius: 12px; background: #101a33; border: 1px solid #2a3a66;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+}
+.color-seq { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.color-block {
+  width: 64px; height: 64px; border-radius: 12px; border: 3px solid rgba(255, 255, 255, 0.75);
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.95rem; line-height: 1.1; text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.color-block.empty { background: #1a2748; border: 2px dashed #4c6396; box-shadow: none; color: #8fa0cc; font-weight: normal; }
+.color-block.next { border-color: #ffd23f; border-style: solid; }
+.color-block.good { outline: 3px solid #4fd183; }
+.color-block.bad { outline: 3px solid #ff6b75; }
+.color-hidden-text { color: #ffe9a3; font-weight: bold; }
+.color-bar { width: min(100%, 420px); height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.color-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #7dff9a, #ffe066, #ff8a5a); }
+.color-palette { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.color-btn {
+  min-height: 58px; padding: 2px; border-radius: 12px; border: 3px solid rgba(255, 255, 255, 0.7); cursor: pointer;
+  font-weight: bold; font-size: 0.95rem; line-height: 1.1; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.color-btn:disabled { cursor: default; opacity: 0.55; }
+.color-btn:not(:disabled):hover { transform: translateY(-2px); }
+.color-answer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-size: 0.88rem; color: #d5def0; }
+.color-answer .mini { width: 26px; height: 26px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.7); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; }
+
+/* 遊び方・説明 */
+.mg-howto, .mg-about {
+  margin-top: 16px; padding: 12px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.mg-howto h3, .mg-about h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.mg-howto ul, .mg-about ul { margin: 0; padding-left: 1.3em; color: #d5def0; font-size: 0.93rem; }
+.mg-about p { margin: 0 0 8px; color: #d5def0; font-size: 0.93rem; }
+
+@media (max-width: 760px) {
+  .mg-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .chimp-board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .order-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .color-palette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .color-block { width: 52px; height: 52px; }
+  .mg-panel { padding: 12px 10px 16px; }
+  .conc-board { gap: 6px; }
+}
+@media (max-width: 400px) {
+  .mg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-tab { min-height: 64px; }
+  .conc-board.c6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conc-card .in { transition: none; }
+  .simon-pad { transition: none; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="mg-topbar">
+    <div class="mg-title-group">
+      <h2 class="mg-title">記憶ゲーム</h2>
+      <span class="mg-badge">全6種類</span>
+    </div>
+    <div class="mg-controls">
+      <button type="button" class="mg-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="mg-btn" id="btnLabels" aria-pressed="false" title="色の並びに色の名前を表示する">🏷️ 色名を表示 OFF</button>
+    </div>
+  </div>
+
+  <p class="mg-lead">6種類の記憶ゲームを、上のタブで切り替えて遊べます。それぞれのベスト記録は、お使いのブラウザに自動で保存されます。</p>
+
+  <div class="mg-tabs" id="tabs" role="tablist" aria-label="記憶ゲームの種類"></div>
+
+  <section class="mg-panel" id="panel" role="tabpanel" aria-live="off">
+    <div class="mg-head">
+      <h3 class="mg-game-title" id="gameTitle"></h3>
+      <div class="mg-status" id="status"></div>
+    </div>
+    <p class="mg-msg" id="msg" role="status" aria-live="polite"></p>
+    <div id="gameArea"></div>
+    <div class="mg-actions" id="actions"></div>
+  </section>
+
+  <section class="mg-howto">
+    <h3 id="howtoTitle">遊び方</h3>
+    <ul id="howtoList"></ul>
+  </section>
+
+  <section class="mg-about">
+    <h3>このページについて</h3>
+    <p>「記憶ゲーム」は、見たものや聞いたものを覚えて再現する、6種類の記憶あそびを1つのページにまとめたものです。上のタブを押すと、いつでも好きなゲームに切り替えられます。</p>
+    <ul>
+      <li><b>光と音の順番記憶</b>：光って音が鳴ったパネルの順番を覚えて、同じ順番に押していきます。ラウンドが進むごとに1手ずつ長くなります。</li>
+      <li><b>神経衰弱</b>：カードを2枚ずつめくって、同じ絵柄のペアをそろえます。かんたん・ふつう・むずかしいの3段階から選べます。</li>
+      <li><b>瞬間数字記憶</b>：ばらばらの位置に出た数字を、1から順番に押します。1を押すと残りの数字が隠れるので、位置を覚えておきましょう。</li>
+      <li><b>光ったマス記憶</b>：一瞬だけ光ったマスの位置を覚えて、同じマスをタップします。レベルが上がると盤面も広くなります。</li>
+      <li><b>注文記憶</b>：お客さんの注文を覚えて、メニューから注文された品を選んで届けます。</li>
+      <li><b>色の並び記憶</b>：表示された色の並びを覚えて、左から順番に同じ色を並べて再現します。</li>
+    </ul>
+  </section>
+
+<section class="ed-guide" aria-labelledby="mgGuideTitle">
+<h2 class="ed-title" id="mgGuideTitle">記憶ゲームの遊び方と記憶力を伸ばすコツ</h2>
+<p class="ed-intro">「記憶ゲーム」は、見たものや聞いたものを覚えて再現する6種類の記憶あそびを、1つのページで楽しめるゲームです。ここでは、ルールや各ゲームの特徴、記憶力を伸ばすコツ、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>ルールと遊び方</h3>
+<p>ページ上部のタブで遊びたいゲームに切り替え、「スタート」を押すと始まります。画面に出た順番や位置、絵柄などを覚えて、同じように再現していきましょう。進むごとに覚える量が増えたり表示時間が短くなったりして、少しずつ難しくなります。それぞれのベスト記録は、お使いの端末のブラウザに自動で保存されます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>6種類のゲームの特徴</h3>
+<ul>
+<li><b>光と音の順番記憶</b>：光って音が鳴ったパネルの順番を覚えて、同じ順番に押します。ラウンドが進むごとに1手ずつ長くなります。</li>
+<li><b>神経衰弱</b>：カードを2枚ずつめくって、同じ絵柄のペアをそろえます。「かんたん」（12枚）、「ふつう」（16枚）、「むずかしい」（24枚）から選べます。</li>
+<li><b>瞬間数字記憶</b>：ばらばらの位置に出た数字を、1から順番に押します。1を押すと残りの数字が隠れるので、位置を覚えておきましょう。</li>
+<li><b>光ったマス記憶</b>：一瞬だけ光ったマスの位置を覚えてタップします。レベルが上がると、3×3から5×5まで盤面が広くなります。</li>
+<li><b>注文記憶</b>：数秒間表示されるお客さんの注文を覚えて、メニューから注文された品を選んで届けます。レベルが上がると品数が増えます（最大8品）。</li>
+<li><b>色の並び記憶</b>：表示された色の並びを覚えて、左から順番に同じ色を並べます。色の区別がしにくいときは「🏷️ 色名を表示」をオンにできます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>記憶力を伸ばすコツ</h3>
+<h4>チャンク化：いくつかをひとまとまりにする</h4>
+<p>たくさんの情報をひとつずつ覚えようとすると、すぐに限界がきます。数字なら「3・8・2」を「382」のように、いくつかをひとまとまりとして覚えると、覚える単位が減って楽になります。</p>
+<h4>リズムや音で覚える</h4>
+<p>光と音の順番記憶では、光る順番をリズムとして感じたり、音の上がり下がりをメロディのように聞いたりすると、順番が頭に残りやすくなります。</p>
+<h4>物語や場所と結びつける</h4>
+<p>注文記憶では、注文された品を「バーガーとケーキとコーヒー」のように、ひとつの場面として思い浮かべると覚えやすくなります。位置を覚えるゲームでは、「左上の角」「真ん中の列」のように場所と結びつけて覚えるのがおすすめです。</p>
+<h4>短い時間でも、くり返し遊ぶ</h4>
+<p>記憶の練習は、一度に長くやるよりも、短い時間でもくり返し遊ぶほうが続けやすくなります。前回の記録を目標にすると、変化を楽しめます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>ベスト記録はどこに保存されますか？</dt>
+<dd>お使いの端末のブラウザの中に自動で保存され、サーバーには送られません。別のブラウザや別の端末では記録が引き継がれず、ブラウザのサイトデータを削除すると記録も消えます。</dd>
+<dt>途中で別のゲームに切り替えても大丈夫ですか？</dt>
+<dd>タブを押すと、いつでも好きなゲームに切り替えられます。ただし、遊んでいる途中で切り替えると、その回のプレイは中断されます。</dd>
+<dt>音が出ません。</dt>
+<dd>画面上部の「🔊 音 ON」ボタンがオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。</dd>
+<dt>どのゲームから始めるのがおすすめですか？</dt>
+<dd>はじめての方は、ルールがわかりやすい「神経衰弱」の「かんたん」や、「光と音の順番記憶」から始めると遊び方に慣れやすいです。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="nazo-button.html">謎ボタン</a></li>
+<li><a href="trivia-button.html">雑学・健康・役に立たない情報ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-memory-v1";
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    return {
+      sound: true, labels: false,
+      best: {
+        simon: 0,
+        conc: { easy: { moves: 0, time: 0 }, normal: { moves: 0, time: 0 }, hard: { moves: 0, time: 0 } },
+        chimp: 0, grid: 0,
+        order: { streak: 0, level: 0 },
+        color: 0
+      }
+    };
+  }
+  function num(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== "object") return d;
+      if (typeof s.sound === "boolean") d.sound = s.sound;
+      if (typeof s.labels === "boolean") d.labels = s.labels;
+      var b = s.best || {};
+      d.best.simon = num(b.simon); d.best.chimp = num(b.chimp); d.best.grid = num(b.grid); d.best.color = num(b.color);
+      if (b.order) { d.best.order.streak = num(b.order.streak); d.best.order.level = num(b.order.level); }
+      if (b.conc) ["easy", "normal", "hard"].forEach(function (k) {
+        if (b.conc[k]) { d.best.conc[k].moves = num(b.conc[k].moves); d.best.conc[k].time = num(b.conc[k].time); }
+      });
+    } catch (e) { /* 壊れた保存データは初期値で置き換える */ }
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== タイマー管理（モード切替時にまとめて停止） ===== */
+  var timeouts = [], intervals = [], rafs = [];
+  function later(fn, ms) { var id = setTimeout(function () { timeouts = timeouts.filter(function (x) { return x !== id; }); fn(); }, ms); timeouts.push(id); return id; }
+  function cancelLater(id) { clearTimeout(id); timeouts = timeouts.filter(function (x) { return x !== id; }); }
+  function every(fn, ms) { var id = setInterval(fn, ms); intervals.push(id); return id; }
+  function cancelEvery(id) { clearInterval(id); intervals = intervals.filter(function (x) { return x !== id; }); }
+  function frame(fn) { var id = requestAnimationFrame(function (t) { rafs = rafs.filter(function (x) { return x !== id; }); fn(t); }); rafs.push(id); return id; }
+  function clearAllTimers() {
+    timeouts.forEach(clearTimeout); intervals.forEach(clearInterval); rafs.forEach(cancelAnimationFrame);
+    timeouts = []; intervals = []; rafs = [];
+  }
+
+  /* ===== 音 ===== */
+  var actx = null, voices = [];
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;   // バックグラウンド・中断・ファイル選択などから戻った直後
+  var audioGestureActive = false;  // いまユーザー操作の処理中か
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    // iOS Safari のロック解除用：無音の1サンプルを操作中に再生する
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    // resume() しても動かない・時計（currentTime）が進まない場合に備えて確認する
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true; // 次のタップ／クリックで作り直す
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return; // まだ音を使っていない：通常の初回生成に任せる
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") {
+      // Safari の interrupted は resume() だけでは無音のまま残ることが多いので作り直す
+      audioMakeFresh();
+      return;
+    }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      // running 表示でも時計が止まっていることがあるので確認する
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      // suspended だけでなく Safari の interrupted でも再開を試みる
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      voices.push(o);
+      o.onended = function () { voices = voices.filter(function (x) { return x !== o; }); try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  function stopSounds() {
+    voices.forEach(function (o) { try { o.stop(); } catch (e) {} });
+    voices = [];
+  }
+  var SIMON_FREQ = [261.63, 329.63, 392.0, 523.25];
+  var sfx = {
+    pad: function (i, dur) { tone(SIMON_FREQ[i], dur || 0.32, "triangle", 0.22); tone(SIMON_FREQ[i] * 2, (dur || 0.32) * 0.6, "sine", 0.05); },
+    click: function () { tone(660, 0.08, "sine", 0.1); },
+    flip: function () { tone(520, 0.07, "triangle", 0.1); },
+    good: function () { tone(784, 0.12, "sine", 0.16); tone(1046.5, 0.2, "sine", 0.16, 0.1); },
+    bad: function () { tone(196, 0.35, "sawtooth", 0.1); tone(147, 0.4, "sawtooth", 0.1, 0.18); },
+    clear: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.22, "triangle", 0.15, i * 0.09); }); },
+    over: function () { [392, 329.63, 261.63].forEach(function (f, i) { tone(f, 0.35, "triangle", 0.14, i * 0.2); }); }
+  };
+
+  /* ===== 共通ヘルパー ===== */
+  function $(id) { return document.getElementById(id); }
+  var tabsEl = $("tabs"), titleEl = $("gameTitle"), statusEl = $("status"), msgEl = $("msg"), areaEl = $("gameArea"), actionsEl = $("actions");
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(n, total) { var a = []; for (var i = 0; i < total; i++) a.push(i); shuffle(a); return a.slice(0, n); }
+  function hearts(n) { var s = ""; for (var i = 0; i < 3; i++) s += i < n ? "❤️" : "🖤"; return s; }
+  function fmtTime(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = "mg-msg" + (kind ? " " + kind : ""); }
+  function setStatus(html) { statusEl.innerHTML = html; }
+  function setActions(list) {
+    actionsEl.innerHTML = "";
+    (list || []).forEach(function (a) { var b = btn("mg-btn" + (a.primary ? " primary" : ""), a.text, a.fn); if (a.id) b.id = a.id; if (a.disabled) b.disabled = true; actionsEl.appendChild(b); });
+  }
+  function livesHtml(n) { return '<span>ライフ <span class="mg-lives" aria-label="残りライフ ' + n + '">' + hearts(n) + '</span></span>'; }
+
+  /* ===== モード定義 ===== */
+  var MODES = [
+    { id: "simon", icon: "🎵", name: "光と音の順番記憶" },
+    { id: "conc",  icon: "🃏", name: "神経衰弱" },
+    { id: "chimp", icon: "🔢", name: "瞬間数字記憶" },
+    { id: "grid",  icon: "✨", name: "光ったマス記憶" },
+    { id: "order", icon: "🧾", name: "注文記憶" },
+    { id: "color", icon: "🎨", name: "色の並び記憶" }
+  ];
+  var DIFF = { easy: { name: "かんたん", pairs: 6, cols: 4 }, normal: { name: "ふつう", pairs: 8, cols: 4 }, hard: { name: "むずかしい", pairs: 12, cols: 6 } };
+  function bestText(id) {
+    var b = save.best;
+    switch (id) {
+      case "simon": return b.simon ? "ベスト レベル" + b.simon : "ベスト ー";
+      case "conc": {
+        var parts = [];
+        ["easy", "normal", "hard"].forEach(function (k) { if (b.conc[k].moves) parts.push(DIFF[k].name + " " + b.conc[k].moves + "手"); });
+        return parts.length ? "ベスト " + parts.join(" / ") : "ベスト ー";
+      }
+      case "chimp": return b.chimp ? "ベスト " + b.chimp + "個" : "ベスト ー";
+      case "grid": return b.grid ? "ベスト レベル" + b.grid : "ベスト ー";
+      case "order": return b.order.level ? "ベスト レベル" + b.order.level + "・" + b.order.streak + "連続" : "ベスト ー";
+      case "color": return b.color ? "ベスト " + b.color + "色" : "ベスト ー";
+    }
+    return "";
+  }
+  var tabButtons = {};
+  MODES.forEach(function (m) {
+    var t = btn("mg-tab");
+    t.id = "tab-" + m.id; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", "false"); t.setAttribute("aria-controls", "panel");
+    t.appendChild(el("span", "mg-tab-icon", m.icon)).setAttribute("aria-hidden", "true");
+    t.appendChild(el("span", "mg-tab-name", m.name));
+    var bb = el("span", "mg-tab-best", ""); t.appendChild(bb);
+    t.addEventListener("click", function () { switchMode(m.id); });
+    t.addEventListener("keydown", function (ev) {
+      var idx = MODES.findIndex(function (x) { return x.id === current; });
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        var ni = (idx + (ev.key === "ArrowRight" ? 1 : MODES.length - 1)) % MODES.length;
+        switchMode(MODES[ni].id); tabButtons[MODES[ni].id].focus();
+      }
+    });
+    tabsEl.appendChild(t);
+    tabButtons[m.id] = t;
+  });
+  function renderTabs() {
+    MODES.forEach(function (m) {
+      var t = tabButtons[m.id];
+      t.setAttribute("aria-selected", m.id === current ? "true" : "false");
+      t.tabIndex = m.id === current ? 0 : -1;
+      t.querySelector(".mg-tab-best").textContent = bestText(m.id);
+    });
+  }
+
+  /* ================= 1. 光と音の順番記憶 ================= */
+  var simon = {
+    seq: [], input: 0, round: 0, phase: "idle", pads: [], bestAtStart: 0,
+    howto: [
+      "「スタート」を押すと、パネルが光って音が鳴ります。光った順番を覚えて、同じ順番にパネルを押してください。",
+      "ラウンド1は1手から始まり、クリアするごとに1手ずつ長くなります。",
+      "1回でも順番を間違えるとゲームオーバーです。到達したレベルとベスト記録が表示されます。",
+      "パネルはクリック・タップのほか、パソコンではキーボードの 1〜4 でも押せます（左上=1、右上=2、左下=3、右下=4）。"
+    ],
+    status: function () {
+      setStatus('<span>レベル <b>' + (simon.round || 1) + '</b></span><span>ベスト <b>' + (save.best.simon ? "レベル" + save.best.simon : "ー") + '</b></span>');
+    },
+    init: function () {
+      areaEl.innerHTML = "";
+      var board = el("div", "simon-board"); board.id = "simonBoard";
+      var names = ["赤", "青", "黄", "緑"];
+      simon.pads = [];
+      for (var i = 0; i < 4; i++) {
+        (function (i) {
+          var p = btn("simon-pad p" + i);
+          p.dataset.i = i; p.setAttribute("aria-label", names[i] + "のパネル（キー " + (i + 1) + "）");
+          p.appendChild(el("span", "k", String(i + 1))).setAttribute("aria-hidden", "true");
+          p.addEventListener("click", function () { simon.press(i); });
+          board.appendChild(p); simon.pads.push(p);
+        })(i);
+      }
+      areaEl.appendChild(board);
+      simon.round = 0; simon.phase = "idle"; simon.seq = [];
+      simon.setEnabled(false);
+      simon.status();
+      setMsg("「スタート」を押すと、パネルが光って音が鳴ります。");
+      setActions([{ text: "▶ スタート", primary: true, id: "simonStart", fn: simon.start }]);
+    },
+    setEnabled: function (on) { simon.pads.forEach(function (p) { p.disabled = !on; }); },
+    start: function () {
+      clearAllTimers(); stopSounds();
+      simon.seq = []; simon.round = 0; simon.bestAtStart = save.best.simon;
+      simon.nextRound();
+    },
+    nextRound: function () {
+      simon.round++;
+      simon.seq.push(Math.floor(Math.random() * 4));
+      simon.status();
+      simon.play();
+    },
+    flash: function (i, ms) {
+      var p = simon.pads[i]; if (!p) return;
+      p.classList.add("lit"); sfx.pad(i, ms / 1000 * 0.85);
+      later(function () { p.classList.remove("lit"); }, ms);
+    },
+    play: function () {
+      simon.phase = "show"; simon.setEnabled(false);
+      setActions([{ text: "↻ やり直す", id: "simonRestart", fn: simon.start }]);
+      setMsg("レベル " + simon.round + "：よく見て、よく聞いて覚えましょう。");
+      var speed = simon.round >= 9 ? 380 : simon.round >= 5 ? 460 : 560;
+      simon.seq.forEach(function (v, k) { later(function () { simon.flash(v, speed * 0.62); }, 700 + k * speed); });
+      later(function () {
+        simon.phase = "input"; simon.input = 0; simon.setEnabled(true);
+        setMsg("あなたの番です。同じ順番に押してください。（0 / " + simon.seq.length + "）");
+      }, 700 + simon.seq.length * speed);
+    },
+    press: function (i) {
+      if (simon.phase !== "input") return;
+      simon.flash(i, 220);
+      if (simon.seq[simon.input] !== i) { simon.gameOver(); return; }
+      simon.input++;
+      if (simon.input >= simon.seq.length) {
+        simon.phase = "wait"; simon.setEnabled(false);
+        sfx.good();
+        setMsg("正解！ レベル " + simon.round + " クリアです。", "ok");
+        later(simon.nextRound, 1000);
+      } else {
+        setMsg("その調子！（" + simon.input + " / " + simon.seq.length + "）");
+      }
+    },
+    gameOver: function () {
+      simon.phase = "over"; simon.setEnabled(false);
+      var reached = simon.round - 1;
+      var isBest = reached > simon.bestAtStart && reached > 0;
+      if (reached > save.best.simon) { save.best.simon = reached; persist(); }
+      later(function () { sfx.over(); }, 250);
+      simon.status(); renderTabs();
+      setMsg("ゲームオーバー。到達レベル " + reached + (isBest ? "　🎉 ベスト更新！" : "（ベスト " + (save.best.simon ? "レベル" + save.best.simon : "ー") + "）"), isBest ? "best" : "ng");
+      setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "simonRestart", fn: simon.start }]);
+    },
+    key: function (k) { if (k >= 1 && k <= 4) simon.press(k - 1); }
+  };
+
+  /* ================= 2. 神経衰弱 ================= */
+  var CONC_EMOJI = ["🐶", "🐱", "🐰", "🦊", "🐼", "🐸", "🐧", "🦁", "🍎", "🍓", "🌸", "⭐"];
+  var conc = {
+    diff: "easy", cards: [], first: -1, lock: false, moves: 0, matched: 0, startedAt: 0, elapsed: 0, tick: null, phase: "idle",
+    howto: [
+      "カードを2枚めくって、同じ絵柄ならペア成立です。違う絵柄なら、少ししてから裏に戻ります。",
+      "難易度は「かんたん」（12枚・6ペア）、「ふつう」（16枚・8ペア）、「むずかしい」（24枚・12ペア）から選べます。",
+      "すべてのペアをそろえるまでの手数と時間を記録します。2枚めくるごとに1手と数えます。",
+      "難易度ごとに、ベスト手数とベストタイムが保存されます。"
+    ],
+    status: function () {
+      var b = save.best.conc[conc.diff];
+      setStatus('<span>手数 <b>' + conc.moves + '</b></span><span>時間 <b id="concTime">' + fmtTime(conc.elapsed) + '</b></span><span>ベスト <b>' + (b.moves ? b.moves + "手 / " + fmtTime(b.time) : "ー") + '</b></span>');
+    },
+    init: function () {
+      clearAllTimers(); conc.tick = null;
+      areaEl.innerHTML = "";
+      var sub = el("div", "mg-sub"); sub.appendChild(el("span", "mg-label", "難易度："));
+      ["easy", "normal", "hard"].forEach(function (k) {
+        var c = btn("mg-chip", DIFF[k].name + "（" + DIFF[k].pairs * 2 + "枚）", function () { conc.diff = k; conc.init(); });
+        c.dataset.diff = k; c.setAttribute("aria-pressed", conc.diff === k ? "true" : "false"); sub.appendChild(c);
+      });
+      areaEl.appendChild(sub);
+      var d = DIFF[conc.diff];
+      var board = el("div", "conc-board c" + d.cols); board.id = "concBoard";
+      var deck = [];
+      for (var i = 0; i < d.pairs; i++) { deck.push(i); deck.push(i); }
+      shuffle(deck);
+      conc.cards = [];
+      deck.forEach(function (v, idx) {
+        var c = btn("conc-card"); c.dataset.v = v; c.dataset.idx = idx; c.setAttribute("aria-label", "カード " + (idx + 1));
+        var inner = el("span", "in");
+        var back = el("span", "face back", "？"); back.setAttribute("aria-hidden", "true");
+        var front = el("span", "face front", CONC_EMOJI[v]); front.setAttribute("aria-hidden", "true");
+        inner.appendChild(back); inner.appendChild(front); c.appendChild(inner);
+        c.addEventListener("click", function () { conc.flip(idx); });
+        board.appendChild(c);
+        conc.cards.push({ el: c, v: v, open: false, matched: false });
+      });
+      areaEl.appendChild(board);
+      conc.first = -1; conc.lock = false; conc.moves = 0; conc.matched = 0; conc.elapsed = 0; conc.phase = "ready";
+      conc.status();
+      setMsg(DIFF[conc.diff].name + "：カードをタップ（クリック）すると始まります。");
+      setActions([{ text: "↻ シャッフルしてやり直す", id: "concRestart", fn: conc.init }]);
+    },
+    flip: function (idx) {
+      var c = conc.cards[idx];
+      if (conc.lock || conc.phase === "done" || c.open || c.matched) return;
+      if (conc.phase === "ready") {
+        conc.phase = "play"; conc.startedAt = Date.now();
+        conc.tick = every(function () { conc.elapsed = (Date.now() - conc.startedAt) / 1000; var t = $("concTime"); if (t) t.textContent = fmtTime(conc.elapsed); }, 250);
+        setMsg("同じ絵柄のペアを探しましょう。");
+      }
+      c.open = true; c.el.classList.add("open"); c.el.setAttribute("aria-label", "カード " + (idx + 1) + " " + CONC_EMOJI[c.v]);
+      sfx.flip();
+      if (conc.first < 0) { conc.first = idx; return; }
+      var a = conc.cards[conc.first], b = c, ai = conc.first;
+      conc.first = -1; conc.moves++;
+      if (a.v === b.v) {
+        a.matched = b.matched = true; a.open = b.open = false;
+        a.el.classList.add("matched"); b.el.classList.add("matched");
+        conc.matched++; sfx.good();
+        conc.status();
+        if (conc.matched >= DIFF[conc.diff].pairs) conc.finish();
+        else setMsg("ペア成立！（" + conc.matched + " / " + DIFF[conc.diff].pairs + "）", "ok");
+      } else {
+        conc.lock = true;
+        a.el.classList.add("miss"); b.el.classList.add("miss");
+        conc.status();
+        later(function () {
+          [a, b].forEach(function (x, k) { x.open = false; x.el.classList.remove("open", "miss"); x.el.setAttribute("aria-label", "カード " + ((k ? idx : ai) + 1)); });
+          conc.lock = false;
+        }, 850);
+      }
+    },
+    finish: function () {
+      conc.phase = "done";
+      if (conc.tick != null) { cancelEvery(conc.tick); conc.tick = null; }
+      conc.elapsed = (Date.now() - conc.startedAt) / 1000;
+      var t = Math.round(conc.elapsed * 10) / 10;
+      var b = save.best.conc[conc.diff], updated = [];
+      if (!b.moves || conc.moves < b.moves) { b.moves = conc.moves; updated.push("手数"); }
+      if (!b.time || t < b.time) { b.time = t; updated.push("タイム"); }
+      persist();
+      sfx.clear(); conc.status(); renderTabs();
+      setMsg("クリア！ " + conc.moves + "手・" + fmtTime(conc.elapsed) + (updated.length ? "　🎉 ベスト" + updated.join("と") + "更新！" : ""), updated.length ? "best" : "ok");
+      setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "concRestart", fn: conc.init }]);
+    }
+  };
+
+  /* ================= 3. 瞬間数字記憶 ================= */
+  var chimp = {
+    level: 1, n: 4, lives: 3, next: 1, phase: "idle", bestRun: 0, cells: [],
+    howto: [
+      "盤面に 1 から順の数字が、ばらばらの位置に表示されます。「スタート」を押すと始まります。",
+      "まず「1」を押してください。押した瞬間に、残りの数字はすべて隠れてしまいます。",
+      "あとは記憶を頼りに「2」「3」…と順番に押していきます。全部押せたらクリアで、数字が1つ増えます（最大15個）。",
+      "間違えるとライフが1つ減り、同じレベルに再挑戦できます。ライフが0になると終了です。"
+    ],
+    count: function () { return Math.min(15, 3 + chimp.level); },
+    status: function () {
+      setStatus('<span>レベル <b>' + chimp.level + '</b>（' + chimp.count() + '個）</span>' + livesHtml(chimp.lives) + '<span>ベスト <b>' + (save.best.chimp ? save.best.chimp + "個" : "ー") + '</b></span>');
+    },
+    init: function () {
+      chimp.level = 1; chimp.lives = 3; chimp.phase = "idle"; chimp.bestRun = 0;
+      areaEl.innerHTML = "";
+      var board = el("div", "chimp-board"); board.id = "chimpBoard"; areaEl.appendChild(board);
+      for (var i = 0; i < 20; i++) board.appendChild(el("div", "chimp-cell"));
+      chimp.status();
+      setMsg("「スタート」を押すと、数字が表示されます。");
+      setActions([{ text: "▶ スタート", primary: true, id: "chimpStart", fn: chimp.start }]);
+    },
+    start: function () { clearAllTimers(); chimp.level = 1; chimp.lives = 3; chimp.bestRun = 0; chimp.deal(); },
+    deal: function () {
+      var n = chimp.count(); chimp.n = n; chimp.next = 1; chimp.phase = "show";
+      var board = $("chimpBoard"); board.innerHTML = "";
+      var spots = pick(n, 20), map = {};
+      spots.forEach(function (s, k) { map[s] = k + 1; });
+      chimp.cells = [];
+      for (var i = 0; i < 20; i++) {
+        if (map[i]) {
+          (function (v) {
+            var t = btn("chimp-tile", String(v)); t.dataset.v = v; t.setAttribute("aria-label", "数字 " + v);
+            t.addEventListener("click", function () { chimp.press(v, t); });
+            board.appendChild(t); chimp.cells.push(t);
+          })(map[i]);
+        } else board.appendChild(el("div", "chimp-cell"));
+      }
+      chimp.status();
+      setMsg("数字の位置を覚えましょう。準備ができたら「1」を押してください。");
+      setActions([{ text: "↻ 最初からやり直す", id: "chimpRestart", fn: chimp.start }]);
+    },
+    hide: function () { chimp.cells.forEach(function (t) { if (!t.classList.contains("done")) t.classList.add("hidden-num"); }); },
+    press: function (v, t) {
+      if (chimp.phase === "show") {
+        if (v !== 1) return;
+        chimp.phase = "play"; chimp.hide(); sfx.click();
+      } else if (chimp.phase !== "play") return;
+      else sfx.click();
+      if (v === chimp.next) {
+        t.classList.add("done"); chimp.next++;
+        if (chimp.next > chimp.n) chimp.clear();
+        else setMsg("いいですね！ 次は「" + chimp.next + "」です。");
+      } else chimp.miss(t);
+    },
+    clear: function () {
+      chimp.phase = "cleared";
+      chimp.bestRun = Math.max(chimp.bestRun, chimp.n);
+      var isBest = chimp.n > save.best.chimp;
+      if (isBest) { save.best.chimp = chimp.n; persist(); }
+      if (chimp.n >= 15) {
+        sfx.clear(); chimp.status(); renderTabs();
+        setMsg("🎉 最大の15個をクリア！ すばらしい記憶力です！", "best");
+        setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "chimpRestart", fn: chimp.start }]);
+        return;
+      }
+      sfx.good(); chimp.status(); renderTabs();
+      setMsg(chimp.n + "個クリア！" + (isBest ? "　🎉 ベスト更新！" : "") + " 次は" + (chimp.n + 1) + "個です。", isBest ? "best" : "ok");
+      chimp.level++;
+      later(chimp.deal, 1300);
+    },
+    miss: function (t) {
+      chimp.phase = "miss"; chimp.lives--;
+      t.classList.add("wrong"); t.classList.remove("hidden-num");
+      chimp.cells.forEach(function (c) { if (!c.classList.contains("done")) { c.classList.remove("hidden-num"); c.classList.add("reveal"); } });
+      sfx.bad(); chimp.status();
+      if (chimp.lives <= 0) {
+        chimp.phase = "over";
+        later(function () { sfx.over(); }, 400);
+        setMsg("ゲームオーバー。到達したのは " + chimp.bestRun + "個まで でした。（ベスト " + (save.best.chimp ? save.best.chimp + "個" : "ー") + "）", "ng");
+        setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "chimpRestart", fn: chimp.start }]);
+      } else {
+        setMsg("残念、順番が違いました。正解の位置を確認しましょう。残りライフ " + chimp.lives, "ng");
+        later(chimp.deal, 2000);
+      }
+    }
+  };
+
+  /* ================= 4. 光ったマス記憶 ================= */
+  var grid = {
+    level: 1, lives: 3, phase: "idle", target: [], picked: [], bestRun: 0, cells: [],
+    howto: [
+      "「スタート」を押すと、盤面のいくつかのマスが約1.5秒間光ります。光ったマスの位置を覚えましょう。",
+      "光が消えたら、光っていたマスを順不同ですべてタップ（クリック）してください。もう一度タップすると選択を取り消せます。",
+      "選び終わったら「決定」を押します。すべて合っていれば次のレベルへ進みます。",
+      "レベルが上がると、3×3 → 4×4 → 5×5 と盤面が広くなり、光るマスも増えていきます。間違えるとライフが1つ減り、ライフ0で終了です。"
+    ],
+    spec: function (lv) {
+      if (lv <= 3) return { size: 3, lit: lv + 2 };
+      if (lv <= 7) return { size: 4, lit: lv + 1 };
+      return { size: 5, lit: Math.min(16, lv + 1) };
+    },
+    status: function () {
+      var s = grid.spec(grid.level);
+      setStatus('<span>レベル <b>' + grid.level + '</b>（' + s.size + '×' + s.size + '・' + s.lit + 'マス）</span>' + livesHtml(grid.lives) + '<span>ベスト <b>' + (save.best.grid ? "レベル" + save.best.grid : "ー") + '</b></span>');
+    },
+    init: function () {
+      grid.level = 1; grid.lives = 3; grid.phase = "idle"; grid.bestRun = 0;
+      grid.build(); grid.status();
+      setMsg("「スタート」を押すと、いくつかのマスが光ります。");
+      setActions([{ text: "▶ スタート", primary: true, id: "gridStart", fn: grid.start }]);
+    },
+    build: function () {
+      areaEl.innerHTML = "";
+      var s = grid.spec(grid.level);
+      var board = el("div", "lit-board"); board.id = "gridBoard";
+      board.style.gridTemplateColumns = "repeat(" + s.size + ", minmax(0, 1fr))";
+      grid.cells = [];
+      for (var i = 0; i < s.size * s.size; i++) {
+        (function (i) {
+          var c = btn("lit-cell"); c.dataset.i = i; c.setAttribute("aria-label", "マス " + (i + 1)); c.disabled = true;
+          c.addEventListener("click", function () { grid.tap(i); });
+          board.appendChild(c); grid.cells.push(c);
+        })(i);
+      }
+      areaEl.appendChild(board);
+    },
+    start: function () { clearAllTimers(); grid.level = 1; grid.lives = 3; grid.bestRun = 0; grid.show(); },
+    show: function () {
+      grid.build();
+      var s = grid.spec(grid.level);
+      grid.target = pick(s.lit, s.size * s.size); grid.picked = []; grid.phase = "show";
+      grid.target.forEach(function (i) { grid.cells[i].classList.add("show"); });
+      grid.status();
+      setMsg("光ったマスを覚えましょう…");
+      setActions([{ text: "↻ 最初からやり直す", id: "gridRestart", fn: grid.start }]);
+      later(function () {
+        grid.cells.forEach(function (c) { c.classList.remove("show"); c.disabled = false; });
+        grid.phase = "input";
+        setMsg("光っていたマスをすべて選んで、「決定」を押してください。（0 / " + s.lit + "）");
+        setActions([
+          { text: "✔ 決定", primary: true, id: "gridSubmit", fn: grid.submit },
+          { text: "↻ 最初からやり直す", id: "gridRestart", fn: grid.start }
+        ]);
+      }, 1500);
+    },
+    tap: function (i) {
+      if (grid.phase !== "input") return;
+      var k = grid.picked.indexOf(i);
+      if (k >= 0) { grid.picked.splice(k, 1); grid.cells[i].classList.remove("picked"); }
+      else { grid.picked.push(i); grid.cells[i].classList.add("picked"); }
+      sfx.click();
+      setMsg("光っていたマスをすべて選んで、「決定」を押してください。（" + grid.picked.length + " / " + grid.target.length + "）");
+    },
+    submit: function () {
+      if (grid.phase !== "input") return;
+      grid.phase = "judge";
+      grid.cells.forEach(function (c) { c.disabled = true; });
+      var ok = grid.picked.length === grid.target.length && grid.picked.every(function (i) { return grid.target.indexOf(i) >= 0; });
+      grid.cells.forEach(function (c, i) {
+        var wasTarget = grid.target.indexOf(i) >= 0, wasPicked = grid.picked.indexOf(i) >= 0;
+        c.classList.remove("picked");
+        if (wasTarget && wasPicked) c.classList.add("good");
+        else if (!wasTarget && wasPicked) c.classList.add("bad");
+        else if (wasTarget && !wasPicked) c.classList.add("missed");
+      });
+      if (ok) {
+        grid.bestRun = Math.max(grid.bestRun, grid.level);
+        var isBest = grid.level > save.best.grid;
+        if (isBest) { save.best.grid = grid.level; persist(); }
+        sfx.good(); grid.status(); renderTabs();
+        setMsg("正解！ レベル " + grid.level + " クリアです。" + (isBest ? "　🎉 ベスト更新！" : ""), isBest ? "best" : "ok");
+        grid.level++;
+        later(grid.show, 1400);
+      } else {
+        grid.lives--; sfx.bad(); grid.status();
+        if (grid.lives <= 0) {
+          grid.phase = "over";
+          later(function () { sfx.over(); }, 400);
+          setMsg("ゲームオーバー。到達レベル " + grid.bestRun + "（ベスト " + (save.best.grid ? "レベル" + save.best.grid : "ー") + "）　緑＝正解、赤＝おしい、黄土色＝見逃したマス", "ng");
+          setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "gridRestart", fn: grid.start }]);
+        } else {
+          setMsg("残念、ちがうマスがありました。残りライフ " + grid.lives + "　緑＝正解、赤＝おしい、黄土色＝見逃したマス", "ng");
+          later(grid.show, 2200);
+        }
+      }
+    }
+  };
+
+  /* ================= 5. 注文記憶 ================= */
+  var ITEMS = [
+    { e: "☕", n: "コーヒー" }, { e: "🍰", n: "ケーキ" }, { e: "🍔", n: "バーガー" }, { e: "🍕", n: "ピザ" },
+    { e: "🍜", n: "ラーメン" }, { e: "🍣", n: "お寿司" }, { e: "🍦", n: "ソフトクリーム" }, { e: "🍩", n: "ドーナツ" },
+    { e: "🍎", n: "りんご" }, { e: "🍙", n: "おにぎり" }, { e: "🥐", n: "クロワッサン" }, { e: "🍵", n: "お茶" }
+  ];
+  var CUSTOMERS = ["🐰", "🐻", "🐱", "🐶", "🦊", "🐼", "🐸", "🐧"];
+  var order = {
+    level: 1, lives: 3, streak: 0, bestStreakRun: 0, bestLevelRun: 0, phase: "idle", target: [], sel: [], picks: [],
+    howto: [
+      "「スタート」を押すと、お客さんの注文が数秒間表示されます。注文された品を覚えましょう。",
+      "注文が隠れたら、下のメニューから注文された品をタップ（クリック）して選び、「注文を届ける」を押します。選ぶ順番は関係ありません。",
+      "レベル1は3品・4秒間の表示から始まり、レベルが上がると品数が増えていきます（最大8品）。",
+      "間違えるとライフが1つ減り、連続正解もリセットされます。ライフ0で終了です。ベスト連続正解数と到達レベルが保存されます。"
+    ],
+    count: function () { return Math.min(8, 2 + order.level); },
+    showMs: function () { return 4000 + (order.count() - 3) * 700; },
+    status: function () {
+      setStatus('<span>レベル <b>' + order.level + '</b>（' + order.count() + '品）</span><span>連続正解 <b>' + order.streak + '</b></span>' + livesHtml(order.lives) + '<span>ベスト <b>' + (save.best.order.level ? "レベル" + save.best.order.level + "・" + save.best.order.streak + "連続" : "ー") + '</b></span>');
+    },
+    init: function () {
+      order.level = 1; order.lives = 3; order.streak = 0; order.phase = "idle"; order.bestStreakRun = 0; order.bestLevelRun = 0;
+      order.build(null);
+      order.status();
+      setMsg("「スタート」を押すと、お客さんが注文に来ます。");
+      setActions([{ text: "▶ スタート", primary: true, id: "orderStart", fn: order.start }]);
+    },
+    build: function (shown) {
+      areaEl.innerHTML = "";
+      var stage = el("div", "order-stage"); stage.id = "orderStage";
+      if (shown) {
+        stage.appendChild(el("div", "order-who", CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)] + " お客さん「これをください！」"));
+        var items = el("div", "order-items");
+        shown.forEach(function (i) { var it = el("div", "order-item"); it.appendChild(el("span", "e", ITEMS[i].e)); it.appendChild(el("span", "", ITEMS[i].n)); items.appendChild(it); });
+        stage.appendChild(items);
+        var bar = el("div", "color-bar"); var bi = el("i"); bar.appendChild(bi); stage.appendChild(bar);
+        order.bar = bi;
+      } else if (order.phase === "input" || order.phase === "judge") {
+        stage.appendChild(el("div", "order-hidden", "🧾 注文はかくれました。覚えている品を選んで届けましょう。"));
+      } else {
+        stage.appendChild(el("div", "order-who", "🛎️ いらっしゃいませ！"));
+      }
+      areaEl.appendChild(stage);
+      var menu = el("div", "order-menu"); menu.id = "orderMenu";
+      order.picks = [];
+      ITEMS.forEach(function (it, i) {
+        var p = btn("order-pick"); p.dataset.i = i; p.setAttribute("aria-pressed", "false"); p.setAttribute("aria-label", it.n);
+        p.appendChild(el("span", "e", it.e)).setAttribute("aria-hidden", "true");
+        p.appendChild(el("span", "", it.n));
+        p.disabled = order.phase !== "input";
+        p.addEventListener("click", function () { order.toggle(i); });
+        menu.appendChild(p); order.picks.push(p);
+      });
+      areaEl.appendChild(menu);
+      var cnt = el("div", "order-count"); cnt.id = "orderCount"; areaEl.appendChild(cnt);
+      order.updateCount();
+    },
+    updateCount: function () { var c = $("orderCount"); if (c) c.textContent = order.phase === "input" ? "選んだ品：" + order.sel.length + " / " + order.target.length : ""; },
+    start: function () { clearAllTimers(); order.level = 1; order.lives = 3; order.streak = 0; order.bestStreakRun = 0; order.bestLevelRun = 0; order.show(); },
+    show: function () {
+      order.phase = "show"; order.sel = [];
+      order.target = pick(order.count(), ITEMS.length);
+      order.build(order.target);
+      order.status();
+      setMsg("お客さんの注文を覚えましょう…");
+      setActions([{ text: "↻ 最初からやり直す", id: "orderRestart", fn: order.start }]);
+      var ms = order.showMs(), t0 = performance.now(), bar = order.bar;
+      (function tick(now) {
+        var r = Math.max(0, 1 - (now - t0) / ms);
+        if (bar) bar.style.width = (r * 100) + "%";
+        if (r > 0) frame(tick);
+      })(t0);
+      later(function () {
+        order.phase = "input";
+        order.build(null);
+        setMsg("注文された品を選んで、「注文を届ける」を押してください。");
+        setActions([
+          { text: "🍽️ 注文を届ける", primary: true, id: "orderSubmit", fn: order.submit },
+          { text: "↻ 最初からやり直す", id: "orderRestart", fn: order.start }
+        ]);
+      }, ms);
+    },
+    toggle: function (i) {
+      if (order.phase !== "input") return;
+      var k = order.sel.indexOf(i);
+      if (k >= 0) order.sel.splice(k, 1); else order.sel.push(i);
+      order.picks[i].setAttribute("aria-pressed", k >= 0 ? "false" : "true");
+      sfx.click(); order.updateCount();
+    },
+    submit: function () {
+      if (order.phase !== "input") return;
+      if (!order.sel.length) { setMsg("品を1つ以上選んでから届けてください。"); return; }
+      order.phase = "judge";
+      var ok = order.sel.length === order.target.length && order.sel.every(function (i) { return order.target.indexOf(i) >= 0; });
+      order.picks.forEach(function (p, i) {
+        p.disabled = true;
+        if (order.target.indexOf(i) >= 0) p.classList.add("ans-good");
+        else if (order.sel.indexOf(i) >= 0) p.classList.add("ans-bad");
+      });
+      var stage = $("orderStage");
+      if (stage) {
+        stage.innerHTML = "";
+        stage.appendChild(el("div", "order-who", "正解の注文はこちら"));
+        var items = el("div", "order-items");
+        order.target.forEach(function (i) { var it = el("div", "order-item"); it.appendChild(el("span", "e", ITEMS[i].e)); it.appendChild(el("span", "", ITEMS[i].n)); items.appendChild(it); });
+        stage.appendChild(items);
+      }
+      var c = $("orderCount"); if (c) c.textContent = "";
+      if (ok) {
+        order.streak++;
+        order.bestStreakRun = Math.max(order.bestStreakRun, order.streak);
+        order.bestLevelRun = Math.max(order.bestLevelRun, order.level);
+        var upd = [];
+        if (order.streak > save.best.order.streak) { save.best.order.streak = order.streak; upd.push("連続正解"); }
+        if (order.level > save.best.order.level) { save.best.order.level = order.level; upd.push("レベル"); }
+        persist();
+        sfx.good(); order.status(); renderTabs();
+        setMsg("ぴったりです！ お客さん「ありがとう！」　レベル " + order.level + " クリア（" + order.streak + "連続正解）" + (upd.length ? "　🎉 ベスト" + upd.join("・") + "更新！" : ""), upd.length ? "best" : "ok");
+        order.level++;
+        later(order.show, 1800);
+      } else {
+        order.lives--; order.streak = 0; sfx.bad(); order.status();
+        if (order.lives <= 0) {
+          order.phase = "over";
+          later(function () { sfx.over(); }, 400);
+          setMsg("ゲームオーバー。到達レベル " + order.bestLevelRun + "・最大 " + order.bestStreakRun + "連続正解でした。", "ng");
+          setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "orderRestart", fn: order.start }]);
+        } else {
+          setMsg("残念、注文とちがう品がありました。残りライフ " + order.lives + "（緑の枠が正解の品です）", "ng");
+          later(order.show, 2400);
+        }
+      }
+    }
+  };
+
+  /* ================= 6. 色の並び記憶 ================= */
+  var COLORS = [
+    { n: "赤", c: "#e53935", t: "#fff" }, { n: "青", c: "#1e5fd8", t: "#fff" }, { n: "黄", c: "#f5d020", t: "#3a3000" }, { n: "緑", c: "#2e9e4f", t: "#fff" },
+    { n: "紫", c: "#8e44d0", t: "#fff" }, { n: "オレンジ", c: "#f28c1e", t: "#3a1e00" }, { n: "水色", c: "#6fd3f2", t: "#06303d" }, { n: "ピンク", c: "#f58fbf", t: "#4a0f2c" }
+  ];
+  var color = {
+    level: 1, lives: 3, phase: "idle", target: [], answer: [], bestRun: 0, slots: [], palBtns: [],
+    howto: [
+      "「スタート」を押すと、色の並びが数秒間表示されます。カウントダウンバーが0になる前に覚えましょう。",
+      "色が隠れたら、下のカラーボタンを押して、左から順番に同じ色を並べてください。",
+      "間違えたら「1つ消す」で1つ戻せます。「やり直す」で全部消せます。並びがそろったら「こたえる」を押します。",
+      "レベル1は3色から始まり、クリアするごとに1色ずつ増えます（最大10色）。「色名を表示」をオンにすると、色に「赤」「青」などの名前が出ます。間違えるとライフが1つ減り、ライフ0で終了です。"
+    ],
+    count: function () { return Math.min(10, 2 + color.level); },
+    showMs: function () { return 3000 + (color.count() - 3) * 600; },
+    status: function () {
+      setStatus('<span>レベル <b>' + color.level + '</b>（' + color.count() + '色）</span>' + livesHtml(color.lives) + '<span>ベスト <b>' + (save.best.color ? save.best.color + "色" : "ー") + '</b></span>');
+    },
+    paint: function (elm, ci) {
+      var c = COLORS[ci];
+      elm.style.background = c.c; elm.style.color = c.t;
+      elm.textContent = save.labels ? c.n : "";
+      elm.style.fontSize = (save.labels && c.n.length >= 4) ? "0.72rem" : "";
+      elm.setAttribute("aria-label", c.n);
+    },
+    init: function () {
+      color.level = 1; color.lives = 3; color.phase = "idle"; color.bestRun = 0; color.target = []; color.answer = [];
+      color.build("idle"); color.status();
+      setMsg("「スタート」を押すと、色の並びが表示されます。");
+      setActions([{ text: "▶ スタート", primary: true, id: "colorStart", fn: color.start }]);
+    },
+    build: function (mode) {
+      areaEl.innerHTML = "";
+      var stage = el("div", "color-stage"); stage.id = "colorStage";
+      var seq = el("div", "color-seq"); seq.id = "colorSeq";
+      color.slots = [];
+      if (mode === "show") {
+        color.target.forEach(function (ci, k) { var b = el("div", "color-block"); b.dataset.k = k; color.paint(b, ci); seq.appendChild(b); });
+        stage.appendChild(seq);
+        var bar = el("div", "color-bar"); var bi = el("i"); bar.appendChild(bi); stage.appendChild(bar); color.bar = bi;
+      } else {
+        var n = color.target.length || color.count();
+        for (var k = 0; k < n; k++) {
+          var s = el("div", "color-block empty", String(k + 1)); s.dataset.k = k;
+          seq.appendChild(s); color.slots.push(s);
+        }
+        stage.appendChild(seq);
+        if (mode === "idle") stage.appendChild(el("div", "color-hidden-text", "ここに色の並びが表示されます"));
+      }
+      areaEl.appendChild(stage);
+      var pal = el("div", "color-palette"); pal.id = "colorPalette";
+      color.palBtns = [];
+      COLORS.forEach(function (c, i) {
+        var b = btn("color-btn"); b.dataset.c = i; color.paint(b, i);
+        b.disabled = color.phase !== "input";
+        b.addEventListener("click", function () { color.add(i); });
+        pal.appendChild(b); color.palBtns.push(b);
+      });
+      areaEl.appendChild(pal);
+      color.renderAnswer();
+    },
+    renderAnswer: function () {
+      color.slots.forEach(function (s, k) {
+        if (k < color.answer.length) { s.className = "color-block"; color.paint(s, color.answer[k]); }
+        else { s.className = "color-block empty" + (color.phase === "input" && k === color.answer.length ? " next" : ""); s.style.background = ""; s.style.color = ""; s.textContent = String(k + 1); s.removeAttribute("aria-label"); }
+      });
+    },
+    refreshLabels: function () {
+      color.palBtns.forEach(function (b, i) { color.paint(b, i); });
+      if (color.phase === "show") { var bs = areaEl.querySelectorAll("#colorSeq .color-block"); for (var k = 0; k < bs.length; k++) color.paint(bs[k], color.target[k]); }
+      color.slots.forEach(function (s, k) { if (k < color.answer.length) color.paint(s, color.answer[k]); });
+      var minis = areaEl.querySelectorAll(".color-answer .mini"); for (var m = 0; m < minis.length; m++) color.paint(minis[m], Number(minis[m].dataset.c));
+    },
+    start: function () { clearAllTimers(); color.level = 1; color.lives = 3; color.bestRun = 0; color.show(); },
+    show: function () {
+      color.phase = "show"; color.answer = [];
+      var n = color.count();
+      color.target = []; for (var i = 0; i < n; i++) color.target.push(Math.floor(Math.random() * COLORS.length));
+      color.build("show"); color.status();
+      setMsg("色の並びを左から覚えましょう…");
+      setActions([{ text: "↻ 最初からやり直す", id: "colorRestart", fn: color.start }]);
+      var ms = color.showMs(), t0 = performance.now(), bar = color.bar;
+      (function tick(now) {
+        var r = Math.max(0, 1 - (now - t0) / ms);
+        if (bar) bar.style.width = (r * 100) + "%";
+        if (r > 0) frame(tick);
+      })(t0);
+      later(function () {
+        color.phase = "input";
+        color.build("input");
+        setMsg("覚えた色を、左から順番に並べてください。");
+        color.setInputActions();
+      }, ms);
+    },
+    setInputActions: function () {
+      setActions([
+        { text: "✔ こたえる", primary: true, id: "colorSubmit", fn: color.submit },
+        { text: "⌫ 1つ消す", id: "colorUndo", fn: color.undo },
+        { text: "⟲ やり直す", id: "colorClear", fn: color.clearAnswer },
+        { text: "↻ 最初からやり直す", id: "colorRestart", fn: color.start }
+      ]);
+    },
+    add: function (ci) {
+      if (color.phase !== "input") return;
+      if (color.answer.length >= color.target.length) { setMsg("すべて並びました。「こたえる」を押してください。"); return; }
+      color.answer.push(ci); sfx.click(); color.renderAnswer();
+      setMsg("覚えた色を、左から順番に並べてください。（" + color.answer.length + " / " + color.target.length + "）");
+    },
+    undo: function () { if (color.phase !== "input" || !color.answer.length) return; color.answer.pop(); color.renderAnswer(); },
+    clearAnswer: function () { if (color.phase !== "input") return; color.answer = []; color.renderAnswer(); },
+    submit: function () {
+      if (color.phase !== "input") return;
+      if (color.answer.length < color.target.length) { setMsg("まだ " + (color.target.length - color.answer.length) + " 色たりません。", "ng"); return; }
+      color.phase = "judge";
+      color.palBtns.forEach(function (b) { b.disabled = true; });
+      var ok = color.answer.every(function (v, k) { return v === color.target[k]; });
+      color.slots.forEach(function (s, k) { s.classList.add(color.answer[k] === color.target[k] ? "good" : "bad"); });
+      if (ok) {
+        color.bestRun = Math.max(color.bestRun, color.target.length);
+        var isBest = color.target.length > save.best.color;
+        if (isBest) { save.best.color = color.target.length; persist(); }
+        color.status(); renderTabs();
+        if (color.target.length >= 10) {
+          sfx.clear();
+          setMsg("🎉 最大の10色をクリア！ すばらしい記憶力です！", "best");
+          setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "colorRestart", fn: color.start }]);
+          return;
+        }
+        sfx.good();
+        setMsg("正解！ " + color.target.length + "色クリアです。" + (isBest ? "　🎉 ベスト更新！" : "") + " 次は" + (color.target.length + 1) + "色です。", isBest ? "best" : "ok");
+        color.level++;
+        later(color.show, 1500);
+      } else {
+        color.lives--; sfx.bad(); color.status();
+        var stage = $("colorStage");
+        if (stage) {
+          var ans = el("div", "color-answer"); ans.appendChild(el("span", "", "正解："));
+          color.target.forEach(function (ci) { var m = el("span", "mini"); m.dataset.c = ci; color.paint(m, ci); ans.appendChild(m); });
+          stage.appendChild(ans);
+        }
+        if (color.lives <= 0) {
+          color.phase = "over";
+          later(function () { sfx.over(); }, 400);
+          setMsg("ゲームオーバー。到達したのは " + color.bestRun + "色まで でした。（ベスト " + (save.best.color ? save.best.color + "色" : "ー") + "）", "ng");
+          setActions([{ text: "↻ もう一度あそぶ", primary: true, id: "colorRestart", fn: color.start }]);
+        } else {
+          setMsg("残念、ちがう色がありました。残りライフ " + color.lives, "ng");
+          later(color.show, 2400);
+        }
+      }
+    }
+  };
+
+  /* ===== モード切替 ===== */
+  var GAMES = { simon: simon, conc: conc, chimp: chimp, grid: grid, order: order, color: color };
+  var current = null;
+  function switchMode(id) {
+    if (!GAMES[id]) return;
+    clearAllTimers();
+    stopSounds();
+    current = id;
+    var m = MODES.filter(function (x) { return x.id === id; })[0];
+    titleEl.textContent = m.icon + " " + m.name;
+    $("panel").setAttribute("aria-labelledby", "tab-" + id);
+    areaEl.innerHTML = ""; actionsEl.innerHTML = "";
+    GAMES[id].init();
+    renderTabs();
+    $("howtoTitle").textContent = "遊び方：" + m.name;
+    var ul = $("howtoList"); ul.innerHTML = "";
+    GAMES[id].howto.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+  }
+
+  /* ===== 設定ボタン ===== */
+  var btnSound = $("btnSound"), btnLabels = $("btnLabels");
+  function renderSound() { btnSound.setAttribute("aria-pressed", save.sound ? "true" : "false"); btnSound.textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF"; }
+  function renderLabels() { btnLabels.setAttribute("aria-pressed", save.labels ? "true" : "false"); btnLabels.textContent = save.labels ? "🏷️ 色名を表示 ON" : "🏷️ 色名を表示 OFF"; }
+  btnSound.addEventListener("click", function () { save.sound = !save.sound; persist(); renderSound(); if (!save.sound) stopSounds(); else sfx.click(); });
+  btnLabels.addEventListener("click", function () { save.labels = !save.labels; persist(); renderLabels(); if (current === "color") color.refreshLabels(); });
+  renderSound(); renderLabels();
+
+  /* ===== キーボード（サイモン：1〜4） ===== */
+  document.addEventListener("keydown", function (ev) {
+    if (current !== "simon" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var k = ev.key;
+    if (k >= "1" && k <= "4") { ev.preventDefault(); simon.key(Number(k)); }
+  });
+
+  switchMode("simon");
+
+  /* 動作確認用（画面には表示されません） */
+  window.__memory = {
+    mode: function () { return current; },
+    switchMode: switchMode,
+    save: function () { return JSON.parse(JSON.stringify(save)); },
+    timers: function () { return { timeouts: timeouts.length, intervals: intervals.length, rafs: rafs.length }; },
+    simon: function () { return { seq: simon.seq.slice(), phase: simon.phase, round: simon.round }; },
+    conc: function () { return { diff: conc.diff, phase: conc.phase, moves: conc.moves, cards: conc.cards.map(function (c) { return c.v; }) }; },
+    chimp: function () { return { level: chimp.level, n: chimp.n, lives: chimp.lives, next: chimp.next, phase: chimp.phase }; },
+    grid: function () { return { level: grid.level, lives: grid.lives, phase: grid.phase, target: grid.target.slice(), picked: grid.picked.slice() }; },
+    order: function () { return { level: order.level, lives: order.lives, streak: order.streak, phase: order.phase, target: order.target.slice(), sel: order.sel.slice() }; },
+    color: function () { return { level: color.level, lives: color.lives, phase: color.phase, target: color.target.slice(), answer: color.answer.slice() }; }
+  };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

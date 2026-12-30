@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>英作文トレーニング 声で答える試作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#1e293b;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+header{margin-bottom:16px}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+h1{font-size:24px;line-height:1.35;margin:8px 0}
+.intro{margin:0;color:#475569;font-size:15px}
+.card{background:#fff;border:1px solid #dce3ef;border-radius:18px;padding:20px;box-shadow:0 4px 18px #1e293b0a}
+.progress{display:flex;justify-content:space-between;font-size:14px;color:#475569}
+h2{font-size:23px;line-height:1.5;margin:10px 0 20px}
+h3{font-size:14px;margin:18px 0 8px;color:#475569}
+.words{display:flex;flex-wrap:wrap;gap:9px;align-content:center}
+#answer{min-height:112px;padding:12px;border:2px dashed #b8c5da;border-radius:14px;background:#f8fafc}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:9px 15px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+.word{background:#e8efff;color:#1e3a8a;font-size:18px;font-weight:600;border:1px solid #c7d7fe;max-width:100%;overflow-wrap:anywhere}
+#answer .word{background:#fff;color:#172554;border-color:#93a9d8}
+.word.used{opacity:.4}
+.empty{color:#64748b;font-size:15px}
+.voice{margin:22px 0 0;padding:16px;background:#f7f5ff;border-radius:14px}
+#mic{width:100%;min-height:58px;background:#6d28d9;color:white;font-size:18px;font-weight:700}
+#mic.listening{background:#be123c}
+#status{margin:10px 0 0;font-size:15px;font-weight:600}
+#heard{margin:4px 0 0;font-size:14px;color:#475569;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.secondary{background:#eef2f7;color:#334155}
+.primary{background:#1d4ed8;color:#fff;font-weight:700;flex:1}
+#feedback{margin-top:16px;padding:14px;border-radius:12px;background:#f1f5f9}
+#feedback.good{background:#dcfce7;color:#166534}
+#feedback.bad{background:#fff7ed;color:#9a3412}
+#feedback p{margin:0 0 6px}
+#feedback p:last-child{margin:0}
+.english{font-size:20px;font-weight:700}
+details{margin-top:18px;background:#fff;border:1px solid #dce3ef;border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}
+details p,details ul{font-size:14px;color:#475569}
+a{color:#1d4ed8}
+footer{margin-top:20px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:480px){.card{padding:15px}h2{font-size:21px}h1{font-size:22px}.word{padding:8px 13px}.voice{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="tag">試作版・中学編</span>
+<h1>声で並べる英作文トレーニング</h1>
+<p class="intro">日本語に合うように、英単語を声に出して並べてみましょう。1語ずつでも、続けて複数の単語でも並べられます。</p>
+</header>
+<section class="card" id="game">
+<div class="progress"><span id="progress"></span><span id="score"></span></div>
+<h2 id="japanese"></h2>
+<h3>作った英文（タップで元に戻せます）</h3>
+<div id="answer" class="words" aria-label="作った英文"></div>
+<h3>単語（タップしても選べます）</h3>
+<div id="bank" class="words" aria-label="使える単語"></div>
+<div class="voice">
+<button id="mic" type="button" aria-pressed="false">🎤 声で答える</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p id="heard"></p>
+</div>
+<div class="actions">
+<button id="undo" class="secondary" type="button">1つ戻す</button>
+<button id="reset" class="secondary" type="button">やり直す</button>
+<button id="check" class="primary" type="button">答え合わせ</button>
+</div>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<div class="actions" id="after" hidden>
+<button id="listen" class="secondary" type="button">🔊 英文を聞く</button>
+<button id="reveal" class="secondary" type="button">正解を見る</button>
+<button id="next" class="primary" type="button">次の問題へ</button>
+</div>
+</section>
+<section class="card" id="summary" hidden>
+<h2>おつかれさまでした</h2>
+<p id="result"></p>
+<button id="again" class="primary" type="button">最初からもう一度</button>
+</section>
+<details>
+<summary>使い方とマイクについて</summary>
+<ul>
+<li>マイクのボタンを押し、求められたらマイクの使用を許可してください。英語を話して少し待つと、認識した単語が並びます。</li>
+<li>途中で終わらせたいときは、もう一度マイクのボタンを押してください。認識できなかった単語はタップで補えます。</li>
+<li>声による入力は、ボタンを押したときだけ始まります。このページは音声を保存・送信しませんが、ブラウザの音声認識機能が音声を提供者のサーバーに送って処理する場合があります。</li>
+<li>音声認識に対応していないブラウザやマイクを使えない場合でも、タップだけで遊べます。</li>
+<li>この試作版は記録を保存せず、現在公開している英作文トレーニングの記録には影響しません。</li>
+</ul>
+<p><a href="eisakubun-chugaku.html">いつもの英作文トレーニング 中学編へ</a></p>
+</details>
+<footer>ひみつの空間</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const questions=[["私は学生です。", "I am a student."], ["私は犬が好きです。", "I like dogs."], ["彼女は先生です。", "She is a teacher."], ["私たちは学校まで歩きます。", "We walk to school."], ["彼はピアノを弾きます。", "He plays the piano."], ["私はテレビゲームをしません。（短縮形を使わずに）", "I do not play video games."], ["あなたは音楽を聴きますか。", "Do you listen to music?"], ["エマは猫が好きですか。", "Does Emma like cats?"], ["私の兄は小さなかばんを持っています。", "My brother has a small bag."], ["あなたは毎日日記を書きます。", "You write a diary every day."], ["窓を開けなさい。", "Open the window."], ["花瓶の花は美しいです。", "The flowers in the vase are beautiful."]];
+const $=id=>document.getElementById(id);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let index=0,tiles=[],selected=[],checked=false,solved=false,attempted=false,score=0;
+let rec=null,session=0,timer=null,finals=new Map(),interim=new Map(),gotError=false;
+
+function normalize(text){
+ return (String(text).toLowerCase().replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z0-9]+)*/g)||[]);
+}
+const expansions={
+ "i'm":["i","am"],"you're":["you","are"],"he's":["he","is"],"she's":["she","is"],
+ "it's":["it","is"],"we're":["we","are"],"they're":["they","are"],
+ "don't":["do","not"],"doesn't":["does","not"],"isn't":["is","not"],"aren't":["are","not"],
+ "didn't":["did","not"],"can't":["can","not"],"won't":["will","not"]
+};
+const aliases={
+ i:["eye","aye","ai"],a:["ay"],to:["two","too"],two:["to","too"],
+ right:["write"],write:["right"],know:["no"],no:["know"],
+ your:["you're"],here:["hear"],hear:["here"],see:["sea"],be:["bee"],
+ for:["four"],four:["for"],one:["won"],we:["wee"],their:["there","they're"]
+};
+const numbers={0:"zero",1:"one",2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",10:"ten"};
+
+function setStatus(t){$("status").textContent=t;}
+function stopSpeech(){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}
+function updateMic(){
+ const active=!!rec;
+ $("mic").classList.toggle("listening",active);
+ $("mic").setAttribute("aria-pressed",String(active));
+ $("mic").textContent=active?"■ 聞き取りを終える":"🎤 声で答える";
+ $("mic").disabled=!SR||solved||selected.length===tiles.length&&!active;
+}
+function cancelRecognition(){
+ const old=rec;
+ session++;
+ clearTimeout(timer);timer=null;rec=null;
+ finals=new Map();interim=new Map();
+ if(old){try{old.abort();}catch(e){}}
+ updateMic();
+}
+
+function matchTranscript(text){
+ const raw=normalize(text),chosen=selected.slice(),added=[],missed=[];
+ const remaining=()=>tiles.map((t,i)=>i).filter(i=>!chosen.includes(i));
+ function add(i){chosen.push(i);added.push(i);}
+ for(let k=0;k<raw.length;k++){
+   let w=raw[k],rem=remaining();
+   let exact=rem.find(i=>tiles[i].key===w);
+   if(exact!==undefined){add(exact);continue;}
+   if(numbers[w]){
+     exact=rem.find(i=>tiles[i].key===numbers[w]);
+     if(exact!==undefined){add(exact);continue;}
+   }
+   if(expansions[w]){
+     const saved=chosen.slice(),count=added.length;
+     let ok=true;
+     for(const part of expansions[w]){
+       const i=remaining().find(j=>tiles[j].key===part);
+       if(i===undefined){ok=false;break;}
+       add(i);
+     }
+     if(ok)continue;
+     chosen.splice(0,chosen.length,...saved);added.splice(count);
+   }
+   const candidates=new Set();
+   rem.forEach(i=>{if((aliases[tiles[i].key]||[]).includes(w))candidates.add(tiles[i].key);});
+   if(candidates.size===1){
+     const key=Array.from(candidates)[0];
+     add(rem.find(i=>tiles[i].key===key));continue;
+   }
+   missed.push(w);
+ }
+ return {added,missed,text};
+}
+function applyAlternatives(options){
+ if(!options.length)return;
+ let best=null;
+ options.forEach(o=>{
+   const m=matchTranscript(o);
+   if(!best || (m.added.length-m.missed.length)>(best.added.length-best.missed.length))best=m;
+ });
+ selected.push(...best.added);
+ $("heard").textContent="聞き取った言葉："+best.text;
+ if(!best.added.length){
+   setStatus("残っている単語と一致しませんでした。もう一度話すか、単語をタップしてください。");
+ }else if(best.missed.length){
+   setStatus("一部の言葉を並べられませんでした（"+best.missed.join("、")+"）。足りない単語は声かタップで追加してください。");
+ }else if(selected.length===tiles.length){
+   setStatus("すべての単語が並びました。「答え合わせ」を押してください。");
+ }else{
+   setStatus(best.added.length+"個の単語を並べました。続きを話すか、タップしてください。");
+ }
+ render();
+}
+
+function startRecognition(){
+ if(!SR||solved||checked)return;
+ stopSpeech();
+ const my=++session;
+ let r;
+ try{r=new SR();}catch(e){setStatus("音声認識を開始できませんでした。単語をタップして遊べます。");return;}
+ rec=r;finals=new Map();interim=new Map();gotError=false;
+ r.lang="en-US";r.continuous=false;r.interimResults=true;r.maxAlternatives=3;
+ $("heard").textContent="";
+ setStatus("マイクを準備しています…");
+ r.onstart=()=>{if(my===session)setStatus("聞いています。英語で話してください。");};
+ r.onresult=e=>{
+   if(my!==session)return;
+   for(let i=e.resultIndex||0;i<e.results.length;i++){
+     const result=e.results[i];
+     const options=[];
+     for(let j=0;j<result.length;j++)options.push(result[j].transcript);
+     if(result.isFinal){finals.set(i,options);interim.delete(i);}
+     else interim.set(i,options);
+   }
+   const all=Array.from(new Set([...finals.keys(),...interim.keys()])).sort((a,b)=>a-b);
+   $("heard").textContent="聞き取った言葉："+all.map(i=>(finals.get(i)||interim.get(i)||[""])[0]).join(" ");
+ };
+ r.onerror=e=>{
+   if(my!==session)return;
+   gotError=true;
+   const messages={
+     "not-allowed":"マイクを使用できませんでした。ブラウザの設定でマイクを許可するか、単語をタップして遊んでください。",
+     "service-not-allowed":"このブラウザでは音声認識を利用できません。単語をタップして遊べます。",
+     "no-speech":"声が聞き取れませんでした。もう一度マイクを押して話してください。",
+     "audio-capture":"マイクが見つからないか、使用できません。単語をタップして遊べます。",
+     "network":"音声認識に接続できませんでした。通信環境を確認するか、単語をタップしてください。",
+     "aborted":"聞き取りを中止しました。",
+     "language-not-supported":"このブラウザでは英語の音声認識を利用できません。単語をタップして遊べます。"
+   };
+   setStatus(messages[e.error]||"音声を認識できませんでした。もう一度試すか、単語をタップしてください。");
+ };
+ r.onend=()=>{
+   if(my!==session)return;
+   clearTimeout(timer);timer=null;rec=null;
+   // Safari may finish with results still marked interim; use those only if no final result arrived.
+   let groups=Array.from(finals.entries()).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+   if(!groups.length&&!gotError)groups=Array.from(interim.entries()).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+   finals=new Map();interim=new Map();
+   if(groups.length&&!solved&&!checked){
+     groups.forEach(applyAlternatives);
+   }else if(!gotError){
+     $("heard").textContent="";
+     setStatus("声が聞き取れませんでした。もう一度マイクを押して話してください。");
+   }
+   updateMic();
+ };
+ try{
+   r.start();
+   updateMic();
+   timer=setTimeout(()=>{
+     if(my!==session)return;
+     cancelRecognition();
+     setStatus("聞き取りが終了しました。もう一度マイクを押してください。");
+   },20000);
+ }catch(e){
+   cancelRecognition();
+   setStatus("音声認識を開始できませんでした。もう一度試すか、単語をタップしてください。");
+ }
+}
+
+function makeButton(i,isAnswer){
+ const b=document.createElement("button");
+ b.type="button";b.className="word";b.textContent=tiles[i].display;
+ if(isAnswer){
+   b.disabled=checked&&solved;
+   if(solved)b.disabled=true;
+   b.setAttribute("aria-label",tiles[i].display+"を戻す");
+   b.addEventListener("click",()=>{
+     if(solved)return;
+     interruptByManual();
+     selected=selected.filter((_,p)=>p!==selected.indexOf(i));
+     changed();
+   });
+ }else{
+   const used=selected.includes(i);
+   b.disabled=used||solved;
+   if(used)b.classList.add("used");
+   b.addEventListener("click",()=>{
+     if(solved||selected.includes(i))return;
+     interruptByManual();selected.push(i);changed();
+   });
+ }
+ return b;
+}
+function interruptByManual(){
+ if(rec){cancelRecognition();setStatus("聞き取りを中止して、タップした操作を反映しました。");$("heard").textContent="";}
+}
+function changed(){
+ checked=false;
+ $("feedback").hidden=true;
+ $("after").hidden=true;
+ render();
+}
+function render(){
+ const answer=$("answer"),bank=$("bank");
+ answer.replaceChildren();bank.replaceChildren();
+ if(!selected.length){
+   const p=document.createElement("span");p.className="empty";p.textContent="ここに選んだ単語が並びます";answer.appendChild(p);
+ }
+ selected.forEach(i=>answer.appendChild(makeButton(i,true)));
+ tiles.forEach((_,i)=>bank.appendChild(makeButton(i,false)));
+ $("undo").disabled=solved||!selected.length;
+ $("reset").disabled=solved||!selected.length;
+ $("check").disabled=solved||selected.length!==tiles.length;
+ updateMic();
+}
+function sentence(){
+ const text=selected.map(i=>tiles[i].display).join(" ");
+ return text;
+}
+function load(){
+ cancelRecognition();stopSpeech();
+ const q=questions[index];
+ const raw=q[1].split(/\s+/).map(w=>w.replace(/^[^\w']+|[^\w']+$/g,"")).filter(Boolean);
+ tiles=raw.map((w,id)=>({display:w,key:w.toLowerCase().replace(/[’‘]/g,"'"),id}));
+ for(let i=tiles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tiles[i],tiles[j]]=[tiles[j],tiles[i]];}
+ if(tiles.map(t=>t.key).join(" ")===normalize(q[1]).join(" "))tiles.push(tiles.shift());
+ selected=[];checked=false;solved=false;attempted=false;
+ $("progress").textContent=(index+1)+" / "+questions.length+"問";
+ $("score").textContent="一度で正解 "+score+"問";
+ $("japanese").textContent=q[0];
+ $("feedback").hidden=true;$("after").hidden=true;$("heard").textContent="";
+ render();
+ setStatus(SR?"マイクを押すと、声で単語を並べられます。":"このブラウザは音声認識に対応していません。単語をタップして遊べます。");
+}
+function feedback(type,lines){
+ const f=$("feedback");f.className=type;f.replaceChildren();
+ lines.forEach((line,i)=>{const p=document.createElement("p");if(i===1)p.className="english";p.textContent=line;f.appendChild(p);});
+ f.hidden=false;
+}
+function playEnglish(){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+   setStatus("このブラウザでは英文の読み上げを利用できません。");return;
+ }
+ interruptByManual();stopSpeech();
+ try{
+   const u=new SpeechSynthesisUtterance(questions[index][1]);u.lang="en-US";u.rate=.9;
+   window.speechSynthesis.speak(u);
+ }catch(e){setStatus("英文を読み上げられませんでした。");}
+}
+
+$("mic").addEventListener("click",()=>{
+ if(rec){
+   try{rec.stop();setStatus("聞き取った言葉を確認しています…");}
+   catch(e){cancelRecognition();setStatus("聞き取りを中止しました。");}
+ }else startRecognition();
+});
+$("undo").addEventListener("click",()=>{interruptByManual();selected.pop();changed();});
+$("reset").addEventListener("click",()=>{interruptByManual();selected=[];changed();});
+$("check").addEventListener("click",()=>{
+ if(selected.length!==tiles.length||solved)return;
+ interruptByManual();
+ const correct=normalize(sentence()).join(" ")===normalize(questions[index][1]).join(" ");
+ if(correct){
+   if(!attempted)score++;
+   solved=true;checked=true;
+   feedback("good",["正解です！",questions[index][1]]);
+   $("reveal").hidden=true;$("listen").hidden=false;$("next").hidden=false;
+   $("score").textContent="一度で正解 "+score+"問";
+ }else{
+   attempted=true;checked=false;
+   feedback("bad",["おしい！ 並べた単語をタップして、順番を直してみましょう。"]);
+   $("reveal").hidden=false;$("listen").hidden=true;$("next").hidden=true;
+ }
+ $("after").hidden=false;
+ $("next").textContent=index===questions.length-1?"結果を見る":"次の問題へ";
+ render();
+});
+$("reveal").addEventListener("click",()=>{
+ interruptByManual();solved=true;checked=true;
+ feedback("bad",["この問題の正解はこちらです。",questions[index][1]]);
+ $("reveal").hidden=true;$("listen").hidden=false;$("next").hidden=false;
+ render();
+});
+$("listen").addEventListener("click",playEnglish);
+$("next").addEventListener("click",()=>{
+ if(index<questions.length-1){index++;load();}
+ else{
+   cancelRecognition();stopSpeech();
+   $("game").hidden=true;$("summary").hidden=false;
+   $("result").textContent=questions.length+"問中、一度で正解したのは"+score+"問でした。";
+ }
+ window.scrollTo(0,0);
+});
+$("again").addEventListener("click",()=>{
+ index=0;score=0;$("summary").hidden=true;$("game").hidden=false;load();
+});
+function leave(){
+ if(rec){cancelRecognition();$("heard").textContent="";setStatus("聞き取りを中止しました。続けるときはマイクを押してください。");}
+ stopSpeech();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
+window.addEventListener("pagehide",leave);
+window.addEventListener("pageshow",()=>updateMic());
+load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #0c1428; color: #f5f7ff; font-size: 16px; line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+img { max-width: 100%; height: auto; }
+
+.header { padding: 20px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.8em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a { display: block; text-align: center; padding: 10px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap; }
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.hero { max-width: 960px; margin: 0 auto; }
+.hero img { display: block; width: 100%; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.site-intro { margin: 20px auto 0; color: #d5def0; line-height: 1.8; }
+.site-intro p { margin: 0 0 0.35em; }
+
+.section-title { margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; }
+.lead { color: #d5def0; line-height: 1.8; margin: 18px 0 0; }
+
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { display: block; padding: 22px 20px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.card:hover { border-color: #b9c8ee; }
+.card h3 { margin: 0 0 8px; font-size: 1.3rem; }
+.card p { margin: 0; color: #d5def0; }
+.card .go { display: inline-block; margin-top: 12px; color: #b9c8ee; font-size: 0.95rem; }
+
+.toc { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #2a3a66; border-radius: 8px; background: rgba(24,36,63,0.92); }
+.toc h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.toc ul { margin: 0; padding-left: 1.2em; }
+.toc li { margin: 4px 0; }
+
+.videos { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+@media (min-width: 700px) { .videos { grid-template-columns: 1fr 1fr; } }
+.video { margin: 0; padding: 14px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(16,24,51,0.92); scroll-margin-top: 16px; min-width: 0; }
+.video-title { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.1rem; text-align: left; }
+.video-frame { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; background: #000; }
+.video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.video-frame-short { max-width: 300px; height: auto; padding-bottom: 0; aspect-ratio: 9 / 16; margin: 0 auto; }
+.video-description { margin: 12px 0 0; color: #d5def0; line-height: 1.8; font-size: 0.95rem; }
+
+.edition-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .edition-list { grid-template-columns: 1fr 1fr; } }
+.edition-list a { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); font-size: 1.15rem; font-weight: bold; }
+.edition-list a:hover { border-color: #b9c8ee; }
+.edition-list .count { font-weight: normal; color: #b9c8ee; font-size: 0.95rem; }
+.note { margin-top: 20px; padding: 14px 16px; border-left: 4px solid #b9c8ee; background: rgba(24,36,63,0.92); color: #d5def0; line-height: 1.8; }
+.note p { margin: 0 0 0.4em; }
+
+.news { margin: 32px 0 24px; padding: 16px 16px 12px; border: 1px solid #2a3a66; border-radius: 8px; background: rgba(24,36,63,0.92); }
+.news-title { margin: 0 0 8px; font-size: 1.2rem; }
+.news-list { margin: 0; padding: 0; list-style: none; }
+.news-list > li { padding: 8px 0; border-bottom: 1px dotted #3d4d73; }
+.news-list > li:last-child { border-bottom: 0; }
+.news-listDate { display: inline-block; min-width: 9.5em; color: #b9c8ee; }
+.new-badge { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: #b9c8ee; color: #0c1428; font-size: 0.8rem; font-weight: bold; }
+
+.counter-area { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0; }
+.counter-item { text-align: center; }
+.counter-item p { margin: 0 0 4px; color: #d5def0; }
+.profile { margin: 24px 0; }
+.profile-wrapGroup { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; padding: 16px; border: 1px solid #2a3a66; border-radius: 8px; background: rgba(24,36,63,0.92); }
+.profile-wrapGroupImg img { width: 140px; border-radius: 8px; }
+.profile-wrapGroupBody { flex: 1 1 240px; }
+.profile-wrapGroupBody-discription { color: #d5def0; line-height: 1.8; }
+
+.footer { margin-top: 32px; padding: 18px 16px; border-top: #2a3a66 solid 1px; background: #101833; text-align: center; color: #d5def0; }
+.backlink { margin: 24px 0 0; }
+
+/* 広告 */
+.ads{margin-top:24px}
+.live-widget {
+  max-width: 960px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.live-widget iframe {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+}
+
+.live-widget a {
+  display: block;
+  max-width: 468px;
+  margin: 16px auto 0;
+}
+
+.live-widget img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ad-banner {
+  max-width: 960px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.ad-banner img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* フッターのサイト情報リンク */
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+/* ポリシー・お問い合わせ */
+.policy h3 { margin: 26px 0 8px; font-size: 1.1rem; color: #f5f7ff; }
+.policy p, .policy li { color: #d5def0; line-height: 1.9; }
+.policy ul { padding-left: 1.3em; margin: 6px 0; }
+.policy a { color: #b9c8ee; text-decoration: underline; word-break: break-all; }
+.policy-date { margin-top: 28px; text-align: right; }
+.contact-btn-wrap { margin: 28px 0 8px; text-align: center; }
+.contact-btn { display: inline-block; padding: 16px 28px; border: 1px solid #b9c8ee; border-radius: 12px; background: #22325a; font-size: 1.15rem; font-weight: bold; max-width: 100%; }
+.contact-btn:hover { background: #2c3f70; }

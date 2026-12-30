@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>リバーシ・ナンプレ・お絵かきロジックの上達ガイド：論理パズルで思考力を鍛えるコツ | ひみつの空間</title>
+<meta name="description" content="リバーシの角取り・X打ち/C打ち・中割り・着手可能手数、ナンプレの裸のシングル・隠れシングル・ブロック消去・メモの活用、お絵かきロジックの重なり法や×の活用など、論理パズルで考える力を育てる具体的なコツと、気分や時間に合わせた選び方を紹介します。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+<style>
+.guide-meta { margin: 10px 0 0; color: #b9c8ee; font-size: 0.92rem; }
+.guide-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.guide-toc h3 { margin: 0 0 6px; font-size: 1.05rem; color: #f5f7ff; }
+.guide-toc ol { margin: 0; padding-left: 1.5em; line-height: 1.9; }
+.guide-toc a { color: #b9c8ee; text-decoration: underline; }
+.ed-sec h3[id] { scroll-margin-top: 16px; }
+.guide-nav-bottom { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html" class="active">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">リバーシ・ナンプレ・お絵かきロジックの上達ガイド：論理パズルで思考力を鍛えるコツ</h2>
+<p class="lead">リバーシ、ナンプレ、お絵かきロジックの具体的な考え方と、気分や時間に合わせた選び方を紹介します。</p>
+<p class="guide-meta">カテゴリ：パズル・論理思考 ｜ <a href="guide.html">お役立ちガイド一覧</a></p>
+
+<nav class="guide-toc" aria-label="この記事の目次">
+<h3>目次</h3>
+<ol>
+<li><a href="#logic">論理パズル上達のための共通の考え方</a></li>
+<li><a href="#reversi">リバーシ：角取り・X打ち/C打ち・中割り・着手可能手数</a></li>
+<li><a href="#sudoku">ナンプレ：裸のシングル・隠れシングル・ブロック消去・メモ</a></li>
+<li><a href="#nonogram">お絵かきロジック：大きい数字・重なり法・端からの確定・×</a></li>
+<li><a href="#compare">気分と時間で選ぶ比較表</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<div class="ed-guide">
+<section class="ed-sec">
+<h3 id="logic">論理パズル上達のための共通の考え方</h3>
+<p>論理パズルとは、運やひらめきだけに頼らず、「この条件なら、ここはこうなるはずだ」という推理を積み重ねて答えにたどり着くパズルです。リバーシ、ナンプレ、お絵かきロジックは、どれもルールは簡単ですが、盤面をよく観察するほど上手になっていく楽しさがあります。</p>
+<ul>
+<li><b>理由を言葉にする</b>：「この角はもう裏返らない」「この行では、この数字はここにしか入らない」のように、手を決めた理由を確かめると、同じ形に出会ったときに落ち着いて判断できます。慣れるまでは、頭の中だけでなく、声に出さずに心の中でつぶやくように確かめるだけでも十分です。</li>
+<li><b>盤面全体を見直す</b>：一手進めたら、行・列・ブロックや盤の四隅・辺まで見回しましょう。手がかりは、思いがけない場所に隠れていることがあります。</li>
+<li><b>間違えた場面を振り返る</b>：リバーシの「待った」や、ナンプレ・お絵かきロジックの「1手戻す」を使えば、一手前に戻って別の手を試せます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3 id="reversi">リバーシ：角取り・X打ち/C打ち・中割り・着手可能手数</h3>
+<p>リバーシ（オセロ）は、相手の石をはさんで自分の色に裏返すボードゲームです。途中で石が多くても、最後に形勢がひっくり返ることがあります。石の数よりも「どこに打つか」が大切です。</p>
+<h4>角取り</h4>
+<p>四隅の角は、どの方向からもはさまれないため、一度置くと最後まで裏返りません。角を取ると、辺に沿って裏返らない石を増やしやすくなります。置けるときは角を候補に入れ、相手に取られないようにすることも意識しましょう。</p>
+<h4>X打ち・C打ちを避ける</h4>
+<p>角の斜め内側のマスは「X打ち」、角のとなりの辺のマスは「C打ち」と呼ばれます。角が空いているうちにここへ打つと、相手に角を取られるきっかけになりやすい危険な場所です。ほかの候補と比べて避けられないか考え、逆に相手が打ってきたら、角を取るチャンスかもしれません。</p>
+<h4>中割り</h4>
+<p>「中割り」は、相手の石が並ぶ列の内側に自分の石を置く打ち方です。並びの端ではなく真ん中あたりに割り込むことで、相手の形を崩し、相手が打てる場所を減らしやすくなります。</p>
+<h4>着手可能手数</h4>
+<p>「着手可能手数」とは、その時点で打てる場所の数です。打てる場所が多いほど、良い手を選びやすくなります。打つ前に「この手のあと、相手はどこに置けるか」を考え、相手の打てる場所が少なくなる手を選びましょう。序盤に石を取りすぎると自分の石が外側へ広がり、相手に打てる場所を与えやすいので、序盤はあえて少なく返すのも有効です。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>場面</th><th>意識したいこと</th></tr></thead>
+<tbody>
+<tr><td>序盤</td><td>石を取りすぎず中央付近にまとめる。X打ち・C打ちを避ける</td></tr>
+<tr><td>中盤</td><td>中割りや着手可能手数を意識し、相手の打てる場所を減らす</td></tr>
+<tr><td>終盤</td><td>角を取り、辺の安定した石を増やす</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="reversi.html">リバーシ（オセロ）</a>では、入門から上級までの4段階のAIと対戦できます。迷ったら「ヒント」、失敗したら「待った」で、別の手を比べてみましょう。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="sudoku">ナンプレ：裸のシングル・隠れシングル・ブロック消去・メモ</h3>
+<p>ナンプレ（数独）は、9×9のマスに1〜9を入れ、どの横の列・縦の列・3×3のブロックにも1〜9が1回ずつ入るようにするパズルです。</p>
+<h4>裸のシングル</h4>
+<p>あるマスについて、同じ行・列・ブロックにある数字を除くと、入れられる数字が1つだけ残ることがあります。この状態を「裸のシングル」と呼びます。たとえば、行に1〜4、列に5・6、ブロックに7・8があれば、残るのは9だけです。</p>
+<h4>隠れシングル</h4>
+<p>1つの行・列・ブロックの中で、ある数字が入れるマスが1つしかない場合、そのマスはその数字に決まります。そのマスにほかの候補が残っていてもかまいません。数字ごとに「どこに入るか」を確かめるのがコツです。</p>
+<h4>ブロック消去</h4>
+<p>あるブロックの中で、ある数字が入れる場所が同じ1つの行に並んでいる場合、その数字はそのブロックの中でその行に入ります。すると、同じ行のブロックの外にあるマスには、その数字は入れません。反対に、行の中で数字の入る場所が1つのブロックに限られていれば、そのブロックのほかの行から、その数字を候補から外せます。</p>
+<h4>メモの活用</h4>
+<p>すぐに決まらないマスには、候補を小さくメモしましょう。周りが埋まるたびに候補が減り、1つだけになったマスが見つかります。同じグループに候補が「3と7」だけのマスが2つあれば、ほかのマスから3と7を外せます。<a href="sudoku.html">ナンプレ（数独）</a>にはメモ機能や、同じ数字を黄色く強調する表示があります。毎日変わる「今日の問題」にも挑戦できます。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="nonogram">お絵かきロジック：大きい数字・重なり法・端からの確定・×</h3>
+<p>お絵かきロジックは、盤の左と上の数字を手がかりにマスを塗り、かくれたイラストを完成させるパズルです。数字は「続けて塗るマスの数」を表し、数字が並ぶときは、その順番で固まりが並び、間に1マス以上の塗らないマスが入ります。</p>
+<h4>大きい数字から手をつける</h4>
+<p>大きな数字ほど置ける位置が限られ、確定できるマスが多くなります。10マスの行に「8」があれば、左に寄せても右に寄せても、真ん中の6マスは必ず塗られます。数字がマス数の半分より大きければ、必ず確定するマスが生まれます。</p>
+<h4>重なり法</h4>
+<p>固まりを左端に詰めて置いた形と、右端に詰めて置いた形を思い浮かべ、どちらでも塗られるマスを塗ります。数字が複数ある場合も、間に1マスずつ空けながら同じように考えます。</p>
+<h4>端から確定させる</h4>
+<p>盤の端や、すでに×が付いたマスのとなりは、置ける位置が限られるので考えやすくなります。行の左端が塗られていて、ヒントが「3」だけなら、左から3マスが確定します。端が塗られないとわかったら×を付け、範囲をせばめましょう。</p>
+<h4>×の活用</h4>
+<p>塗らないとわかったマスには、こまめに×を付けましょう。×は固まりの区切りになり、「この×からこの×まで」という小さな問題に分けて考えられます。塗り終わった固まりの両どなりにも×を付けられます。行でわかったことを列に、列でわかったことを行にうつしていくと、イラストの形が見えてきます。<a href="nonogram.html">お絵かきロジック</a>は5×5から15×15まで全30問あり、クリアした絵はイラスト図鑑に登録されます。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="compare">気分と時間で選ぶ比較表</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>パズル</th><th>考える内容</th><th>こんなときに</th><th>時間の目安</th></tr></thead>
+<tbody>
+<tr><td><a href="reversi.html">リバーシ</a></td><td>相手の手を予想し、位置を比べる</td><td>読み合いを楽しみたいとき</td><td>1局を通して</td></tr>
+<tr><td><a href="sudoku.html">ナンプレ</a></td><td>行・列・ブロックから候補を絞る</td><td>静かにじっくり考えたいとき</td><td>余裕のある休憩。途中保存で少しずつでも</td></tr>
+<tr><td><a href="nonogram.html">お絵かきロジック</a></td><td>数字から塗るマスを確定する</td><td>完成した絵を見たいとき</td><td>5×5なら短め、15×15ならじっくり</td></tr>
+</tbody>
+</table>
+</div>
+<p>ほかにも、<a href="minesweeper.html">マインスイーパー</a>は数字から安全なマスを推理するパズル、<a href="game-2048.html">2048 スライドパズル</a>は次の一手で盤面がどう変わるかを考える先読みの練習になります。どれもブラウザで開くだけで遊べます。記録や途中の盤面は、遊んだ端末のブラウザの中に保存され、別の端末には引き継がれません。</p>
+<p>疲れている日は小さなお絵かきロジックや入門のナンプレから始め、頭がすっきりしている日はリバーシの上の段階のAIや、ナンプレの中級・上級に挑戦するなど、その日の体調や気分に合わせて選ぶと、無理なく楽しみやすくなります。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="faq">よくある質問</h3>
+<dl class="ed-qa">
+<dt>はじめてなら、どれから始めるのがおすすめですか？</dt>
+<dd>5×5のお絵かきロジックや入門のナンプレがおすすめです。対戦が好きな方は、リバーシの入門AIから遊んでみてください。</dd>
+<dt>ナンプレで次の一手が見つからないときは？</dt>
+<dd>メモで候補を書き出し、数字ごとに「どこに入るか」を確かめてみましょう。難しいときは、ヒントで1マス進めて考え直す方法もあります。同じ数字がどこに入っているかを黄色の強調表示で追いかけると、新しい手がかりが見つかることもあります。</dd>
+<dt>お絵かきロジックで×を付けないと解けませんか？</dt>
+<dd>×は目印なので、付けなくてもクリアできます。ただ、大きな盤面ではこまめに付けると考えやすくなります。</dd>
+<dt>スマートフォンでも遊べますか？</dt>
+<dd>はい。紹介したパズルは、パソコン・スマートフォン・タブレットのブラウザで遊べるように作っています。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>ほかのガイド</h3>
+<ul class="ed-links">
+<li><a href="guide-brain-training.html">すき間時間の脳トレ</a></li>
+<li><a href="guide-ear-training.html">音感トレーニング入門</a></li>
+<li><a href="guide-typing-speed.html">タイピング・フリック入力の練習法</a></li>
+<li><a href="guide-piano-sightreading.html">ピアノの譜読みのコツ</a></li>
+<li><a href="guide-english-writing.html">英作文の勉強法</a></li>
+<li><a href="guide-image-video-formats.html">画像・動画形式の使い分け</a></li>
+<li><a href="guide-browser-games-privacy.html">ブラウザゲーム・Webツールの仕組み</a></li>
+</ul>
+<p class="guide-nav-bottom"><a href="guide.html">← お役立ちガイド一覧へ戻る</a></p>
+</section>
+</div>
+
+<p class="backlink"><a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<section class="ed-sec">
+<h3>ほかのガイド</h3>
+<ul class="ed-links">
+<li><a href="guide-piano-sightreading.html">ピアノの譜読みのコツ</a></li>
+<li><a href="guide-english-writing.html">英作文の勉強法</a></li>
+<li><a href="guide-image-video-formats.html">画像・動画形式の使い分け</a></li>
+</ul>
+<p class="guide-nav-bottom"><a href="guide.html">← お役立ちガイド一覧へ戻る</a></p>
+</section>
+</div>
+
+<p class="backlink"><a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div><script src="favorites.js" defer></script>
+</body>
+</html>

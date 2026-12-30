@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>2048 スライドパズル | ひみつの空間</title>
+<meta name="description" content="同じ数字のタイルをスライドさせて合体させ、2048を目指す無料のスライドパズルゲームです。3×3・4×4・5×5の盤面、3種類のデザイン、1手戻す機能つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+<style>
+/* ===== 2048 スライドパズル UI ===== */
+.g-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.g-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.g-title { margin: 0; font-size: 1.25rem; }
+.g-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.g-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.g-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.g-btn:active { transform: translateY(1px); }
+.g-btn[aria-pressed="false"] { color: #9aa8cc; }
+.g-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.g-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.g-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.g-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.g-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.g-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.g-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.g-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+/* 盤面ボタンの文字が長いので設定は縦に並べる */
+.g-field { min-width: 0; }
+.g-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.g-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-seg .g-btn { flex: 1 1 auto; padding: 4px 10px; }
+.g-seg .g-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.g-seg .g-btn[aria-pressed="false"] { color: #c3cdea; }
+.g-size-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.g-hidden { display: none !important; }
+
+/* スコア */
+.g-scorebar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px;
+}
+.g-score {
+  position: relative; padding: 6px 6px 7px; border-radius: 10px; text-align: center;
+  border: 1px solid #3d4d73; background: #18243f; overflow: visible;
+}
+.g-score b { display: block; color: #b9c8ee; font-size: 0.74rem; letter-spacing: 0.06em; font-weight: bold; }
+.g-score span { display: block; font-size: 1.35rem; font-weight: bold; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.g-score.best { border-color: #b8963a; }
+.g-score.best span { color: #ffd76a; }
+.g-score .g-plus {
+  position: absolute; right: 8px; top: -4px; font-size: 1rem; font-weight: bold; color: #ffd76a;
+  pointer-events: none; animation: gPlusUp 0.8s ease-out forwards;
+}
+@keyframes gPlusUp { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+
+.g-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+  min-height: 42px; margin: 0 0 10px; padding: 7px 12px;
+  border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92);
+  text-align: center; font-weight: bold; font-size: 0.95rem;
+}
+.g-status small { font-weight: normal; color: #b9c8ee; font-size: 0.85rem; }
+
+/* 盤 */
+.g-stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px; margin: 0 0 12px; }
+.g-board-frame {
+  position: relative; flex: 0 1 520px; width: 100%; max-width: 520px; padding: 10px;
+  border-radius: 14px; border: 1px solid #3d4d73; background: #101833;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.g-board {
+  --n: 4; --gap: 2.4%;
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 10px; padding: var(--gap);
+  touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent; cursor: grab; outline: none;
+  overflow: hidden;
+}
+.g-board:focus-visible { box-shadow: 0 0 0 3px #ffd23f; }
+.g-cells, .g-tiles { position: absolute; inset: var(--gap); }
+.g-cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+.g-cell { border-radius: 8px; }
+.g-tiles { pointer-events: none; }
+.g-tile {
+  position: absolute; left: 0; top: 0;
+  width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  height: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-weight: bold; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: left 0.12s ease-in-out, top 0.12s ease-in-out;
+  will-change: left, top;
+}
+.g-tile .g-num { display: block; }
+.g-tile.spawn .g-num { animation: gPop 0.2s ease-out 0.1s backwards; }
+.g-tile.merged { z-index: 3; }
+.g-tile.merged .g-num { animation: gBump 0.22s ease-in-out 0.1s; }
+.g-tile.gone { z-index: 1; }
+@keyframes gPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes gBump { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.g-float {
+  position: absolute; z-index: 4; transform: translate(-50%, -50%);
+  font-weight: bold; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.7), 0 0 8px rgba(255,210,63,0.8);
+  pointer-events: none; animation: gFloat 0.85s ease-out forwards; font-size: 1.3rem;
+}
+@keyframes gFloat { 0% { opacity: 0; transform: translate(-50%, -20%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -130%); } }
+
+/* タイルの文字サイズ（桁数・盤サイズ） */
+.g-board .g-tile { font-size: clamp(1.3rem, 7.2vw, 2.6rem); }
+.g-board .g-tile.d3 { font-size: clamp(1.1rem, 6vw, 2.15rem); }
+.g-board .g-tile.d4 { font-size: clamp(0.9rem, 4.8vw, 1.7rem); }
+.g-board .g-tile.d5 { font-size: clamp(0.72rem, 3.8vw, 1.35rem); }
+.g-board[data-size="3"] .g-tile { font-size: clamp(1.7rem, 9.5vw, 3.4rem); }
+.g-board[data-size="3"] .g-tile.d3 { font-size: clamp(1.4rem, 8vw, 2.8rem); }
+.g-board[data-size="3"] .g-tile.d4 { font-size: clamp(1.1rem, 6.4vw, 2.2rem); }
+.g-board[data-size="5"] .g-tile { font-size: clamp(1.05rem, 5.8vw, 2.05rem); }
+.g-board[data-size="5"] .g-tile.d3 { font-size: clamp(0.88rem, 4.8vw, 1.7rem); }
+.g-board[data-size="5"] .g-tile.d4 { font-size: clamp(0.7rem, 3.8vw, 1.35rem); }
+.g-board[data-size="5"] .g-tile.d5 { font-size: clamp(0.58rem, 3vw, 1.1rem); }
+
+/* テーマ：クラシック */
+.g-board.theme-classic { background: #bbada0; }
+.g-board.theme-classic .g-cell { background: rgba(238,228,218,0.35); }
+.theme-classic .g-tile { background: #eee4da; color: #776e65; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08); }
+.theme-classic .v4 { background: #ede0c8; }
+.theme-classic .v8 { background: #f2b179; color: #f9f6f2; }
+.theme-classic .v16 { background: #f59563; color: #f9f6f2; }
+.theme-classic .v32 { background: #f67c5f; color: #f9f6f2; }
+.theme-classic .v64 { background: #f65e3b; color: #f9f6f2; }
+.theme-classic .v128 { background: #edcf72; color: #f9f6f2; }
+.theme-classic .v256 { background: #edcc61; color: #f9f6f2; }
+.theme-classic .v512 { background: #edc850; color: #f9f6f2; }
+.theme-classic .v1024 { background: #edc53f; color: #f9f6f2; }
+.theme-classic .v2048 { background: #edc22e; color: #f9f6f2; box-shadow: 0 0 18px rgba(237,194,46,0.7); }
+.theme-classic .v4096 { background: #3c3a32; color: #f9f6f2; }
+.theme-classic .v8192 { background: #2b2a25; color: #ffd76a; }
+.theme-classic .vbig { background: #1b1a17; color: #ffd76a; }
+.g-board-frame.theme-classic { background: #8f8175; border-color: #a8988a; }
+
+/* テーマ：ネオン */
+.g-board.theme-neon { background: #070b1c; box-shadow: inset 0 0 0 2px #2b3f7a, 0 0 18px rgba(80,120,255,0.25); }
+.g-board.theme-neon .g-cell { background: #101838; border: 1px solid #1c2a55; }
+.theme-neon .g-tile { background: #0d1f3a; color: #e8ffff; border: 2px solid #5ff6ff; box-shadow: 0 0 10px rgba(95,246,255,0.55), inset 0 0 12px rgba(95,246,255,0.25); text-shadow: 0 0 6px rgba(255,255,255,0.6); }
+.theme-neon .v4 { border-color: #5aa8ff; background: #0d1a3d; box-shadow: 0 0 10px rgba(90,168,255,0.55), inset 0 0 12px rgba(90,168,255,0.25); }
+.theme-neon .v8 { border-color: #b07cff; background: #1c1240; box-shadow: 0 0 10px rgba(176,124,255,0.6), inset 0 0 12px rgba(176,124,255,0.25); }
+.theme-neon .v16 { border-color: #ff6cf0; background: #2a0f3a; box-shadow: 0 0 10px rgba(255,108,240,0.6), inset 0 0 12px rgba(255,108,240,0.25); }
+.theme-neon .v32 { border-color: #ff5c9a; background: #3a0f26; box-shadow: 0 0 10px rgba(255,92,154,0.6), inset 0 0 12px rgba(255,92,154,0.25); }
+.theme-neon .v64 { border-color: #ff6a4d; background: #3a140d; box-shadow: 0 0 10px rgba(255,106,77,0.6), inset 0 0 12px rgba(255,106,77,0.25); }
+.theme-neon .v128 { border-color: #ffa63d; background: #3a2408; box-shadow: 0 0 10px rgba(255,166,61,0.6), inset 0 0 12px rgba(255,166,61,0.25); }
+.theme-neon .v256 { border-color: #ffe14d; background: #38330a; box-shadow: 0 0 10px rgba(255,225,77,0.6), inset 0 0 12px rgba(255,225,77,0.25); }
+.theme-neon .v512 { border-color: #b6ff4d; background: #1f330a; box-shadow: 0 0 10px rgba(182,255,77,0.6), inset 0 0 12px rgba(182,255,77,0.25); }
+.theme-neon .v1024 { border-color: #4dff9a; background: #0a3320; box-shadow: 0 0 12px rgba(77,255,154,0.65), inset 0 0 12px rgba(77,255,154,0.25); }
+.theme-neon .v2048 { border-color: #fff27a; background: #3d3306; color: #fffbd6; box-shadow: 0 0 18px rgba(255,242,122,0.85), inset 0 0 14px rgba(255,242,122,0.35); }
+.theme-neon .v4096 { border-color: #ffffff; background: #1d2a55; box-shadow: 0 0 18px rgba(255,255,255,0.8), inset 0 0 14px rgba(255,255,255,0.3); }
+.theme-neon .v8192 { border-color: #ff9cf0; background: #3a0f3a; color: #fff; box-shadow: 0 0 18px rgba(255,156,240,0.85); }
+.theme-neon .vbig { border-color: #ffd76a; background: #000; color: #ffd76a; box-shadow: 0 0 18px rgba(255,215,106,0.85); }
+.g-board-frame.theme-neon { background: #050816; border-color: #2b3f7a; }
+
+/* テーマ：パステル */
+.g-board.theme-pastel { background: #e9def2; }
+.g-board.theme-pastel .g-cell { background: rgba(255,255,255,0.55); }
+.theme-pastel .g-tile { background: #fff6fb; color: #5a4668; box-shadow: 0 2px 0 rgba(120,90,140,0.18); }
+.theme-pastel .v4 { background: #fde3ef; color: #6a3d55; }
+.theme-pastel .v8 { background: #ffd0c2; color: #6e3a2c; }
+.theme-pastel .v16 { background: #ffbfa3; color: #6a3320; }
+.theme-pastel .v32 { background: #ffc9dd; color: #6b2f4a; }
+.theme-pastel .v64 { background: #f3b6e0; color: #5e2850; }
+.theme-pastel .v128 { background: #dcc4f7; color: #452a6b; }
+.theme-pastel .v256 { background: #c3c9f8; color: #2c3170; }
+.theme-pastel .v512 { background: #b9dcf8; color: #1f4468; }
+.theme-pastel .v1024 { background: #b5ece2; color: #1c5148; }
+.theme-pastel .v2048 { background: #fbe49a; color: #5e4a10; box-shadow: 0 0 16px rgba(251,228,154,0.9); }
+.theme-pastel .v4096 { background: #c9b6f0; color: #2f2158; }
+.theme-pastel .v8192 { background: #8f7bd1; color: #ffffff; }
+.theme-pastel .vbig { background: #5b4a9a; color: #ffffff; }
+.g-board-frame.theme-pastel { background: #cfc0e0; border-color: #d9cdea; }
+
+/* 盤上オーバーレイ */
+.g-overlay {
+  position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 14px; background: rgba(6,10,22,0.74);
+}
+.g-dialog {
+  position: relative; width: 100%; max-width: 360px; padding: 18px 16px; border-radius: 14px;
+  background: #141f3a; border: 1px solid #6f95ea; text-align: center; color: #f5f7ff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55); animation: gDlg 0.3s ease-out; overflow: hidden;
+}
+@keyframes gDlg { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.g-dialog h3 { margin: 0 0 8px; font-size: 1.45rem; }
+.g-dialog.win { border-color: #ffd23f; }
+.g-dialog.win h3 { color: #ffd23f; font-size: 1.7rem; }
+.g-dialog p { margin: 0 0 12px; color: #d5def0; }
+.g-dialog-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.g-dialog-stats div { padding: 6px 4px; border-radius: 8px; background: #101833; border: 1px solid #2a3a66; }
+.g-dialog-stats b { display: block; font-size: 0.74rem; color: #b9c8ee; }
+.g-dialog-stats span { font-size: 1.15rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+.g-record {
+  display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #ffd76a, #e0a92a); color: #2a2208; font-weight: bold;
+  animation: gBump 0.8s ease-in-out infinite;
+}
+.g-dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.g-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g-confetti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: gConf 1.8s linear forwards; }
+@keyframes gConf { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(420px) rotate(540deg); opacity: 0; } }
+
+/* 操作 */
+.g-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.g-actions .g-btn { flex: 1 1 120px; max-width: 220px; }
+.g-pad-wrap { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px; }
+.g-pad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 6px; }
+.g-pad button {
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #4c6396; border-radius: 12px; background: #1c2b50; color: #f5f7ff;
+  font-size: 1.5rem; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  box-shadow: 0 3px 0 #0c1428;
+}
+.g-pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c1428; background: #2c4478; }
+.g-pad .up { grid-column: 2; grid-row: 1; }
+.g-pad .left { grid-column: 1; grid-row: 2; }
+.g-pad .down { grid-column: 2; grid-row: 2; }
+.g-pad .right { grid-column: 3; grid-row: 2; }
+.g-pad-note { margin: 0; color: #aebbe0; font-size: 0.8rem; text-align: center; }
+.g-keys { margin: 0 0 12px; text-align: center; color: #aebbe0; font-size: 0.85rem; }
+
+.g-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .g-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.g-stat { padding: 8px 10px; border: 1px solid #2a3a66; border-radius: 10px; background: #101833; text-align: center; }
+.g-stat b { display: block; color: #b9c8ee; font-size: 0.85rem; margin-bottom: 2px; }
+.g-stat span { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.g-stats-size { margin: 10px 0 0; text-align: center; color: #d5def0; font-size: 0.9rem; }
+
+@media (max-width: 420px) {
+  .g-title { font-size: 1.1rem; }
+  .g-board-frame { padding: 6px; }
+  .g-score span { font-size: 1.1rem; }
+  .g-btn { padding: 4px 10px; font-size: 0.88rem; }
+  .g-pad { grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-tile, .g-tile .g-num, .g-float, .g-record, .g-confetti i { transition-duration: 0.01s !important; animation-duration: 0.01s !important; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="g-topbar">
+    <div class="g-title-group">
+      <h2 class="g-title">2048 スライドパズル</h2>
+      <span class="g-badge" id="sizeBadge">4×4 定番</span>
+    </div>
+    <div class="g-controls">
+      <button type="button" class="g-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="g-btn" id="btnPad" aria-pressed="true" title="画面上の方向ボタンの表示・非表示">🎮 方向ボタン ON</button>
+    </div>
+  </div>
+
+  <p class="g-lead">同じ数字のタイルをスライドさせて合体させ、どんどん大きな数字を作っていくパズルゲームです。3×3・4×4・5×5の3つの盤面と、3種類のデザインから選んで遊べます。</p>
+
+  <div class="g-panel">
+    <div class="g-setup">
+      <div class="g-field">
+        <span class="g-label" id="lblSize">盤面の大きさ</span>
+        <div class="g-seg" role="group" aria-labelledby="lblSize">
+          <button type="button" class="g-btn" data-size="3" aria-pressed="false">3×3（ミニ・短時間）</button>
+          <button type="button" class="g-btn" data-size="4" aria-pressed="true">4×4（定番）</button>
+          <button type="button" class="g-btn" data-size="5" aria-pressed="false">5×5（ワイド・大台狙い）</button>
+        </div>
+        <p class="g-size-note" id="sizeNote"></p>
+      </div>
+      <div class="g-field">
+        <span class="g-label" id="lblTheme">タイルのデザイン</span>
+        <div class="g-seg" role="group" aria-labelledby="lblTheme">
+          <button type="button" class="g-btn" data-theme="classic" aria-pressed="true">クラシック</button>
+          <button type="button" class="g-btn" data-theme="neon" aria-pressed="false">ネオン</button>
+          <button type="button" class="g-btn" data-theme="pastel" aria-pressed="false">パステル</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-scorebar">
+    <div class="g-score" id="scoreBox"><b>スコア</b><span id="scoreVal">0</span></div>
+    <div class="g-score best"><b>ベスト</b><span id="bestVal">0</span></div>
+    <div class="g-score"><b>最大タイル</b><span id="maxVal">0</span></div>
+    <div class="g-score"><b>手数</b><span id="movesVal">0</span></div>
+  </div>
+
+  <div class="g-status" id="status" role="status" aria-live="polite">スワイプ・方向ボタン・矢印キーでタイルを動かしましょう</div>
+
+  <div class="g-stage">
+    <div class="g-board-frame theme-classic" id="boardFrame">
+      <div class="g-board theme-classic" id="board" data-size="4" tabindex="0" role="application" aria-label="2048の盤面。スワイプまたは矢印キーで操作します">
+        <div class="g-cells" id="cells" aria-hidden="true"></div>
+        <div class="g-tiles" id="tiles" aria-hidden="true"></div>
+      </div>
+      <div class="g-overlay g-hidden" id="winOverlay">
+        <div class="g-confetti" id="confetti" aria-hidden="true"></div>
+        <div class="g-dialog win" role="dialog" aria-modal="false" aria-labelledby="winTitle">
+          <h3 id="winTitle">🎉 2048達成！</h3>
+          <p id="winText"></p>
+          <div class="g-dialog-stats">
+            <div><b>スコア</b><span id="winScore">0</span></div>
+            <div><b>最大タイル</b><span id="winMax">0</span></div>
+            <div><b>手数</b><span id="winMoves">0</span></div>
+          </div>
+          <div class="g-dialog-actions">
+            <button type="button" class="g-btn primary" id="btnContinue">▶ このまま続ける（エンドレス）</button>
+            <button type="button" class="g-btn" id="btnWinNew">🆕 新しいゲーム</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-overlay g-hidden" id="overOverlay">
+        <div class="g-dialog" role="dialog" aria-modal="false" aria-labelledby="overTitle">
+          <h3 id="overTitle">ゲームオーバー</h3>
+          <div class="g-record g-hidden" id="recordBadge">🏆 ニューレコード！</div>
+          <div class="g-dialog-stats">
+            <div><b>スコア</b><span id="overScore">0</span></div>
+            <div><b>最大タイル</b><span id="overMax">0</span></div>
+            <div><b>手数</b><span id="overMoves">0</span></div>
+          </div>
+          <p id="overText"></p>
+          <div class="g-dialog-actions">
+            <button type="button" class="g-btn primary" id="btnRetry">🔄 もう一度挑戦</button>
+            <button type="button" class="g-btn" id="btnOverUndo" disabled>↩️ 1手戻す</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-overlay g-hidden" id="confirmOverlay">
+        <div class="g-dialog" role="dialog" aria-modal="false" aria-labelledby="confirmTitle">
+          <h3 id="confirmTitle">新しいゲーム</h3>
+          <p>今のゲームを終えて、最初から始めますか？</p>
+          <div class="g-dialog-actions">
+            <button type="button" class="g-btn primary" id="btnConfirmYes">最初から始める</button>
+            <button type="button" class="g-btn" id="btnConfirmNo">続ける</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-pad-wrap" id="padWrap">
+      <div class="g-pad" role="group" aria-label="方向ボタン">
+        <button type="button" class="up" data-dir="up" aria-label="上へ動かす">↑</button>
+        <button type="button" class="left" data-dir="left" aria-label="左へ動かす">←</button>
+        <button type="button" class="down" data-dir="down" aria-label="下へ動かす">↓</button>
+        <button type="button" class="right" data-dir="right" aria-label="右へ動かす">→</button>
+      </div>
+      <p class="g-pad-note">方向ボタン</p>
+    </div>
+  </div>
+
+  <div class="g-actions">
+    <button type="button" class="g-btn gold" id="btnUndo" disabled>↩️ 1手戻す（残り10回）</button>
+    <button type="button" class="g-btn primary" id="btnNew">🆕 新しいゲーム</button>
+  </div>
+  <p class="g-keys">操作：盤面をスワイプ ／ 方向ボタン ／ キーボードの矢印キーまたは WASD（Zキーで1手戻す）</p>
+
+  <div class="g-panel" id="statsPanel">
+    <span class="g-label">成績（この端末に保存）</span>
+    <div class="g-stats-grid" id="statsGrid"></div>
+    <p class="g-stats-size" id="statsSize"></p>
+  </div>
+
+<section class="ed-guide" aria-labelledby="g2048GuideTitle">
+<h2 class="ed-title" id="g2048GuideTitle">2048 スライドパズルの遊び方と高得点のコツ</h2>
+<p class="ed-intro">「2048」は、盤の上に並んだ数字のタイルを上下左右にスライドさせ、同じ数字どうしを合体させて、より大きな数字を作っていくパズルゲームです。ルールはとてもシンプルですが、どこに大きな数字を置くか、どの方向へ動かすかを考えるほど奥深さが見えてきます。すきま時間にさっと遊べる手軽さと、じっくり考えて高得点を目指すやりごたえをあわせ持っているのが魅力です。ここでは、基本ルールと操作方法、2048達成にぐっと近づく4つのコツ、3×3・4×4・5×5それぞれの楽しみ方、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>2048の基本ルールと操作方法</h3>
+<p>ゲームは、空いた盤に「2」または「4」のタイルが2つ置かれた状態から始まります。盤全体を上下左右のどれかの方向へ動かすと、すべてのタイルがその方向へ一気に滑ります。滑った先で同じ数字のタイルどうしがぶつかると、2つが1つに合体して、足した数字のタイルになります。たとえば「2」と「2」なら「4」、「8」と「8」なら「16」です。合体してできた数字が、そのままスコアに加算されます。</p>
+<p>1回動かすたびに、空いているマスのどこかに新しい「2」（ときどき「4」）が現れます。動かすたびにタイルが増えていくので、合体させてタイルの数を減らしながら、空きマスを確保していくことが大切です。盤がタイルで埋まり、どの方向にも動かせなくなったらゲームオーバーです。</p>
+<p>4×4と5×5では「2048」のタイルを作ると目標達成、3×3では「512」のタイルを作ると目標達成です。達成したあとも「このまま続ける（エンドレス）」を選べば、4096、8192といったさらに大きな数字を目指して遊び続けられます。</p>
+<h4>操作方法（パソコン・スマートフォン・タブレット共通）</h4>
+<ul>
+<li><b>スワイプ</b>：盤面の上で指やペンを上下左右に滑らせると、その方向へタイルが動きます。盤面の上では画面がスクロールしないようになっているので、思いきりスワイプしても大丈夫です。</li>
+<li><b>方向ボタン</b>：盤の横（画面がせまいときは盤の下）にある「↑ ↓ ← →」のボタンを押しても動かせます。スワイプが苦手な方や、確実に1手ずつ進めたいときに便利です。使わないときは画面上部の「方向ボタン」で非表示にできます。</li>
+<li><b>キーボード</b>：パソコンでは矢印キー、または「W・A・S・D」キーで動かせます。「Z」キーで1手戻せます。</li>
+<li><b>1手戻す</b>：「↩️ 1手戻す」を押すと、直前の盤面に戻ります。1回のゲームにつき最大10回まで使えます。ゲームオーバーになったあとでも戻せます。</li>
+<li><b>自動保存</b>：途中の盤面は盤面の大きさごとに自動で保存されます。ページを閉じたり再読み込みしたりしても、続きから再開できます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>2048達成にぐっと近づく4つのコツ</h3>
+<h4>コツ1：最大の数字を角に固定する</h4>
+<p>いちばん大きなタイルは、盤の四隅のどれか1つに置いて、できるだけ動かさないようにしましょう。大きなタイルが真ん中に来てしまうと、そのまわりのタイルが分断されて合体しにくくなり、あっという間に盤が埋まってしまいます。角に置いておけば、大きなタイルがじゃまになりにくく、まわりを整理しやすくなります。</p>
+<h4>コツ2：スネーク状（へびのように）並べる</h4>
+<p>大きな数字から順に、角から横一列、次の列は逆向きに、というように、へびがくねるように並べていくのがおすすめです。たとえば左下の角に最大の数字を置き、その右へ2番目、3番目と並べ、右端まで来たら1つ上の列へ折り返して左へ並べていきます。数字の大きさが順番に並んでいれば、小さい数字を育てて大きい数字へつなげやすくなります。</p>
+<h4>コツ3：4方向のうち1方向を封印する</h4>
+<p>角に固定した最大のタイルが角から離れてしまう方向は、できるだけ使わないようにしましょう。たとえば左下の角に固定しているなら、「上」へ動かすと最大のタイルが浮いてしまいます。そこで「左・下・右」の3方向を中心に動かし、「上」は本当にどうしようもないときだけ使う、と決めておくと盤面が崩れにくくなります。</p>
+<h4>コツ4：詰みそうなときのリカバリー</h4>
+<p>空きマスが少なくなってきたら、まずは同じ数字がとなり合っている場所を探して合体させ、空きマスを作りましょう。また、封印していた方向を1回だけ使って全体を動かし、すぐに元の角へ戻す、という立て直しも有効です。それでも危ないときは「1手戻す」で少し前に戻り、別の方向を試してみましょう。戻せる回数には限りがあるので、ここぞという場面のために残しておくのがおすすめです。</p>
+</section>
+
+<section class="ed-sec">
+<h3>3×3・4×4・5×5それぞれの楽しみ方</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>盤面</th><th>目標</th><th>特徴</th></tr>
+<tr><td>3×3（ミニ・短時間）</td><td>512</td><td>マスが9個しかないので、少しの判断ミスがすぐに響きます。1ゲームが短く、ちょっとした時間に遊ぶのにぴったりです。</td></tr>
+<tr><td>4×4（定番）</td><td>2048</td><td>もっともよく遊ばれている標準の大きさです。コツを覚えながら、2048達成を目指すのにちょうどよい難しさです。</td></tr>
+<tr><td>5×5（ワイド・大台狙い）</td><td>2048</td><td>マスが25個あり空きマスに余裕があるので、落ち着いて並べられます。4096や8192など、さらに大きな数字を狙いやすい盤面です。</td></tr>
+</table>
+</div>
+<p>盤面の大きさごとに、途中のゲームとベストスコア・最大タイル・プレイ回数・達成回数が別々に保存されます。3×3で基本の動きに慣れたら4×4で2048を目指し、達成できたら5×5で大台に挑戦する、というように段階的に楽しむのもおすすめです。タイルのデザインは「クラシック」「ネオン」「パステル」の3種類から選べ、ゲームの途中でも切り替えられます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>1回の移動で、同じタイルが2回合体することはありますか？</dt>
+<dd>ありません。たとえば「2・2・2・2」が横に並んでいるときに左へ動かすと、「4・4」になります。このときできた「4」どうしは、その移動では合体せず、次の移動で合体します。</dd>
+<dt>盤面の大きさを変えると、途中のゲームはどうなりますか？</dt>
+<dd>大きさごとに途中の盤面が保存されるので、切り替えても消えません。あとで元の大きさに戻せば、続きから遊べます。</dd>
+<dt>「1手戻す」は何回まで使えますか？</dt>
+<dd>1回のゲームにつき最大10回までです。ボタンに残りの回数が表示されます。新しいゲームを始めると、また10回使えるようになります。</dd>
+<dt>2048を達成したあとも遊べますか？</dt>
+<dd>はい。「このまま続ける（エンドレス）」を押すと、4096、8192などさらに大きな数字を目指して続けられます。</dd>
+<dt>ページを閉じたら、途中のゲームは消えますか？</dt>
+<dd>いいえ。途中の盤面やスコアは、お使いの端末のブラウザに自動で保存されます。同じブラウザで開けば続きから再開できます。ただし、ブラウザのデータを消去すると保存内容も消えます。</dd>
+<dt>音が出ません。</dt>
+<dd>画面上部の「🔊 音 ON」ボタンがオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。音は最初に画面を操作したときに鳴るようになります。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="nazo-button.html">謎ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-2048-v1";
+  var SIZES = [3, 4, 5];
+  var THEMES = ["classic", "neon", "pastel"];
+  var SIZE_NAMES = { 3: "3×3 ミニ", 4: "4×4 定番", 5: "5×5 ワイド" };
+  var SIZE_NOTES = {
+    3: "3×3：512を作ると目標達成。マスが少なく、短時間で遊べます。",
+    4: "4×4：2048を作ると目標達成。もっともよく遊ばれている定番の大きさです。",
+    5: "5×5：2048を作ると目標達成。空きマスに余裕があり、大きな数字を狙いやすい盤面です。"
+  };
+  var MAX_UNDO = 10;
+  var SLIDE_MS = 120;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 保存 ===== */
+  function emptyStats() { return { best: 0, maxTile: 0, played: 0, clears: 0 }; }
+  function defaultSave() {
+    var st = {}, games = {};
+    SIZES.forEach(function (s) { st[s] = emptyStats(); games[s] = null; });
+    return { sound: true, pad: true, theme: "classic", size: 4, stats: st, games: games };
+  }
+  function num(v, d) { return (typeof v === "number" && isFinite(v) && v >= 0) ? Math.floor(v) : d; }
+  function validGrid(g, n) {
+    if (!Array.isArray(g) || g.length !== n * n) return false;
+    for (var i = 0; i < g.length; i++) {
+      var v = g[i];
+      if (typeof v !== "number" || v < 0 || Math.floor(v) !== v) return false;
+      if (v !== 0 && (v < 2 || (v & (v - 1)) !== 0)) return false;
+    }
+    return true;
+  }
+  function cleanGame(o, n) {
+    if (!o || typeof o !== "object" || !validGrid(o.grid, n)) return null;
+    var g = {
+      grid: o.grid.slice(), score: num(o.score, 0), moves: num(o.moves, 0),
+      over: !!o.over, won: !!o.won, continued: !!o.continued, cleared: !!o.cleared,
+      bestAtStart: num(o.bestAtStart, 0), record: !!o.record, history: []
+    };
+    if (Array.isArray(o.history)) {
+      o.history.slice(-MAX_UNDO).forEach(function (h) {
+        if (h && validGrid(h.grid, n)) g.history.push({ grid: h.grid.slice(), score: num(h.score, 0), moves: num(h.moves, 0), won: !!h.won, continued: !!h.continued, over: !!h.over });
+      });
+    }
+    return g;
+  }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.pad === "boolean") d.pad = o.pad;
+      if (THEMES.indexOf(o.theme) >= 0) d.theme = o.theme;
+      if (SIZES.indexOf(o.size) >= 0) d.size = o.size;
+      SIZES.forEach(function (s) {
+        if (o.stats && o.stats[s] && typeof o.stats[s] === "object") {
+          ["best", "maxTile", "played", "clears"].forEach(function (k) { d.stats[s][k] = num(o.stats[s][k], 0); });
+        }
+        if (o.games && o.games[s]) d.games[s] = cleanGame(o.games[s], s);
+      });
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() {
+    try {
+      save.games[size] = snapshotGame();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    } catch (e) {}
+  }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    slide: function () { tone(180, 0.06, "triangle", 0.05, 0, 120); },
+    merge: function (v) {
+      var step = Math.max(0, Math.log2(v) - 2);
+      var f = 330 * Math.pow(2, Math.min(step, 12) / 12 * 1.6);
+      tone(f, 0.16, "sine", 0.16);
+      tone(f * 2, 0.12, "triangle", 0.05, 0.02);
+    },
+    undo: function () { tone(520, 0.12, "sine", 0.12, 0, 300); },
+    click: function () { tone(660, 0.05, "sine", 0.08); },
+    fanfare: function () {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.28, "triangle", 0.16, i * 0.13); });
+      tone(1318.5, 0.6, "sine", 0.14, 0.52);
+      tone(1046.5, 0.6, "sine", 0.08, 0.52);
+    },
+    over: function () { tone(330, 0.25, "sine", 0.12, 0, 220); tone(220, 0.4, "sine", 0.12, 0.22, 150); }
+  };
+
+  /* ===== ゲーム状態 ===== */
+  var size = save.size;
+  var grid = [];      // n*n の数値
+  var ids = [];       // n*n のタイルID（0=なし）
+  var nextId = 1;
+  var score = 0, moves = 0;
+  var over = false, won = false, continued = false, cleared = false;
+  var bestAtStart = 0, record = false;
+  var history = [];
+  var busy = false;
+  var tileEls = {};   // id -> element
+  var winDismissed = false, overDismissed = false;
+
+  function target() { return size === 3 ? 512 : 2048; }
+  function idx(r, c) { return r * size + c; }
+
+  function snapshotGame() {
+    return { grid: grid.slice(), score: score, moves: moves, over: over, won: won, continued: continued, cleared: cleared, bestAtStart: bestAtStart, record: record, history: history.slice(-MAX_UNDO) };
+  }
+
+  function emptyCells() {
+    var out = [];
+    for (var i = 0; i < grid.length; i++) if (!grid[i]) out.push(i);
+    return out;
+  }
+  function spawn() {
+    var e = emptyCells();
+    if (!e.length) return -1;
+    var i = e[Math.floor(Math.random() * e.length)];
+    grid[i] = Math.random() < 0.9 ? 2 : 4;
+    ids[i] = nextId++;
+    return i;
+  }
+  function maxTile() {
+    var m = 0;
+    for (var i = 0; i < grid.length; i++) if (grid[i] > m) m = grid[i];
+    return m;
+  }
+  function canMove() {
+    var n = size;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      var v = grid[idx(r, c)];
+      if (!v) return true;
+      if (c + 1 < n && grid[idx(r, c + 1)] === v) return true;
+      if (r + 1 < n && grid[idx(r + 1, c)] === v) return true;
+    }
+    return false;
+  }
+
+  function newGame(countPlayed) {
+    var n = size;
+    grid = []; ids = [];
+    for (var i = 0; i < n * n; i++) { grid.push(0); ids.push(0); }
+    score = 0; moves = 0; over = false; won = false; continued = false; cleared = false; record = false;
+    history = [];
+    bestAtStart = save.stats[n].best;
+    spawn(); spawn();
+    if (countPlayed !== false) save.stats[n].played++;
+    winDismissed = false; overDismissed = false;
+    updateStatsMax();
+    buildCells();
+    renderTiles(null);
+    refreshUI();
+    persist();
+  }
+
+  function restoreGame(g) {
+    grid = g.grid.slice();
+    ids = grid.map(function (v) { return v ? nextId++ : 0; });
+    score = g.score; moves = g.moves; over = g.over; won = g.won; continued = g.continued; cleared = g.cleared;
+    bestAtStart = g.bestAtStart; record = g.record;
+    history = g.history.map(function (h) { return { grid: h.grid.slice(), score: h.score, moves: h.moves, won: h.won, continued: h.continued, over: h.over }; });
+    winDismissed = false; overDismissed = false;
+    if (!over && !canMove()) over = true;
+    buildCells();
+    renderTiles(null);
+    refreshUI();
+  }
+
+  function loadSize(n) {
+    size = n;
+    var g = save.games[n];
+    if (g) restoreGame(g);
+    else newGame(true);
+  }
+
+  function updateStatsMax() {
+    var m = maxTile();
+    if (m > save.stats[size].maxTile) save.stats[size].maxTile = m;
+  }
+
+  /* ===== 移動ロジック ===== */
+  // dir: up/down/left/right。結果 { moved, gained, merges:[{pos,value}], moves:[{id,from,to}], gone:[ids] }
+  function computeMove(dir) {
+    var n = size;
+    var horizontal = dir === "left" || dir === "right";
+    var reverse = dir === "right" || dir === "down";
+    var newGrid = grid.slice(), newIds = ids.slice();
+    var res = { moved: false, gained: 0, merges: [], moves: [], gone: [] };
+    for (var line = 0; line < n; line++) {
+      var positions = [];
+      for (var k = 0; k < n; k++) {
+        var kk = reverse ? n - 1 - k : k;
+        positions.push(horizontal ? idx(line, kk) : idx(kk, line));
+      }
+      var tiles = [];
+      positions.forEach(function (p) { if (grid[p]) tiles.push({ v: grid[p], id: ids[p], p: p }); });
+      var out = [];
+      var i = 0;
+      while (i < tiles.length) {
+        if (i + 1 < tiles.length && tiles[i].v === tiles[i + 1].v) {
+          out.push({ v: tiles[i].v * 2, id: nextId++, merged: [tiles[i], tiles[i + 1]] });
+          i += 2;
+        } else {
+          out.push({ v: tiles[i].v, id: tiles[i].id, src: tiles[i] });
+          i += 1;
+        }
+      }
+      for (var q = 0; q < n; q++) {
+        var p = positions[q];
+        var o = out[q];
+        newGrid[p] = o ? o.v : 0;
+        newIds[p] = o ? o.id : 0;
+        if (!o) continue;
+        if (o.merged) {
+          res.moved = true;
+          res.gained += o.v;
+          res.merges.push({ pos: p, value: o.v, id: o.id });
+          o.merged.forEach(function (t) {
+            res.moves.push({ id: t.id, from: t.p, to: p });
+            res.gone.push(t.id);
+            if (t.p !== p) res.moved = true;
+          });
+        } else {
+          res.moves.push({ id: o.id, from: o.src.p, to: p });
+          if (o.src.p !== p) res.moved = true;
+        }
+      }
+    }
+    res.grid = newGrid; res.ids = newIds;
+    return res;
+  }
+
+  function modalOpen() {
+    return !$("winOverlay").classList.contains("g-hidden") || !$("overOverlay").classList.contains("g-hidden") || !$("confirmOverlay").classList.contains("g-hidden");
+  }
+
+  function move(dir) {
+    if (busy || over || modalOpen()) return;
+    var res = computeMove(dir);
+    if (!res.moved) { sfx.slide(); shakeBoard(); return; }
+    busy = true;
+    history.push({ grid: grid.slice(), score: score, moves: moves, won: won, continued: continued, over: over });
+    if (history.length > MAX_UNDO) history.shift();
+
+    // アニメーション：タイルを移動先へ
+    res.moves.forEach(function (m) {
+      var el = tileEls[m.id];
+      if (el) placeTile(el, m.to);
+    });
+    sfx.slide();
+
+    setTimeout(function () {
+      grid = res.grid; ids = res.ids;
+      score += res.gained; moves++;
+      // 合体した元タイルを消し、新しいタイルを置く
+      res.gone.forEach(function (id) { var el = tileEls[id]; if (el && el.parentNode) el.parentNode.removeChild(el); delete tileEls[id]; });
+      var mergedIds = [];
+      res.merges.forEach(function (mg) {
+        var el = makeTile(mg.id, mg.value, mg.pos);
+        el.classList.add("merged");
+        mergedIds.push(mg.id);
+        floatScore(mg.pos, mg.value);
+      });
+      if (res.merges.length) {
+        var top = 0;
+        res.merges.forEach(function (mg) { if (mg.value > top) top = mg.value; });
+        sfx.merge(top);
+        scorePop(res.gained);
+      }
+      var sp = spawn();
+      if (sp >= 0) { var se = makeTile(ids[sp], grid[sp], sp); se.classList.add("spawn"); }
+      updateStatsMax();
+      if (score > save.stats[size].best) { save.stats[size].best = score; if (score > bestAtStart) record = true; }
+
+      var reached = !won && maxTile() >= target();
+      if (reached) {
+        won = true;
+        if (!cleared) { cleared = true; save.stats[size].clears++; }
+      }
+      if (!canMove()) over = true;
+      refreshUI();
+      persist();
+      busy = false;
+      if (reached && !continued) { showWin(); }
+      else if (over) { showOver(); }
+    }, SLIDE_MS + 10);
+  }
+
+  function undo() {
+    if (busy || !history.length || modalOpen() && $("confirmOverlay") && !$("confirmOverlay").classList.contains("g-hidden")) return;
+    var h = history.pop();
+    grid = h.grid.slice();
+    ids = grid.map(function (v) { return v ? nextId++ : 0; });
+    score = h.score; moves = h.moves; won = h.won; continued = h.continued; over = h.over;
+    if (!over && !canMove()) over = true;
+    record = score > bestAtStart && score >= save.stats[size].best && score > 0;
+    hideOverlays();
+    renderTiles(null);
+    refreshUI();
+    persist();
+    sfx.undo();
+  }
+
+  /* ===== 描画 ===== */
+  var board = $("board"), cellsEl = $("cells"), tilesEl = $("tiles");
+  function buildCells() {
+    board.dataset.size = String(size);
+    board.style.setProperty("--n", String(size));
+    cellsEl.innerHTML = "";
+    for (var i = 0; i < size * size; i++) {
+      var d = document.createElement("div");
+      d.className = "g-cell";
+      cellsEl.appendChild(d);
+    }
+  }
+  function posStyle(p) {
+    var r = Math.floor(p / size), c = p % size;
+    return {
+      left: "calc(" + c + " * (100% + var(--gap)) / var(--n))",
+      top: "calc(" + r + " * (100% + var(--gap)) / var(--n))"
+    };
+  }
+  function placeTile(el, p) {
+    var s = posStyle(p);
+    el.style.left = s.left; el.style.top = s.top;
+  }
+  function valueClass(v) {
+    if (v <= 4096) return "v" + v;
+    if (v === 8192) return "v8192";
+    return "vbig";
+  }
+  function makeTile(id, v, p) {
+    var el = document.createElement("div");
+    var digits = String(v).length;
+    el.className = "g-tile " + valueClass(v) + (digits >= 3 ? " d" + Math.min(digits, 5) : "");
+    var num = document.createElement("span");
+    num.className = "g-num";
+    num.textContent = String(v);
+    el.appendChild(num);
+    placeTile(el, p);
+    tilesEl.appendChild(el);
+    tileEls[id] = el;
+    return el;
+  }
+  function renderTiles() {
+    tilesEl.innerHTML = "";
+    tileEls = {};
+    for (var i = 0; i < grid.length; i++) if (grid[i]) makeTile(ids[i], grid[i], i);
+  }
+  function floatScore(p, v) {
+    var f = document.createElement("div");
+    f.className = "g-float";
+    f.textContent = "+" + v;
+    var r = Math.floor(p / size), c = p % size;
+    f.style.left = "calc((" + c + " + 0.5) * (100% + var(--gap)) / var(--n))";
+    f.style.top = "calc((" + r + " + 0.5) * (100% + var(--gap)) / var(--n))";
+    tilesEl.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 900);
+  }
+  function scorePop(gained) {
+    var box = $("scoreBox");
+    var old = box.querySelector(".g-plus");
+    if (old) old.parentNode.removeChild(old);
+    var s = document.createElement("span");
+    s.className = "g-plus";
+    s.textContent = "+" + gained;
+    box.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 850);
+  }
+  function shakeBoard() {
+    board.classList.remove("nomove");
+  }
+
+  function setPressed(el, on) { el.setAttribute("aria-pressed", on ? "true" : "false"); }
+
+  function refreshSettingsUI() {
+    setPressed($("btnSound"), save.sound);
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    setPressed($("btnPad"), save.pad);
+    $("btnPad").textContent = save.pad ? "🎮 方向ボタン ON" : "🎮 方向ボタン OFF";
+    $("padWrap").classList.toggle("g-hidden", !save.pad);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-size]"), function (b) {
+      if (b.classList.contains("g-btn")) setPressed(b, Number(b.dataset.size) === size);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) { setPressed(b, b.dataset.theme === save.theme); });
+    ["board", "boardFrame"].forEach(function (id) {
+      var el = $(id);
+      THEMES.forEach(function (t) { el.classList.remove("theme-" + t); });
+      el.classList.add("theme-" + save.theme);
+    });
+    $("sizeBadge").textContent = SIZE_NAMES[size];
+    $("sizeNote").textContent = SIZE_NOTES[size];
+  }
+
+  function refreshUI() {
+    $("scoreVal").textContent = String(score);
+    $("bestVal").textContent = String(save.stats[size].best);
+    $("maxVal").textContent = String(maxTile());
+    $("movesVal").textContent = String(moves);
+    var left = MAX_UNDO - history.length;
+    var ub = $("btnUndo");
+    ub.disabled = history.length === 0;
+    ub.textContent = "↩️ 1手戻す（残り" + history.length + "回）";
+    $("btnOverUndo").disabled = history.length === 0;
+    var st = $("status");
+    if (over) st.innerHTML = "ゲームオーバー <small>「1手戻す」で少し前からやり直せます</small>";
+    else if (won && !continued) st.innerHTML = target() + "達成！ <small>おめでとうございます！</small>";
+    else if (won && continued) st.innerHTML = "エンドレスモード <small>目標の " + target() + " を達成済み！さらに大きな数字を目指しましょう</small>";
+    else if (maxTile() >= target() / 2) st.innerHTML = "あと少し！ <small>最大の数字を角に置いたまま、順番に並べていきましょう</small>";
+    else st.innerHTML = "目標は " + target() + " <small>同じ数字どうしを合体させて大きな数字を作りましょう</small>";
+    refreshSettingsUI();
+    renderStats();
+    // オーバーレイの復元（再読み込み後など）
+    if (over) { if (!overDismissed) showOver(true); }
+    else if (won && !continued && !winDismissed) showWin(true);
+  }
+
+  function renderStats() {
+    var s = save.stats[size];
+    var items = [
+      ["ベストスコア", s.best],
+      ["最大タイル", s.maxTile],
+      ["プレイ回数", s.played],
+      [target() + "達成回数", s.clears]
+    ];
+    $("statsGrid").innerHTML = items.map(function (it) { return '<div class="g-stat"><b>' + it[0] + "</b><span>" + it[1] + "</span></div>"; }).join("");
+    $("statsSize").textContent = "表示中：" + SIZE_NAMES[size] + " の成績（盤面の大きさごとに記録されます）";
+  }
+
+  function hideOverlays() {
+    ["winOverlay", "overOverlay", "confirmOverlay"].forEach(function (id) { $(id).classList.add("g-hidden"); });
+  }
+  function showWin(silent) {
+    hideOverlays();
+    $("winTitle").textContent = "🎉 " + target() + "達成！";
+    $("winText").textContent = "おめでとうございます！" + target() + "のタイルができました。このまま続けて、さらに大きな数字を目指すこともできます。";
+    $("winScore").textContent = String(score);
+    $("winMax").textContent = String(maxTile());
+    $("winMoves").textContent = String(moves);
+    $("winOverlay").classList.remove("g-hidden");
+    confetti();
+    if (!silent) sfx.fanfare();
+  }
+  function confetti() {
+    var c = $("confetti");
+    c.innerHTML = "";
+    var colors = ["#ffd23f", "#ff6b9a", "#5ff6ff", "#b6ff4d", "#ff9f43", "#b07cff"];
+    for (var i = 0; i < 28; i++) {
+      var p = document.createElement("i");
+      p.style.left = Math.random() * 100 + "%";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.6) + "s";
+      c.appendChild(p);
+    }
+  }
+  function showOver(silent) {
+    hideOverlays();
+    $("overScore").textContent = String(score);
+    $("overMax").textContent = String(maxTile());
+    $("overMoves").textContent = String(moves);
+    $("recordBadge").classList.toggle("g-hidden", !record);
+    $("overText").textContent = cleared ? "目標の " + target() + " を達成したゲームでした。おつかれさまでした！" : "タイルが動かせなくなりました。もう一度挑戦してみましょう！";
+    $("btnOverUndo").disabled = history.length === 0;
+    $("overOverlay").classList.remove("g-hidden");
+    if (!silent) sfx.over();
+  }
+
+  /* ===== 入力 ===== */
+  var KEYMAP = {
+    ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+    w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right"
+  };
+  window.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+    var dir = KEYMAP[e.key];
+    if (dir) { e.preventDefault(); move(dir); return; }
+    if (e.key === "z" || e.key === "Z") { e.preventDefault(); undo(); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".g-pad [data-dir]"), function (b) {
+    b.addEventListener("click", function () { move(b.dataset.dir); });
+  });
+
+  // スワイプ
+  var sw = null;
+  board.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    sw = { id: e.pointerId, x: e.clientX, y: e.clientY, done: false };
+    try { board.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  board.addEventListener("pointermove", function (e) {
+    if (!sw || sw.done || e.pointerId !== sw.id) return;
+    var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    var th = 24;
+    if (Math.abs(dx) < th && Math.abs(dy) < th) return;
+    sw.done = true;
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left");
+    else move(dy > 0 ? "down" : "up");
+  });
+  function endSwipe(e) { if (sw && e.pointerId === sw.id) sw = null; }
+  board.addEventListener("pointerup", endSwipe);
+  board.addEventListener("pointercancel", endSwipe);
+  board.addEventListener("touchmove", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+
+  // 設定
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSettingsUI(); sfx.click();
+  });
+  $("btnPad").addEventListener("click", function () {
+    save.pad = !save.pad; persist(); refreshSettingsUI(); sfx.click();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) {
+    b.addEventListener("click", function () {
+      if (THEMES.indexOf(b.dataset.theme) < 0) return;
+      save.theme = b.dataset.theme; persist(); refreshSettingsUI(); renderTiles(null); sfx.click();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".g-seg [data-size]"), function (b) {
+    b.addEventListener("click", function () {
+      var n = Number(b.dataset.size);
+      if (n === size || busy) return;
+      persist(); // 今の盤面を保存
+      save.size = n;
+      hideOverlays();
+      loadSize(n);
+      persist();
+      sfx.click();
+    });
+  });
+
+  $("btnUndo").addEventListener("click", undo);
+  function askNew() {
+    if (busy) return;
+    if (moves > 0 && !over) {
+      hideOverlays();
+      $("confirmOverlay").classList.remove("g-hidden");
+    } else {
+      hideOverlays();
+      newGame(true);
+    }
+    sfx.click();
+  }
+  $("btnNew").addEventListener("click", askNew);
+  $("btnConfirmYes").addEventListener("click", function () { hideOverlays(); newGame(true); sfx.click(); });
+  $("btnConfirmNo").addEventListener("click", function () {
+    $("confirmOverlay").classList.add("g-hidden");
+    winDismissed = false; overDismissed = false;
+    refreshUI();
+  });
+  $("btnContinue").addEventListener("click", function () {
+    continued = true; winDismissed = true;
+    $("winOverlay").classList.add("g-hidden");
+    refreshUI(); persist(); sfx.click();
+    if (over) showOver();
+  });
+  $("btnWinNew").addEventListener("click", function () { hideOverlays(); newGame(true); sfx.click(); });
+  $("btnRetry").addEventListener("click", function () { hideOverlays(); newGame(true); sfx.click(); });
+  $("btnOverUndo").addEventListener("click", function () { overDismissed = true; undo(); });
+
+  window.addEventListener("pagehide", persist);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") persist(); });
+
+  // 動作確認用（読み取りと検証用の盤面セット）
+  window.__g2048 = {
+    state: function () {
+      return { size: size, grid: grid.slice(), score: score, moves: moves, over: over, won: won, continued: continued, history: history.length, theme: save.theme, busy: busy, target: target() };
+    },
+    setGrid: function (g, sc) {
+      if (!validGrid(g, size)) return false;
+      grid = g.slice(); ids = grid.map(function (v) { return v ? nextId++ : 0; });
+      if (typeof sc === "number") score = sc;
+      over = !canMove(); won = false; continued = false;
+      history = [];
+      hideOverlays(); renderTiles(null); refreshUI(); persist();
+      return true;
+    }
+  };
+
+  loadSize(size);
+  persist();
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>ハングルの読み方表 - ひみつの空間</title>
+<meta name="description" content="基本母音10・合成母音11・基本子音14・濃音5・パッチム代表音7と、가〜히の反切表を音声付きで学べるハングル読み方表。4択の読み方クイズと発音のしくみ解説つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+.hg-app {
+  margin-top: 18px;
+}
+.hg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #2a3a66;
+  background: rgba(16, 24, 51, 0.94);
+  margin-bottom: 14px;
+}
+.hg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.hg-tab {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #3d4d73;
+  background: #18243f;
+  color: #d5def0;
+  font-size: 0.88rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hg-tab:hover { border-color: #b9c8ee; color: #f5f7ff; }
+.hg-tab.is-active {
+  border-color: #7dd3fc;
+  background: #223562;
+  color: #ffffff;
+}
+.hg-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.85rem;
+  color: #b9c8ee;
+}
+.hg-voice-bar select {
+  background: #18243f;
+  color: #f5f7ff;
+  border: 1px solid #3d4d73;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+.hg-voice-notice {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: #fbbf24;
+  min-height: 1.2em;
+}
+
+.hg-panel {
+  display: none;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #2a3a66;
+  background: rgba(16, 24, 51, 0.94);
+  margin-bottom: 18px;
+}
+.hg-panel.is-active { display: block; }
+.hg-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  color: #ffffff;
+}
+.hg-panel-lead {
+  margin: 0 0 14px;
+  color: #d5def0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+.hg-subhead {
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted #3d4d73;
+  font-size: 1.05rem;
+  color: #93c5fd;
+}
+
+.hg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 520px) { .hg-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .hg-grid { grid-template-columns: repeat(5, 1fr); } }
+
+.hg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 8px;
+  border-radius: 11px;
+  border: 1px solid #3b4f7d;
+  background: #18243f;
+  color: #f5f7ff;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+}
+.hg-card:hover { border-color: #93c5fd; background: #21325a; }
+.hg-card:active { transform: translateY(1px); }
+.hg-card.is-speaking {
+  border-color: #34d399;
+  background: #1e3b4a;
+}
+.hg-char {
+  font-size: 1.85rem;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.hg-syl {
+  font-size: 0.78rem;
+  color: #93c5fd;
+}
+.hg-kana {
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+.hg-roma {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.hg-tip {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* 三項対立（平音・激音・濃音）テーブル & パッチムテーブル */
+.hg-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+  border: 1px solid #2a3a66;
+  background: #111b36;
+}
+.hg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.hg-table th, .hg-table td {
+  padding: 9px 10px;
+  border: 1px solid #26355c;
+  text-align: left;
+  vertical-align: middle;
+}
+.hg-table th {
+  background: #192647;
+  color: #dbeafe;
+  white-space: nowrap;
+}
+.hg-speak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  margin: 2px 3px 2px 0;
+  border-radius: 8px;
+  border: 1px solid #475e91;
+  background: #1d2d54;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hg-speak-pill:hover { border-color: #93c5fd; background: #273c6e; }
+.hg-speak-pill small { font-weight: normal; color: #bfdbfe; font-size: 0.78rem; }
+
+/* 反切表 */
+.hg-matrix {
+  border-collapse: collapse;
+  min-width: 760px;
+  width: 100%;
+}
+.hg-matrix th, .hg-matrix td {
+  border: 1px solid #26355c;
+  text-align: center;
+  padding: 0;
+}
+.hg-matrix thead th {
+  background: #1a284a;
+  color: #dbeafe;
+  padding: 8px 4px;
+  font-size: 0.92rem;
+  position: sticky;
+  top: 0;
+}
+.hg-matrix tbody th {
+  background: #182545;
+  color: #93c5fd;
+  padding: 6px 8px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.hg-cell-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 64px;
+  padding: 7px 3px;
+  border: 0;
+  background: transparent;
+  color: #f5f7ff;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hg-cell-btn:hover { background: #233561; }
+.hg-cell-btn.is-speaking { background: #1e4252; }
+.hg-cell-h { font-size: 1.25rem; font-weight: bold; line-height: 1.15; }
+.hg-cell-k { font-size: 0.72rem; color: #cbd5e1; margin-top: 2px; }
+.hg-cell-r { font-size: 0.66rem; color: #94a3b8; }
+
+.hg-scroll-hint {
+  font-size: 0.82rem;
+  color: #93c5fd;
+  margin: 0 0 8px;
+}
+
+/* クイズ */
+.hg-quiz-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hg-quiz-box {
+  padding: 20px 16px;
+  border-radius: 12px;
+  border: 1px solid #354978;
+  background: #18243f;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.hg-quiz-prompt {
+  font-size: 3.4rem;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 6px 0 8px;
+}
+.hg-quiz-sub {
+  font-size: 0.92rem;
+  color: #b9c8ee;
+  margin: 0 0 10px;
+}
+.hg-quiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+.hg-choice-btn {
+  padding: 14px 10px;
+  border-radius: 11px;
+  border: 1px solid #496094;
+  background: #1b2a4d;
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hg-choice-btn:hover { border-color: #93c5fd; background: #263a6b; }
+.hg-choice-btn.is-correct { border-color: #34d399; background: rgba(16, 185, 129, 0.28); }
+.hg-choice-btn.is-wrong { border-color: #f87171; background: rgba(248, 113, 113, 0.25); }
+.hg-quiz-fb {
+  min-height: 1.6em;
+  font-size: 0.98rem;
+  font-weight: bold;
+  margin: 6px 0 12px;
+}
+.hg-quiz-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #b9c8ee;
+  margin-bottom: 12px;
+}
+
+/* 解説セクション */
+.ed-guide { margin: 36px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+
+@media (max-width: 480px) {
+  .hg-panel { padding: 14px 12px; }
+  .hg-char { font-size: 1.65rem; }
+  .ed-sec { padding: 16px 14px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html" class="active">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">ハングルの読み方表</h2>
+<p class="lead">基本母音10文字・合成母音11文字・基本子音14文字・濃音5文字・パッチム代表音7つと、子音×母音の反切表（가〜히）をまとめて確認できる一覧表です。どの文字もタップまたはクリックすると韓国語の音声で読み上げます。4択の読み方クイズでも復習できます。</p>
+
+<div class="hg-app" id="hgApp">
+  <div class="hg-toolbar">
+    <div class="hg-tabs" role="tablist" aria-label="表の切り替え">
+      <button type="button" class="hg-tab is-active" data-panel="vowels" role="tab" aria-selected="true">母音（21）</button>
+      <button type="button" class="hg-tab" data-panel="consonants" role="tab" aria-selected="false">子音・濃音（19）</button>
+      <button type="button" class="hg-tab" data-panel="batchim" role="tab" aria-selected="false">パッチム（代表音7）</button>
+      <button type="button" class="hg-tab" data-panel="matrix" role="tab" aria-selected="false">反切表（가〜히）</button>
+      <button type="button" class="hg-tab" data-panel="quiz" role="tab" aria-selected="false">読み方クイズ</button>
+    </div>
+    <div class="hg-voice-bar">
+      <label>読み上げ速度：
+        <select id="hgRate">
+          <option value="0.9" selected>ふつう</option>
+          <option value="0.68">ゆっくり</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <p class="hg-voice-notice" id="hgVoiceNotice" aria-live="polite"></p>
+
+  <!-- Panel 1: 母音 -->
+  <section class="hg-panel is-active" id="panel-vowels">
+    <h3>基本母音（10文字）</h3>
+    <p class="hg-panel-lead">母音だけで書くときは、音のしない子音「ㅇ」を付けて「아・야…」の形にします。カードを押すと韓国語で発音します。</p>
+    <div class="hg-grid" id="gridBasicVowels"></div>
+
+    <h4 class="hg-subhead">合成母音（11文字）</h4>
+    <p class="hg-panel-lead">基本母音を2つ以上組み合わせた母音です。現代韓国語では「애/에」や「왜/외/웨」のように、ほぼ同じ音に聞こえるペアもあります。</p>
+    <div class="hg-grid" id="gridCompoundVowels"></div>
+  </section>
+
+  <!-- Panel 2: 子音・濃音 -->
+  <section class="hg-panel" id="panel-consonants">
+    <h3>基本子音（14文字）</h3>
+    <p class="hg-panel-lead">基本子音14文字（平音・鼻音/流音・激音）です。カードを押すと「아」を付けた音（가・나・다…）で読み上げます。語頭では濁らず、語中（母音の間など）で濁る文字があります。</p>
+    <div class="hg-grid" id="gridBasicConsonants"></div>
+
+    <h4 class="hg-subhead">濃音（5文字）</h4>
+    <p class="hg-panel-lead">同じ子音を2つ並べた文字です。喉をきゅっと締めて、息を出さずに詰まるように強く発音します。</p>
+    <div class="hg-grid" id="gridTenseConsonants"></div>
+
+    <h4 class="hg-subhead">平音・激音・濃音の聞き比べ</h4>
+    <p class="hg-panel-lead">韓国語で大切な3種類（平音＝ふつう、激音＝息を強く出す、濃音＝息を抑えて詰まらせる）を聞き比べてみましょう。</p>
+    <div class="hg-table-scroll">
+      <table class="hg-table" id="triadTable">
+        <thead>
+          <tr><th>グループ</th><th>平音（ふつう）</th><th>激音（息を強く）</th><th>濃音（詰まらせる）</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Panel 3: パッチム -->
+  <section class="hg-panel" id="panel-batchim">
+    <h3>パッチム（終声）の代表音7つ</h3>
+    <p class="hg-panel-lead">ハングルの下に付く子音を「パッチム」といいます。文字の種類は多くありますが、単独や語末で発音される音は次の<strong>7つの代表音</strong>に整理できます。例のことばを押すと発音を聞けます。</p>
+    <div class="hg-table-scroll">
+      <table class="hg-table" id="batchimTable">
+        <thead>
+          <tr><th>代表音</th><th>該当するパッチム</th><th>発音のコツ</th><th>発音例（タップで再生）</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Panel 4: 反切表 -->
+  <section class="hg-panel" id="panel-matrix">
+    <h3>反切表（子音14 × 基本母音10：가〜히）</h3>
+    <p class="hg-panel-lead">基本子音14文字と基本母音10文字を組み合わせた140文字の表です。気になるマスをタップまたはクリックすると音声を聞けます。</p>
+    <p class="hg-scroll-hint">※ 画面幅が狭いときは、表の中だけを左右にスクロールして見られます。</p>
+    <div class="hg-table-scroll">
+      <table class="hg-matrix" id="hangulMatrix"></table>
+    </div>
+  </section>
+
+  <!-- Panel 5: クイズ -->
+  <section class="hg-panel" id="panel-quiz">
+    <h3>ハングル読み方クイズ（4択）</h3>
+    <p class="hg-panel-lead">文字を見て読み方を当てるモードと、音声を聞いて文字を当てるモードの2種類で練習できます。</p>
+    <div class="hg-quiz-modes">
+      <button type="button" class="hg-tab is-active" id="qModeVisual">文字 → 読み方を選ぶ</button>
+      <button type="button" class="hg-tab" id="qModeAudio">音声 → 文字を選ぶ</button>
+    </div>
+    <div class="hg-quiz-stats">
+      <span>正解：<strong id="qScore">0</strong> / <strong id="qTotal">0</strong></span>
+      <span>連続正解：<strong id="qStreak">0</strong></span>
+    </div>
+    <div class="hg-quiz-box">
+      <p class="hg-quiz-sub" id="qInstruction">このハングルの読み方を選んでください</p>
+      <div class="hg-quiz-prompt" id="qPrompt">가</div>
+      <button type="button" class="hg-speak-pill" id="qBtnSpeak">🔊 音声を聞く</button>
+    </div>
+    <div class="hg-quiz-choices" id="qChoices"></div>
+    <div style="text-align:center;">
+      <div class="hg-quiz-fb" id="qFeedback" aria-live="polite"></div>
+      <button type="button" class="hg-tab is-active" id="qBtnNext" style="display:none;">次の問題へ →</button>
+    </div>
+  </section>
+</div>
+
+<div class="ed-guide">
+<h2 class="ed-title">ハングルのしくみと発音の入り口</h2>
+
+<section class="ed-sec">
+<h3>1. ハングルは「子音＋母音」のブロック文字</h3>
+<p>ハングルは、1つの文字のかたまりの中に「子音」と「母音」を組み合わせて作ります。ローマ字を正方形のマスにまとめるようなイメージです。</p>
+<ul>
+<li><strong>縦長の母音（ㅏ・ㅑ・ㅓ・ㅕ・ㅣなど）</strong>は、子音の<strong>右側</strong>に置きます。例：ㄱ ＋ ㅏ ＝ <strong>가</strong>（カ/ガ）</li>
+<li><strong>横長の母音（ㅗ・ㅛ・ㅜ・ㅠ・ㅡなど）</strong>は、子音の<strong>下側</strong>に置きます。例：ㄱ ＋ ㅗ ＝ <strong>고</strong>（コ/ゴ）</li>
+<li><strong>母音だけで始まる音</strong>は、左または上に「ㅇ」を置きます。例：ㅇ ＋ ㅏ ＝ <strong>아</strong>（ア）</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>2. 下に付く「パッチム」の役割</h3>
+<p>「子音＋母音」の下にもう1つ子音を置いたものをパッチム（終声）といいます。たとえば「가（カ）」の下に「ㄴ」を置くと「간（カン）」、「ㅁ」を置くと「감（カム）」になります。文字の種類は多くても、語末での音は7つの代表音（k / n / t / l / m / p / ng）に集約されるので、まずは7グループを押さえるのが近道です。</p>
+</section>
+
+<section class="ed-sec">
+<h3>3. 知っておくと便利な発音変化の入り口</h3>
+<p>単語や文になると、前後の音がつながって読み方が少し変わることがあります。代表的な3つだけ最初に知っておくと、聞き取りやすさがぐっと上がります。</p>
+<ul>
+<li><strong>連音化</strong>：パッチムのすぐ後ろに「ㅇ」で始まる文字が来ると、パッチムの音が後ろに移ります。例：한국어（ハングゴ）、먹어요（モゴヨ）。</li>
+<li><strong>鼻音化</strong>：パッチム（ㄱ・ㄷ・ㅂ系）の後ろに鼻音（ㄴ・ㅁ）が来ると、発音しやすい鼻音に変わります。例：감사합니다（カムサハムニダ：ㅂ→ㅁ）。</li>
+<li><strong>激音化</strong>：ㄱ・ㄷ・ㅂ・ㅈ と ㅎ が出会うと、息の強い激音（ㅋ・ㅌ・ㅍ・ㅊ）になります。例：좋아요（チョアヨ）、축하（チュカ）。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>文字が読めるようになったら作文にも挑戦</h3>
+<p>読み方表でハングルに慣れてきたら、単語カードを並べて文を作る「韓国語作文トレーニング」にも挑戦してみてください。</p>
+<ul class="ed-links">
+<li><a href="kansakubun.html">韓国語作文トレーニングへ</a></li>
+<li><a href="study.html">学習コーナー一覧へ</a></li>
+</ul>
+</section>
+</div>
+
+<p class="backlink"><a href="study.html">← 学習コーナーへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BASIC_VOWELS = [
+    { ch: "ㅏ", syl: "아", kana: "ア", roma: "a", tip: "口を大きく開けてア" },
+    { ch: "ㅑ", syl: "야", kana: "ヤ", roma: "ya", tip: "ㅏに横線1本足してヤ" },
+    { ch: "ㅓ", syl: "어", kana: "オ（広め）", roma: "eo", tip: "口を縦に開けてオ" },
+    { ch: "ㅕ", syl: "여", kana: "ヨ（広め）", roma: "yeo", tip: "ㅓに横線1本足してヨ" },
+    { ch: "ㅗ", syl: "오", kana: "オ（丸く）", roma: "o", tip: "唇を丸く突き出してオ" },
+    { ch: "ㅛ", syl: "요", kana: "ヨ（丸く）", roma: "yo", tip: "ㅗに縦線1本足してヨ" },
+    { ch: "ㅜ", syl: "우", kana: "ウ（丸く）", roma: "u", tip: "唇を丸く突き出してウ" },
+    { ch: "ㅠ", syl: "유", kana: "ユ（丸く）", roma: "yu", tip: "ㅜに縦線1本足してユ" },
+    { ch: "ㅡ", syl: "으", kana: "ウ（横に引く）", roma: "eu", tip: "唇を横に引いてウ" },
+    { ch: "ㅣ", syl: "이", kana: "イ", roma: "i", tip: "日本語のイに近い" }
+  ];
+
+  var COMPOUND_VOWELS = [
+    { ch: "ㅐ", syl: "애", kana: "エ", roma: "ae", tip: "口をやや大きめに開けてエ" },
+    { ch: "ㅒ", syl: "얘", kana: "イェ", roma: "yae", tip: "短いイ＋エ" },
+    { ch: "ㅔ", syl: "에", kana: "エ", roma: "e", tip: "日本語のエに近い" },
+    { ch: "ㅖ", syl: "예", kana: "イェ", roma: "ye", tip: "「はい（예）」などの音" },
+    { ch: "ㅘ", syl: "와", kana: "ワ", roma: "wa", tip: "ㅗ＋ㅏを素早くワ" },
+    { ch: "ㅙ", syl: "왜", kana: "ウェ", roma: "wae", tip: "「なぜ（왜）」などの音" },
+    { ch: "ㅚ", syl: "외", kana: "ウェ", roma: "oe", tip: "現代語ではウェに近い音" },
+    { ch: "ㅝ", syl: "워", kana: "ウォ", roma: "wo", tip: "ㅜ＋ㅓを素早くウォ" },
+    { ch: "ㅞ", syl: "웨", kana: "ウェ", roma: "we", tip: "ㅜ＋ㅔを素早くウェ" },
+    { ch: "ㅟ", syl: "위", kana: "ウィ", roma: "wi", tip: "「上（위）」などの音" },
+    { ch: "ㅢ", syl: "의", kana: "ウィ / ウイ", roma: "ui", tip: "ㅡ＋ㅣを続けて発音" }
+  ];
+
+  var BASIC_CONSONANTS = [
+    { ch: "ㄱ", syl: "가", kana: "カ / ガ", roma: "g / k", tip: "平音・語中でガ行に" },
+    { ch: "ㄴ", syl: "나", kana: "ナ", roma: "n", tip: "鼻音・日本語のナ行" },
+    { ch: "ㄷ", syl: "다", kana: "タ / ダ", roma: "d / t", tip: "平音・語中でダ行に" },
+    { ch: "ㄹ", syl: "라", kana: "ラ", roma: "r / l", tip: "流音・舌先を軽く弾く" },
+    { ch: "ㅁ", syl: "마", kana: "マ", roma: "m", tip: "鼻音・日本語のマ行" },
+    { ch: "ㅂ", syl: "바", kana: "パ / バ", roma: "b / p", tip: "平音・語中でバ行に" },
+    { ch: "ㅅ", syl: "사", kana: "サ（시はシ）", roma: "s", tip: "平音・息をやわらかく" },
+    { ch: "ㅇ", syl: "아", kana: "無音（母音のみ）", roma: "-", tip: "頭では無音・パッチムでng" },
+    { ch: "ㅈ", syl: "자", kana: "チャ / ジャ", roma: "j", tip: "平音・語中でジャ行に" },
+    { ch: "ㅊ", syl: "차", kana: "チャ（息強く）", roma: "ch", tip: "激音・息を強く出す" },
+    { ch: "ㅋ", syl: "카", kana: "カ（息強く）", roma: "k", tip: "激音・息を強く出す" },
+    { ch: "ㅌ", syl: "타", kana: "タ（息強く）", roma: "t", tip: "激音・息を強く出す" },
+    { ch: "ㅍ", syl: "파", kana: "パ（息強く）", roma: "p", tip: "激音・息を強く出す" },
+    { ch: "ㅎ", syl: "하", kana: "ハ", roma: "h", tip: "激音系・日本語のハ行" }
+  ];
+
+  var TENSE_CONSONANTS = [
+    { ch: "ㄲ", syl: "까", kana: "ッカ", roma: "kk", tip: "息を抑えて詰まるカ" },
+    { ch: "ㄸ", syl: "따", kana: "ッタ", roma: "tt", tip: "息を抑えて詰まるタ" },
+    { ch: "ㅃ", syl: "빠", kana: "ッパ", roma: "pp", tip: "息を抑えて詰まるパ" },
+    { ch: "ㅆ", syl: "싸", kana: "ッサ", roma: "ss", tip: "強く締めたサ" },
+    { ch: "ㅉ", syl: "짜", kana: "ッチャ", roma: "jj", tip: "息を抑えて詰まるチャ" }
+  ];
+
+  var TRIADS = [
+    { group: "ㄱ系（カ/ガ）", plain: { s: "가", k: "カ/ガ" }, asp: { s: "카", k: "カ（強息）" }, tense: { s: "까", k: "ッカ" } },
+    { group: "ㄷ系（タ/ダ）", plain: { s: "다", k: "タ/ダ" }, asp: { s: "타", k: "タ（強息）" }, tense: { s: "따", k: "ッタ" } },
+    { group: "ㅂ系（パ/バ）", plain: { s: "바", k: "パ/バ" }, asp: { s: "파", k: "パ（強息）" }, tense: { s: "빠", k: "ッパ" } },
+    { group: "ㅅ系（サ）", plain: { s: "사", k: "サ" }, asp: null, tense: { s: "싸", k: "ッサ" } },
+    { group: "ㅈ系（チャ/ジャ）", plain: { s: "자", k: "チャ/ジャ" }, asp: { s: "차", k: "チャ（強息）" }, tense: { s: "짜", k: "ッチャ" } }
+  ];
+
+  var BATCHIM_ROWS = [
+    { rep: "ㄱ [k]", chars: "ㄱ・ㅋ・ㄲ", tip: "舌の奥で息を止める（小さい「ッ」に近い）", examples: [{ w: "국", k: "クク（スープ）" }, { w: "부엌", k: "プオク（台所）" }, { w: "밖", k: "パク（外）" }] },
+    { rep: "ㄴ [n]", chars: "ㄴ", tip: "舌先を上の歯茎につけて鼻に抜く「ン」", examples: [{ w: "산", k: "サン（山）" }, { w: "눈", k: "ヌン（目・雪）" }] },
+    { rep: "ㄷ [t]", chars: "ㄷ・ㅅ・ㅆ・ㅈ・ㅊ・ㅌ・ㅎ", tip: "舌先で息を止める（小さい「ッ」に近い）", examples: [{ w: "옷", k: "オッ（服）" }, { w: "꽃", k: "コッ（花）" }, { w: "낮", k: "ナッ（昼）" }] },
+    { rep: "ㄹ [l]", chars: "ㄹ", tip: "舌先を上の歯茎につけたまま止める「ル」", examples: [{ w: "물", k: "ムル（水）" }, { w: "달", k: "タル（月）" }] },
+    { rep: "ㅁ [m]", chars: "ㅁ", tip: "上下の唇をしっかり閉じて鼻に抜く「ム/ン」", examples: [{ w: "밤", k: "パム（夜・栗）" }, { w: "몸", k: "モム（体）" }] },
+    { rep: "ㅂ [p]", chars: "ㅂ・ㅍ", tip: "上下の唇を閉じて息を止める", examples: [{ w: "밥", k: "パプ（ごはん）" }, { w: "앞", k: "アプ（前）" }] },
+    { rep: "ㅇ [ŋ]", chars: "ㅇ", tip: "口を少し開けたまま喉の奥で響かせる「ン」", examples: [{ w: "방", k: "パン（部屋）" }, { w: "강", k: "カン（川）" }] }
+  ];
+
+  // 反切表データ（14子音 × 10母音）
+  var M_CONS = [
+    { ch: "ㄱ", init: 0, rowKana: ["カ/ガ", "キャ/ギャ", "コ/ゴ", "キョ/ギョ", "コ/ゴ", "キョ/ギョ", "ク/グ", "キュ/ギュ", "ク/グ", "キ/ギ"], r: "g" },
+    { ch: "ㄴ", init: 2, rowKana: ["ナ", "ニャ", "ノ", "ニョ", "ノ", "ニョ", "ヌ", "ニュ", "ヌ", "ニ"], r: "n" },
+    { ch: "ㄷ", init: 3, rowKana: ["タ/ダ", "テャ/デャ", "ト/ド", "テョ/デョ", "ト/ド", "テョ/デョ", "トゥ/ドゥ", "テュ/デュ", "トゥ/ドゥ", "ティ/ディ"], r: "d" },
+    { ch: "ㄹ", init: 5, rowKana: ["ラ", "リャ", "ロ", "リョ", "ロ", "リョ", "ル", "リュ", "ル", "リ"], r: "r" },
+    { ch: "ㅁ", init: 6, rowKana: ["マ", "ミャ", "モ", "ミョ", "モ", "ミョ", "ム", "ミュ", "ム", "ミ"], r: "m" },
+    { ch: "ㅂ", init: 7, rowKana: ["パ/バ", "ピャ/ビャ", "ポ/ボ", "ピョ/ビョ", "ポ/ボ", "ピョ/ビョ", "プ/ブ", "ピュ/ビュ", "プ/ブ", "ピ/ビ"], r: "b" },
+    { ch: "ㅅ", init: 9, rowKana: ["サ", "シャ", "ソ", "ショ", "ソ", "ショ", "ス", "シュ", "ス", "シ"], r: "s" },
+    { ch: "ㅇ", init: 11, rowKana: ["ア", "ヤ", "オ", "ヨ", "オ", "ヨ", "ウ", "ユ", "ウ", "イ"], r: "" },
+    { ch: "ㅈ", init: 12, rowKana: ["チャ/ジャ", "チャ/ジャ", "チョ/ジョ", "チョ/ジョ", "チョ/ジョ", "チョ/ジョ", "チュ/ジュ", "チュ/ジュ", "チュ/ジュ", "チ/ジ"], r: "j" },
+    { ch: "ㅊ", init: 14, rowKana: ["チャ", "チャ", "チョ", "チョ", "チョ", "チョ", "チュ", "チュ", "チュ", "チ"], r: "ch" },
+    { ch: "ㅋ", init: 15, rowKana: ["カ", "キャ", "コ", "キョ", "コ", "キョ", "ク", "キュ", "ク", "キ"], r: "k" },
+    { ch: "ㅌ", init: 16, rowKana: ["タ", "テャ", "ト", "テョ", "ト", "テョ", "トゥ", "テュ", "トゥ", "ティ"], r: "t" },
+    { ch: "ㅍ", init: 17, rowKana: ["パ", "ピャ", "ポ", "ピョ", "ポ", "ピョ", "プ", "ピュ", "プ", "ピ"], r: "p" },
+    { ch: "ㅎ", init: 18, rowKana: ["ハ", "ヒャ", "ホ", "ヒョ", "ホ", "ヒョ", "フ", "ヒュ", "フ", "ヒ"], r: "h" }
+  ];
+  var M_VOW = [
+    { ch: "ㅏ", med: 0, r: "a" },
+    { ch: "ㅑ", med: 2, r: "ya" },
+    { ch: "ㅓ", med: 4, r: "eo" },
+    { ch: "ㅕ", med: 6, r: "yeo" },
+    { ch: "ㅗ", med: 8, r: "o" },
+    { ch: "ㅛ", med: 12, r: "yo" },
+    { ch: "ㅜ", med: 13, r: "u" },
+    { ch: "ㅠ", med: 17, r: "yu" },
+    { ch: "ㅡ", med: 18, r: "eu" },
+    { ch: "ㅣ", med: 20, r: "i" }
+  ];
+
+  function composeHangul(initIdx, medIdx) {
+    return String.fromCharCode(0xAC00 + (initIdx * 21 + medIdx) * 28);
+  }
+
+  // ===== AudioContext (iPadOS/iOS Safari safe) =====
+  var audioCtx = null;
+  function ensureAudioCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (audioCtx && (audioCtx.state === "closed" || audioCtx.state === "interrupted")) {
+        try { audioCtx.close(); } catch (_) {}
+        audioCtx = null;
+      }
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+        var p = audioCtx.resume();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        var buf = audioCtx.createBuffer(1, 1, 22050);
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      }
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && audioCtx && audioCtx.state !== "running") {
+      try { audioCtx.resume(); } catch (_) {}
+    }
+  });
+
+  function playQuizSfx(ok) {
+    var ctx = ensureAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.connect(g);
+      g.connect(ctx.destination);
+      if (ok) {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(783.99, now + 0.09);
+        g.gain.setValueAtTime(0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.setValueAtTime(175, now + 0.1);
+        g.gain.setValueAtTime(0.07, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+    } catch (_) {}
+  }
+
+  // ===== Korean Web Speech API =====
+  var hasSpeechApi = (function () {
+    try {
+      return !!(window.speechSynthesis && typeof window.speechSynthesis.speak === "function" && typeof window.SpeechSynthesisUtterance === "function");
+    } catch (_) {
+      return false;
+    }
+  })();
+  var koVoice = null;
+  var voicesChecked = false;
+  var lastHighlightEl = null;
+
+  function findKoVoice() {
+    if (!hasSpeechApi) return null;
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      if (list.length > 0) voicesChecked = true;
+      var norm = function (v) { return String(v.lang || "").replace("_", "-").toLowerCase(); };
+      var koList = list.filter(function (v) { var l = norm(v); return l === "ko" || l.indexOf("ko-") === 0; });
+      if (koList.length === 0) return null;
+      var exact = koList.filter(function (v) { return norm(v) === "ko-kr"; });
+      return exact.length > 0 ? exact[0] : koList[0];
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function updateVoiceNotice(msg) {
+    var el = document.getElementById("hgVoiceNotice");
+    if (!el) return;
+    if (typeof msg === "string") {
+      el.textContent = msg;
+      return;
+    }
+    if (!hasSpeechApi) {
+      el.textContent = "このブラウザは音声読み上げに対応していません（表と文字クイズはそのまま使えます）。";
+    } else if (voicesChecked && !koVoice) {
+      el.textContent = "この端末には韓国語の音声がありません（表の確認と文字クイズはそのまま使えます）。";
+    } else {
+      el.textContent = "";
+    }
+  }
+
+  if (hasSpeechApi) {
+    koVoice = findKoVoice();
+    updateVoiceNotice();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", function () {
+        koVoice = findKoVoice();
+        updateVoiceNotice();
+      });
+    } else {
+      window.speechSynthesis.onvoiceschanged = function () {
+        koVoice = findKoVoice();
+        updateVoiceNotice();
+      };
+    }
+  } else {
+    updateVoiceNotice();
+  }
+
+  function speakKo(text, highlightEl) {
+    ensureAudioCtx();
+    if (lastHighlightEl) lastHighlightEl.classList.remove("is-speaking");
+    if (highlightEl) {
+      highlightEl.classList.add("is-speaking");
+      lastHighlightEl = highlightEl;
+      setTimeout(function () {
+        if (highlightEl) highlightEl.classList.remove("is-speaking");
+      }, 650);
+    }
+    if (!hasSpeechApi) {
+      updateVoiceNotice("このブラウザは音声読み上げに対応していません。");
+      return false;
+    }
+    koVoice = findKoVoice();
+    if (!koVoice) {
+      voicesChecked = true;
+      updateVoiceNotice("この端末には韓国語の音声がありません。");
+      return false;
+    }
+    updateVoiceNotice("");
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.voice = koVoice;
+      u.rate = parseFloat(document.getElementById("hgRate").value) || 0.9;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (_) {
+      updateVoiceNotice("音声の再生に失敗しました。");
+      return false;
+    }
+  }
+
+  // ===== Render Grids & Tables =====
+  function renderCardGrid(containerId, items, showSyl) {
+    var wrap = document.getElementById(containerId);
+    wrap.innerHTML = "";
+    items.forEach(function (it) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hg-card";
+      btn.innerHTML =
+        '<span class="hg-char">' + it.ch + "</span>" +
+        (showSyl ? '<span class="hg-syl">音：' + it.syl + "</span>" : "") +
+        '<span class="hg-kana">' + it.kana + "</span>" +
+        '<span class="hg-roma">' + it.roma + "</span>" +
+        '<span class="hg-tip">' + it.tip + "</span>";
+      btn.addEventListener("click", function () {
+        speakKo(it.syl, btn);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  renderCardGrid("gridBasicVowels", BASIC_VOWELS, true);
+  renderCardGrid("gridCompoundVowels", COMPOUND_VOWELS, true);
+  renderCardGrid("gridBasicConsonants", BASIC_CONSONANTS, true);
+  renderCardGrid("gridTenseConsonants", TENSE_CONSONANTS, true);
+
+  // Triads
+  var triadBody = document.querySelector("#triadTable tbody");
+  TRIADS.forEach(function (row) {
+    var tr = document.createElement("tr");
+    var td0 = document.createElement("td");
+    td0.textContent = row.group;
+    tr.appendChild(td0);
+    [row.plain, row.asp, row.tense].forEach(function (cell) {
+      var td = document.createElement("td");
+      if (cell) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hg-speak-pill";
+        b.innerHTML = "🔊 " + cell.s + " <small>" + cell.k + "</small>";
+        b.addEventListener("click", function () { speakKo(cell.s, b); });
+        td.appendChild(b);
+      } else {
+        td.textContent = "—";
+      }
+      tr.appendChild(td);
+    });
+    triadBody.appendChild(tr);
+  });
+
+  // Batchim
+  var batBody = document.querySelector("#batchimTable tbody");
+  BATCHIM_ROWS.forEach(function (row) {
+    var tr = document.createElement("tr");
+    var td0 = document.createElement("td");
+    td0.innerHTML = "<strong>" + row.rep + "</strong>";
+    var td1 = document.createElement("td");
+    td1.textContent = row.chars;
+    var td2 = document.createElement("td");
+    td2.textContent = row.tip;
+    var td3 = document.createElement("td");
+    row.examples.forEach(function (ex) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hg-speak-pill";
+      b.innerHTML = "🔊 " + ex.w + " <small>" + ex.k + "</small>";
+      b.addEventListener("click", function () { speakKo(ex.w, b); });
+      td3.appendChild(b);
+    });
+    tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    batBody.appendChild(tr);
+  });
+
+  // Matrix (가〜히)
+  var mat = document.getElementById("hangulMatrix");
+  var thead = document.createElement("thead");
+  var headTr = document.createElement("tr");
+  var corner = document.createElement("th");
+  corner.textContent = "子音＼母音";
+  headTr.appendChild(corner);
+  M_VOW.forEach(function (v) {
+    var th = document.createElement("th");
+    th.innerHTML = v.ch + "<br><small>" + v.r + "</small>";
+    headTr.appendChild(th);
+  });
+  thead.appendChild(headTr);
+  mat.appendChild(thead);
+
+  var tbody = document.createElement("tbody");
+  M_CONS.forEach(function (c) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("th");
+    th.textContent = c.ch;
+    tr.appendChild(th);
+    M_VOW.forEach(function (v, vIdx) {
+      var td = document.createElement("td");
+      var syl = composeHangul(c.init, v.med);
+      var roma = c.r + v.r;
+      var kana = c.rowKana[vIdx];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hg-cell-btn";
+      b.innerHTML =
+        '<span class="hg-cell-h">' + syl + "</span>" +
+        '<span class="hg-cell-k">' + kana + "</span>" +
+        '<span class="hg-cell-r">' + roma + "</span>";
+      b.addEventListener("click", function () { speakKo(syl, b); });
+      td.appendChild(b);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  mat.appendChild(tbody);
+
+  // ===== Tab Switching =====
+  var tabBtns = document.querySelectorAll(".hg-tabs .hg-tab");
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-panel");
+      tabBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".hg-panel").forEach(function (p) {
+        p.classList.toggle("is-active", p.id === "panel-" + target);
+      });
+    });
+  });
+
+  // ===== Reading Quiz =====
+  var QUIZ_POOL = [
+    { h: "아", label: "ア (a)" }, { h: "야", label: "ヤ (ya)" }, { h: "어", label: "オ広め (eo)" },
+    { h: "오", label: "オ丸く (o)" }, { h: "우", label: "ウ丸く (u)" }, { h: "으", label: "ウ横 (eu)" },
+    { h: "이", label: "イ (i)" }, { h: "가", label: "カ/ガ (ga)" }, { h: "나", label: "ナ (na)" },
+    { h: "다", label: "タ/ダ (da)" }, { h: "라", label: "ラ (ra)" }, { h: "마", label: "マ (ma)" },
+    { h: "바", label: "パ/バ (ba)" }, { h: "사", label: "サ (sa)" }, { h: "자", label: "チャ/ジャ (ja)" },
+    { h: "차", label: "チャ強息 (cha)" }, { h: "카", label: "カ強息 (ka)" }, { h: "타", label: "タ強息 (ta)" },
+    { h: "파", label: "パ強息 (pa)" }, { h: "하", label: "ハ (ha)" }, { h: "고", label: "コ/ゴ (go)" },
+    { h: "노", label: "ノ (no)" }, { h: "도", label: "ト/ド (do)" }, { h: "로", label: "ロ (ro)" },
+    { h: "모", label: "モ (mo)" }, { h: "보", label: "ポ/ボ (bo)" }, { h: "소", label: "ソ (so)" },
+    { h: "조", label: "チョ/ジョ (jo)" }, { h: "호", label: "ホ (ho)" }, { h: "구", label: "ク/グ (gu)" },
+    { h: "누", label: "ヌ (nu)" }, { h: "무", label: "ム (mu)" }, { h: "부", label: "プ/ブ (bu)" },
+    { h: "수", label: "ス (su)" }, { h: "주", label: "チュ/ジュ (ju)" }, { h: "기", label: "キ/ギ (gi)" },
+    { h: "니", label: "ニ (ni)" }, { h: "미", label: "ミ (mi)" }, { h: "비", label: "ピ/ビ (bi)" },
+    { h: "시", label: "シ (si)" }, { h: "지", label: "チ/ジ (ji)" }, { h: "히", label: "ヒ (hi)" }
+  ];
+
+  var quizMode = "visual"; // "visual" | "audio"
+  var qCurrent = null;
+  var qAnswered = false;
+  var qScore = 0;
+  var qTotal = 0;
+  var qStreak = 0;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function nextQuizQuestion() {
+    qAnswered = false;
+    var picked = shuffle(QUIZ_POOL).slice(0, 4);
+    qCurrent = picked[0];
+    var choices = shuffle(picked);
+
+    var promptEl = document.getElementById("qPrompt");
+    var instEl = document.getElementById("qInstruction");
+    var fbEl = document.getElementById("qFeedback");
+    var nextBtn = document.getElementById("qBtnNext");
+    fbEl.textContent = "";
+    nextBtn.style.display = "none";
+
+    if (quizMode === "visual") {
+      instEl.textContent = "このハングルの読み方を選んでください";
+      promptEl.textContent = qCurrent.h;
+    } else {
+      instEl.textContent = "音声を聞いて、正しいハングルを選んでください";
+      promptEl.textContent = "🔊 ？";
+      speakKo(qCurrent.h);
+    }
+
+    var wrap = document.getElementById("qChoices");
+    wrap.innerHTML = "";
+    choices.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hg-choice-btn";
+      btn.textContent = quizMode === "visual" ? item.label : item.h;
+      btn.addEventListener("click", function () {
+        if (qAnswered) return;
+        qAnswered = true;
+        qTotal++;
+        var ok = item.h === qCurrent.h;
+        if (ok) {
+          qScore++;
+          qStreak++;
+          btn.classList.add("is-correct");
+          fbEl.textContent = "⭕ 正解！「" + qCurrent.h + "」＝ " + qCurrent.label;
+          fbEl.style.color = "#34d399";
+          playQuizSfx(true);
+        } else {
+          qStreak = 0;
+          btn.classList.add("is-wrong");
+          fbEl.textContent = "❌ 惜しい！正解は「" + qCurrent.h + "」（" + qCurrent.label + "）です";
+          fbEl.style.color = "#fca5a5";
+          playQuizSfx(false);
+          wrap.querySelectorAll(".hg-choice-btn").forEach(function (b) {
+            var expected = quizMode === "visual" ? qCurrent.label : qCurrent.h;
+            if (b.textContent === expected) b.classList.add("is-correct");
+          });
+        }
+        promptEl.textContent = qCurrent.h;
+        document.getElementById("qScore").textContent = String(qScore);
+        document.getElementById("qTotal").textContent = String(qTotal);
+        document.getElementById("qStreak").textContent = String(qStreak);
+        nextBtn.style.display = "inline-block";
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  document.getElementById("qModeVisual").addEventListener("click", function () {
+    quizMode = "visual";
+    document.getElementById("qModeVisual").classList.add("is-active");
+    document.getElementById("qModeAudio").classList.remove("is-active");
+    nextQuizQuestion();
+  });
+  document.getElementById("qModeAudio").addEventListener("click", function () {
+    quizMode = "audio";
+    document.getElementById("qModeAudio").classList.add("is-active");
+    document.getElementById("qModeVisual").classList.remove("is-active");
+    nextQuizQuestion();
+  });
+  document.getElementById("qBtnSpeak").addEventListener("click", function () {
+    if (qCurrent) speakKo(qCurrent.h);
+  });
+  document.getElementById("qBtnNext").addEventListener("click", nextQuizQuestion);
+
+  nextQuizQuestion();
+})();
+</script>
+<script src="favorites.js" defer></script>
+</body>
+</html>

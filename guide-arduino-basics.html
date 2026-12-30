@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>Arduino入門：ピンの基本・電子パーツ・ギア比とシミュレーターの使い方 | ひみつの空間</title>
+<meta name="description" content="Arduino（アルドゥイーノ）とは何か、デジタル・アナログ・PWMピンの違い、LEDの抵抗やモータードライバなど電子パーツと安全のポイント、モーターカーのギア比と坂道の関係、setup()とloop()の読み方、「Arduino &amp; ロボットシミュレーター」の使い方と実機への持っていき方を、初心者向けにわかりやすく解説します。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+<style>
+.guide-meta { margin: 10px 0 0; color: #b9c8ee; font-size: 0.92rem; }
+.guide-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.guide-toc h3 { margin: 0 0 6px; font-size: 1.05rem; color: #f5f7ff; }
+.guide-toc ol { margin: 0; padding-left: 1.5em; line-height: 1.9; }
+.guide-toc a { color: #b9c8ee; text-decoration: underline; }
+.ed-sec h3[id] { scroll-margin-top: 16px; }
+.guide-nav-bottom { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 0; }
+.ed-code { margin: 6px 0 10px; padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 8px; background: #0f1830; color: #e6edff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; font-size: 0.88rem; line-height: 1.7; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; }
+.ed-code code { font-family: inherit; background: none; padding: 0; }
+.ed-sec code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; font-size: 0.92em; color: #f5f7ff; }
+.ed-note { margin: 8px 0 10px; padding: 10px 14px; border-left: 4px solid #b9c8ee; border-radius: 0 8px 8px 0; background: rgba(15,24,48,0.7); line-height: 1.9; }
+.ed-note p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html" class="active">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">Arduino入門：ピンの基本・電子パーツ・ギア比とシミュレーターの使い方</h2>
+<p class="lead">Arduinoの仕組みからピン、パーツ、ギア比、プログラムの読み方、シミュレーターの使い方まで紹介します。</p>
+<p class="guide-meta">カテゴリ：電子工作・プログラミング ｜ <a href="guide.html">お役立ちガイド一覧</a></p>
+
+<nav class="guide-toc" aria-label="この記事の目次">
+<h3>目次</h3>
+<ol>
+<li><a href="#what">Arduino（アルドゥイーノ）とは？</a></li>
+<li><a href="#pins">ピンの基本（デジタル・アナログ・PWM）</a></li>
+<li><a href="#parts">よく使う電子パーツと安全のポイント</a></li>
+<li><a href="#gear">モーターカーで差がつく「ギア比・トルク・坂道」の考え方</a></li>
+<li><a href="#sketch">プログラム（スケッチ）の基本構造</a></li>
+<li><a href="#simulator">「ひみつの空間」のArduino &amp; ロボットシミュレーターの使い方</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<div class="ed-guide">
+<section class="ed-sec">
+<h3 id="what">Arduino（アルドゥイーノ）とは？</h3>
+<p>Arduino（アルドゥイーノ）は、小さなコンピューター（マイコン）を載せた電子基板です。LEDを光らせる、モーターを回すといった「出力」と、ボタンやセンサーを読み取る「入力」を、自分で書いたプログラムで組み合わせられます。</p>
+<h4>パソコンとの違い</h4>
+<p>パソコンはいろいろな作業をこなしますが、Arduinoは書き込んだ1つのプログラムをくり返し実行することに向いています。電気をあまり使わず、小さな装置に組み込みやすいのが利点です。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>比べる点</th><th>パソコン</th><th>Arduino</th></tr></thead>
+<tbody>
+<tr><td>プログラム</td><td>必要なときにアプリを起動する</td><td>電源を入れると自動で実行される</td></tr>
+<tr><td>外部との接続</td><td>USB機器や周辺機器</td><td>ピンに電子パーツを直接つなぐ</td></tr>
+</tbody>
+</table>
+</div>
+<h4>電子工作の入門に向いている理由</h4>
+<p>開発用ソフトのArduino IDEが無料で、入門用の作例や部品もそろえやすいことが、初心者に選ばれる理由です。この記事では「Arduino Uno」を前提に説明します。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="pins">ピンの基本（デジタル・アナログ・PWM）</h3>
+<p>Arduino Unoの基板のふちには、電子パーツをつなぐ端子「ピン」が並んでいます。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>ピン</th><th>できること</th></tr></thead>
+<tbody>
+<tr><td>D0〜D13（デジタル）</td><td>HIGH（オン）かLOW（オフ）を出し入れする。LEDの点灯やボタンの読み取りに使う</td></tr>
+<tr><td>D3・D5・D6・D9・D10・D11</td><td>デジタルピンのうち、PWMで0〜255の段階的な出力ができる（番号の横に「~」の印）</td></tr>
+<tr><td>A0〜A5（アナログ入力）</td><td>電圧の大きさを0〜1023の数値で読み取る。光センサーやツマミに使う</td></tr>
+</tbody>
+</table>
+</div>
+<h4>HIGH / LOW と PWM の違い</h4>
+<p><code>HIGH</code> と <code>LOW</code> は、電気を「出す」「出さない」の切り替えです。PWMは、オンとオフをとても速くくり返し、オンの時間の割合を変える仕組みです。割合が大きいほど明るく見えるので、LEDの明るさをなめらかに変えられます。<code>analogWrite</code> で指定する0〜255が、この割合を表します。</p>
+<div class="ed-note"><p><b>覚えておくと安心なこと</b>：D0とD1はUSB通信にも使われるため、部品をつなぐのは避けると安心です。サーボ用のServoライブラリを使うと、D9とD10のPWMが使えなくなることがあります。</p></div>
+</section>
+
+<section class="ed-sec">
+<h3 id="parts">よく使う電子パーツと安全のポイント</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>パーツ</th><th>つなぎ方・注意点</th></tr></thead>
+<tbody>
+<tr><td>LED</td><td>220〜330Ω程度の抵抗を直列につなぐ</td></tr>
+<tr><td>圧電ブザー</td><td><code>tone</code> で音の高さを指定できる</td></tr>
+<tr><td>タクトスイッチ</td><td><code>INPUT_PULLUP</code> なら抵抗を追加しなくてよい</td></tr>
+<tr><td>超音波距離センサー（距離を測る）</td><td>TrigピンとEchoピンの2本を使う</td></tr>
+<tr><td>光センサー（明るさを測る）</td><td>アナログ入力（A0〜A5）につなぐ</td></tr>
+<tr><td>サーボモーター</td><td>Servoライブラリを使う。電源に注意</td></tr>
+<tr><td>DCモーター</td><td>モータードライバを通し、別電源を用意する</td></tr>
+</tbody>
+</table>
+</div>
+<h4>LEDと保護抵抗</h4>
+<p>LEDは電流が大きすぎると壊れ、ピンから取り出せる電流にも上限があります。そこで直列に抵抗をつなぎ、5Vで一般的なLEDなら220〜330Ω程度をよく使います。</p>
+<h4>ボタンと INPUT_PULLUP</h4>
+<p>ボタンのピンは、押していないときに電圧がふらつくことがあります。<code>pinMode(2, INPUT_PULLUP);</code> で内側のプルアップ抵抗を使うと防げ、ボタンの反対側をGNDにつなぐと押したとき <code>LOW</code> になります。</p>
+<h4>モーター</h4>
+<p>超音波距離センサーは音が跳ね返る時間で距離を求め、光センサーは明るさを数値で返します。サーボモーターは指定した角度で止まれるモーター、DCモーターは回し続けるモーターです。どちらもLEDよりずっと多くの電流を使うため、DCモーターはピンに直接つながず、モータードライバを通します。モーター用の電源は別に用意し、ArduinoとGND（マイナス側）を共通にするのが基本です。</p>
+<div class="ed-note"><p><b>安全のポイント</b>：配線を変えるときは、USBケーブルや電池を外してから作業しましょう。</p></div>
+</section>
+
+<section class="ed-sec">
+<h3 id="gear">モーターカーで差がつく「ギア比・トルク・坂道」の考え方</h3>
+<p>モーターカーが平地ではよく走るのに坂で止まる原因の1つが「ギア比」です。ギア比は、モーターの回転を歯車でどれだけ遅くしてタイヤに伝えるかを表し、「1:48」ならモーターが48回転するとタイヤが1回転します。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>ギア比の例</th><th>特徴</th><th>向いている場面</th></tr></thead>
+<tbody>
+<tr><td>1:10（高速寄り）</td><td>平地では速いが、回す力（トルク）は弱い</td><td>平らなコースを速く走る</td></tr>
+<tr><td>1:48（標準的）</td><td>速さとトルクのバランスがよい</td><td>はじめてのモーターカー、ゆるい坂</td></tr>
+<tr><td>1:120〜1:200（トルク寄り）</td><td>速さは落ちるが、トルクが強い</td><td>急な坂、重い荷物、重い車体</td></tr>
+</tbody>
+</table>
+</div>
+<h4>なぜ高速ギアは坂道で止まるのか</h4>
+<p>坂道では、車の重さの一部が下る向きに引っぱる力になり、坂が急なほど大きくなります。高速寄りのギア比はトルクが小さく、この力に負けて止まりやすくなります。トルク寄りのギア比は、ゆっくりでも登りやすくなります。</p>
+<h4>タイヤ径と車体重量も関係する</h4>
+<p>タイヤが大きいと速くなりますが、地面を押す力は弱くなります。車体が重いほど坂で引っぱられ、滑りやすい路面ではタイヤが空回りします。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="sketch">プログラム（スケッチ）の基本構造</h3>
+<p>Arduinoのプログラムは「スケッチ」と呼ばれ、C/C++をもとにした書き方をします。スケッチには必ず <code>setup()</code> と <code>loop()</code> があります。<code>setup()</code> は電源を入れたときに1回だけ実行され、ピンの使い方を決めます。<code>loop()</code> はそのあと電源が切れるまでくり返し実行され、本体の処理を書きます。</p>
+<pre class="ed-code"><code>// LEDを1秒ごとに点滅させる例
+void setup() {
+  pinMode(13, OUTPUT);    // 13番ピンを出力に設定
+}
+
+void loop() {
+  digitalWrite(13, HIGH); // LEDを点灯
+  delay(1000);            // 1000ミリ秒（1秒）待つ
+  digitalWrite(13, LOW);  // LEDを消灯
+  delay(1000);            // 1秒待つ
+}</code></pre>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>命令</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>pinMode(13, OUTPUT)</code></td><td>13番ピンを出力として使うと決める</td></tr>
+<tr><td><code>digitalWrite(13, HIGH)</code></td><td>13番ピンをHIGH（オン）にする</td></tr>
+<tr><td><code>analogWrite(9, 128)</code></td><td>PWM対応ピンに0〜255の値を出す（128ならおよそ半分の明るさ）</td></tr>
+<tr><td><code>delay(1000)</code></td><td>指定したミリ秒だけ待つ</td></tr>
+</tbody>
+</table>
+</div>
+<p>命令の最後にはセミコロン（<code>;</code>）を付けます。<code>//</code> から行の終わりまでは、動きに影響しないコメントです。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="simulator">「ひみつの空間」のArduino &amp; ロボットシミュレーターの使い方</h3>
+<p><a href="arduino-sim.html">Arduino &amp; ロボットシミュレーター</a>は、Arduino Unoと電子パーツの動きをブラウザで確かめられるツールです。インストールは不要です。</p>
+<h4>6つのサンプルモジュール</h4>
+<p>上部のボタンで選ぶと、配線とプログラムが用意された状態ですぐに動きます。</p>
+<ul>
+<li><b>障害物回避モーターカー</b>：超音波センサーで障害物を避けます。</li>
+<li><b>ライントレースカー</b>：黒い線を追いかけます。</li>
+<li><b>3軸ロボットアーム</b>：荷物をつかんでゴールへ運びます。</li>
+<li><b>自動開閉スマートゲート</b>：車が近づくとゲートが開きます。</li>
+<li><b>信号機＆踏切モジュール</b>：ボタンで信号が変わり、遮断機が下がります。</li>
+<li><b>光センサー自動ライト＆アラーム</b>：暗くなるとRGBライトが点きます。</li>
+</ul>
+<p>「かんたん調整」のスライダーで速さなどを変えると、プログラムの数値も書きかわります。「自由組み立てモード」では、部品とピンを自分で選んで回路を試せます。</p>
+<h4>プレイグラウンド（広場）と .stl の取り込み</h4>
+<p>広場エディタでは、障害物、つかめる荷物、ゴール、坂道を置けます。タップ（クリック）で置き、ドラッグで動かせます。「駆動・物理設定」でギア比を変えると、坂道との関係を確かめられます。</p>
+<p>3Dプリンター用の .stl ファイル（バイナリ・ASCII形式）を読み込み、ロボットカーのボディやアームの先端、固定ケースとして取り付け、大きさ・向き・色を調整できます。</p>
+<h4>実機用の .ino コードを持っていく</h4>
+<p>「📋 コードをコピー」または「💾 .ino ファイル保存」で、動かしたプログラムを取り出せます。コードには実機用の注意とプログラム例も入っています。直接書き込めないため、専用ソフトに貼り付けて書き込みます。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>使う端末</th><th>実機への書き込み</th></tr></thead>
+<tbody>
+<tr><td>パソコン</td><td>Arduino IDEを入れ、USBケーブルでつないで書き込みます。</td></tr>
+<tr><td>Androidのスマートフォン・タブレット</td><td>USB OTG対応の変換アダプターと対応アプリで、パソコンなしで書き込める場合があります。</td></tr>
+<tr><td>iPhone・iPad</td><td>USBケーブルで一般的なArduino Unoに直接書き込むことは基本的にできません。コードをパソコンへ送るか、Wi-Fi対応のボードを検討してください。</td></tr>
+</tbody>
+</table>
+</div>
+<p>Wi-Fi対応のボードなら、最初の設定後にネットワーク経由で更新できる場合があります。</p>
+<ul class="ed-links">
+<li><a href="arduino-sim.html">Arduino &amp; ロボットシミュレーターを開く</a></li>
+<li><a href="tool.html">便利ツール一覧</a></li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3 id="faq">よくある質問</h3>
+<dl class="ed-qa">
+<dt>電子工作をしたことがなくても大丈夫ですか？</dt>
+<dd>はい。ボードの仕組みから順番に説明しています。</dd>
+<dt>シミュレーターを使うのにArduino本体は必要ですか？</dt>
+<dd>必要ありません。ブラウザの中だけで動くので、実機がなくても試せます。</dd>
+<dt>シミュレーターのコードは、そのまま実機で動きますか？</dt>
+<dd>基本的な命令は使えますが、すべてのライブラリまでは再現していません。コード内の実機用の注意書きを確認してください。</dd>
+<dt>LEDに抵抗を付けないとどうなりますか？</dt>
+<dd>電流が流れすぎて、LEDが壊れたり、ピンに負担がかかったりすることがあります。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>ほかのガイド</h3>
+<ul class="ed-links">
+<li><a href="guide-browser-games-privacy.html">ブラウザゲーム・Webツールの仕組み</a></li>
+<li><a href="guide-image-video-formats.html">画像・動画形式の使い分け</a></li>
+<li><a href="guide-typing-speed.html">タイピング・フリック入力の練習法</a></li>
+<li><a href="guide-brain-training.html">すき間時間の脳トレ</a></li>
+</ul>
+<p class="guide-nav-bottom"><a href="guide.html">← お役立ちガイド一覧へ戻る</a></p>
+</section>
+</div>
+
+<p class="backlink"><a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div><script src="favorites.js" defer></script>
+</body>
+</html>

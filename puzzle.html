@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>ジグソーパズル | ひみつの空間</title>
+<meta name="description" content="ブラウザで遊べるジグソーパズルです。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+.pz-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; color: #f5f7ff; font-size: 1rem; font-family: inherit; cursor: pointer; }
+.pz-btn:hover { border-color: #b9c8ee; }
+.pz-btn[aria-pressed="true"] { border-color: #f5f7ff; background: #22325a; font-weight: bold; }
+.pz-btn.primary { min-height: 54px; padding: 0 28px; font-size: 1.15rem; font-weight: bold; border-color: #b9c8ee; background: #22325a; }
+.pz-label { margin: 22px 0 8px; font-weight: bold; }
+.pz-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pz-imgbtn { display: block; padding: 8px; border: 2px solid #3d4d73; border-radius: 12px; background: #18243f; color: #f5f7ff; font-family: inherit; font-size: 0.95rem; cursor: pointer; text-align: center; }
+.pz-imgbtn[aria-pressed="true"] { border-color: #f5f7ff; background: #22325a; }
+.pz-imgbtn .thumb { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; background: #101833; }
+.pz-imgbtn.pz-textonly { display: flex; flex-direction: column; justify-content: center; min-height: 84px; padding: 12px 8px; }
+.pz-imgbtn .st { display: block; font-size: 0.78rem; margin-top: 3px; color: #8a97bd; }
+.pz-imgbtn .st.done { color: #b9c8ee; }
+.pz-imgbtn small { display: block; color: #b9c8ee; font-size: 0.8rem; margin-top: 2px; }
+.pz-stats { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 10px; color: #d5def0; }
+.pz-stats b { color: #f5f7ff; font-variant-numeric: tabular-nums; }
+.pz-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.pz-tools .pz-btn { min-height: 42px; padding: 0 12px; font-size: 0.95rem; }
+.pz-area { position: relative; margin: 0 auto; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pz-board { position: absolute; left: 0; top: 0; border: 2px solid #3d4d73; border-radius: 4px; background: rgba(16,24,51,0.9); box-sizing: border-box; overflow: hidden; }
+.pz-board img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pz-tray { position: absolute; left: 0; border: 2px dashed #2a3a66; border-radius: 8px; box-sizing: border-box; color: #6b7aa3; font-size: 0.85rem; padding: 4px 8px; pointer-events: none; }
+.pz-piece { position: absolute; touch-action: none; cursor: grab; z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,.65)); }
+.pz-piece.dragging { cursor: grabbing; filter: drop-shadow(0 6px 8px rgba(0,0,0,.7)); }
+.pz-piece.locked { pointer-events: none; filter: none; cursor: default; }
+.pz-clear { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(5,9,22,0.72); z-index: 1000; padding: 16px; }
+.pz-clear.show { display: flex; }
+.pz-clear-card { width: 100%; max-width: 360px; padding: 26px 20px; border: 1px solid #b9c8ee; border-radius: 16px; background: #101833; text-align: center; }
+.pz-clear-card h2 { margin: 0 0 10px; font-size: 2rem; }
+.pz-clear-card p { margin: 6px 0; color: #d5def0; }
+.pz-clear-card .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.pz-board.full img { opacity: 1; cursor: pointer; pointer-events: auto; }
+.pz-area.clean .pz-piece, .pz-area.clean .pz-tray { display: none; }
+.pz-back { text-align: center; margin: 14px 0 0; }
+.pz-back p { margin: 0 0 8px; color: #b9c8ee; font-size: 0.9rem; }
+.pz-note { margin-top: 24px; color: #8a97bd; font-size: 0.85rem; }
+[hidden] { display: none !important; }
+.pz-dlg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(5,9,22,0.72); z-index: 1000; padding: 16px; }
+.pz-dlg.show { display: flex; }
+.pz-dlg-card { width: 100%; max-width: 360px; padding: 20px; border: 1px solid #b9c8ee; border-radius: 16px; background: #101833; text-align: center; }
+.pz-dlg-thumb .thumb { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #18243f; }
+.pz-dlg-card h3 { margin: 14px 0 4px; font-size: 1.3rem; }
+.pz-dlg-card p { margin: 4px 0; color: #d5def0; }
+.pz-dlg-card .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.pz-dlg-card .row .pz-btn { min-width: 120px; min-height: 50px; }
+.pz-credit { margin: 24px 0 0; color: #8a97bd; font-size: 0.8rem; }
+.pz-credit + .backlink { margin-top: 10px; }
+.pz-credit a:link, .pz-credit a:visited { color: #8a97bd; text-decoration: underline; }
+.pz-headcredit { margin: -6px 0 16px; }
+.pz-about { margin: 18px 0 0; }
+.pz-about section { margin: 0 0 18px; }
+.pz-about h3 { margin: 0 0 6px; font-size: 1.08rem; color: #f5f7ff; }
+.pz-about p { margin: 0 0 0.5em; color: #d5def0; line-height: 1.85; }
+.pz-genres { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .pz-genres { grid-template-columns: 1fr 1fr 1fr; } }
+.pz-genrebtn { display: block; width: 100%; padding: 18px 16px; border: 2px solid #3d4d73; border-radius: 12px; background: #18243f; color: #f5f7ff; font-family: inherit; font-size: 1rem; cursor: pointer; text-align: center; }
+.pz-genrebtn:hover { border-color: #b9c8ee; }
+.pz-genrebtn .gname { display: block; font-size: 1.35rem; font-weight: bold; }
+.pz-genrebtn .gdesc { display: block; margin-top: 4px; color: #d5def0; font-size: 0.92rem; }
+.pz-genrebtn .gcount { display: block; margin-top: 4px; color: #b9c8ee; font-size: 0.85rem; }
+.pz-listhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 18px 0 8px; }
+.pz-listhead .pz-label { margin: 0; font-size: 1.1rem; }
+.pz-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 0; }
+.pz-pager .pz-btn { min-width: 120px; }
+.pz-pager .pz-btn:disabled { opacity: 0.4; cursor: default; border-color: #3d4d73; }
+.pz-gacha { margin: 22px 0 0; padding: 16px; border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; text-align: center; }
+.pz-gacha .pz-label { margin: 0 0 6px; font-size: 1.1rem; }
+.pz-gacha p { margin: 4px 0; color: #d5def0; }
+.pz-gacha .pz-btn { margin-top: 10px; min-width: 220px; }
+.pz-gacha .pz-btn:disabled { opacity: 0.5; cursor: default; border-color: #3d4d73; background: #18243f; }
+.pz-gacha .ghint { color: #8a97bd; font-size: 0.85rem; margin-top: 8px; }
+.pz-imgbtn.pz-lockedbtn { border-style: dashed; background: #101833; color: #8a97bd; cursor: pointer; }
+.pz-imgbtn.pz-lockedbtn .lock { display: block; font-size: 1.6rem; line-height: 1.2; margin-bottom: 2px; }
+.pz-gacha-result .thumb { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #18243f; }
+.pz-gacha-result h3 { font-size: 1.15rem; color: #b9c8ee; }
+.pz-gacha-result .gname { font-size: 1.6rem; font-weight: bold; color: #f5f7ff; margin: 6px 0; }
+.pz-clear-card .cgacha { color: #f5f7ff; font-weight: bold; margin-top: 10px; }
+.pz-pager .pinfo { min-width: 7em; text-align: center; color: #d5def0; font-variant-numeric: tabular-nums; }
+.pz-pager-top { margin: 0 0 14px; }
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title" id="pzTitle">ジグソーパズル</h2>
+<p class="pz-credit pz-headcredit" id="pzHeadCredit" hidden></p>
+
+<div id="menu">
+<div id="genreView">
+<div class="pz-about">
+<p class="lead" style="margin-top:0">好きな絵を選んで、ピースをドラッグして組み立てます。正しい場所の近くではなすと、ぴたっとはまります。</p>
+
+<section>
+<h3>遊び方</h3>
+<p>まずは、下の「人物」「風景」「地図」からジャンルを選びます。ジャンルを選ぶと、そのジャンルの絵の一覧が出ます。一覧から「ジャンル選択へ戻る」を押すと、ジャンルを選び直せます。</p>
+<p>一覧で遊びたい絵をタップすると、絵の名前、ピース数、ベストタイムと、「スタート」「キャンセル」のボタンが出ます。「スタート」を押すとパズルが始まり、ピースがばらまかれた状態から始まります。「キャンセル」を押すと、一覧に戻ります。</p>
+<p>最初から遊べるのは、「プロフィール画像」「星空」「日本地図」の3枚です。初めて完成させた絵1枚につき、ガチャを1回引けます。ガチャを引くと、まだ持っていない絵が1枚手に入ります。手に入れた絵は、一覧からいつでも選んで、何度でも遊べます。完成した絵は、スタートの画面の「画像を見る」で見ることができます。</p>
+<p>ピースは、指やマウスでドラッグして動かします。正しい場所の近くではなすと、ぴたっとはまって動かなくなります。すべてのピースがはまったら完成です。</p>
+</section>
+
+<section>
+<h3>完成とベストタイム</h3>
+<p>完成すると、かかったタイムと手数が表示されます。「完成した絵を見る」を押すと、完成した絵を見ることができます。</p>
+<p>ベストタイムは絵ごとに記録され、お使いのブラウザの中に保存されます。一覧では、完成した絵に「完成済み」とベストタイムが表示されます。</p>
+</section>
+</div>
+<div class="pz-label">ジャンルを選ぶ</div>
+<div class="pz-genres" id="genres"></div>
+<div class="pz-gacha" id="gachaBox">
+<div class="pz-label">ガチャ</div>
+<p id="gachaOwned"></p>
+<button type="button" class="pz-btn primary" id="gachaBtn">ガチャ</button>
+<p class="ghint" id="gachaHint"></p>
+</div>
+</div>
+
+<div id="listView" hidden>
+<div class="pz-listhead">
+<button type="button" class="pz-btn" id="genreBackBtn">← ジャンル選択へ戻る</button>
+<div class="pz-label" id="listLabel"></div>
+</div>
+<div class="pz-pager pz-pager-top" id="pagerTop" hidden></div>
+<div class="pz-imgs" id="imgs"></div>
+<div class="pz-pager" id="pager" hidden></div>
+<p class="pz-note">ベストタイムは、お使いのブラウザの中に保存されます。</p>
+</div>
+<section class="ed-guide" id="pzGuide" aria-labelledby="pzGuideTitle">
+<h2 class="ed-title" id="pzGuideTitle">ジグソーパズルの遊び方と解き方のコツ</h2>
+<p class="ed-intro">「ジグソーパズル」は、好きな絵を選んで、ばらばらになったピースをドラッグして組み立てるパズルです。ここでは、遊び方、3つのジャンルと全100作品の特徴、ガチャの仕組み、スムーズに解くコツ、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>ジグソーパズルの遊び方</h3>
+<p>まず「人物」「風景」「地図」からジャンルを選び、一覧から遊びたい絵をタップします。「スタート」を押すと、ピースがばらまかれた状態から始まります。ピースを指やマウスでドラッグし、正しい場所の近くではなすと、ぴたっとはまって動かなくなります。すべてのはまったら完成で、タイムと手数が表示されます。パソコンではマウス、スマートフォンやタブレットでは指で、同じように操作できます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>3つのジャンルと全100作品の特徴</h3>
+<ul>
+<li><b>人物（26作品）</b>：プロフィール画像のほか、アトリエの画家、台所の料理人、バイオリン奏者、花の庭の庭師、夜明けの釣り人、図書館の司書、パン屋の職人、陶芸家、自転車の修理人、書道をする人、時計職人、ガラス工房の職人、花屋の店員、染物職人、蕎麦打ちの職人、木工職人、刺繍をする人、写真家、和菓子職人、茶を点てる人、鍛冶屋、編み物をする人、傘職人、機織りをする人、盆栽を手入れする人など。9〜12ピースで、比較的短い時間で完成させやすいジャンルです。</li>
+<li><b>風景（26作品）</b>：星空のほか、桜並木の川辺、雪山の湖、夕焼けの峡谷、森の滝、朝の港、ラベンダー畑、オーロラの雪原、竹林の小道、灯台の岬、ひまわり畑、紅葉の渓谷、棚田の夕暮れ、蓮の池、風車のある草原、チューリップ畑、雲海の山並み、白樺の林、南国の砂浜、雨上がりの石畳、雪の温泉街、高原の牧場、氷河の入り江、鍾乳洞、古城の丘、干潟の夕焼けなど。12〜24ピースで、空や水の色の変化が手がかりになります。</li>
+<li><b>地図（48作品）</b>：日本地図と47都道府県の地図で、どれも6×6の36ピースです。地図の形や文字を手がかりに組み立てます。一覧は1ページに20作品ずつ表示されます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>ガチャで新しい絵を集める仕組み</h3>
+<p>最初から遊べるのは、「プロフィール画像」「星空」「日本地図」の3枚です。まだ持っていない絵は、一覧で「？？？」と表示され、モザイクのようにぼかして見えます。持っている絵を初めて完成させると、ガチャを1回引けるようになり、まだ持っていない絵の中から1枚が手に入ります。同じ絵をもう一度完成させても、ガチャの回数は増えません。手に入れた絵は、一覧からいつでも何度でも遊べます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>パズルをスムーズに解くコツ</h3>
+<ul>
+<li><b>角と辺から組む</b>：角のピースは2辺が、辺のピースは1辺がまっすぐなので見分けやすく、最初に枠を作ると全体の位置がつかみやすくなります。</li>
+<li><b>色の塊で分ける</b>：「空の青」「木の緑」「服の色」のように、同じような色のピースを近くに寄せておくと、探す手間が減ります。</li>
+<li><b>目立つ模様や形を手がかりにする</b>：人物の顔や持ち物、滝や花のような目立つ部分、地図なら輪郭の出っぱりや文字の位置が手がかりになります。</li>
+<li><b>タイムを縮めたいときは</b>：同じ絵を何度か遊ぶと、色や形の特徴を覚えて、少しずつ早く完成できるようになります。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>ベストタイムや集めた絵は、どこに保存されますか？</dt>
+<dd>お使いの端末のブラウザの中に保存され、サーバーには送られません。別のブラウザや別の端末では記録が引き継がれず、ブラウザのサイトデータを削除すると記録も消えます。</dd>
+<dt>ガチャのボタンが押せません。</dt>
+<dd>ガチャを引ける回数が残っていないときは、ボタンが押せなくなります。持っている絵を初めて完成させると、ガチャを1回引けるようになります。すべての絵が集まっている場合も引けません。</dd>
+<dt>完成した絵をもう一度見られますか？</dt>
+<dd>一覧でその絵を選んだときに出る画面の「画像を見る」から見ることができます。完成した直後の画面でも、「完成した絵を見る」で見られます。</dd>
+</dl>
+</section>
+</section>
+</div>
+
+<div id="play" hidden>
+<div class="pz-stats">
+<span>タイム <b id="time">00:00</b></span>
+<span>手数 <b id="moves">0</b></span>
+<span>はまった数 <b id="done">0</b> / <b id="total">0</b></span>
+<span id="bestNow" style="color:#b9c8ee"></span>
+</div>
+<div class="pz-tools">
+<button type="button" class="pz-btn" id="restartBtn">最初からやり直す</button>
+<button type="button" class="pz-btn" id="menuBtn">メニューへ</button>
+</div>
+<div id="host"><div class="pz-area" id="area"></div></div>
+<div class="pz-back" id="doneBack" hidden><p>絵をタップすると結果に戻ります</p><button type="button" class="pz-btn" id="backBtn">結果に戻る</button></div>
+<div class="pz-spacer" aria-hidden="true" style="height:55vh"></div>
+</div>
+
+<p class="pz-credit">地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)</p>
+<p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</div>
+
+<div class="pz-dlg" id="startDlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
+<div class="pz-dlg-card">
+<div class="pz-dlg-thumb" id="dlgThumb"></div>
+<h3 id="dlgName"></h3>
+<p id="dlgPieces"></p>
+<p id="dlgBest"></p>
+<div class="row">
+<button type="button" class="pz-btn primary" id="dlgStart">スタート</button>
+<button type="button" class="pz-btn" id="dlgView" hidden>画像を見る</button>
+<button type="button" class="pz-btn" id="dlgCancel">キャンセル</button>
+</div>
+</div>
+</div>
+
+<div class="pz-dlg" id="gachaDlg" role="dialog" aria-modal="true" aria-labelledby="gachaDlgTitle">
+<div class="pz-dlg-card pz-gacha-result">
+<h3 id="gachaDlgTitle">ガチャの結果</h3>
+<div class="pz-dlg-thumb" id="gachaThumb"></div>
+<p class="gname" id="gachaName"></p>
+<p id="gachaMsg"></p>
+<div class="row">
+<button type="button" class="pz-btn primary" id="gachaPlay">この絵で遊ぶ</button>
+<button type="button" class="pz-btn" id="gachaClose">閉じる</button>
+</div>
+</div>
+</div>
+
+<div class="pz-clear" id="clear" role="dialog" aria-modal="true" aria-label="完成">
+<div class="pz-clear-card">
+<h2>完成！</h2>
+<p>タイム <b id="cTime">00:00</b>　手数 <b id="cMoves">0</b></p>
+<p id="cBest"></p>
+<p class="cgacha" id="cGacha">ガチャを1回引けるようになりました</p>
+<div class="row">
+<button type="button" class="pz-btn primary" id="viewBtn">完成した絵を見る</button>
+<button type="button" class="pz-btn" id="againBtn">もう一度</button>
+<button type="button" class="pz-btn" id="toMenuBtn">メニューへ</button>
+</div>
+</div>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var STORE_KEY = 'himitu-puzzle-v1';
+  // 絵の一覧：絵を足すときは1行追加して、cols（横）× rows（縦）のピース数を決める
+  var IMAGES = [
+    { id: 'profile', src: '4.jpg', name: 'プロフィール画像', cols: 3, rows: 3, w: 1254, h: 1254, oldDiff: 0 },
+    { id: 'hosizora', src: 'hosizora.jpg', name: '星空', cols: 5, rows: 3, w: 1920, h: 1080, oldDiff: 1 },
+    { id: 'nihon', src: 'nihon.jpg', name: '日本地図', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'hokkaido', src: 'hokkaido.jpg', name: '北海道', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'aomori', src: 'aomori.jpg', name: '青森県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'iwate', src: 'iwate.jpg', name: '岩手県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'miyagi', src: 'miyagi.jpg', name: '宮城県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'akita', src: 'akita.jpg', name: '秋田県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'yamagata', src: 'yamagata.jpg', name: '山形県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'fukushima', src: 'fukushima.jpg', name: '福島県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'ibaraki', src: 'ibaraki.jpg', name: '茨城県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'tochigi', src: 'tochigi.jpg', name: '栃木県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'gunma', src: 'gunma.jpg', name: '群馬県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'saitama', src: 'saitama.jpg', name: '埼玉県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'chiba', src: 'chiba.jpg', name: '千葉県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'tokyo', src: 'tokyo.jpg', name: '東京都', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kanagawa', src: 'kanagawa.jpg', name: '神奈川県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'niigata', src: 'niigata.jpg', name: '新潟県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'toyama', src: 'toyama.jpg', name: '富山県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'ishikawa', src: 'ishikawa.jpg', name: '石川県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'fukui', src: 'fukui.jpg', name: '福井県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'yamanashi', src: 'yamanashi.jpg', name: '山梨県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'nagano', src: 'nagano.jpg', name: '長野県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'gifu', src: 'gifu.jpg', name: '岐阜県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'shizuoka', src: 'shizuoka.jpg', name: '静岡県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'aichi', src: 'aichi.jpg', name: '愛知県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'mie', src: 'mie.jpg', name: '三重県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'shiga', src: 'shiga.jpg', name: '滋賀県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kyoto', src: 'kyoto.jpg', name: '京都府', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'osaka', src: 'osaka.jpg', name: '大阪府', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'hyogo', src: 'hyogo.jpg', name: '兵庫県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'nara', src: 'nara.jpg', name: '奈良県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'wakayama', src: 'wakayama.jpg', name: '和歌山県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'tottori', src: 'tottori.jpg', name: '鳥取県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'shimane', src: 'shimane.jpg', name: '島根県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'okayama', src: 'okayama.jpg', name: '岡山県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'hiroshima', src: 'hiroshima.jpg', name: '広島県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'yamaguchi', src: 'yamaguchi.jpg', name: '山口県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'tokushima', src: 'tokushima.jpg', name: '徳島県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kagawa', src: 'kagawa.jpg', name: '香川県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'ehime', src: 'ehime.jpg', name: '愛媛県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kochi', src: 'kochi.jpg', name: '高知県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'fukuoka', src: 'fukuoka.jpg', name: '福岡県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'saga', src: 'saga.jpg', name: '佐賀県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'nagasaki', src: 'nagasaki.jpg', name: '長崎県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kumamoto', src: 'kumamoto.jpg', name: '熊本県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'oita', src: 'oita.jpg', name: '大分県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'miyazaki', src: 'miyazaki.jpg', name: '宮崎県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'kagoshima', src: 'kagoshima.jpg', name: '鹿児島県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { textOnly: true, id: 'okinawa', src: 'okinawa.jpg', name: '沖縄県', cols: 6, rows: 6, w: 1500, h: 1500,
+      credit: '地図素材：<a href="https://map-it.azurewebsites.net/" title="Map-It マップ・イット" target="_blank" rel="noopener">Map-It マップイット | 地図素材サイト</a> Map-It マップイット(c)' },
+    { id: 'pz2026122601', src: 'pz-20261226-01.jpeg', name: 'アトリエの画家', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122602', src: 'pz-20261226-02.jpeg', name: '台所の料理人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122603', src: 'pz-20261226-03.jpeg', name: 'バイオリン奏者', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122604', src: 'pz-20261226-04.jpeg', name: '花の庭の庭師', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122605', src: 'pz-20261226-05.jpeg', name: '夜明けの釣り人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122606', src: 'pz-20261226-06.jpeg', name: '桜並木の川辺', cols: 5, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122607', src: 'pz-20261226-07.jpeg', name: '雪山の湖', cols: 6, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122608', src: 'pz-20261226-08.jpeg', name: '夕焼けの峡谷', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122609', src: 'pz-20261226-09.jpeg', name: '森の滝', cols: 5, rows: 4, w: 1152, h: 864 },
+    { id: 'pz2026122610', src: 'pz-20261226-10.jpeg', name: '朝の港', cols: 6, rows: 4, w: 1280, h: 720 },
+    { id: 'pz2026122701', src: 'pz-20261227-01.jpeg', name: '図書館の司書', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122702', src: 'pz-20261227-02.jpeg', name: 'パン屋の職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122703', src: 'pz-20261227-03.jpeg', name: '陶芸家', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122704', src: 'pz-20261227-04.jpeg', name: '自転車の修理人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122705', src: 'pz-20261227-05.jpeg', name: '書道をする人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122706', src: 'pz-20261227-06.jpeg', name: 'ラベンダー畑', cols: 5, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122707', src: 'pz-20261227-07.jpeg', name: 'オーロラの雪原', cols: 6, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122708', src: 'pz-20261227-08.jpeg', name: '竹林の小道', cols: 5, rows: 4, w: 1152, h: 864 },
+    { id: 'pz2026122709', src: 'pz-20261227-09.jpeg', name: '灯台の岬', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122710', src: 'pz-20261227-10.jpeg', name: 'ひまわり畑', cols: 6, rows: 4, w: 1280, h: 720 },
+    { id: 'pz2026122801', src: 'pz-20261228-01.jpeg', name: '時計職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122802', src: 'pz-20261228-02.jpeg', name: 'ガラス工房の職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122803', src: 'pz-20261228-03.jpeg', name: '花屋の店員', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122804', src: 'pz-20261228-04.jpeg', name: '染物職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122805', src: 'pz-20261228-05.jpeg', name: '蕎麦打ちの職人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122806', src: 'pz-20261228-06.jpeg', name: '紅葉の渓谷', cols: 5, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122807', src: 'pz-20261228-07.jpeg', name: '棚田の夕暮れ', cols: 6, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122808', src: 'pz-20261228-08.jpeg', name: '蓮の池', cols: 5, rows: 4, w: 1152, h: 864 },
+    { id: 'pz2026122809', src: 'pz-20261228-09.jpeg', name: '風車のある草原', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122810', src: 'pz-20261228-10.jpeg', name: 'チューリップ畑', cols: 6, rows: 4, w: 1280, h: 720 },
+    { id: 'pz2026122901', src: 'pz-20261229-01.jpeg', name: '木工職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122902', src: 'pz-20261229-02.jpeg', name: '刺繍をする人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122903', src: 'pz-20261229-03.jpeg', name: '写真家', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122904', src: 'pz-20261229-04.jpeg', name: '和菓子職人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026122905', src: 'pz-20261229-05.jpeg', name: '茶を点てる人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122906', src: 'pz-20261229-06.jpeg', name: '雲海の山並み', cols: 5, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122907', src: 'pz-20261229-07.jpeg', name: '白樺の林', cols: 6, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026122908', src: 'pz-20261229-08.jpeg', name: '南国の砂浜', cols: 5, rows: 4, w: 1152, h: 864 },
+    { id: 'pz2026122909', src: 'pz-20261229-09.jpeg', name: '雨上がりの石畳', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026122910', src: 'pz-20261229-10.jpeg', name: '雪の温泉街', cols: 6, rows: 4, w: 1280, h: 720 },
+    { id: 'pz2026123001', src: 'pz-20261230-01.jpeg', name: '鍛冶屋', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026123002', src: 'pz-20261230-02.jpeg', name: '編み物をする人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026123003', src: 'pz-20261230-03.jpeg', name: '傘職人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026123004', src: 'pz-20261230-04.jpeg', name: '機織りをする人', cols: 3, rows: 4, w: 864, h: 1152 },
+    { id: 'pz2026123005', src: 'pz-20261230-05.jpeg', name: '盆栽を手入れする人', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026123006', src: 'pz-20261230-06.jpeg', name: '高原の牧場', cols: 5, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026123007', src: 'pz-20261230-07.jpeg', name: '氷河の入り江', cols: 6, rows: 3, w: 1280, h: 720 },
+    { id: 'pz2026123008', src: 'pz-20261230-08.jpeg', name: '鍾乳洞', cols: 5, rows: 4, w: 1152, h: 864 },
+    { id: 'pz2026123009', src: 'pz-20261230-09.jpeg', name: '古城の丘', cols: 4, rows: 3, w: 1152, h: 864 },
+    { id: 'pz2026123010', src: 'pz-20261230-10.jpeg', name: '干潟の夕焼け', cols: 6, rows: 4, w: 1280, h: 720 }
+  ];
+
+  // ジャンル分け：ids に入れた絵がそのジャンルに入る（絵の id は変えない）
+  var GENRES = [
+    { key: 'person', name: '人物', desc: 'プロフィール画像', ids: ['profile', 'pz2026122601', 'pz2026122602', 'pz2026122603', 'pz2026122604', 'pz2026122605', 'pz2026122701', 'pz2026122702', 'pz2026122703', 'pz2026122704', 'pz2026122705', 'pz2026122801', 'pz2026122802', 'pz2026122803', 'pz2026122804', 'pz2026122805', 'pz2026122901', 'pz2026122902', 'pz2026122903', 'pz2026122904', 'pz2026122905', 'pz2026123001', 'pz2026123002', 'pz2026123003', 'pz2026123004', 'pz2026123005'] },
+    { key: 'scenery', name: '風景', desc: '星空', ids: ['hosizora', 'pz2026122606', 'pz2026122607', 'pz2026122608', 'pz2026122609', 'pz2026122610', 'pz2026122706', 'pz2026122707', 'pz2026122708', 'pz2026122709', 'pz2026122710', 'pz2026122806', 'pz2026122807', 'pz2026122808', 'pz2026122809', 'pz2026122810', 'pz2026122906', 'pz2026122907', 'pz2026122908', 'pz2026122909', 'pz2026122910', 'pz2026123006', 'pz2026123007', 'pz2026123008', 'pz2026123009', 'pz2026123010'] },
+    { key: 'map', name: '地図', desc: '日本地図と47都道府県', ids: null, pageSize: 20 }
+  ];
+  var menuState = { genre: null, page: 0 }; // genre が null ならジャンル選択
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = { img: 0 };
+  var G = null; // current game
+
+  /* ---------- 保存 ---------- */
+  function loadStore() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
+    var src = (s && s.best && typeof s.best === 'object') ? s.best : {};
+    var best = {}, changed = false, k, v;
+    // 新しい形式（絵ごと）
+    for (k in src) {
+      v = src[k];
+      if (k.indexOf('|') < 0 && typeof v === 'number' && isFinite(v) && v > 0) best[k] = v;
+    }
+    // 古い形式（絵|むずかしさ）：今のピース数と同じだった記録だけ引き継ぐ
+    for (k in src) {
+      if (k.indexOf('|') < 0) continue;
+      changed = true;
+      v = src[k];
+      var parts = k.split('|');
+      for (var i = 0; i < IMAGES.length; i++) {
+        var im = IMAGES[i];
+        if (im.id === parts[0] && im.oldDiff !== undefined && String(im.oldDiff) === parts[1] &&
+            typeof v === 'number' && isFinite(v) && v > 0) {
+          if (!best[im.id] || v < best[im.id]) best[im.id] = v;
+        }
+      }
+    }
+    var out = {};
+    if (s && typeof s === 'object') for (k in s) out[k] = s[k];
+    out.best = best;
+    if (changed) saveStore(out);
+    return out;
+  }
+  function saveStore(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function bestKey(i) { return IMAGES[i].id; }
+  function fmt(ms) {
+    var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+    s = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---------- ガチャ ---------- */
+  // 最初から持っている絵
+  var INITIAL_OWNED = ['profile', 'hosizora', 'nihon'];
+  function ownedMap(store) { return (store.owned && typeof store.owned === 'object') ? store.owned : {}; }
+  function isOwned(store, i) {
+    var id = IMAGES[i].id;
+    return INITIAL_OWNED.indexOf(id) >= 0 || !!ownedMap(store)[id] || !!store.best[id];
+  }
+  function ownedCount(store) {
+    var n = 0;
+    for (var i = 0; i < IMAGES.length; i++) if (isOwned(store, i)) n++;
+    return n;
+  }
+  // 残りの回数 ＝ 完成した絵の枚数（ベストタイムがある絵）− ガチャなどで持っている、最初の3枚以外の絵の枚数
+  // 保存されている store.gacha（前の数え方）は使わない
+  function gachaLeft(store) {
+    var done = 0, got = 0, om = ownedMap(store);
+    for (var i = 0; i < IMAGES.length; i++) {
+      var id = IMAGES[i].id;
+      if (store.best[id]) done++;
+      if (INITIAL_OWNED.indexOf(id) < 0 && (om[id] || store.best[id])) got++;
+    }
+    return Math.max(0, done - got);
+  }
+  function unownedList(store) {
+    var out = [];
+    for (var i = 0; i < IMAGES.length; i++) if (!isOwned(store, i)) out.push(i);
+    return out;
+  }
+  function updateGachaBox() {
+    var store = loadStore(), left = gachaLeft(store), rest = unownedList(store).length;
+    $('gachaOwned').textContent = '持っている絵 ' + ownedCount(store) + ' / ' + IMAGES.length;
+    var btn = $('gachaBtn'), hint = $('gachaHint');
+    btn.textContent = 'ガチャ（残り' + left + '回）';
+    if (rest === 0) {
+      btn.disabled = true;
+      hint.textContent = 'すべての絵が集まりました！';
+    } else if (left <= 0) {
+      btn.disabled = true;
+      hint.textContent = '絵を初めて完成させると、ガチャを1回引けます。';
+    } else {
+      btn.disabled = false;
+      hint.textContent = '';
+    }
+  }
+
+  var gachaIdx = -1;
+  function openGachaDlg() {
+    $('gachaDlg').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGachaDlg() {
+    if (!$('gachaDlg').classList.contains('show')) return;
+    $('gachaDlg').classList.remove('show');
+    document.body.style.overflow = '';
+    updateGachaBox();
+    $('gachaBtn').focus({ preventScroll: true });
+  }
+  function setGachaThumb(i) {
+    var box = $('gachaThumb'); box.innerHTML = '';
+    if (i < 0) return;
+    var im = IMAGES[i], done = !!loadStore().best[bestKey(i)], t;
+    if (done) { t = document.createElement('img'); t.src = im.src; }
+    else { t = document.createElement('canvas'); t.width = 300; t.height = 170; mosaic(t, im); }
+    t.className = 'thumb'; t.setAttribute('aria-hidden', 'true');
+    box.appendChild(t);
+  }
+  function drawGacha() {
+    var store = loadStore(), rest = unownedList(store);
+    gachaIdx = -1;
+    $('gachaPlay').hidden = false;
+    $('gachaDlgTitle').textContent = 'ガチャの結果';
+    if (rest.length === 0) {
+      // すべて持っているときは、回数を減らさずに知らせるだけ
+      $('gachaThumb').innerHTML = '';
+      $('gachaName').textContent = 'すべての絵が集まりました！';
+      $('gachaMsg').textContent = '';
+      $('gachaPlay').hidden = true;
+      openGachaDlg(); $('gachaClose').focus({ preventScroll: true });
+      return;
+    }
+    if (gachaLeft(store) <= 0) { updateGachaBox(); return; }
+    var pick = rest[Math.floor(Math.random() * rest.length)];
+    var owned = {};
+    for (var k in ownedMap(store)) owned[k] = ownedMap(store)[k];
+    owned[IMAGES[pick].id] = 1;
+    store.owned = owned;
+    saveStore(store);
+    updateGachaBox();
+    gachaIdx = pick;
+    setGachaThumb(pick);
+    $('gachaName').textContent = IMAGES[pick].name;
+    $('gachaMsg').textContent = 'を手に入れました！';
+    openGachaDlg(); $('gachaPlay').focus({ preventScroll: true });
+  }
+  // 持っていない絵をタップしたときの案内
+  function showLockedMsg() {
+    gachaIdx = -1;
+    $('gachaThumb').innerHTML = '';
+    $('gachaDlgTitle').textContent = 'まだ持っていない絵です';
+    $('gachaName').textContent = '？？？';
+    $('gachaMsg').textContent = 'ガチャで手に入れよう';
+    $('gachaPlay').hidden = true;
+    openGachaDlg(); $('gachaClose').focus({ preventScroll: true });
+  }
+
+  /* ---------- メニュー ---------- */
+  // まだ完成していない絵は、モザイク（約9ブロック）にして見せる
+  var thumbCache = {};
+  function mosaic(cv, im) {
+    var img = thumbCache[im.src];
+    if (!img) { img = new Image(); img.src = im.src; thumbCache[im.src] = img; }
+    var draw = function () {
+      var W = cv.width, H = cv.height;
+      var bw = 9, bh = Math.max(2, Math.round(bw * H / W));
+      var small = document.createElement('canvas'); small.width = bw; small.height = bh;
+      var sc = small.getContext('2d');
+      // サムネイルと同じく、中央を切り抜いて表示
+      var r = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+      var sw = bw / r, sh = bh / r;
+      sc.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, bw, bh);
+      var ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(small, 0, 0, bw, bh, 0, 0, W, H);
+    };
+    if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw);
+  }
+
+  function genreImages(g) {
+    var out = [];
+    IMAGES.forEach(function (im, i) {
+      var inGenre;
+      if (g.ids) inGenre = g.ids.indexOf(im.id) >= 0;
+      else {
+        // ids がないジャンル（地図）には、ほかのジャンルに入っていない絵を入れる
+        inGenre = !GENRES.some(function (o) { return o.ids && o.ids.indexOf(im.id) >= 0; });
+      }
+      if (inGenre) out.push(i);
+    });
+    return out;
+  }
+  function genreOfImage(i) {
+    for (var k = 0; k < GENRES.length; k++) if (genreImages(GENRES[k]).indexOf(i) >= 0) return GENRES[k];
+    return null;
+  }
+
+  function buildGenres() {
+    var box = $('genres'); box.innerHTML = '';
+    var store = loadStore();
+    GENRES.forEach(function (g) {
+      var list = genreImages(g);
+      var doneN = list.filter(function (i) { return !!store.best[bestKey(i)]; }).length;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pz-genrebtn'; b.dataset.genre = g.key;
+      var n1 = document.createElement('span'); n1.className = 'gname'; n1.textContent = g.name; b.appendChild(n1);
+      b.addEventListener('click', function () { menuState.genre = g.key; menuState.page = 0; buildMenu(); window.scrollTo(0, 0); });
+      box.appendChild(b);
+    });
+  }
+
+  function makePager(g, page, pages, total, from, to) {
+    var wrap = document.createElement('div');
+    wrap.style.display = 'contents';
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'pz-btn pz-prev'; prev.textContent = '← 前のページ'; prev.disabled = page <= 0;
+    var info = document.createElement('span'); info.className = 'pinfo';
+    info.textContent = (page + 1) + ' / ' + pages + 'ページ（' + (from + 1) + '〜' + to + ' / ' + total + '件）';
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'pz-btn pz-next'; next.textContent = '次のページ →'; next.disabled = page >= pages - 1;
+    prev.addEventListener('click', function () { if (menuState.page > 0) { menuState.page--; buildMenu(); scrollToList(); } });
+    next.addEventListener('click', function () { if (menuState.page < pages - 1) { menuState.page++; buildMenu(); scrollToList(); } });
+    wrap.appendChild(prev); wrap.appendChild(info); wrap.appendChild(next);
+    return wrap;
+  }
+  function scrollToList() {
+    var el = $('listView');
+    var y = Math.max(0, window.scrollY + el.getBoundingClientRect().top - 8);
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }
+
+  function buildMenu() {
+    var g = null;
+    for (var k = 0; k < GENRES.length; k++) if (GENRES[k].key === menuState.genre) g = GENRES[k];
+    if (!g) {
+      menuState.genre = null;
+      $('listView').hidden = true; $('genreView').hidden = false;
+      buildGenres();
+      updateGachaBox();
+      return;
+    }
+    $('genreView').hidden = true; $('listView').hidden = false;
+    var all = genreImages(g);
+    $('listLabel').textContent = g.name + 'の絵を選ぶ（' + all.length + '枚）';
+    var size = g.pageSize || all.length || 1;
+    var pages = Math.max(1, Math.ceil(all.length / size));
+    if (menuState.page >= pages) menuState.page = pages - 1;
+    if (menuState.page < 0) menuState.page = 0;
+    var from = menuState.page * size, to = Math.min(all.length, from + size);
+    var paged = pages > 1;
+    ['pagerTop', 'pager'].forEach(function (pid) {
+      var pg = $(pid); pg.innerHTML = ''; pg.hidden = !paged;
+      if (paged) pg.appendChild(makePager(g, menuState.page, pages, all.length, from, to));
+    });
+
+    var imgs = $('imgs'); imgs.innerHTML = '';
+    var store = loadStore();
+    all.slice(from, to).forEach(function (i) {
+      var im = IMAGES[i];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pz-imgbtn';
+      b.setAttribute('aria-haspopup', 'dialog');
+      var done = !!store.best[bestKey(i)];
+      b.dataset.done = done ? '1' : '0';
+      if (!isOwned(store, i)) {
+        b.classList.add('pz-textonly', 'pz-lockedbtn');
+        b.dataset.owned = '0';
+        b.setAttribute('aria-label', '？？？　ガチャで手に入れよう');
+        var lk = document.createElement('span'); lk.className = 'lock'; lk.setAttribute('aria-hidden', 'true'); lk.textContent = '🔒'; b.appendChild(lk);
+        b.appendChild(document.createTextNode('？？？'));
+        var ls = document.createElement('span'); ls.className = 'st'; ls.textContent = 'ガチャで手に入れよう'; b.appendChild(ls);
+        b.addEventListener('click', function () { showLockedMsg(); });
+        imgs.appendChild(b);
+        return;
+      }
+      b.dataset.owned = '1';
+      b.dataset.idx = String(i);
+      // 都道府県は一覧を軽くするため、画像（モザイク）を出さず文字だけにする
+      if (im.textOnly) { b.classList.add('pz-textonly'); }
+      else {
+        var t;
+        if (done) { t = document.createElement('img'); t.src = im.src; t.loading = 'lazy'; }
+        else { t = document.createElement('canvas'); t.width = 300; t.height = 120; mosaic(t, im); }
+        t.className = 'thumb'; t.setAttribute('aria-hidden', 'true');
+        b.appendChild(t);
+      }
+      b.appendChild(document.createTextNode(im.name));
+      var sm = document.createElement('small'); sm.textContent = (im.cols * im.rows) + 'ピース'; b.appendChild(sm);
+      var st = document.createElement('span');
+      st.className = 'st' + (done ? ' done' : '');
+      st.textContent = done ? '完成済み　ベスト ' + fmt(store.best[bestKey(i)]) : (im.textOnly ? '' : '完成するとはっきり見えます');
+      b.appendChild(st);
+      b.addEventListener('click', function () { openDlg(i, b); });
+      imgs.appendChild(b);
+    });
+  }
+  $('gachaBtn').addEventListener('click', drawGacha);
+  $('gachaClose').addEventListener('click', closeGachaDlg);
+  $('gachaPlay').addEventListener('click', function () {
+    if (gachaIdx < 0) { closeGachaDlg(); return; }
+    var i = gachaIdx;
+    $('gachaDlg').classList.remove('show');
+    document.body.style.overflow = '';
+    sel.img = i; startGame(i); window.scrollTo(0, 0);
+  });
+  $('gachaDlg').addEventListener('click', function (e) { if (e.target === this) closeGachaDlg(); });
+  document.addEventListener('keydown', function (e) {
+    if ($('gachaDlg').classList.contains('show') && e.key === 'Escape') closeGachaDlg();
+  });
+
+  $('genreBackBtn').addEventListener('click', function () {
+    menuState.genre = null; menuState.page = 0; buildMenu(); window.scrollTo(0, 0);
+    var first = $('genres').querySelector('.pz-genrebtn'); if (first) first.focus({ preventScroll: true });
+  });
+
+  /* ---------- スタートのダイアログ ---------- */
+  var dlgIdx = -1, dlgFrom = null;
+  function openDlg(i, from) {
+    var im = IMAGES[i], best = loadStore().best[bestKey(i)];
+    dlgIdx = i; dlgFrom = from || null;
+    var box = $('dlgThumb'); box.innerHTML = '';
+    var t;
+    if (best) { t = document.createElement('img'); t.src = im.src; }
+    else { t = document.createElement('canvas'); t.width = 300; t.height = 170; mosaic(t, im); }
+    t.className = 'thumb'; t.setAttribute('aria-hidden', 'true');
+    box.appendChild(t);
+    $('dlgName').textContent = im.name;
+    $('dlgPieces').textContent = (im.cols * im.rows) + 'ピース' + (best ? '　完成済み' : '');
+    $('dlgBest').textContent = best ? 'ベストタイム：' + fmt(best) : 'ベストタイム：まだ記録がありません';
+    $('dlgView').hidden = !best;
+    $('startDlg').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    $('dlgStart').focus({ preventScroll: true });
+  }
+  function closeDlg() {
+    if (!$('startDlg').classList.contains('show')) return;
+    $('startDlg').classList.remove('show');
+    document.body.style.overflow = '';
+    if (dlgFrom && dlgFrom.focus) dlgFrom.focus({ preventScroll: true });
+  }
+
+  /* ---------- ジグソーの形 ---------- */
+  function rnd(a) { return Math.random() < 0.5 ? 1 : -1; }
+  // 辺 A->B の上に、つまみ（s=+1 で外向き、-1 でへこみ、0 でまっすぐ）を描く。時計回りに進む前提。
+  function edge(p, ax, ay, bx, by, s, t) {
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy);
+    var ux = dx / L, uy = dy / L, nx = -uy, ny = ux; // n は内側
+    var d = -s * t;
+    function pt(u, v) { return [ax + ux * u * L + nx * v * d, ay + uy * u * L + ny * v * d]; }
+    function line(u, v) { var q = pt(u, v); p.lineTo(q[0], q[1]); }
+    function bez(a, b, c, e, f, g) {
+      var q1 = pt(a, b), q2 = pt(c, e), q3 = pt(f, g);
+      p.bezierCurveTo(q1[0], q1[1], q2[0], q2[1], q3[0], q3[1]);
+    }
+    if (s === 0) { p.lineTo(bx, by); return; }
+    line(0.34, 0);
+    bez(0.42, 0, 0.47, 0.12, 0.46, 0.3);
+    bez(0.45, 0.5, 0.33, 0.55, 0.36, 0.72);
+    bez(0.38, 0.95, 0.44, 1.0, 0.5, 1.0);
+    bez(0.56, 1.0, 0.62, 0.95, 0.64, 0.72);
+    bez(0.67, 0.55, 0.55, 0.5, 0.54, 0.3);
+    bez(0.53, 0.12, 0.58, 0, 0.66, 0);
+    p.lineTo(bx, by);
+  }
+
+  /* ---------- ゲーム ---------- */
+  function startGame(imgIdx) {
+    $('pzTitle').textContent = IMAGES[imgIdx].name; document.title = IMAGES[imgIdx].name + ' | ひみつの空間';
+    var hc = $('pzHeadCredit'); if (IMAGES[imgIdx].credit) { hc.innerHTML = IMAGES[imgIdx].credit; hc.hidden = false; } else { hc.innerHTML = ''; hc.hidden = true; }
+    stopTimer();
+    var im = IMAGES[imgIdx];
+    G = {
+      imgIdx: imgIdx, cols: im.cols, rows: im.rows, n: im.cols * im.rows,
+      pieces: [], moves: 0, locked: 0, startedAt: 0, elapsed: 0, timer: null,
+      finished: false, drag: null, zTop: 100, W: 0, H: 0,
+      hs: [], vs: [], img: new Image(), ready: false, lastWidth: 0
+    };
+    // つまみの向き
+    var r, c;
+    for (r = 0; r <= G.rows; r++) { G.hs[r] = []; for (c = 0; c < G.cols; c++) G.hs[r][c] = (r === 0 || r === G.rows) ? 0 : rnd(); }
+    for (r = 0; r < G.rows; r++) { G.vs[r] = []; for (c = 0; c <= G.cols; c++) G.vs[r][c] = (c === 0 || c === G.cols) ? 0 : rnd(); }
+    for (r = 0; r < G.rows; r++) for (c = 0; c < G.cols; c++) {
+      G.pieces.push({ r: r, c: c, fx: 0, fy: 0, locked: false, z: 0, el: null, path: null, px: 0, py: 0 });
+    }
+    $('menu').hidden = true; $('play').hidden = false;
+    $('restartBtn').hidden = false;
+    $('doneBack').querySelector('p').textContent = '絵をタップすると結果に戻ります';
+    $('backBtn').textContent = '結果に戻る';
+    $('doneBack').hidden = true;
+    $('total').textContent = G.n; $('done').textContent = 0;
+    $('moves').textContent = 0; $('time').textContent = '00:00';
+    var best = loadStore().best[bestKey(imgIdx)];
+    $('bestNow').textContent = best ? 'ベスト ' + fmt(best) : '';
+    G.img.onload = function () { G.ready = true; layout(true); };
+    G.img.src = im.src;
+    window.__puzzle = G;
+  }
+
+  function areaWidth() {
+    var host = $('host');
+    // 盤面の左右にはみ出すピース用の余白（pad）ぶんだけ、画面幅に収まるようにする
+    var W = Math.max(200, Math.min(host.clientWidth, 720));
+    var im = G ? IMAGES[G.imgIdx] : null;
+    if (im) {
+      var side = (document.documentElement.clientWidth - W) / 2;
+      var cell = 0.22 * Math.min(W / G.cols, W * im.h / im.w / G.rows) * 1.05 + 3;
+      if (side < cell) W = Math.max(200, Math.floor(W - 2 * (cell - side) - 2));
+    }
+    return W;
+  }
+
+  // 盤面と、ばらまいたピースの置き場を計算して、ピースを描く
+  function layout(scatter) {
+    if (!G || !G.ready) return;
+    var im = IMAGES[G.imgIdx];
+    var W = areaWidth(), H = Math.round(W * im.h / im.w);
+    var cw = W / G.cols, ch = H / G.rows;
+    var t = 0.22 * Math.min(cw, ch), pad = Math.ceil(t * 1.05);
+    var trayTop = H + 14;
+    var trayH = Math.ceil(G.n * (cw + pad) * (ch + pad) * 0.95 / W + ch * 1.4);
+    G.W = W; G.H = H; G.cw = cw; G.ch = ch; G.t = t; G.pad = pad; G.trayTop = trayTop; G.trayH = trayH;
+    G.lastWidth = $('host').clientWidth;
+    var area = $('area');
+    area.innerHTML = '';
+    area.style.width = W + 'px';
+    area.style.height = (trayTop + trayH) + 'px';
+    var board = document.createElement('div');
+    board.className = 'pz-board';
+    board.style.width = W + 'px'; board.style.height = H + 'px';
+    var gi = document.createElement('img'); gi.src = im.src; gi.alt = ''; board.appendChild(gi);
+    area.appendChild(board); G.boardEl = board;
+    var tray = document.createElement('div');
+    tray.className = 'pz-tray'; tray.style.top = trayTop + 'px'; tray.style.width = W + 'px'; tray.style.height = trayH + 'px';
+    tray.textContent = 'ここにピースがあります';
+    area.appendChild(tray);
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var hit = document.createElement('canvas').getContext('2d');
+    G.hit = hit;
+    // 初回だけ置き場所を決める（以後は割合で保持）
+    if (scatter) {
+      var slots = [], k = Math.ceil(Math.sqrt(G.n * (W / trayH))), kr = Math.ceil(G.n / Math.max(1, k));
+      var ncol = Math.max(1, Math.min(G.n, Math.round(Math.sqrt(G.n * W / Math.max(1, trayH - ch)))));
+      var nrow = Math.ceil(G.n / ncol);
+      var sw = (W - cw) / ncol, sh = (trayH - ch - 8) / nrow;
+      var i, j;
+      for (i = 0; i < nrow; i++) for (j = 0; j < ncol; j++) slots.push([j, i]);
+      shuffle(slots);
+      G.pieces.forEach(function (p, idx) {
+        if (p.locked) return;
+        var s = slots[idx % slots.length];
+        var x = s[0] * sw + (Math.random() * 0.6 + 0.1) * Math.max(4, sw - 0) * 0.5 + 2;
+        var y = trayTop + 6 + s[1] * sh + Math.random() * Math.max(2, sh * 0.35);
+        x = Math.max(2, Math.min(W - cw - 2, x));
+        p.fx = x / W; p.fy = y / W;
+        p.z = Math.floor(Math.random() * 90) + 10;
+      });
+    }
+    G.pieces.forEach(function (p) {
+      var cvs = document.createElement('canvas');
+      var cwp = Math.ceil(cw + pad * 2), chp = Math.ceil(ch + pad * 2);
+      cvs.width = Math.round(cwp * dpr); cvs.height = Math.round(chp * dpr);
+      cvs.style.width = cwp + 'px'; cvs.style.height = chp + 'px';
+      cvs.className = 'pz-piece' + (p.locked ? ' locked' : '');
+      cvs.dataset.r = p.r; cvs.dataset.c = p.c;
+      var ctx = cvs.getContext('2d');
+      ctx.scale(dpr, dpr);
+      var path = new Path2D();
+      var x0 = pad, y0 = pad;
+      path.moveTo(x0, y0);
+      edge(path, x0, y0, x0 + cw, y0, -G.hs[p.r][p.c], t);
+      edge(path, x0 + cw, y0, x0 + cw, y0 + ch, G.vs[p.r][p.c + 1], t);
+      edge(path, x0 + cw, y0 + ch, x0, y0 + ch, G.hs[p.r + 1][p.c], t);
+      edge(path, x0, y0 + ch, x0, y0, -G.vs[p.r][p.c], t);
+      path.closePath();
+      ctx.save();
+      ctx.clip(path);
+      ctx.drawImage(G.img, pad - p.c * cw, pad - p.r * ch, W, H);
+      ctx.restore();
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(path);
+      ctx.save(); ctx.clip(path);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2; ctx.translate(0.8, 0.8); ctx.stroke(path);
+      ctx.restore();
+      p.el = cvs; p.path = path;
+      area.appendChild(cvs);
+      place(p);
+    });
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function place(p) {
+    if (p.locked) { p.fx = p.c * G.cw / G.W; p.fy = p.r * G.ch / G.W; }
+    var x = p.fx * G.W, y = p.fy * G.W;
+    p.px = x; p.py = y;
+    p.el.style.left = (x - G.pad) + 'px';
+    p.el.style.top = (y - G.pad) + 'px';
+    p.el.style.zIndex = p.locked ? 1 : p.z;
+  }
+
+  /* ---------- ドラッグ（マウス・タッチ共通：Pointer Events） ---------- */
+  function pieceAt(px, py) {
+    var list = G.pieces.filter(function (p) { return !p.locked; }).sort(function (a, b) { return b.z - a.z; });
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      var lx = px - (p.px - G.pad), ly = py - (p.py - G.pad);
+      if (G.hit.isPointInPath(p.path, lx, ly)) return p;
+    }
+    return null;
+  }
+  function areaPoint(e) {
+    var r = $('area').getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+  function onDown(e) {
+    if (!G || G.finished || G.drag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var pt = areaPoint(e), p = pieceAt(pt[0], pt[1]);
+    if (!p) return;
+    e.preventDefault();
+    try { $('area').setPointerCapture(e.pointerId); } catch (err) {}
+    G.zTop++; p.z = G.zTop; p.el.style.zIndex = p.z; p.el.classList.add('dragging');
+    G.drag = { p: p, id: e.pointerId, ox: pt[0] - p.px, oy: pt[1] - p.py, cx: e.clientX, cy: e.clientY, scrollTimer: null };
+    if (!G.startedAt) startTimer();
+    G.drag.scrollTimer = setInterval(autoScroll, 30);
+  }
+  function moveTo() {
+    var d = G.drag; if (!d) return;
+    var r = $('area').getBoundingClientRect();
+    var x = d.cx - r.left - d.ox, y = d.cy - r.top - d.oy;
+    var maxY = G.trayTop + G.trayH - G.ch;
+    x = Math.max(-G.pad * 0.5, Math.min(G.W - G.cw + G.pad * 0.5, x));
+    y = Math.max(-G.pad * 0.5, Math.min(maxY + G.pad * 0.5, y));
+    d.p.fx = x / G.W; d.p.fy = y / G.W; place(d.p);
+  }
+  function onMove(e) {
+    var d = G && G.drag; if (!d || e.pointerId !== d.id) return;
+    e.preventDefault();
+    d.cx = e.clientX; d.cy = e.clientY; moveTo();
+  }
+  function autoScroll() {
+    var d = G && G.drag; if (!d) return;
+    var edgePx = 70, dy = 0;
+    if (d.cy < edgePx) dy = -Math.ceil((edgePx - d.cy) / 6);
+    else if (d.cy > window.innerHeight - edgePx) dy = Math.ceil((d.cy - (window.innerHeight - edgePx)) / 6);
+    if (dy) { window.scrollBy({ top: dy, behavior: 'instant' }); moveTo(); }
+  }
+  function onUp(e) {
+    var d = G && G.drag; if (!d || (e && e.pointerId !== d.id)) return;
+    clearInterval(d.scrollTimer);
+    G.drag = null;
+    var p = d.p;
+    p.el.classList.remove('dragging');
+    try { $('area').releasePointerCapture(d.id); } catch (err) {}
+    G.moves++; $('moves').textContent = G.moves;
+    var tx = p.c * G.cw, ty = p.r * G.ch;
+    var dist = Math.sqrt(Math.pow(p.px - tx, 2) + Math.pow(p.py - ty, 2));
+    if (dist < Math.min(G.cw, G.ch) * 0.38) {
+      p.locked = true; p.el.classList.add('locked'); place(p);
+      G.locked++; $('done').textContent = G.locked;
+      if (G.locked === G.n) finish();
+    }
+  }
+  // 画面スクロールを止める（タッチ中のドラッグ）
+  document.addEventListener('touchmove', function (e) { if (G && G.drag) e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', function (e) { if (G && G.drag) e.preventDefault(); });
+
+  /* ---------- タイマー・完成 ---------- */
+  function startTimer() {
+    G.startedAt = Date.now();
+    G.timer = setInterval(function () { G.elapsed = Date.now() - G.startedAt; $('time').textContent = fmt(G.elapsed); }, 250);
+  }
+  function stopTimer() { if (G && G.timer) { clearInterval(G.timer); G.timer = null; } if (G && G.drag) { clearInterval(G.drag.scrollTimer); } }
+  function finish() {
+    stopTimer();
+    G.finished = true;
+    G.elapsed = Date.now() - G.startedAt; $('time').textContent = fmt(G.elapsed);
+    var store = loadStore(), key = bestKey(G.imgIdx), prev = store.best[key], msg;
+    var leftBefore = gachaLeft(store);
+    if (!prev || G.elapsed < prev) { store.best[key] = G.elapsed; saveStore(store); msg = prev ? 'ベスト更新！（前のベスト ' + fmt(prev) + '）' : '初めての記録です！ ベスト更新！'; }
+    else msg = 'ベストタイム：' + fmt(prev);
+    $('cTime').textContent = fmt(G.elapsed); $('cMoves').textContent = G.moves; $('cBest').textContent = msg;
+    // 初めての完成で、引ける回数が実際に増えたときだけ知らせる（すべて持っているときは出さない）
+    $('cGacha').hidden = !(!prev && gachaLeft(store) > leftBefore && unownedList(store).length > 0);
+    cleanView(true);
+    // 少しの間、完成した絵をそのまま見せてから結果を出す
+    var g = G;
+    G.finishTimer = setTimeout(function () { if (G === g && G.finished) $('clear').classList.add('show'); }, 1400);
+  }
+
+  /* ---------- ボタン ---------- */
+  function cleanView(on) {
+    if (!G) return;
+    $('area').classList.toggle('clean', on);
+    $('area').style.height = on ? G.H + 'px' : (G.trayTop + G.trayH) + 'px';
+    if (G.boardEl) G.boardEl.classList.toggle('full', on);
+  }
+  function scrollToBoard() {
+    var a = $('area').getBoundingClientRect();
+    var y = Math.max(0, window.scrollY + a.top - Math.max(8, (window.innerHeight - G.H) / 2));
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }
+  function viewDone() {
+    if (!G || !G.finished) return;
+    clearTimeout(G.finishTimer);
+    $('clear').classList.remove('show'); cleanView(true);
+    $('doneBack').hidden = false; scrollToBoard();
+  }
+  function backToResult() {
+    if (!G || !G.finished) return;
+    if (G.viewOnly) { toMenu(); return; }
+    $('doneBack').hidden = true; $('clear').classList.add('show');
+  }
+  // 一覧のスタート画面から、完成した絵を見る（完成後の「完成した絵を見る」と同じ表示）
+  var viewIdx = -1;
+  function viewPicture(i) {
+    viewIdx = i;
+    startGame(i);
+    G.viewOnly = true;
+    G.finished = true;
+    $('time').textContent = '--:--';
+    $('restartBtn').hidden = true;
+    $('doneBack').querySelector('p').textContent = '絵をタップすると一覧に戻ります';
+    $('backBtn').textContent = '一覧に戻る';
+    $('doneBack').hidden = false;
+    var g = G;
+    var show = function () {
+      if (G !== g) return;
+      G.pieces.forEach(function (p) { p.locked = true; });
+      layout(false);
+      G.locked = G.n; $('done').textContent = G.n;
+      cleanView(true);
+      scrollToBoard();
+    };
+    if (G.ready) show(); else G.img.addEventListener('load', function () { setTimeout(show, 0); });
+    window.scrollTo(0, 0);
+  }
+  function endDoneView() {
+    if (G) clearTimeout(G.finishTimer);
+    $('doneBack').hidden = true; cleanView(false);
+  }
+
+  function toMenu() { var wasView = !!(G && G.viewOnly); endDoneView(); stopTimer(); $('clear').classList.remove('show'); $('play').hidden = true; $('menu').hidden = false; $('pzHeadCredit').hidden = true; $('pzHeadCredit').innerHTML = ''; $('pzTitle').textContent = 'ジグソーパズル'; document.title = 'ジグソーパズル | ひみつの空間'; if (G) { var gg = genreOfImage(G.imgIdx); if (gg && menuState.genre !== gg.key) { menuState.genre = gg.key; menuState.page = 0; } } buildMenu(); G = null; window.scrollTo(0, 0);
+    if (wasView && viewIdx >= 0) { var vb = $('imgs').querySelectorAll('.pz-imgbtn'); var vg = null; for (var q = 0; q < vb.length; q++) { if (vb[q].dataset.idx === String(viewIdx)) vg = vb[q]; } if (vg) { vg.focus({ preventScroll: true }); var y2 = Math.max(0, window.scrollY + vg.getBoundingClientRect().top - window.innerHeight / 3); window.scrollTo(0, y2); } else { var lb = $('listView'); if (!lb.hidden) scrollToList(); } }
+  }
+  function again() { endDoneView(); $('clear').classList.remove('show'); startGame(G.imgIdx); }
+  $('dlgStart').addEventListener('click', function () {
+    if (dlgIdx < 0) return;
+    sel.img = dlgIdx; closeDlg(); startGame(dlgIdx); window.scrollTo(0, 0);
+  });
+  $('dlgCancel').addEventListener('click', closeDlg);
+  $('dlgView').addEventListener('click', function () {
+    if (dlgIdx < 0 || !loadStore().best[bestKey(dlgIdx)]) return;
+    var i = dlgIdx; closeDlg(); viewPicture(i);
+  });
+  $('startDlg').addEventListener('click', function (e) { if (e.target === this) closeDlg(); });
+  document.addEventListener('keydown', function (e) {
+    if (!$('startDlg').classList.contains('show')) return;
+    if (e.key === 'Escape') { closeDlg(); return; }
+    if (e.key === 'Tab') {
+      var f = [$('dlgStart'), $('dlgView'), $('dlgCancel')].filter(function (el) { return !el.hidden; });
+      var idx = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[e.shiftKey ? (idx <= 0 ? 1 : 0) : (idx === 1 ? 0 : 1)].focus({ preventScroll: true });
+    }
+  });
+  $('restartBtn').addEventListener('click', function () { endDoneView(); if (G) startGame(G.imgIdx); });
+  $('menuBtn').addEventListener('click', toMenu);
+  $('viewBtn').addEventListener('click', viewDone);
+  $('backBtn').addEventListener('click', backToResult);
+  $('area').addEventListener('click', function (e) { if (G && G.finished && $('doneBack').hidden === false && e.target.tagName === 'IMG') backToResult(); });
+  $('againBtn').addEventListener('click', function () { again(); });
+  $('toMenuBtn').addEventListener('click', toMenu);
+
+  var area = $('area');
+  area.addEventListener('pointerdown', onDown);
+  area.addEventListener('pointermove', onMove);
+  area.addEventListener('pointerup', onUp);
+  area.addEventListener('pointercancel', onUp);
+
+  var rt = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (G && G.ready && !G.drag && Math.abs($('host').clientWidth - G.lastWidth) > 2) layout(false); if (G && G.finished) cleanView(true); }, 200);
+  });
+
+  buildMenu();
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>お絵かきロジック・イラストパズル（全30問） | ひみつの空間</title>
+<meta name="description" content="数字のヒントを手がかりにマスを塗り、隠れたドット絵イラストを完成させる「お絵かきロジック」が無料で遊べます。5×5の入門から15×15の上級まで全30問。クリアするとイラスト図鑑に絵とタイトルが登録されます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== お絵かきロジック UI ===== */
+.ng-hidden { display: none !important; }
+.ng-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.ng-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ng-title { margin: 0; font-size: 1.25rem; }
+.ng-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.ng-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.ng-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ng-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.ng-btn:active { transform: translateY(1px); }
+.ng-btn[aria-pressed="false"] { color: #9aa8cc; }
+.ng-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.ng-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.ng-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.ng-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.ng-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.ng-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.ng-infobar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin: 0 0 10px; padding: 10px 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.ng-pinfo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ng-pno { font-size: 1.15rem; font-weight: bold; }
+.ng-plevel {
+  display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: bold;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff;
+}
+.ng-plevel.lv10 { background: #2a3a2a; border-color: #5d8a5d; color: #d8f5d8; }
+.ng-plevel.lv15 { background: #3a2a3e; border-color: #8a5d96; color: #f0d8f5; }
+.ng-ptitle { color: #ffd23f; font-weight: bold; }
+.ng-ptitle.secret { color: #9aa8cc; letter-spacing: 0.1em; }
+.ng-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; color: #d5def0; font-size: 0.92rem; }
+.ng-stats b { color: #b9c8ee; font-weight: bold; margin-right: 4px; }
+.ng-stats span.num { font-variant-numeric: tabular-nums; font-weight: bold; }
+
+.ng-modebar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+  margin: 0 0 10px;
+}
+.ng-modebar .ng-label { color: #b9c8ee; font-size: 0.88rem; font-weight: bold; margin-right: 2px; }
+.ng-mode {
+  min-width: 120px; min-height: 44px; font-size: 1.02rem; font-weight: bold;
+}
+.ng-mode[data-mode="fill"][aria-pressed="true"] { background: #2c4478; border-color: #8fb0f0; color: #fff; box-shadow: inset 0 0 0 1px #8fb0f0; }
+.ng-mode[data-mode="cross"][aria-pressed="true"] { background: #5a3a2a; border-color: #f0b08f; color: #fff; box-shadow: inset 0 0 0 1px #f0b08f; }
+.ng-mode[aria-pressed="false"] { color: #c3cdea; }
+
+.ng-status {
+  min-height: 40px; margin: 0 0 10px; padding: 7px 12px;
+  border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92);
+  text-align: center; font-weight: bold; font-size: 0.95rem;
+}
+.ng-status.good { color: #9ff0b5; }
+.ng-status.warn { color: #ffc9a8; }
+
+/* 盤 */
+.ng-board-outer { display: flex; justify-content: center; margin: 0 0 12px; max-width: 100%; }
+.ng-board-frame {
+  position: relative; max-width: 100%; padding: 8px;
+  border-radius: 12px; border: 1px solid #3d4d73;
+  background: #101833; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.ng-scroll { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.ng-board {
+  --cell: 34px;
+  --cluefs: 15px;
+  display: grid; width: max-content;
+  background: #0b1224;
+  border: 2px solid #8fa3d6;
+  border-radius: 4px;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.ng-board.done { touch-action: auto; }
+.ng-corner { background: #18243f; border-right: 2px solid #8fa3d6; border-bottom: 2px solid #8fa3d6; }
+.ng-clue {
+  display: flex; background: #18243f; color: #e6ecff;
+  font-size: var(--cluefs); font-weight: bold; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ng-clue.col { flex-direction: column; justify-content: flex-end; align-items: center; gap: 1px; width: var(--cell); padding: 4px 0 3px; border-bottom: 2px solid #8fa3d6; border-right: 1px solid #34456f; }
+.ng-clue.row { flex-direction: row; justify-content: flex-end; align-items: center; gap: 0.3em; height: var(--cell); padding: 0 5px 0 4px; border-right: 2px solid #8fa3d6; border-bottom: 1px solid #34456f; }
+.ng-clue.col.b5 { border-right: 2px solid #8fa3d6; }
+.ng-clue.row.b5 { border-bottom: 2px solid #8fa3d6; }
+.ng-clue.col span { display: block; padding: 2px 0; text-align: center; white-space: nowrap; transition: color 0.2s, opacity 0.2s; }
+.ng-clue.row span { display: block; padding: 0 1px; text-align: center; white-space: nowrap; transition: color 0.2s, opacity 0.2s; }
+.ng-clue.hl { background: #2a3f70; }
+.ng-clue.done span, .ng-clue.row.done { color: #6fbf8a; opacity: 0.6; }
+.ng-clue.done { background: #142a2a; }
+.ng-clue.done.hl { background: #1d3d3a; }
+.ng-cell {
+  position: relative; width: var(--cell); height: var(--cell);
+  background: #e9edf7;
+  border-right: 1px solid #9aa8cc; border-bottom: 1px solid #9aa8cc;
+  cursor: pointer;
+}
+.ng-cell.b5r { border-right: 2px solid #3b4d80; }
+.ng-cell.b5b { border-bottom: 2px solid #3b4d80; }
+.ng-cell.hl { background: #d6e2fb; }
+.ng-cell.f { background: #1d2a4d; }
+.ng-cell.f.hl { background: #263866; }
+.ng-cell.f::after {
+  content: ""; position: absolute; inset: 12%; border-radius: 3px;
+  background: linear-gradient(160deg, #3d5490, #1a2748);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.ng-cell.x::after {
+  content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #7b88ad; font-size: calc(var(--cell) * 0.7); line-height: 1; font-weight: bold;
+}
+.ng-cell.miss { box-shadow: inset 0 0 0 3px #ff7b7b; }
+.ng-cell.miss::after { background: linear-gradient(160deg, #a8506a, #6e2f45); }
+.ng-cell.hinted { animation: ngHint 0.9s ease-in-out 2; z-index: 2; }
+@keyframes ngHint { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(255,210,63,0); } 50% { box-shadow: inset 0 0 0 4px #ffd23f, 0 0 10px #ffd23f; } }
+.ng-cell.pop::after { animation: ngPop 0.18s ease-out; }
+@keyframes ngPop { from { transform: scale(0.4); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
+
+/* 完成した絵の表示 */
+.ng-board.reveal .ng-cell { background: #f4f6fc; }
+.ng-board.reveal .ng-cell.x::after { display: none; }
+.ng-board.reveal .ng-cell.f::after { inset: 0; border-radius: 0; background: var(--art, #1d2a4d); box-shadow: none; }
+.ng-board.reveal .ng-cell.miss { box-shadow: none; }
+.ng-board.reveal .ng-clue { opacity: 0.55; }
+
+.ng-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.ng-actions .ng-btn { flex: 1 1 110px; max-width: 200px; }
+
+/* 完成パネル */
+.ng-complete {
+  margin: 0 0 12px; padding: 16px 14px; text-align: center;
+  border: 2px solid #ffd23f; border-radius: 14px; background: linear-gradient(180deg, #1b2a4f, #141f3a);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: ngIn 0.35s ease-out;
+}
+@keyframes ngIn { from { transform: translateY(8px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.ng-complete h3 { margin: 0 0 6px; font-size: 1.35rem; color: #ffd23f; }
+.ng-complete .ng-art-title { margin: 0 0 10px; font-size: 1.1rem; }
+.ng-complete .ng-art-title strong { color: #ffd23f; font-size: 1.35rem; }
+.ng-thumb-big { display: inline-grid; padding: 6px; margin: 0 auto 10px; border-radius: 8px; background: #f4f6fc; border: 2px solid #8fa3d6; }
+.ng-thumb-big i { display: block; width: 14px; height: 14px; background: #f4f6fc; }
+.ng-thumb-big i.on { background: var(--art, #1d2a4d); }
+.ng-complete p { margin: 0 0 10px; color: #d5def0; }
+.ng-complete .ng-newrecord { color: #ffd23f; font-weight: bold; }
+.ng-complete-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* 図鑑 */
+.ng-gallery {
+  margin: 0 0 12px; padding: 12px 14px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.ng-gallery-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ng-gallery h3 { margin: 0; font-size: 1.12rem; }
+.ng-progress { color: #d5def0; font-size: 0.95rem; }
+.ng-progress strong { color: #ffd23f; font-size: 1.1rem; }
+.ng-progress-bar { height: 10px; border-radius: 999px; background: #0b1224; border: 1px solid #3d4d73; overflow: hidden; margin: 4px 0 10px; }
+.ng-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #3f6fd8, #ffd23f); transition: width 0.4s ease; }
+.ng-group-title { margin: 12px 0 6px; color: #b9c8ee; font-size: 0.95rem; font-weight: bold; }
+.ng-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ng-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px 6px; min-width: 0;
+  border: 1px solid #3d4d73; border-radius: 10px; background: #101833; color: #f5f7ff; cursor: pointer;
+  font-size: 0.82rem; line-height: 1.3;
+}
+.ng-card:hover { border-color: #b9c8ee; background: #18243f; }
+.ng-card.current { border-color: #ffd23f; box-shadow: inset 0 0 0 1px #ffd23f; }
+.ng-card .ng-card-no { color: #b9c8ee; font-weight: bold; }
+.ng-card .ng-card-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
+.ng-card.locked .ng-card-title { color: #7f8db3; letter-spacing: 0.08em; }
+.ng-card .ng-card-time { color: #9ff0b5; font-variant-numeric: tabular-nums; font-size: 0.78rem; }
+.ng-card .ng-card-time.doing { color: #f0b08f; }
+.ng-mini { display: grid; padding: 3px; border-radius: 5px; background: #f4f6fc; border: 1px solid #8fa3d6; }
+.ng-mini i { display: block; background: #f4f6fc; }
+.ng-mini.locked { background: #1a2545; border-color: #3d4d73; align-items: center; justify-content: center; color: #6b7aa3; font-style: normal; font-weight: bold; font-size: 1.4rem; }
+.ng-mini i.on { background: var(--art, #1d2a4d); }
+
+@media (max-width: 420px) {
+  .ng-title { font-size: 1.1rem; }
+  .ng-board-frame { padding: 4px; }
+  .ng-btn { padding: 4px 10px; font-size: 0.88rem; }
+  .ng-mode { min-width: 104px; }
+  .ng-cards { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ng-cell.hinted, .ng-cell.pop::after, .ng-complete { animation-duration: 0.01s; animation-iteration-count: 1; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="ng-topbar">
+    <div class="ng-title-group">
+      <h2 class="ng-title">お絵かきロジック</h2>
+      <span class="ng-badge">イラストパズル・全30問</span>
+    </div>
+    <div class="ng-controls">
+      <button type="button" class="ng-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="ng-btn" id="btnMiss" aria-pressed="false" title="まちがえて塗ったマスのお知らせ">ミスチェック OFF</button>
+    </div>
+  </div>
+
+  <p class="ng-lead">たて・よこの数字をヒントにマスを塗っていくと、隠れたドット絵のイラストが浮かび上がるパズルです。5×5の入門から15×15の上級まで、全30問のイラストを集めましょう。</p>
+
+  <div class="ng-infobar">
+    <div class="ng-pinfo">
+      <span class="ng-pno" id="pNo">問題 1</span>
+      <span class="ng-plevel" id="pLevel">入門 5×5</span>
+      <span class="ng-ptitle secret" id="pTitle">？？？</span>
+    </div>
+    <div class="ng-stats">
+      <span><b>⏱ タイム</b><span class="num" id="timer">00:00</span></span>
+      <span><b>ベスト</b><span class="num" id="bestTime">--:--</span></span>
+    </div>
+  </div>
+
+  <div class="ng-modebar" role="group" aria-label="マスの操作モード">
+    <span class="ng-label">操作モード</span>
+    <button type="button" class="ng-btn ng-mode" id="modeFill" data-mode="fill" aria-pressed="true">■ 塗る</button>
+    <button type="button" class="ng-btn ng-mode" id="modeCross" data-mode="cross" aria-pressed="false">× バツ</button>
+  </div>
+
+  <div class="ng-status" id="status" aria-live="polite">数字をヒントに、イラストがかくれているマスを塗りましょう。</div>
+
+  <div class="ng-board-outer">
+    <div class="ng-board-frame">
+      <div class="ng-scroll" id="boardScroll">
+        <div class="ng-board" id="board" role="grid" aria-label="お絵かきロジックの盤面"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ng-complete ng-hidden" id="completePanel" aria-live="polite">
+    <h3 id="completeHead">🎉 完成！</h3>
+    <p class="ng-art-title">かくれていたイラストは…「<strong id="completeTitle"></strong>」でした！</p>
+    <div class="ng-thumb-big" id="completeThumb" aria-hidden="true"></div>
+    <p id="completeInfo"></p>
+    <div class="ng-complete-actions">
+      <button type="button" class="ng-btn primary" id="btnNext">次の問題へ ▶</button>
+      <button type="button" class="ng-btn" id="btnReplay">もう一度あそぶ</button>
+      <button type="button" class="ng-btn gold" id="btnToGallery">イラスト図鑑を見る</button>
+    </div>
+  </div>
+
+  <div class="ng-actions">
+    <button type="button" class="ng-btn" id="btnUndo">↩ 1手戻す</button>
+    <button type="button" class="ng-btn gold" id="btnHint">💡 ヒント</button>
+    <button type="button" class="ng-btn" id="btnReset">🔄 リセット</button>
+    <button type="button" class="ng-btn" id="btnPrev">◀ 前の問題</button>
+    <button type="button" class="ng-btn" id="btnNextP">次の問題 ▶</button>
+  </div>
+
+  <section class="ng-gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="ng-gallery-head">
+      <h3 id="galleryTitle">🖼️ イラスト図鑑</h3>
+      <span class="ng-progress">クリア済み <strong id="clearCount">0</strong> / 30</span>
+    </div>
+    <div class="ng-progress-bar" aria-hidden="true"><div class="ng-progress-fill" id="progressFill"></div></div>
+    <p class="ng-lead" style="margin:0">問題を選ぶと、その問題に切り替わります。クリアするまでイラストとタイトルは「？？？」のまま。完成させると、図鑑に絵とタイトル、ベストタイムが記録されます。</p>
+    <div id="galleryGroups"></div>
+  </section>
+
+  <section class="ed-guide" id="guide">
+    <h2 class="ed-title">お絵かきロジックの遊び方と解き方のコツ</h2>
+    <p class="ed-intro">お絵かきロジックは、盤の上と左に書かれた数字を手がかりにしてマスを塗りつぶし、最後にかくれたイラストを完成させるパズルです。むずかしい計算はいらず、数字をよく見て「ここは塗れる」「ここは塗らない」と少しずつ確定させていく論理パズルなので、ちょっとした空き時間の脳トレにもぴったりです。このページでは、5×5の入門10問、10×10の初級〜中級12問、15×15の上級8問の全30問を用意しました。どの問題も答えが1通りに決まるように作られているので、落ち着いて考えれば必ず解けます。</p>
+
+    <section class="ed-sec">
+      <h3>基本ルールと数字（ヒント）の読み方</h3>
+      <p>盤面の左側に並ぶ数字は「その行（よこ一列）」の、上側に並ぶ数字は「その列（たて一列）」のヒントです。数字は、<b>連続して塗るマスの数</b>を表しています。</p>
+      <ul>
+        <li><b>「3」</b>なら、その列（行）のどこかに、3マス続けて塗る部分が1つあります。</li>
+        <li><b>「2 1」</b>のように数字が2つ並ぶ場合は、2マスの固まりと1マスの固まりが、この順番で並んでいるという意味です。固まりと固まりの間には、必ず1マス以上の塗らないマスが入ります。</li>
+        <li><b>「0」</b>と書かれている行や列は、1マスも塗らないという意味です。すべてに×を付けてしまって大丈夫です。</li>
+        <li>数字の順番は左から右（上から下）への並び順と決まっていますが、固まりの位置そのものは書かれていません。どこに置くかを推理するのがこのパズルの面白さです。</li>
+      </ul>
+      <p>塗ったマスの並びが、すべての行と列のヒントどおりになったら完成です。塗らないマスに×を付けておくと、「ここは考えなくていい」と目印になり、大きな盤面でも整理しやすくなります。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>操作方法</h3>
+      <ul>
+        <li><b>「■ 塗る」と「× バツ」の切り替え</b>：盤の上にあるボタンで、マスを押したときの動作を選びます。選ばれているモードは色が変わって表示されます。</li>
+        <li><b>タップ・クリック</b>：マスを1回押すと、今のモードの印が付きます。同じマスをもう一度押すと印が消えます。</li>
+        <li><b>ドラッグで連続入力</b>：押したまま指やマウスを動かすと、たて・よこのまっすぐな線にそって続けて塗ったり×を付けたりできます。最初に押したマスで「付ける」か「消す」かが決まるので、ドラッグの途中で印が反転することはありません。スマートフォンやタブレットでも、画面がスクロールせずになめらかに操作できます。</li>
+        <li><b>右クリック（パソコン）</b>：モードを切り替えなくても、右クリックで×を付けたり消したりできます。右ボタンを押したままドラッグすれば、×を連続して付けることもできます。</li>
+        <li><b>数字の色の変化</b>：ある行や列の塗ったマスの並びがヒントどおりになると、その数字が緑色になって少し薄く表示されます。今さわっているマスの行と列の数字は明るく強調されるので、大きな盤面でも目で追いやすくなっています。</li>
+        <li><b>1手戻す</b>：直前の操作を取り消します。ドラッグでまとめて塗った分は、1回の操作としてまとめて戻ります。</li>
+        <li><b>ヒント</b>：正解のマスを1つだけ、かわりに塗ってくれます。まちがえて塗ったマスがあるときは、そのマスを×に直してくれます。どうしても行きづまったときに使ってください。</li>
+        <li><b>ミスチェック</b>：オンにすると、正解ではないのに塗ってしまったマスを赤い枠でやさしくお知らせします。慣れてきたらオフにして、自分の推理だけで挑戦するのもおすすめです。</li>
+        <li><b>リセット</b>：今の問題の盤面を最初の状態に戻します。リセットした直後でも「1手戻す」で元に戻せます。</li>
+        <li><b>自動保存</b>：途中の盤面やタイムは自動で保存されるので、ページを閉じたり再読み込みしたりしても続きから遊べます。</li>
+      </ul>
+    </section>
+
+    <section class="ed-sec">
+      <h3>初心者でもスイスイ解ける4つのコツ</h3>
+      <h4>1. 大きい数字から塗る</h4>
+      <p>まずは、その行や列のマス数に近い大きな数字を探しましょう。たとえば10マスの行に「8」とあれば、8マスの固まりを左に寄せた場合と右に寄せた場合を考えると、真ん中の6マスはどちらの場合でも必ず塗られることがわかります。このように「どこに置いても重なる部分」は確定できます。数字がマス数の半分より大きければ、必ず確定するマスが生まれます。</p>
+      <h4>2. 重なり法で考える</h4>
+      <p>上の考え方を「重なり法（オーバーラップ法）」と呼びます。数字の固まりを左端に詰めて置いた形と、右端に詰めて置いた形を頭の中で重ね合わせ、両方で塗られているマスを塗ります。数字が複数ある場合も、間に1マスずつ空けながら同じように端へ寄せて考えます。10×10や15×15の問題では、この方法がいちばん活躍します。</p>
+      <h4>3. 端から確定させる</h4>
+      <p>盤の端や、すでに×が付いたマスのとなりから考えると、固まりを置ける位置が限られます。たとえば行の左端のマスが塗られていて、ヒントが「3」だけなら、左から3マスが確定します。逆に、端のマスが塗られないとわかったら、そこに×を付けて範囲をせばめていきます。確定したマスのとなりが続きなのか切れ目なのかを考えると、次の一手が見つかりやすくなります。</p>
+      <h4>4. ×で区切って考える</h4>
+      <p>塗らないとわかったマスには、こまめに×を付けましょう。×は固まりの区切りになるので、「この×からこの×までの間に、この数字が入る」という小さな問題に分けて考えられるようになります。また、必要な数だけ塗り終わった固まりの両どなりには×を付けられます。行でわかったことを列に、列でわかったことを行にうつしていくと、少しずつイラストの形が見えてきます。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>イラスト図鑑と難易度について</h3>
+      <p>問題を完成させると、かくれていたイラストが色付きで表示され、タイトルが発表されます。クリアした問題は「イラスト図鑑」に小さな絵とタイトル、ベストタイムとともに登録されます。入門の5×5にはハートや星、おにぎりなど、10×10にはネコや富士山、ピアノ鍵盤など、上級の15×15には灯台や古城、ラーメン丼など、身近でかわいいモチーフがかくれています。まずは5×5で数字の読み方に慣れてから、少しずつ大きな盤面に挑戦してみてください。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>よくある質問</h3>
+      <dl class="ed-qa">
+        <dt>スマートフォンやタブレットでも遊べますか？</dt>
+        <dd>はい。パソコン、スマートフォン、タブレットのどれでも遊べるように作っています。15×15の大きな盤面は、画面がせまいときは盤面の部分だけを横にスクロールして見られます。</dd>
+        <dt>×を付けなくてもクリアできますか？</dt>
+        <dd>はい。クリアの判定は「塗るべきマスがすべて塗られていて、余計なマスが塗られていないこと」で行います。×は考えるための目印なので、付けても付けなくても完成になります。</dd>
+        <dt>問題のタイトルはいつわかりますか？</dt>
+        <dd>クリアするまでは、問題番号と大きさだけが表示され、タイトルは「？？？」になっています。完成させると、どんなイラストだったのかがわかり、図鑑にも登録されます。</dd>
+        <dt>途中でやめても続きから遊べますか？</dt>
+        <dd>はい。盤面とタイムは自動で保存されます。別の問題に切り替えても、それぞれの問題の途中経過が残っているので、あとから続きを遊べます。保存はこの端末のブラウザの中だけに行われます。</dd>
+        <dt>音が出ません。</dt>
+        <dd>画面上部の「🔊 音 ON」ボタンがオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。音は最初に画面を操作したときに鳴るようになります。</dd>
+        <dt>タイムはどのように記録されますか？</dt>
+        <dd>問題を開いてから完成するまでの時間が計られます。同じ問題をもう一度クリアして、前より短いタイムが出るとベストタイムが更新されます。</dd>
+      </dl>
+    </section>
+
+    <section class="ed-sec">
+      <h3>関連ゲーム</h3>
+      <ul class="ed-links">
+        <li><a href="puzzle.html">ジグソーパズル</a></li>
+        <li><a href="memory-game.html">記憶ゲーム</a></li>
+        <li><a href="calc-game.html">四則計算トレーニング</a></li>
+        <li><a href="nazo-button.html">謎ボタン</a></li>
+        <li><a href="game.html">ゲームコーナー一覧</a></li>
+      </ul>
+    </section>
+  </section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-nonogram-v1";
+
+  /* ===== 問題データ（全30問） ===== */
+  var PUZZLES = [{"id":"p1","no":1,"title":"ハート","size":5,"level":"入門","color":"#ff5d8f","rows":["01110","11111","11111","01110","00100"]},
+    {"id":"p2","no":2,"title":"音符","size":5,"level":"入門","color":"#2f80d8","rows":["00111","00101","00101","01101","11100"]},
+    {"id":"p3","no":3,"title":"星","size":5,"level":"入門","color":"#e0a000","rows":["00100","10101","01110","01110","11011"]},
+    {"id":"p4","no":4,"title":"にっこり顔","size":5,"level":"入門","color":"#f0b429","rows":["01010","01010","00000","10001","01110"]},
+    {"id":"p5","no":5,"title":"キノコ","size":5,"level":"入門","color":"#ff6b6b","rows":["01110","11111","00100","00100","01110"]},
+    {"id":"p6","no":6,"title":"おにぎり","size":5,"level":"入門","color":"#8a94ad","rows":["00100","01110","11111","11111","01110"]},
+    {"id":"p7","no":7,"title":"矢印","size":5,"level":"入門","color":"#1fa97a","rows":["00100","00010","11111","00010","00100"]},
+    {"id":"p8","no":8,"title":"王冠","size":5,"level":"入門","color":"#e0a000","rows":["10101","10101","11111","11111","11111"]},
+    {"id":"p9","no":9,"title":"コーヒーカップ","size":5,"level":"入門","color":"#9a6234","rows":["01010","00100","11110","11111","01110"]},
+    {"id":"p10","no":10,"title":"傘","size":5,"level":"入門","color":"#2f80d8","rows":["00100","01110","11111","00100","01100"]},
+    {"id":"p11","no":11,"title":"ネコ","size":10,"level":"初級〜中級","color":"#d9822b","rows":["0100000010","0110000110","0111111110","0101111010","0111111110","0110110110","0011111100","0011111100","0111111110","0011001100"]},
+    {"id":"p12","no":12,"title":"富士山","size":10,"level":"初級〜中級","color":"#4a6fc0","rows":["0000000000","0000110000","0001111000","0011111100","0011001100","0110000110","0110000010","1100000011","1100000001","1111111111"]},
+    {"id":"p13","no":13,"title":"ピアノ鍵盤","size":10,"level":"初級〜中級","color":"#3b4a78","rows":["1111111111","1010101010","1010101010","1010101010","1010101010","1101101101","1101101101","1101101101","1101101101","1111111111"]},
+    {"id":"p14","no":14,"title":"ロケット","size":10,"level":"初級〜中級","color":"#ff7b7b","rows":["0000110000","0001111000","0011111100","0011001100","0011111100","0011111100","0111111110","1111111111","0001111000","0000110000"]},
+    {"id":"p15","no":15,"title":"桜の花","size":10,"level":"初級〜中級","color":"#e0559a","rows":["0001111000","0011111100","1101111011","1111011111","0111111110","1111011111","1101111011","0011111100","0001111000","0000110000"]},
+    {"id":"p16","no":16,"title":"お寿司","size":10,"level":"初級〜中級","color":"#3a6b4a","rows":["0000000000","0011111100","0110000110","1100110011","1100110011","1100110011","1100110011","0110000110","0011111100","0000000000"]},
+    {"id":"p17","no":17,"title":"カメラ","size":10,"level":"初級〜中級","color":"#46598c","rows":["0001110000","1111111111","1111111111","1110110111","1101001011","1101001011","1110110111","1111111111","1111111111","0000000000"]},
+    {"id":"p18","no":18,"title":"イヌ","size":10,"level":"初級〜中級","color":"#a86a36","rows":["1100000011","1110000111","1111111111","1101111011","1111111111","1110110111","0111111110","0011111100","0011111100","0011001100"]},
+    {"id":"p19","no":19,"title":"鳥","size":10,"level":"初級〜中級","color":"#2b8fd0","rows":["0001110000","0011111000","0011011000","0011111011","0111111110","1111111100","0111111100","0011111000","0001100000","0011110000"]},
+    {"id":"p20","no":20,"title":"ヨット","size":10,"level":"初級〜中級","color":"#3d6fd6","rows":["0000100000","0000110000","0000111000","0000111100","0000111110","0000111111","1111111111","0111111110","0011111100","0001111000"]},
+    {"id":"p21","no":21,"title":"リンゴ","size":10,"level":"初級〜中級","color":"#ff5d5d","rows":["0000110000","0001100000","0011111100","0111111110","1111111111","1111111111","1111111111","0111111110","0111111110","0011011100"]},
+    {"id":"p22","no":22,"title":"太陽","size":10,"level":"初級〜中級","color":"#e0a000","rows":["0000110000","0000110000","0011111100","1011111101","1111111111","1111111111","1011111101","0011111100","0000110000","0000110000"]},
+    {"id":"p23","no":23,"title":"灯台","size":15,"level":"上級","color":"#e0603a","rows":["000000100000000","000001110000000","000001110000000","000011111000000","000010001000000","000011111000000","000001010000000","000011111000000","000011011000000","000011111000000","000111011100000","000111111100000","001111111110000","001111111110000","011111111111000"]},
+    {"id":"p24","no":24,"title":"古城","size":15,"level":"上級","color":"#5b6fae","rows":["101010001010101","111110001111111","111110001111111","111111111111111","101010101010101","111111111111111","111011111110111","111011011110111","111111011111111","111111011111111","111111000111111","111111000111111","111111000111111","111111000111111","111111111111111"]},
+    {"id":"p25","no":25,"title":"クジラ","size":15,"level":"上級","color":"#2474c8","rows":["000000000000000","000000001100000","000000011000000","000111111100000","001111111111000","011111111111110","111111111111111","111111111111101","011111111111110","001111111111100","000111111111000","000011011011000","000000000000000","000000000000000","000000000000000"]},
+    {"id":"p26","no":26,"title":"ギター","size":15,"level":"上級","color":"#b5702a","rows":["000000000000110","000000000001110","000000000011100","000000000111000","000000001110000","000000011100000","000001111000000","000011111100000","000111111110000","000110110110000","001110000111000","001110000111000","000111111110000","000011111100000","000001111000000"]},
+    {"id":"p27","no":27,"title":"ふくろう","size":15,"level":"上級","color":"#8c6a3a","rows":["001000000000100","001100000001100","001111111111100","011111111111110","011011111110110","011001111100110","011011111110110","011111011011110","011111101011110","001111011011100","001111111111100","000111111111000","000011111110000","000001000100000","000011000110000"]},
+    {"id":"p28","no":28,"title":"ラーメン丼","size":15,"level":"上級","color":"#d98a2b","rows":["000010000000000","000010000100000","000100000100100","000100001000100","000100001000100","111111111111111","011111111111110","011111111111110","001111111111100","001111111111100","000111111111000","000011111110000","000001111100000","000011111110000","000111111111000"]},
+    {"id":"p29","no":29,"title":"電車","size":15,"level":"上級","color":"#2aa36a","rows":["000111111111000","001111111111100","011111111111110","011011011011110","011011011011110","011111111111110","011111111111110","011111111111110","011011111110110","011111111111110","011111111111110","001111111111100","000111111111000","000110000011000","001110000011100"]},
+    {"id":"p30","no":30,"title":"蝶々","size":15,"level":"上級","color":"#8a55d6","rows":["011000000000110","111100000001111","111110000011111","111111000111111","011111101111110","001111111111100","000111111111000","000011111110000","000111111111000","001111111111100","011111101111110","111111000111111","111110000011111","011100000001110","001000000000100"]}];
+
+  function $(id) { return document.getElementById(id); }
+  function puzzleById(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  function solutionOf(p) { return p.rows.join("").split("").map(Number); }
+  function runsOf(arr) {
+    var out = [], c = 0;
+    for (var i = 0; i < arr.length; i++) { if (arr[i]) c++; else if (c) { out.push(c); c = 0; } }
+    if (c) out.push(c);
+    return out.length ? out : [0];
+  }
+  function cluesOf(p) {
+    var n = p.size, sol = solutionOf(p), rows = [], cols = [], r, c;
+    for (r = 0; r < n; r++) rows.push(runsOf(sol.slice(r * n, r * n + n)));
+    for (c = 0; c < n; c++) { var col = []; for (r = 0; r < n; r++) col.push(sol[r * n + c]); cols.push(runsOf(col)); }
+    return { rows: rows, cols: cols };
+  }
+  PUZZLES.forEach(function (p) { p.clues = cluesOf(p); p.sol = solutionOf(p); });
+
+  /* ===== 保存 ===== */
+  function defaultSave() { return { sound: true, miss: false, mode: "fill", current: "p1", cleared: {}, best: {}, progress: {} }; }
+  function validCells(s, n) { return typeof s === "string" && s.length === n * n && /^[012]*$/.test(s); }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.miss === "boolean") d.miss = o.miss;
+      if (o.mode === "fill" || o.mode === "cross") d.mode = o.mode;
+      if (typeof o.current === "string" && puzzleById(o.current)) d.current = o.current;
+      PUZZLES.forEach(function (p) {
+        if (o.cleared && o.cleared[p.id]) d.cleared[p.id] = true;
+        if (o.best && typeof o.best[p.id] === "number" && o.best[p.id] >= 0) d.best[p.id] = Math.floor(o.best[p.id]);
+        var pr = o.progress && o.progress[p.id];
+        if (pr && typeof pr === "object" && validCells(pr.cells, p.size)) {
+          d.progress[p.id] = { cells: pr.cells, elapsed: (typeof pr.elapsed === "number" && pr.elapsed >= 0) ? Math.floor(pr.elapsed) : 0, done: !!pr.done };
+        }
+      });
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; saveProgress(); }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    fill: function () { tone(620, 0.07, "sine", 0.16, 0, 880); },
+    erase: function () { tone(520, 0.06, "sine", 0.1, 0, 380); },
+    cross: function () { tone(1250, 0.035, "triangle", 0.09); },
+    line: function () { tone(1046.5, 0.14, "sine", 0.09); tone(1568, 0.2, "sine", 0.07, 0.09); },
+    miss: function () { tone(180, 0.16, "sawtooth", 0.06, 0, 140); },
+    hint: function () { tone(1318.5, 0.12, "sine", 0.1); tone(1760, 0.18, "sine", 0.08, 0.1); },
+    undo: function () { tone(440, 0.12, "triangle", 0.1, 0, 330); },
+    click: function () { tone(660, 0.06, "sine", 0.08); },
+    win: function () {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) { tone(f, i === 4 ? 0.55 : 0.18, "triangle", 0.16, i * 0.11); });
+      tone(1046.5, 0.55, "sine", 0.08, 0.44);
+    }
+  };
+
+  /* ===== ゲーム状態 ===== */
+  var cur = puzzleById(save.current) || PUZZLES[0];
+  var n = cur.size;
+  var cells = [];          // 0=空白 1=塗り 2=×
+  var done = false;        // この盤面が完成表示中か
+  var elapsed = 0;
+  var undoStack = [];
+  var mode = save.mode;
+  var focusCell = -1;
+  var cellEls = [], rowClueEls = [], colClueEls = [];
+  var prevRowDone = [], prevColDone = [];
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function setStatus(text, cls) {
+    var el = $("status");
+    el.textContent = text;
+    el.className = "ng-status" + (cls ? " " + cls : "");
+  }
+
+  function saveProgress() {
+    if (!cur || cells.length !== cur.size * cur.size) return;
+    save.progress[cur.id] = { cells: cells.join(""), elapsed: elapsed, done: done };
+    save.current = cur.id;
+    persist();
+  }
+
+  /* ===== 盤面の作成 ===== */
+  function buildBoard() {
+    n = cur.size;
+    var board = $("board");
+    board.innerHTML = "";
+    board.className = "ng-board size" + n;
+    board.style.gridTemplateColumns = "auto repeat(" + n + ", var(--cell))";
+    board.style.setProperty("--art", cur.color);
+    cellEls = []; rowClueEls = []; colClueEls = [];
+    var blocks = n > 5;
+    var corner = document.createElement("div");
+    corner.className = "ng-corner";
+    board.appendChild(corner);
+    var c, r;
+    for (c = 0; c < n; c++) {
+      var cc = document.createElement("div");
+      cc.className = "ng-clue col" + (blocks && (c + 1) % 5 === 0 && c !== n - 1 ? " b5" : "");
+      cur.clues.cols[c].forEach(function (v) { var s = document.createElement("span"); s.textContent = v; cc.appendChild(s); });
+      board.appendChild(cc);
+      colClueEls.push(cc);
+    }
+    for (r = 0; r < n; r++) {
+      var rc = document.createElement("div");
+      rc.className = "ng-clue row" + (blocks && (r + 1) % 5 === 0 && r !== n - 1 ? " b5" : "");
+      rc.textContent = cur.clues.rows[r].join("  ");
+      board.appendChild(rc);
+      rowClueEls.push(rc);
+      for (c = 0; c < n; c++) {
+        var cell = document.createElement("div");
+        var cls = "ng-cell";
+        if (blocks && (c + 1) % 5 === 0 && c !== n - 1) cls += " b5r";
+        if (blocks && (r + 1) % 5 === 0 && r !== n - 1) cls += " b5b";
+        cell.className = cls;
+        cell.dataset.i = r * n + c;
+        cell.setAttribute("role", "gridcell");
+        board.appendChild(cell);
+        cellEls.push(cell);
+      }
+    }
+    fitBoard();
+  }
+
+  function fitBoard() {
+    var board = $("board");
+    var scroll = $("boardScroll");
+    var avail = scroll.clientWidth;
+    if (!avail) return;
+    var maxRowClues = 1, maxColClues = 1;
+    cur.clues.rows.forEach(function (cl) { maxRowClues = Math.max(maxRowClues, cl.length); });
+    cur.clues.cols.forEach(function (cl) { maxColClues = Math.max(maxColClues, cl.length); });
+    var cell, fs;
+    if (n === 5) { cell = 46; fs = 17; }
+    else if (n === 10) { cell = 36; fs = 15; }
+    else { cell = 32; fs = 14; }
+    var clueW = maxRowClues * (fs * 0.66 + 6) + 12;
+    var total = clueW + n * cell + 4;
+    if (total > avail) {
+      var minCell = n === 15 ? 17 : 20;
+      cell = Math.floor((avail - 4 - (maxRowClues * 10 + 10)) / n);
+      if (cell < minCell) cell = minCell;
+      fs = Math.max(10, Math.min(fs, Math.floor(cell * 0.62)));
+      // もう一度ヒント幅を計算して収まるか確認
+      clueW = maxRowClues * (fs * 0.66 + 6) + 12;
+      if (clueW + n * cell + 4 > avail) {
+        cell = Math.max(minCell, Math.floor((avail - 4 - clueW) / n));
+      }
+    }
+    board.style.setProperty("--cell", cell + "px");
+    board.style.setProperty("--cluefs", fs + "px");
+  }
+
+  /* ===== 描画 ===== */
+  function lineFilled(isRow, k) {
+    var arr = [];
+    for (var j = 0; j < n; j++) arr.push(cells[isRow ? k * n + j : j * n + k] === 1 ? 1 : 0);
+    return arr;
+  }
+  function sameClue(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+
+  function render(animateIdx) {
+    var i;
+    for (i = 0; i < cells.length; i++) {
+      var el = cellEls[i];
+      var base = el.className.replace(/ (f|x|miss|hl|pop|hinted)\b/g, "");
+      if (cells[i] === 1) base += " f";
+      else if (cells[i] === 2) base += " x";
+      if (save.miss && !done && cells[i] === 1 && cur.sol[i] === 0) base += " miss";
+      if (i === animateIdx) base += " pop";
+      el.className = base;
+    }
+    var fr = focusCell >= 0 ? Math.floor(focusCell / n) : -1, fc = focusCell >= 0 ? focusCell % n : -1;
+    var rowDone = [], colDone = [];
+    for (i = 0; i < n; i++) {
+      rowDone.push(sameClue(runsOf(lineFilled(true, i)), cur.clues.rows[i]));
+      colDone.push(sameClue(runsOf(lineFilled(false, i)), cur.clues.cols[i]));
+      rowClueEls[i].classList.toggle("done", rowDone[i]);
+      colClueEls[i].classList.toggle("done", colDone[i]);
+      rowClueEls[i].classList.toggle("hl", i === fr);
+      colClueEls[i].classList.toggle("hl", i === fc);
+    }
+    for (i = 0; i < cells.length; i++) {
+      var r = Math.floor(i / n), c = i % n;
+      cellEls[i].classList.toggle("hl", focusCell >= 0 && !done && (r === fr || c === fc) && i !== focusCell);
+    }
+    $("board").classList.toggle("reveal", done);
+    $("board").classList.toggle("done", done);
+    return { rowDone: rowDone, colDone: colDone };
+  }
+
+  function renderInfo() {
+    $("pNo").textContent = "問題 " + cur.no;
+    var lv = $("pLevel");
+    lv.textContent = cur.level + " " + n + "×" + n;
+    lv.className = "ng-plevel lv" + n;
+    var t = $("pTitle");
+    if (save.cleared[cur.id]) { t.textContent = "「" + cur.title + "」"; t.className = "ng-ptitle"; }
+    else { t.textContent = "？？？"; t.className = "ng-ptitle secret"; }
+    $("timer").textContent = fmt(elapsed);
+    $("bestTime").textContent = (typeof save.best[cur.id] === "number") ? fmt(save.best[cur.id]) : "--:--";
+    $("btnUndo").disabled = done || undoStack.length === 0;
+    $("btnHint").disabled = done;
+    $("modeFill").disabled = done;
+    $("modeCross").disabled = done;
+    $("btnPrev").disabled = cur.no === 1;
+    $("btnNextP").disabled = cur.no === PUZZLES.length;
+  }
+
+  function refreshSettingsUI() {
+    var s = $("btnSound");
+    s.setAttribute("aria-pressed", save.sound ? "true" : "false");
+    s.textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    var m = $("btnMiss");
+    m.setAttribute("aria-pressed", save.miss ? "true" : "false");
+    m.textContent = save.miss ? "ミスチェック ON" : "ミスチェック OFF";
+    $("modeFill").setAttribute("aria-pressed", mode === "fill" ? "true" : "false");
+    $("modeCross").setAttribute("aria-pressed", mode === "cross" ? "true" : "false");
+  }
+
+  function makeThumb(p, px) {
+    var box = document.createElement("span");
+    box.className = "ng-mini";
+    box.style.gridTemplateColumns = "repeat(" + p.size + ", " + px + "px)";
+    box.style.setProperty("--art", p.color);
+    for (var i = 0; i < p.sol.length; i++) {
+      var e = document.createElement("i");
+      e.style.width = px + "px"; e.style.height = px + "px";
+      if (p.sol[i]) e.className = "on";
+      box.appendChild(e);
+    }
+    return box;
+  }
+
+  function renderGallery() {
+    var wrap = $("galleryGroups");
+    wrap.innerHTML = "";
+    var groups = [{ size: 5, label: "入門 5×5（10問）" }, { size: 10, label: "初級〜中級 10×10（12問）" }, { size: 15, label: "上級 15×15（8問）" }];
+    var cleared = 0;
+    groups.forEach(function (g) {
+      var h = document.createElement("div");
+      h.className = "ng-group-title";
+      var inGroup = PUZZLES.filter(function (p) { return p.size === g.size; });
+      var gc = inGroup.filter(function (p) { return save.cleared[p.id]; }).length;
+      h.textContent = g.label + "　クリア " + gc + " / " + inGroup.length;
+      wrap.appendChild(h);
+      var cards = document.createElement("div");
+      cards.className = "ng-cards";
+      inGroup.forEach(function (p) {
+        var isClear = !!save.cleared[p.id];
+        if (isClear) cleared++;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ng-card" + (isClear ? "" : " locked") + (p.id === cur.id ? " current" : "");
+        b.dataset.id = p.id;
+        var no = document.createElement("span");
+        no.className = "ng-card-no";
+        no.textContent = "#" + p.no + "（" + p.size + "×" + p.size + "）";
+        b.appendChild(no);
+        if (isClear) {
+          b.appendChild(makeThumb(p, p.size === 5 ? 9 : p.size === 10 ? 6 : 4));
+        } else {
+          var lk = document.createElement("span");
+          lk.className = "ng-mini locked";
+          var side = p.size === 5 ? 45 : p.size === 10 ? 60 : 60;
+          lk.style.width = (side + 8) + "px"; lk.style.height = (side + 8) + "px";
+          lk.textContent = "？";
+          b.appendChild(lk);
+        }
+        var tt = document.createElement("span");
+        tt.className = "ng-card-title";
+        tt.textContent = isClear ? p.title : "？？？";
+        b.appendChild(tt);
+        var tm = document.createElement("span");
+        tm.className = "ng-card-time";
+        if (isClear && typeof save.best[p.id] === "number") tm.textContent = "ベスト " + fmt(save.best[p.id]);
+        else if (!isClear && save.progress[p.id] && /[12]/.test(save.progress[p.id].cells)) { tm.textContent = "プレイ中"; tm.className += " doing"; }
+        else tm.textContent = "\u00a0";
+        b.appendChild(tm);
+        b.setAttribute("aria-label", "問題 " + p.no + " " + p.size + "×" + p.size + " " + (isClear ? p.title + " クリア済み" : "未クリア"));
+        cards.appendChild(b);
+      });
+      wrap.appendChild(cards);
+    });
+    $("clearCount").textContent = cleared;
+    $("progressFill").style.width = (cleared / PUZZLES.length * 100) + "%";
+  }
+
+  /* ===== 完成判定 ===== */
+  function isSolved() {
+    for (var i = 0; i < cells.length; i++) {
+      if ((cells[i] === 1 ? 1 : 0) !== cur.sol[i]) return false;
+    }
+    return true;
+  }
+
+  function showComplete(firstTime, newRecord) {
+    var panel = $("completePanel");
+    $("completeHead").textContent = firstTime ? "🎉 完成！" : "🎉 もう一度完成！";
+    $("completeTitle").textContent = cur.title;
+    var th = $("completeThumb");
+    th.innerHTML = "";
+    th.style.gridTemplateColumns = "repeat(" + n + ", " + (n === 5 ? 22 : n === 10 ? 16 : 12) + "px)";
+    th.style.setProperty("--art", cur.color);
+    var px = n === 5 ? 22 : n === 10 ? 16 : 12;
+    for (var i = 0; i < cur.sol.length; i++) {
+      var e = document.createElement("i");
+      e.style.width = px + "px"; e.style.height = px + "px";
+      if (cur.sol[i]) e.className = "on";
+      th.appendChild(e);
+    }
+    var info = "クリアタイム " + fmt(elapsed);
+    if (typeof save.best[cur.id] === "number") info += "　／　ベスト " + fmt(save.best[cur.id]);
+    $("completeInfo").textContent = info;
+    if (newRecord && !firstTime) {
+      var s = document.createElement("span");
+      s.className = "ng-newrecord";
+      s.textContent = "　★ベスト更新！";
+      $("completeInfo").appendChild(s);
+    }
+    var nxt = nextPuzzleId();
+    $("btnNext").textContent = nxt ? "次の問題へ ▶" : "イラスト図鑑を見る 🖼️";
+    panel.classList.remove("ng-hidden");
+  }
+
+  function nextPuzzleId() {
+    var idx = cur.no - 1, k;
+    for (k = 1; k <= PUZZLES.length; k++) {
+      var p = PUZZLES[(idx + k) % PUZZLES.length];
+      if (!save.cleared[p.id]) return p.id;
+    }
+    return null;
+  }
+
+  function checkComplete(announceLines, before) {
+    var st = render();
+    if (!done && announceLines && before) {
+      var newly = false;
+      for (var i = 0; i < n; i++) {
+        if ((st.rowDone[i] && !before.rowDone[i]) || (st.colDone[i] && !before.colDone[i])) newly = true;
+      }
+      if (newly) sfx.line();
+    }
+    if (!done && isSolved()) {
+      done = true;
+      var firstTime = !save.cleared[cur.id];
+      var newRecord = typeof save.best[cur.id] !== "number" || elapsed < save.best[cur.id];
+      if (newRecord) save.best[cur.id] = elapsed;
+      save.cleared[cur.id] = true;
+      saveProgress();
+      render();
+      renderInfo();
+      renderGallery();
+      showComplete(firstTime, newRecord);
+      setStatus("完成です！イラスト「" + cur.title + "」が図鑑に登録されました。", "good");
+      sfx.win();
+      setTimeout(function () {
+        try { $("completePanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      }, 50);
+      return true;
+    }
+    return false;
+  }
+
+  function snapshotLines() {
+    var rowDone = [], colDone = [];
+    for (var i = 0; i < n; i++) {
+      rowDone.push(sameClue(runsOf(lineFilled(true, i)), cur.clues.rows[i]));
+      colDone.push(sameClue(runsOf(lineFilled(false, i)), cur.clues.cols[i]));
+    }
+    return { rowDone: rowDone, colDone: colDone };
+  }
+
+  /* ===== 問題の読み込み ===== */
+  function loadPuzzle(id, silent) {
+    saveProgress();
+    cur = puzzleById(id) || PUZZLES[0];
+    n = cur.size;
+    save.current = cur.id;
+    var pr = save.progress[cur.id];
+    cells = pr ? pr.cells.split("").map(Number) : new Array(n * n).fill(0);
+    elapsed = pr ? pr.elapsed : 0;
+    done = false;
+    undoStack = [];
+    focusCell = -1;
+    buildBoard();
+    $("completePanel").classList.add("ng-hidden");
+    if (pr && pr.done && isSolved()) {
+      done = true;
+      render();
+      showComplete(false, false);
+      $("completeHead").textContent = "🎉 クリア済みの問題";
+      setStatus("この問題はクリア済みです。「もう一度あそぶ」で再挑戦できます。", "good");
+    } else {
+      if (isSolved() && cells.some(function (v) { return v === 1; })) {
+        // 保存データが完成状態なのに未完了扱いの場合
+      }
+      render();
+      setStatus("数字をヒントに、イラストがかくれているマスを塗りましょう。");
+    }
+    renderInfo();
+    renderGallery();
+    persist();
+  }
+
+  /* ===== 操作（タップ・ドラッグ） ===== */
+  var drag = null;
+  function cellFromPoint(x, y) {
+    var el = document.elementFromPoint(x, y);
+    while (el && el !== document.body) {
+      if (el.classList && el.classList.contains("ng-cell")) return parseInt(el.dataset.i, 10);
+      el = el.parentNode;
+    }
+    return -1;
+  }
+  function pushUndo() {
+    undoStack.push({ cells: cells.slice(), elapsed: elapsed });
+    if (undoStack.length > 200) undoStack.shift();
+  }
+  function applyTo(i, target) {
+    if (cells[i] === target) return false;
+    cells[i] = target;
+    return true;
+  }
+  function paintLine(toIdx) {
+    if (!drag) return;
+    var r0 = Math.floor(drag.start / n), c0 = drag.start % n;
+    var r1 = Math.floor(toIdx / n), c1 = toIdx % n;
+    if (!drag.axis) {
+      if (r1 === r0 && c1 === c0) return;
+      drag.axis = Math.abs(c1 - c0) >= Math.abs(r1 - r0) ? "row" : "col";
+    }
+    var targets = [];
+    if (drag.axis === "row") {
+      var a = Math.min(c0, c1), b = Math.max(c0, c1);
+      for (var c = a; c <= b; c++) targets.push(r0 * n + c);
+    } else {
+      var a2 = Math.min(r0, r1), b2 = Math.max(r0, r1);
+      for (var r = a2; r <= b2; r++) targets.push(r * n + c0);
+    }
+    // ドラッグで戻ったときに、前回の範囲のうち外れたマスを元に戻す
+    var changed = false;
+    drag.painted.forEach(function (i) {
+      if (targets.indexOf(i) < 0) { cells[i] = drag.orig[i]; }
+    });
+    drag.painted = targets.slice();
+    targets.forEach(function (i) {
+      if (cells[i] !== drag.target) { cells[i] = drag.target; changed = true; }
+    });
+    focusCell = drag.axis === "row" ? r0 * n + c1 : r1 * n + c0;
+    if (drag.axis === "row" && (c1 < 0)) focusCell = toIdx;
+    render();
+    if (changed && !drag.sounded) { drag.sounded = true; }
+  }
+
+  var board = $("board");
+  board.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  board.addEventListener("pointerdown", function (e) {
+    if (done) return;
+    if (e.button !== 0 && e.button !== 2) return;
+    var i = cellFromPoint(e.clientX, e.clientY);
+    if (i < 0) return;
+    e.preventDefault();
+    var useCross = e.button === 2 || mode === "cross";
+    var mark = useCross ? 2 : 1;
+    var target = cells[i] === mark ? 0 : mark;
+    pushUndo();
+    drag = { id: e.pointerId, start: i, axis: null, target: target, mark: mark, orig: cells.slice(), painted: [i], moved: false, before: snapshotLines() };
+    cells[i] = target;
+    focusCell = i;
+    try { board.setPointerCapture(e.pointerId); } catch (err) {}
+    render(target !== 0 ? i : -1);
+    if (target === 1) sfx.fill();
+    else if (target === 2) sfx.cross();
+    else sfx.erase();
+    if (save.miss && target === 1 && cur.sol[i] === 0) { sfx.miss(); setStatus("赤い枠のマスは、塗らないマスのようです。", "warn"); }
+  });
+  board.addEventListener("pointermove", function (e) {
+    var i = cellFromPoint(e.clientX, e.clientY);
+    if (!drag) {
+      if (e.pointerType === "mouse" && i !== focusCell) { focusCell = i; render(); }
+      return;
+    }
+    if (e.pointerId !== drag.id) return;
+    if (i < 0) return;
+    if (i !== drag.start) drag.moved = true;
+    if (!drag.moved) return;
+    var beforeCount = drag.painted.length;
+    paintLine(i);
+    void beforeCount;
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var before = drag.before;
+    var lastTarget = drag.target;
+    drag = null;
+    try { if (e) board.releasePointerCapture(e.pointerId); } catch (err) {}
+    // 変化がなければ undo を捨てる
+    var top = undoStack[undoStack.length - 1];
+    if (top && top.cells.join("") === cells.join("")) undoStack.pop();
+    if (!checkComplete(lastTarget === 1, before)) {
+      saveProgress();
+      renderInfo();
+    } else {
+      renderInfo();
+    }
+    renderGallery();
+  }
+  board.addEventListener("pointerup", endDrag);
+  board.addEventListener("pointercancel", endDrag);
+  board.addEventListener("pointerleave", function (e) {
+    if (!drag && e.pointerType === "mouse") { focusCell = -1; render(); }
+  });
+  board.addEventListener("lostpointercapture", function (e) { if (drag && e.pointerId === drag.id) endDrag(e); });
+
+  /* ===== ボタン ===== */
+  $("modeFill").addEventListener("click", function () { mode = "fill"; save.mode = mode; persist(); refreshSettingsUI(); sfx.click(); });
+  $("modeCross").addEventListener("click", function () { mode = "cross"; save.mode = mode; persist(); refreshSettingsUI(); sfx.click(); });
+  $("btnSound").addEventListener("click", function () { save.sound = !save.sound; persist(); refreshSettingsUI(); if (save.sound) sfx.click(); });
+  $("btnMiss").addEventListener("click", function () {
+    save.miss = !save.miss; persist(); refreshSettingsUI(); sfx.click();
+    render();
+    setStatus(save.miss ? "ミスチェックをオンにしました。まちがえて塗ったマスに赤い枠が付きます。" : "ミスチェックをオフにしました。");
+  });
+  $("btnUndo").addEventListener("click", function () {
+    if (done || !undoStack.length) return;
+    var s = undoStack.pop();
+    cells = s.cells.slice();
+    render();
+    saveProgress();
+    renderInfo();
+    renderGallery();
+    sfx.undo();
+    setStatus("1手戻しました。");
+  });
+  $("btnHint").addEventListener("click", function () {
+    if (done) return;
+    var i, pick = -1, fix = false;
+    // まちがえて塗ったマスがあれば、まずそれを直す
+    for (i = 0; i < cells.length; i++) if (cells[i] === 1 && cur.sol[i] === 0) { pick = i; fix = true; break; }
+    if (pick < 0) {
+      var cand = [];
+      for (i = 0; i < cells.length; i++) if (cur.sol[i] === 1 && cells[i] !== 1) cand.push(i);
+      if (!cand.length) { setStatus("塗るべきマスはすべて塗られています。まちがえて塗ったマスがないか確認してみましょう。", "warn"); return; }
+      pick = cand[Math.floor(Math.random() * cand.length)];
+    }
+    pushUndo();
+    cells[pick] = fix ? 2 : 1;
+    focusCell = pick;
+    sfx.hint();
+    var before = null;
+    render();
+    cellEls[pick].classList.add("hinted");
+    if (!checkComplete(false, before)) {
+      saveProgress();
+      renderInfo();
+      renderGallery();
+      setStatus(fix ? "ヒント：まちがえて塗っていたマスを×に直しました。" : "ヒント：正解のマスを1つ塗りました。", "good");
+    }
+  });
+  $("btnReset").addEventListener("click", function () {
+    if (done) { replay(); return; }
+    if (!cells.some(function (v) { return v !== 0; })) { setStatus("盤面はまだ何も入力されていません。"); return; }
+    pushUndo();
+    cells = new Array(n * n).fill(0);
+    focusCell = -1;
+    render();
+    saveProgress();
+    renderInfo();
+    renderGallery();
+    sfx.click();
+    setStatus("盤面をリセットしました。「1手戻す」で元に戻せます。");
+  });
+  function replay() {
+    undoStack = [];
+    cells = new Array(n * n).fill(0);
+    elapsed = 0;
+    done = false;
+    focusCell = -1;
+    $("completePanel").classList.add("ng-hidden");
+    render();
+    saveProgress();
+    renderInfo();
+    renderGallery();
+    setStatus("もう一度、最初から挑戦できます。");
+  }
+  $("btnReplay").addEventListener("click", function () { sfx.click(); replay(); });
+  $("btnNext").addEventListener("click", function () {
+    sfx.click();
+    var id = nextPuzzleId();
+    if (id) loadPuzzle(id);
+    else { $("gallery").scrollIntoView({ behavior: "smooth", block: "start" }); setStatus("全30問クリアおめでとうございます！イラスト図鑑がすべて埋まりました。", "good"); }
+  });
+  $("btnToGallery").addEventListener("click", function () { sfx.click(); $("gallery").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("btnPrev").addEventListener("click", function () { if (cur.no > 1) { sfx.click(); loadPuzzle(PUZZLES[cur.no - 2].id); } });
+  $("btnNextP").addEventListener("click", function () { if (cur.no < PUZZLES.length) { sfx.click(); loadPuzzle(PUZZLES[cur.no].id); } });
+  $("galleryGroups").addEventListener("click", function (e) {
+    var b = e.target;
+    while (b && b !== this && !(b.classList && b.classList.contains("ng-card"))) b = b.parentNode;
+    if (!b || b === this) return;
+    sfx.click();
+    loadPuzzle(b.dataset.id);
+    try { $("boardScroll").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+  });
+
+  /* ===== タイマー ===== */
+  setInterval(function () {
+    if (done || document.visibilityState === "hidden") return;
+    elapsed++;
+    $("timer").textContent = fmt(elapsed);
+    if (elapsed % 5 === 0) saveProgress();
+  }, 1000);
+  window.addEventListener("resize", function () { fitBoard(); });
+
+  // 動作確認用（外部からは読み取りのみ）
+  window.__nonogramDebug = function () {
+    return { id: cur.id, size: n, cells: cells.slice(), sol: cur.sol.slice(), done: done, elapsed: elapsed, undo: undoStack.length, mode: mode, clues: cur.clues };
+  };
+
+  refreshSettingsUI();
+  loadPuzzle(save.current, true);
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>画像・GIF変換ツール | ひみつの空間</title>
+<meta name="description" content="PNG・JPG・WebPの画像変換と、動画からGIFへの変換が、ブラウザの中だけでできる無料ツールです。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== サイト共通デザイン（style.css と同じ雰囲気） ===== */
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #0c1428; color: #f5f7ff; font-size: 16px; line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+img { max-width: 100%; height: auto; }
+.header { padding: 20px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.8em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a { display: block; text-align: center; padding: 10px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap; }
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.section-title { margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; }
+.lead { color: #d5def0; line-height: 1.8; margin: 18px 0 0; }
+.footer { margin-top: 32px; padding: 18px 16px; border-top: #2a3a66 solid 1px; background: #101833; text-align: center; color: #d5def0; }
+.backlink { margin: 24px 0 0; }
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== ツール ===== */
+.safe-box { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #3f7d5a; border-left: 5px solid #6fd39a; border-radius: 10px; background: rgba(20,52,40,0.85); color: #e6f7ee; line-height: 1.8; }
+.safe-box strong { color: #9ff0bd; }
+.safe-box p { margin: 0; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 22px 0 8px; }
+.tab-btn { min-width: 0; min-height: 60px; padding: 10px 8px; border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; color: #d5def0; font: inherit; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+.tab-btn[aria-selected="true"] { background: #22325a; border-color: #b9c8ee; color: #ffffff; box-shadow: inset 0 -4px 0 #6fd39a; }
+.panel { padding: 18px 16px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.img-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.img-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); min-width: 0; }
+.img-item .img-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #b9c8ee; color: #0c1428; font-weight: bold; text-align: center; line-height: 26px; font-size: 0.9rem; }
+.img-item img { flex: none; width: 64px; height: 64px; object-fit: contain; background: #0b1122; border-radius: 6px; }
+.img-item .nm { flex: 1 1 120px; min-width: 0; word-break: break-all; font-size: 0.92rem; color: #d5def0; }
+.img-actions { display: flex; gap: 6px; flex: none; margin-left: auto; }
+.mini { min-height: 44px; min-width: 44px; padding: 6px 8px; border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; color: #fff; font: inherit; font-size: 1.05rem; cursor: pointer; }
+.mini:disabled { opacity: 0.35; cursor: default; }
+label.btn { position: relative; }
+.panel[hidden] { display: none; }
+[hidden] { display: none !important; }
+
+.step-label { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; font-size: 1.08rem; font-weight: bold; }
+.step-label:first-child { margin-top: 0; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #b9c8ee; color: #0c1428; font-size: 0.95rem; flex: none; }
+
+.drop { padding: 20px 14px; border: 2px dashed #5a6d9c; border-radius: 12px; background: rgba(12,20,40,0.6); text-align: center; }
+.drop.over { border-color: #9ff0bd; background: rgba(20,52,40,0.6); }
+.drop p { margin: 10px 0 0; color: #b9c8ee; font-size: 0.92rem; }
+.file-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; min-width: 220px; max-width: 100%; padding: 12px 24px; border: 1px solid #b9c8ee; border-radius: 12px; background: #2c3f70; color: #ffffff; font-size: 1.15rem; font-weight: bold; cursor: pointer; }
+.file-btn:hover { background: #36508c; }
+.file-btn:focus-within { outline: 3px solid #9ff0bd; outline-offset: 2px; }
+/* ファイル選択ボタン：透明にした <input type="file"> をボタン全体に重ね、タップ／クリックが直接 input に届くようにする
+   （iPad / iPhone の Safari で、小さく隠した input をラベル経由で開く方式だと、変換や保存のあとに選択画面が出ないことがあるため） */
+.file-btn, label.btn { position: relative; overflow: hidden; }
+.file-btn input[type="file"], label.btn input[type="file"] {
+  position: absolute !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+  clip: auto !important; -webkit-clip-path: none !important; clip-path: none !important; overflow: visible !important;
+  opacity: 0; cursor: pointer; font-size: 16px; z-index: 2; -webkit-appearance: none; appearance: none;
+}
+.file-btn input[type="file"]::-webkit-file-upload-button, label.btn input[type="file"]::-webkit-file-upload-button { cursor: pointer; }
+.file-btn input[type="file"]:focus-visible, label.btn input[type="file"]:focus-visible { outline: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.file-name { margin: 10px 0 0; color: #d5def0; word-break: break-all; font-size: 0.95rem; }
+
+.opts { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); }
+.opt > .opt-title { display: block; margin: 0 0 8px; font-weight: bold; color: #f5f7ff; }
+.opt small { display: block; margin-top: 6px; color: #b9c8ee; font-size: 0.85rem; line-height: 1.6; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; cursor: pointer; }
+.choices label:has(input:checked) { border-color: #b9c8ee; background: #2c3f70; color: #fff; }
+.choices input { width: 18px; height: 18px; margin: 0; accent-color: #9ff0bd; }
+select, input[type="number"] { min-height: 44px; padding: 6px 10px; border: 1px solid #3d4d73; border-radius: 8px; background: #0f1830; color: #f5f7ff; font: inherit; max-width: 100%; }
+input[type="number"] { width: 7em; }
+input[type="range"] { width: 100%; height: 36px; accent-color: #9ff0bd; }
+input[type="color"] { width: 60px; height: 44px; padding: 2px; border: 1px solid #3d4d73; border-radius: 8px; background: #0f1830; vertical-align: middle; }
+.inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.is-disabled { opacity: 0.45; }
+.range-val { font-weight: bold; color: #9ff0bd; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border: 1px solid #b9c8ee; border-radius: 12px; background: #2c3f70; color: #fff; font: inherit; font-size: 1.15rem; font-weight: bold; cursor: pointer; max-width: 100%; }
+.btn:hover { background: #36508c; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-main { background: #2f7a52; border-color: #6fd39a; }
+.btn-main:hover { background: #38905f; }
+.btn-sub { background: #18243f; font-size: 1rem; min-height: 46px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 0; }
+a.dl { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 28px; border: 1px solid #6fd39a; border-radius: 12px; background: #2f7a52; color: #fff !important; font-size: 1.15rem; font-weight: bold; }
+
+.msg { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; line-height: 1.7; }
+.msg.err { border: 1px solid #c86b6b; background: rgba(80,30,30,0.6); color: #ffd9d9; }
+.msg.info { border: 1px solid #3d4d73; background: rgba(16,24,51,0.8); color: #d5def0; }
+.msg[hidden] { display: none; }
+
+.result { margin-top: 18px; padding-top: 6px; border-top: 1px dotted #3d4d73; }
+.result[hidden] { display: none; }
+.compare { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .compare { grid-template-columns: 1fr 1fr; } }
+.pv { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.8); text-align: center; }
+.pv h4 { margin: 0 0 8px; font-size: 1rem; }
+.pv-img { display: flex; align-items: center; justify-content: center; min-height: 120px; padding: 6px; border-radius: 8px; background-color: #0b1122; background-image: linear-gradient(45deg,#1b2644 25%,transparent 25%),linear-gradient(-45deg,#1b2644 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2644 75%),linear-gradient(-45deg,transparent 75%,#1b2644 75%); background-size: 20px 20px; background-position: 0 0,0 10px,10px -10px,-10px 0; }
+.pv-img img, .pv-img video { display: block; max-width: 100%; max-height: 320px; width: auto; height: auto; }
+.pv dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 10px 0 0; text-align: left; font-size: 0.95rem; }
+.pv dt { color: #b9c8ee; }
+.pv dd { margin: 0; word-break: break-all; }
+.summary { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid #3f7d5a; background: rgba(20,52,40,0.7); color: #e6f7ee; text-align: center; line-height: 1.7; }
+.save-tip { margin: 10px 0 0; color: #b9c8ee; font-size: 0.9rem; text-align: center; line-height: 1.7; }
+
+video.src-video { display: block; width: 100%; max-height: 360px; background: #000; border-radius: 8px; }
+.progress-wrap { margin: 16px 0 0; }
+.progress-wrap[hidden] { display: none; }
+.progress { height: 18px; border: 1px solid #3d4d73; border-radius: 9px; background: #0b1122; overflow: hidden; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg,#3f9d6a,#6fd39a); transition: width 0.15s; }
+.progress-text { margin: 6px 0 0; text-align: center; color: #d5def0; font-size: 0.95rem; }
+
+/* ===== 説明 ===== */
+.guide h3 { margin: 22px 0 8px; font-size: 1.12rem; color: #f5f7ff; }
+.guide ol, .guide ul { margin: 6px 0; padding-left: 1.4em; color: #d5def0; line-height: 1.9; }
+.guide p { color: #d5def0; line-height: 1.9; }
+.steps3 { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps3 li { position: relative; margin: 8px 0; padding: 10px 12px 10px 48px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.steps3 li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: #b9c8ee; color: #0c1428; font-weight: bold; text-align: center; line-height: 26px; }
+.faq { margin: 8px 0; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.faq summary { padding: 12px 14px; cursor: pointer; font-weight: bold; color: #f5f7ff; min-height: 44px; }
+.faq[open] summary { border-bottom: 1px dotted #3d4d73; }
+.faq > div { padding: 4px 14px 10px; }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html" class="active">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">画像・GIF変換ツール</h2>
+<p class="lead">画像の形式を変えたり（PNG・JPG・WebP）、動画や複数の画像からGIFアニメを作ったり、GIFを小さく・軽くしたりできるツールです。</p>
+
+<div class="safe-box">
+<p>🔒 <strong>安心してお使いください。</strong><br>画像や動画はサーバーに送信されず、お使いの端末（ブラウザ）の中だけで変換されます。ファイルがどこかに保存されたり、他の人に見られたりすることはありません。</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="ツールの種類">
+<button type="button" class="tab-btn" id="tab-img" role="tab" aria-selected="true" aria-controls="panel-img">🖼 画像変換<br><span style="font-weight:normal;font-size:0.85rem">PNG / JPG / WebP</span></button>
+<button type="button" class="tab-btn" id="tab-gif" role="tab" aria-selected="false" aria-controls="panel-gif">🎞 動画からGIF変換<br><span style="font-weight:normal;font-size:0.85rem">MP4 / MOV など</span></button>
+<button type="button" class="tab-btn" id="tab-i2g" role="tab" aria-selected="false" aria-controls="panel-i2g">🖼 画像からGIF<br><span style="font-weight:normal;font-size:0.85rem">複数の画像でパラパラGIF</span></button>
+<button type="button" class="tab-btn" id="tab-opt" role="tab" aria-selected="false" aria-controls="panel-opt">🪶 GIFを軽く・小さく<br><span style="font-weight:normal;font-size:0.85rem">リサイズ・コマの間引き</span></button>
+</div>
+
+<!-- ===================== タブ1：画像変換 ===================== -->
+<section class="panel" id="panel-img" role="tabpanel" aria-labelledby="tab-img">
+  <div class="step-label"><span class="step-num">1</span>画像を選ぶ</div>
+  <div class="drop" id="img-drop">
+    <label class="file-btn">📁 画像を選ぶ<input type="file" id="img-file" class="sr-only" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp"></label>
+    <p>スマホ・タブレットでは、写真アプリやファイルから画像を選べます。<br>パソコンでは、ここに画像をドラッグ＆ドロップしても選べます。</p>
+    <p class="file-name" id="img-name"></p>
+  </div>
+  <div class="msg err" id="img-err" hidden></div>
+
+  <div id="img-settings" hidden>
+    <div class="step-label"><span class="step-num">2</span>変換の設定</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">変換後の形式</span>
+        <div class="choices" id="img-format">
+          <label><input type="radio" name="fmt" value="image/png"> PNG</label>
+          <label><input type="radio" name="fmt" value="image/jpeg" checked> JPG</label>
+          <label><input type="radio" name="fmt" value="image/webp"> WebP</label>
+        </div>
+        <small id="fmt-note">JPG：写真に向いています。容量を小さくできますが、透明な部分はなくなります。</small>
+      </div>
+      <div class="opt" id="opt-quality">
+        <span class="opt-title">画質：<span class="range-val" id="quality-val">85%</span></span>
+        <input type="range" id="quality" min="10" max="100" step="1" value="85" aria-label="画質">
+        <small>数字を小さくすると容量が軽くなります。70〜85%くらいがおすすめです。</small>
+      </div>
+      <div class="opt" id="opt-bg">
+        <span class="opt-title">透明な部分の背景色（JPGのとき）</span>
+        <div class="choices" id="bg-choice">
+          <label><input type="radio" name="bg" value="#ffffff" checked> 白</label>
+          <label><input type="radio" name="bg" value="#000000"> 黒</label>
+          <label><input type="radio" name="bg" value="custom"> 好きな色</label>
+        </div>
+        <div class="inline" style="margin-top:8px" id="bg-custom-wrap" hidden>
+          <input type="color" id="bg-custom" value="#ffffff" aria-label="好きな背景色">
+          <span id="bg-custom-val" style="color:#b9c8ee">#ffffff</span>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-title">画像の大きさ（リサイズ）</span>
+        <div class="choices">
+          <label><input type="radio" name="resize" value="keep" checked> そのまま</label>
+          <label><input type="radio" name="resize" value="width"> 横幅を指定</label>
+        </div>
+        <div class="inline" style="margin-top:8px" id="resize-wrap" hidden>
+          <span>横幅</span><input type="number" id="resize-w" min="1" max="10000" step="1" inputmode="numeric" aria-label="横幅（ピクセル）"><span>px</span>
+          <span id="resize-h" style="color:#b9c8ee"></span>
+        </div>
+        <small>縦横の比率は自動で保たれます。</small>
+      </div>
+    </div>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="img-convert">変換する</button></div>
+  </div>
+
+  <div class="result" id="img-result" hidden>
+    <div class="step-label"><span class="step-num">3</span>結果を保存する</div>
+    <div class="compare">
+      <div class="pv"><h4>変換前</h4><div class="pv-img"><img id="img-before" alt="変換前の画像"></div>
+        <dl><dt>形式</dt><dd id="b-type"></dd><dt>サイズ</dt><dd id="b-dim"></dd><dt>容量</dt><dd id="b-size"></dd></dl></div>
+      <div class="pv"><h4>変換後</h4><div class="pv-img"><img id="img-after" alt="変換後の画像"></div>
+        <dl><dt>形式</dt><dd id="a-type"></dd><dt>サイズ</dt><dd id="a-dim"></dd><dt>容量</dt><dd id="a-size"></dd></dl></div>
+    </div>
+    <div class="summary" id="img-summary"></div>
+    <div class="btn-row"><a class="dl" id="img-dl" download>⬇ 保存（ダウンロード）</a></div>
+    <p class="save-tip">スマホ・タブレットでボタンから保存できないときは、上の画像を長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+  </div>
+</section>
+
+<!-- ===================== タブ2：動画からGIF変換 ===================== -->
+<section class="panel" id="panel-gif" role="tabpanel" aria-labelledby="tab-gif" hidden>
+  <div class="step-label"><span class="step-num">1</span>動画を選ぶ</div>
+  <div class="drop" id="gif-drop">
+    <label class="file-btn">🎬 動画を選ぶ<input type="file" id="gif-file" class="sr-only" accept="video/*,.mp4,.mov,.m4v,.webm"></label>
+    <p>スマホ・タブレットでは、写真アプリやファイルから動画を選べます。<br>パソコンでは、ここに動画をドラッグ＆ドロップしても選べます。</p>
+    <p class="file-name" id="gif-name"></p>
+  </div>
+  <div class="msg err" id="gif-err" hidden></div>
+
+  <div id="gif-settings" hidden>
+    <div class="pv" style="margin-top:14px">
+      <video id="gif-video" class="src-video" playsinline muted controls preload="auto"></video>
+      <dl><dt>長さ</dt><dd id="v-dur"></dd><dt>解像度</dt><dd id="v-dim"></dd></dl>
+    </div>
+
+    <div class="step-label"><span class="step-num">2</span>GIFの設定</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">開始位置</span>
+        <div class="inline"><input type="number" id="gif-start" min="0" step="0.1" value="0" inputmode="decimal" aria-label="開始位置（秒）"><span>秒から</span>
+        <button type="button" class="btn btn-sub" id="gif-use-time" style="min-height:44px;padding:6px 12px">今の再生位置を使う</button></div>
+        <small>動画のどこからGIFにするかを決めます。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">長さ</span>
+        <div class="inline"><input type="number" id="gif-len" min="0.2" max="15" step="0.1" value="5" inputmode="decimal" aria-label="長さ（秒）"><span>秒</span></div>
+        <small id="gif-len-note">最大30秒まで・合計120コマ以内（今の設定では最大15秒）です。お使いの端末が重くならないようにしています。</small>
+        <small id="gif-len-clamp" hidden></small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">出力の横幅</span>
+        <div class="choices" id="gif-width">
+          <label><input type="radio" name="gw" value="120"> 120px</label>
+          <label><input type="radio" name="gw" value="160"> 160px</label>
+          <label><input type="radio" name="gw" value="240"> 240px</label>
+          <label><input type="radio" name="gw" value="320" checked> 320px</label>
+          <label><input type="radio" name="gw" value="480"> 480px</label>
+        </div>
+        <small>小さくするほど容量が軽くなります。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">なめらかさ</span>
+        <div class="choices" id="gif-fps">
+          <label><input type="radio" name="gf" value="1"> 1 fps</label>
+          <label><input type="radio" name="gf" value="2"> 2 fps</label>
+          <label><input type="radio" name="gf" value="3"> 3 fps</label>
+          <label><input type="radio" name="gf" value="5"> 5 fps</label>
+          <label><input type="radio" name="gf" value="8" checked> 8 fps</label>
+          <label><input type="radio" name="gf" value="10"> 10 fps</label>
+          <label><input type="radio" name="gf" value="12"> 12 fps</label>
+        </div>
+        <small>1秒あたりのコマ数です。多いほどなめらかですが、容量が大きくなります。</small>
+      </div>
+    </div>
+    <p class="file-name" id="gif-estimate" style="text-align:center"></p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="gif-convert">変換する</button></div>
+
+    <div class="progress-wrap" id="gif-progress" hidden>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="gif-bar-wrap"><div id="gif-bar"></div></div>
+      <p class="progress-text" id="gif-progress-text">準備中…</p>
+      <div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-sub" id="gif-cancel">キャンセル</button></div>
+    </div>
+  </div>
+
+  <div class="result" id="gif-result" hidden>
+    <div class="step-label"><span class="step-num">3</span>GIFを保存する</div>
+    <div class="pv"><h4>できあがったGIF</h4><div class="pv-img"><img id="gif-out" alt="できあがったGIFアニメ"></div>
+      <dl><dt>サイズ</dt><dd id="g-dim"></dd><dt>容量</dt><dd id="g-size"></dd><dt>コマ数</dt><dd id="g-frames"></dd><dt>長さ</dt><dd id="g-len"></dd></dl></div>
+    <div class="btn-row"><a class="dl" id="gif-dl" download>⬇ GIFを保存（ダウンロード）</a></div>
+    <p class="save-tip">スマホ・タブレットでボタンから保存できないときは、上のGIFを長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+  </div>
+</section>
+
+<!-- ===================== タブ3：画像からGIF ===================== -->
+<section class="panel" id="panel-i2g" role="tabpanel" aria-labelledby="tab-i2g" hidden>
+  <div class="step-label"><span class="step-num">1</span>画像を選ぶ</div>
+  <div class="drop" id="i2g-drop">
+    <label class="file-btn">🖼 画像を選ぶ<input type="file" id="i2g-file" class="sr-only" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp" multiple></label>
+    <p>何枚でも選べます（最大60枚）。1枚だけなら、動かない静止GIFになります。<br>スマホ・タブレットでは、写真アプリやファイルから選べます。パソコンでは、ここにドラッグ＆ドロップしても選べます。</p>
+    <p class="file-name" id="i2g-count"></p>
+  </div>
+  <div class="msg err" id="i2g-err" hidden></div>
+
+  <div id="i2g-list-wrap" hidden>
+    <ol class="img-list" id="i2g-list" aria-label="選んだ画像の一覧"></ol>
+    <div class="btn-row" style="margin-top:12px">
+      <label class="btn btn-sub">➕ 画像を追加する<input type="file" id="i2g-add" class="sr-only" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp" multiple></label>
+      <button type="button" class="btn btn-sub" id="i2g-clear">すべて消す</button>
+    </div>
+    <p class="file-name" style="text-align:center">↑・↓で順番を入れ替え、✕で1枚ずつ消せます。上から順番に表示されます。</p>
+
+    <div class="step-label"><span class="step-num">2</span>GIFの設定</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">出力の横幅</span>
+        <div class="choices" id="i2g-width">
+          <label><input type="radio" name="i2w" value="keep"> そのまま</label>
+          <label><input type="radio" name="i2w" value="120"> 120px</label>
+          <label><input type="radio" name="i2w" value="160"> 160px</label>
+          <label><input type="radio" name="i2w" value="240"> 240px</label>
+          <label><input type="radio" name="i2w" value="320" checked> 320px</label>
+          <label><input type="radio" name="i2w" value="480"> 480px</label>
+        </div>
+        <small>「そのまま」は1枚目の画像の大きさになります。縦横の比率がちがう画像は、1枚目の形に合わせて中央に置き、空いた部分を背景色でうめます。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">1コマの表示時間</span>
+        <div class="choices" id="i2g-delay">
+          <label><input type="radio" name="i2d" value="10"> 0.1秒</label>
+          <label><input type="radio" name="i2d" value="20"> 0.2秒</label>
+          <label><input type="radio" name="i2d" value="30"> 0.3秒</label>
+          <label><input type="radio" name="i2d" value="50" checked> 0.5秒</label>
+          <label><input type="radio" name="i2d" value="100"> 1.0秒</label>
+          <label><input type="radio" name="i2d" value="150"> 1.5秒</label>
+          <label><input type="radio" name="i2d" value="200"> 2.0秒</label>
+        </div>
+        <small>画像が2枚以上のときに使われます。短いほど速く切り替わります。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">背景色（透明な部分や余白）</span>
+        <div class="choices" id="i2g-bg">
+          <label><input type="radio" name="i2b" value="#ffffff" checked> 白</label>
+          <label><input type="radio" name="i2b" value="#000000"> 黒</label>
+          <label><input type="radio" name="i2b" value="custom"> 好きな色</label>
+        </div>
+        <div class="inline" style="margin-top:8px" id="i2g-bg-custom-wrap" hidden>
+          <input type="color" id="i2g-bg-custom" value="#ffffff" aria-label="好きな背景色">
+          <span id="i2g-bg-custom-val" style="color:#b9c8ee">#ffffff</span>
+        </div>
+      </div>
+    </div>
+    <p class="file-name" id="i2g-estimate" style="text-align:center"></p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="i2g-convert">GIFを作る</button></div>
+    <div class="progress-wrap" id="i2g-progress" hidden>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="i2g-bar-wrap"><div id="i2g-bar"></div></div>
+      <p class="progress-text" id="i2g-progress-text">準備中…</p>
+    </div>
+  </div>
+
+  <div class="result" id="i2g-result" hidden>
+    <div class="step-label"><span class="step-num">3</span>GIFを保存する</div>
+    <div class="pv"><h4>できあがったGIF</h4><div class="pv-img"><img id="i2g-out" alt="できあがったGIF"></div>
+      <dl><dt>サイズ</dt><dd id="i2g-dim"></dd><dt>容量</dt><dd id="i2g-size"></dd><dt>コマ数</dt><dd id="i2g-frames"></dd><dt>長さ</dt><dd id="i2g-len"></dd></dl></div>
+    <div class="btn-row"><a class="dl" id="i2g-dl" download>⬇ GIFを保存（ダウンロード）</a></div>
+    <p class="save-tip">スマホ・タブレットでボタンから保存できないときは、上のGIFを長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+  </div>
+</section>
+
+<!-- ===================== タブ4：GIFを軽く・小さく ===================== -->
+<section class="panel" id="panel-opt" role="tabpanel" aria-labelledby="tab-opt" hidden>
+  <div class="step-label"><span class="step-num">1</span>GIF画像を選ぶ</div>
+  <div class="drop" id="opt-drop">
+    <label class="file-btn">🎞 GIF画像を選ぶ<input type="file" id="opt-file" class="sr-only" accept="image/gif,.gif"></label>
+    <p>小さくしたい・軽くしたいGIF画像を1つ選びます。<br>スマホ・タブレットでは、写真アプリやファイルから選べます。パソコンでは、ここにドラッグ＆ドロップしても選べます。</p>
+    <p class="file-name" id="opt-name"></p>
+  </div>
+  <div class="msg err" id="opt-err" hidden></div>
+
+  <div id="opt-settings" hidden>
+    <div class="pv" style="margin-top:14px">
+      <h4 style="margin:0 0 8px">元のGIF</h4>
+      <div class="pv-img"><img id="opt-src" alt="元のGIF"></div>
+      <dl><dt>サイズ</dt><dd id="opt-src-dim"></dd><dt>容量</dt><dd id="opt-src-size"></dd><dt>コマ数</dt><dd id="opt-src-frames"></dd><dt>長さ</dt><dd id="opt-src-len"></dd></dl>
+    </div>
+
+    <div class="step-label"><span class="step-num">2</span>変換の設定</div>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-title">出力の横幅</span>
+        <div class="choices" id="opt-width">
+          <label><input type="radio" name="opw" value="keep"> そのまま</label>
+          <label><input type="radio" name="opw" value="120"> 120px</label>
+          <label><input type="radio" name="opw" value="160" checked> 160px</label>
+          <label><input type="radio" name="opw" value="240"> 240px</label>
+          <label><input type="radio" name="opw" value="320"> 320px</label>
+          <label><input type="radio" name="opw" value="480"> 480px</label>
+        </div>
+        <small>小さくするほど容量が軽くなります。縦横の比率は自動で保たれます。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">コマの間引き</span>
+        <div class="choices" id="opt-skip">
+          <label><input type="radio" name="ops" value="1" checked> そのまま（全コマ）</label>
+          <label><input type="radio" name="ops" value="2"> 2コマに1回（半分）</label>
+          <label><input type="radio" name="ops" value="3"> 3コマに1回（1/3）</label>
+        </div>
+        <small>コマを減らしても、再生の速さは元のままになります。動きは少しカクカクします。</small>
+      </div>
+      <div class="opt">
+        <span class="opt-title">再生スピード</span>
+        <div class="choices" id="opt-speed">
+          <label><input type="radio" name="opp" value="0.5"> 0.5倍（ゆっくり）</label>
+          <label><input type="radio" name="opp" value="1" checked> 1倍（そのまま）</label>
+          <label><input type="radio" name="opp" value="1.5"> 1.5倍</label>
+          <label><input type="radio" name="opp" value="2"> 2倍（速く）</label>
+        </div>
+      </div>
+    </div>
+    <p class="file-name" id="opt-estimate" style="text-align:center"></p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="opt-convert">変換する</button></div>
+    <div class="progress-wrap" id="opt-progress" hidden>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="opt-bar-wrap"><div id="opt-bar"></div></div>
+      <p class="progress-text" id="opt-progress-text">準備中…</p>
+    </div>
+  </div>
+
+  <div class="result" id="opt-result" hidden>
+    <div class="step-label"><span class="step-num">3</span>結果を保存する</div>
+    <div class="compare">
+      <div class="pv"><h4>変換前</h4><div class="pv-img"><img id="opt-before" alt="変換前のGIF"></div>
+        <dl><dt>サイズ</dt><dd id="opt-b-dim"></dd><dt>容量</dt><dd id="opt-b-size"></dd><dt>コマ数</dt><dd id="opt-b-frames"></dd><dt>長さ</dt><dd id="opt-b-len"></dd></dl></div>
+      <div class="pv"><h4>変換後</h4><div class="pv-img"><img id="opt-after" alt="変換後のGIF"></div>
+        <dl><dt>サイズ</dt><dd id="opt-a-dim"></dd><dt>容量</dt><dd id="opt-a-size"></dd><dt>コマ数</dt><dd id="opt-a-frames"></dd><dt>長さ</dt><dd id="opt-a-len"></dd></dl></div>
+    </div>
+    <div class="summary" id="opt-summary"></div>
+    <div class="btn-row"><a class="dl" id="opt-dl" download>⬇ GIFを保存（ダウンロード）</a></div>
+    <p class="save-tip">スマホ・タブレットでボタンから保存できないときは、上のGIFを長押し（パソコンでは右クリック）して、「写真に保存」「画像を保存」などを選んでください。</p>
+  </div>
+</section>
+
+<!-- ===================== 説明 ===================== -->
+<div class="guide">
+<h2 class="section-title">使い方</h2>
+<h3>🖼 画像変換（PNG / JPG / WebP）</h3>
+<ol class="steps3">
+<li>「画像を選ぶ」を押して、変換したい画像を選びます。</li>
+<li>変換後の形式（PNG・JPG・WebP）を選びます。必要なら画質や大きさも変えられます。</li>
+<li>「変換する」を押して、できあがったら「保存（ダウンロード）」を押します。</li>
+</ol>
+<h3>🎞 動画からGIF変換</h3>
+<ol class="steps3">
+<li>「動画を選ぶ」を押して、GIFにしたい動画を選びます。</li>
+<li>開始位置・長さ・横幅・なめらかさを決めて、「変換する」を押します。</li>
+<li>GIFができたら「GIFを保存（ダウンロード）」を押します。</li>
+</ol>
+<h3>🖼 画像からGIF（複数の画像でパラパラGIF）</h3>
+<ol class="steps3">
+<li>「画像を選ぶ」を押して、GIFにしたい画像を選びます。あとから「画像を追加する」で足すこともできます。</li>
+<li>↑・↓で画像の順番を整えて、横幅・1コマの表示時間・背景色を決め、「GIFを作る」を押します。</li>
+<li>GIFができたら「GIFを保存（ダウンロード）」を押します。</li>
+</ol>
+<h3>🪶 GIFを軽く・小さく</h3>
+<ol class="steps3">
+<li>「GIF画像を選ぶ」を押して、小さくしたいGIFを選びます。</li>
+<li>横幅・コマの間引き・再生スピードを決めて、「変換する」を押します。</li>
+<li>変換前と変換後を見比べて、よければ「GIFを保存（ダウンロード）」を押します。</li>
+</ol>
+
+<h2 class="section-title">よくある質問・きれいに変換するコツ</h2>
+
+<details class="faq"><summary>Q. 画像や動画がどこかに送られることはありますか？</summary><div>
+<p>ありません。変換はすべて、お使いの端末（ブラウザ）の中だけで行われます。インターネットにつながっていなくても変換できます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 透明なPNGをJPGにすると、背景が黒く（または白く）なります</summary><div>
+<p>JPGは透明を保存できない形式です。そこで、透明だった部分を「背景色」でぬりつぶします。「透明な部分の背景色」で白・黒・好きな色を選べます。透明のまま残したいときは、PNGかWebPを選んでください。</p>
+</div></details>
+
+<details class="faq"><summary>Q. PNG・JPG・WebPは、どう使い分ければいいですか？</summary><div>
+<ul>
+<li><strong>JPG</strong>：写真に向いています。容量を小さくできます。</li>
+<li><strong>PNG</strong>：イラストや文字、透明な画像に向いています。画質は落ちませんが、写真だと容量が大きくなりがちです。</li>
+<li><strong>WebP</strong>：写真でもイラストでも、きれいで軽い新しい形式です。透明も残ります。</li>
+</ul>
+</div></details>
+
+<details class="faq"><summary>Q. GIFの容量を軽くするコツは？</summary><div>
+<ul>
+<li>横幅を小さくする（480px → 320px や 240px、もっと軽くしたいときは 160px や 120px）。</li>
+<li>なめらかさを下げる（12 fps → 8 fps や 5 fps、パラパラ漫画のような動きでよければ 3 fps・2 fps・1 fps）。</li>
+<li>なめらかさを下げると、作れる長さの上限も長くなります（例：12 fps なら最大10秒、5 fps なら最大24秒、3 fps 以下なら最大30秒）。長いGIFを作りたいときは、低めの fps を選んでください。</li>
+<li>長さを短くする。必要な場面だけを切り出すと、ぐっと軽くなります。</li>
+</ul>
+<p>GIFは使える色が256色までなので、写真のような動画では少し色があらく見えることがあります。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 「画像からGIF」で、画像の形がバラバラのときはどうなりますか？</summary><div>
+<p>できあがるGIFの形は、1枚目の画像の縦横比に合わせて決まります。形がちがう画像は、全体が入るように縮めて中央に置き、空いた部分を「背景色」でうめます。同じ形の画像をそろえておくと、余白が出ずにきれいに仕上がります。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 「GIFを軽く・小さく」で、コマを間引いても再生の速さは変わりませんか？</summary><div>
+<p>変わりません。間引いたコマの表示時間は、残したコマに足しているので、全体の長さと速さは元のままです。速さを変えたいときは「再生スピード」で選んでください。</p>
+<p>透明な部分があるGIFは、透明なまま保存されます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 変換した画像やGIFはどこに保存されますか？</summary><div>
+<p>「保存（ダウンロード）」を押すと、ファイルの保存が始まります。</p>
+<ul>
+<li><strong>パソコン</strong>：ふつうは「ダウンロード」フォルダに保存されます。ブラウザのダウンロード一覧からも確認できます。</li>
+<li><strong>スマホ・タブレット</strong>：ブラウザのダウンロード一覧や、「ファイル」アプリなどの保存先に入ります。写真アプリに入れたいときは、できあがった画像やGIFを長押しして「写真に保存」「画像を保存」などを選んでください。</li>
+</ul>
+<p>ボタンからうまく保存できないときも、長押し（パソコンでは右クリック）して保存できます。</p>
+</div></details>
+
+<details class="faq"><summary>Q. 動画が読み込めない・変換できないときは？</summary><div>
+<p>スマホ・タブレット・パソコンでよく使われる動画（MP4・MOV・WebM など）に対応しています。読み込めない場合は、別の動画で試すか、動画を短くしてからお試しください。とても長い動画や大きな動画は、変換に時間がかかることがあります。</p>
+</div></details>
+
+<p class="backlink"><a href="tool.html">← 便利ツール一覧へ戻る</a>　｜　<a href="index.html">← ホームへ戻る</a></p>
+</div>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+var raf = function () { return new Promise(function (r) { if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(r, 0); }); else setTimeout(r, 0); }); };
+
+function fmtSize(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1024 / 1024).toFixed(2) + ' MB';
+}
+function typeName(t) {
+  return { 'image/png': 'PNG', 'image/jpeg': 'JPG', 'image/webp': 'WebP', 'image/gif': 'GIF', 'image/bmp': 'BMP', 'image/svg+xml': 'SVG', 'image/avif': 'AVIF', 'image/heic': 'HEIC' }[t] || (t ? t.replace('image/', '').toUpperCase() : '画像');
+}
+function extOf(name) { var m = /\.([A-Za-z0-9]+)$/.exec(name || ''); return m ? m[1].toLowerCase() : ''; }
+function baseName(name) { return (name || 'image').replace(/\.[^.]+$/, '') || 'image'; }
+function showMsg(el, text, kind) { el.hidden = !text; el.textContent = text || ''; el.className = 'msg ' + (kind || 'err'); }
+
+/* ===================== タブ切り替え ===================== */
+var TAB_NAMES = ['img', 'gif', 'i2g', 'opt'];
+function selectTab(which) {
+  TAB_NAMES.forEach(function (t) {
+    $('tab-' + t).setAttribute('aria-selected', t === which ? 'true' : 'false');
+    $('panel-' + t).hidden = t !== which;
+  });
+}
+TAB_NAMES.forEach(function (t) { $('tab-' + t).addEventListener('click', function () { selectTab(t); }); });
+
+function setupDrop(dropEl, handler) {
+  ['dragenter', 'dragover'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove('over'); }); });
+  dropEl.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handler(f);
+  });
+}
+/* ページ全体へのドロップでブラウザがファイルを開いてしまうのを防ぐ */
+['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { e.preventDefault(); }); });
+
+/* ===================== タブ1：画像変換 ===================== */
+var imgState = { file: null, bitmap: null, w: 0, h: 0, url: null, outUrl: null, token: 0 };
+
+function loadBitmap(file) {
+  if (window.createImageBitmap) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return loadBitmapViaImg(file); });
+  }
+  return loadBitmapViaImg(file);
+}
+function loadBitmapViaImg(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { im._url = url; resolve(im); };
+    im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
+    im.src = url;
+  });
+}
+function releaseBitmap(b) {
+  if (!b) return;
+  if (b.close) { try { b.close(); } catch (e) {} }
+  if (b._url) URL.revokeObjectURL(b._url);
+}
+
+function imgFormat() { var r = document.querySelector('input[name="fmt"]:checked'); return r ? r.value : 'image/jpeg'; }
+function bgColor() {
+  var r = document.querySelector('input[name="bg"]:checked');
+  if (r && r.value === 'custom') return $('bg-custom').value || '#ffffff';
+  return r ? r.value : '#ffffff';
+}
+function updateImgOpts() {
+  var f = imgFormat();
+  var lossy = f !== 'image/png';
+  $('opt-quality').classList.toggle('is-disabled', !lossy);
+  $('quality').disabled = !lossy;
+  var jpg = f === 'image/jpeg';
+  $('opt-bg').classList.toggle('is-disabled', !jpg);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="bg"]'), function (i) { i.disabled = !jpg; });
+  $('bg-custom').disabled = !jpg;
+  var notes = { 'image/png': 'PNG：イラストや文字、透明な画像に向いています。画質は落ちません。', 'image/jpeg': 'JPG：写真に向いています。容量を小さくできますが、透明な部分はなくなります。', 'image/webp': 'WebP：きれいで軽い形式です。透明な部分も残ります。' };
+  $('fmt-note').textContent = notes[f];
+  var custom = document.querySelector('input[name="bg"][value="custom"]').checked;
+  $('bg-custom-wrap').hidden = !custom;
+  var rw = document.querySelector('input[name="resize"]:checked').value === 'width';
+  $('resize-wrap').hidden = !rw;
+  updateResizeH();
+}
+function updateResizeH() {
+  var w = parseInt($('resize-w').value, 10);
+  if (imgState.w && w > 0) {
+    var h = Math.max(1, Math.round(imgState.h * w / imgState.w));
+    $('resize-h').textContent = '→ ' + w + ' × ' + h + ' px';
+  } else $('resize-h').textContent = '';
+}
+['change', 'input'].forEach(function (ev) {
+  document.querySelectorAll('input[name="fmt"], input[name="bg"], input[name="resize"]').forEach(function (el) { el.addEventListener(ev, updateImgOpts); });
+});
+$('bg-custom').addEventListener('input', function () { $('bg-custom-val').textContent = this.value; });
+$('quality').addEventListener('input', function () { $('quality-val').textContent = this.value + '%'; });
+$('resize-w').addEventListener('input', updateResizeH);
+
+function handleImageFile(file) {
+  showMsg($('img-err'), '');
+  var ext = extOf(file.name);
+  var okType = /^image\//.test(file.type) || /^(png|jpe?g|webp|gif|bmp|svg|avif|heic|heif)$/.test(ext);
+  if (!okType) { showMsg($('img-err'), '画像ファイルを選んでください。（PNG・JPG・WebP・GIF・BMP など）'); return; }
+  var token = ++imgState.token;
+  loadBitmap(file).then(function (bmp) {
+    if (token !== imgState.token) { releaseBitmap(bmp); return; }
+    releaseBitmap(imgState.bitmap);
+    if (imgState.url) URL.revokeObjectURL(imgState.url);
+    imgState.file = file; imgState.bitmap = bmp;
+    imgState.w = bmp.naturalWidth || bmp.width; imgState.h = bmp.naturalHeight || bmp.height;
+    imgState.url = URL.createObjectURL(file);
+    if (!imgState.w || !imgState.h) throw new Error('size');
+    $('img-name').textContent = '選んだ画像：' + file.name + '（' + imgState.w + ' × ' + imgState.h + ' px、' + fmtSize(file.size) + '）';
+    $('img-settings').hidden = false;
+    $('img-result').hidden = true;
+    if (!$('resize-w').value) $('resize-w').value = imgState.w;
+    else $('resize-w').value = imgState.w;
+    updateImgOpts();
+  }).catch(function () {
+    if (token !== imgState.token) return;
+    showMsg($('img-err'), 'この画像は読み込めませんでした。PNG・JPG・WebP・GIF・BMP などの画像で試してください。');
+  });
+}
+$('img-file').addEventListener('change', function () { if (this.files && this.files[0]) handleImageFile(this.files[0]); this.value = ''; });
+setupDrop($('img-drop'), handleImageFile);
+
+function canvasToBlob(canvas, type, q) {
+  return new Promise(function (resolve) {
+    if (canvas.toBlob) canvas.toBlob(function (b) { resolve(b); }, type, q);
+    else {
+      try {
+        var d = canvas.toDataURL(type, q), bin = atob(d.split(',')[1]), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: d.substring(5, d.indexOf(';')) }));
+      } catch (e) { resolve(null); }
+    }
+  });
+}
+
+$('img-convert').addEventListener('click', function () {
+  if (!imgState.bitmap) return;
+  var btn = this; btn.disabled = true;
+  showMsg($('img-err'), '');
+  var type = imgFormat();
+  var q = parseInt($('quality').value, 10) / 100;
+  var w = imgState.w, h = imgState.h;
+  if (document.querySelector('input[name="resize"]:checked').value === 'width') {
+    var rw = parseInt($('resize-w').value, 10);
+    if (!(rw >= 1)) { showMsg($('img-err'), '横幅には1以上の数字を入れてください。'); btn.disabled = false; return; }
+    rw = Math.min(rw, 10000);
+    w = rw; h = Math.max(1, Math.round(imgState.h * rw / imgState.w));
+  }
+  var canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  var ctx = canvas.getContext('2d');
+  if (type === 'image/jpeg') { ctx.fillStyle = bgColor(); ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  /* 大きく縮小するときは段階的に縮めて、きれいに仕上げる */
+  var src = imgState.bitmap, sw = imgState.w, sh = imgState.h;
+  while (sw >= w * 2 && sh >= h * 2 && w * 2 >= 1) {
+    var tmp = document.createElement('canvas');
+    tmp.width = Math.max(w, Math.floor(sw / 2)); tmp.height = Math.max(h, Math.floor(sh / 2));
+    var tctx = tmp.getContext('2d'); tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
+    tctx.drawImage(src, 0, 0, sw, sh, 0, 0, tmp.width, tmp.height);
+    if (src !== imgState.bitmap && src.width) { src.width = 0; src.height = 0; }
+    src = tmp; sw = tmp.width; sh = tmp.height;
+  }
+  ctx.drawImage(src, 0, 0, sw, sh, 0, 0, w, h);
+  canvasToBlob(canvas, type, q).then(function (blob) {
+    btn.disabled = false;
+    if (!blob) { showMsg($('img-err'), '変換できませんでした。画像が大きすぎるかもしれません。小さくして試してください。'); return; }
+    if (blob.type !== type) {
+      showMsg($('img-err'), 'このブラウザは ' + typeName(type) + ' 形式での保存に対応していないため、' + typeName(blob.type) + ' で保存しました。PNG か JPG をお試しください。', 'info');
+    }
+    if (imgState.outUrl) URL.revokeObjectURL(imgState.outUrl);
+    imgState.outUrl = URL.createObjectURL(blob);
+    var extMap = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+    var outExt = extMap[blob.type] || 'png';
+    var outName = baseName(imgState.file.name) + (w !== imgState.w ? '_' + w + 'px' : '') + '.' + outExt;
+    var f = imgState.file;
+    var inType = f.type || ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' }[extOf(f.name)] || '');
+    $('img-before').src = imgState.url;
+    $('b-type').textContent = typeName(inType) + '（' + f.name + '）';
+    $('b-dim').textContent = imgState.w + ' × ' + imgState.h + ' px';
+    $('b-size').textContent = fmtSize(f.size);
+    $('img-after').src = imgState.outUrl;
+    $('a-type').textContent = typeName(blob.type) + '（' + outName + '）';
+    $('a-dim').textContent = w + ' × ' + h + ' px';
+    $('a-size').textContent = fmtSize(blob.size);
+    var diff = f.size ? (1 - blob.size / f.size) * 100 : 0;
+    var txt = '容量：' + fmtSize(f.size) + ' → ' + fmtSize(blob.size) + '　';
+    if (diff >= 0.05) txt += '（' + diff.toFixed(1) + '% 小さくなりました）';
+    else if (diff <= -0.05) txt += '（' + (-diff).toFixed(1) + '% 大きくなりました）';
+    else txt += '（ほぼ同じです）';
+    $('img-summary').textContent = txt;
+    $('img-dl').href = imgState.outUrl;
+    $('img-dl').setAttribute('download', outName);
+    $('img-result').hidden = false;
+    canvas.width = 0; canvas.height = 0;
+    imgState.lastBlob = blob;
+    try { $('img-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  });
+});
+
+/* ===================== GIF エンコーダ（純JavaScript） ===================== */
+var GifEnc = {};
+
+/* メディアンカット法で最大 maxColors 色のパレットを作る */
+GifEnc.buildPalette = function (hist, maxColors) {
+  var colors = Object.keys(hist).map(function (k) {
+    k = +k; return { r: (k >> 16) & 255, g: (k >> 8) & 255, b: k & 255, n: hist[k] };
+  });
+  if (colors.length === 0) return [[0, 0, 0]];
+  if (colors.length <= maxColors) return colors.map(function (c) { return [c.r, c.g, c.b]; });
+  function makeBox(list) {
+    var rmin = 255, rmax = 0, gmin = 255, gmax = 0, bmin = 255, bmax = 0, count = 0;
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c.r < rmin) rmin = c.r; if (c.r > rmax) rmax = c.r;
+      if (c.g < gmin) gmin = c.g; if (c.g > gmax) gmax = c.g;
+      if (c.b < bmin) bmin = c.b; if (c.b > bmax) bmax = c.b;
+      count += c.n;
+    }
+    /* 人間の目の感度に合わせて緑を少し重視 */
+    var rr = (rmax - rmin) * 0.9, gr = (gmax - gmin) * 1.2, br = (bmax - bmin) * 0.7;
+    var ch = rr >= gr && rr >= br ? 'r' : (gr >= br ? 'g' : 'b');
+    var range = Math.max(rmax - rmin, gmax - gmin, bmax - bmin);
+    return { list: list, ch: ch, range: range, count: count, score: range * Math.sqrt(count) };
+  }
+  var boxes = [makeBox(colors)];
+  while (boxes.length < maxColors) {
+    var bi = -1, best = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].list.length > 1 && boxes[i].range > 0 && boxes[i].score > best) { best = boxes[i].score; bi = i; }
+    }
+    if (bi < 0) break;
+    var box = boxes[bi], ch = box.ch;
+    var list = box.list.slice().sort(function (a, b) { return a[ch] - b[ch]; });
+    var half = box.count / 2, acc = 0, cut = 0;
+    for (var j = 0; j < list.length - 1; j++) { acc += list[j].n; cut = j + 1; if (acc >= half) break; }
+    if (cut <= 0) cut = 1;
+    if (cut >= list.length) cut = list.length - 1;
+    boxes.splice(bi, 1, makeBox(list.slice(0, cut)), makeBox(list.slice(cut)));
+  }
+  return boxes.map(function (b) {
+    var r = 0, g = 0, bl = 0, n = 0;
+    b.list.forEach(function (c) { r += c.r * c.n; g += c.g * c.n; bl += c.b * c.n; n += c.n; });
+    return [Math.round(r / n), Math.round(g / n), Math.round(bl / n)];
+  });
+};
+
+/* 近い色を探す（5ビットに丸めた色ごとに結果を覚えておく） */
+GifEnc.makeMapper = function (pal) {
+  var cache = new Int16Array(32768); cache.fill(-1);
+  return function (r, g, b) {
+    var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+    var v = cache[key];
+    if (v >= 0) return v;
+    var best = 0, bd = Infinity;
+    for (var i = 0; i < pal.length; i++) {
+      var dr = r - pal[i][0], dg = g - pal[i][1], db = b - pal[i][2];
+      var d = dr * dr * 0.9 + dg * dg * 1.2 + db * db * 0.7;
+      if (d < bd) { bd = d; best = i; if (d === 0) break; }
+    }
+    cache[key] = best;
+    return best;
+  };
+};
+
+/* RGBA のフレームをパレット番号に変換（誤差拡散ディザリング付き） */
+GifEnc.indexFrame = function (data, w, h, pal, mapper, dither) {
+  var out = new Uint8Array(w * h);
+  if (!dither) {
+    for (var p = 0, q = 0; p < out.length; p++, q += 4) out[p] = mapper(data[q], data[q + 1], data[q + 2]);
+    return out;
+  }
+  var cur = new Float32Array((w + 2) * 3), nxt = new Float32Array((w + 2) * 3);
+  var strength = 0.75;
+  for (var y = 0; y < h; y++) {
+    nxt.fill(0);
+    for (var x = 0; x < w; x++) {
+      var i4 = (y * w + x) * 4, ci = (x + 1) * 3;
+      var r = data[i4] + cur[ci], g = data[i4 + 1] + cur[ci + 1], b = data[i4 + 2] + cur[ci + 2];
+      r = r < 0 ? 0 : r > 255 ? 255 : r; g = g < 0 ? 0 : g > 255 ? 255 : g; b = b < 0 ? 0 : b > 255 ? 255 : b;
+      var idx = mapper(Math.round(r), Math.round(g), Math.round(b));
+      out[y * w + x] = idx;
+      var er = (r - pal[idx][0]) * strength, eg = (g - pal[idx][1]) * strength, eb = (b - pal[idx][2]) * strength;
+      cur[ci + 3] += er * 7 / 16; cur[ci + 4] += eg * 7 / 16; cur[ci + 5] += eb * 7 / 16;
+      nxt[ci - 3] += er * 3 / 16; nxt[ci - 2] += eg * 3 / 16; nxt[ci - 1] += eb * 3 / 16;
+      nxt[ci] += er * 5 / 16; nxt[ci + 1] += eg * 5 / 16; nxt[ci + 2] += eb * 5 / 16;
+      nxt[ci + 3] += er * 1 / 16; nxt[ci + 4] += eg * 1 / 16; nxt[ci + 5] += eb * 1 / 16;
+    }
+    var t = cur; cur = nxt; nxt = t;
+  }
+  return out;
+};
+
+/* GIF の LZW 圧縮 */
+GifEnc.lzw = function (indices, minCodeSize) {
+  var clear = 1 << minCodeSize, eoi = clear + 1;
+  var codeSize = minCodeSize + 1, next = eoi + 1;
+  var dict = new Int32Array(4096 * 256); /* 使わない場合もあるが単純化のため配列 */
+  /* メモリ節約のため Map を使う */
+  dict = null;
+  var table = new Map();
+  var bytes = [];
+  var block = [], bitBuf = 0, bitCnt = 0;
+  function putByte(b) { block.push(b); if (block.length === 255) { bytes.push(255); for (var i = 0; i < 255; i++) bytes.push(block[i]); block = []; } }
+  function writeCode(c) {
+    bitBuf |= c << bitCnt; bitCnt += codeSize;
+    while (bitCnt >= 8) { putByte(bitBuf & 255); bitBuf >>= 8; bitCnt -= 8; }
+  }
+  writeCode(clear);
+  var prefix = indices[0];
+  for (var i = 1; i < indices.length; i++) {
+    var k = indices[i];
+    var key = prefix * 256 + k;
+    var found = table.get(key);
+    if (found !== undefined) { prefix = found; continue; }
+    writeCode(prefix);
+    if (next < 4096) {
+      table.set(key, next++);
+      if (next > (1 << codeSize) && codeSize < 12) codeSize++;
+    } else {
+      writeCode(clear);
+      table.clear();
+      codeSize = minCodeSize + 1;
+      next = eoi + 1;
+    }
+    prefix = k;
+  }
+  writeCode(prefix);
+  writeCode(eoi);
+  if (bitCnt > 0) putByte(bitBuf & 255);
+  if (block.length) { bytes.push(block.length); for (var j = 0; j < block.length; j++) bytes.push(block[j]); }
+  bytes.push(0);
+  return bytes;
+};
+
+function GifWriter(w, h, pal) {
+  this.parts = [];
+  this.transparentIndex = -1;
+  var gctSize = 2; while (gctSize < pal.length) gctSize *= 2;
+  this.gctSize = gctSize;
+  var head = [0x47, 0x49, 0x46, 0x38, 0x39, 0x61]; /* GIF89a */
+  head.push(w & 255, (w >> 8) & 255, h & 255, (h >> 8) & 255);
+  var bits = Math.log2(gctSize) - 1;
+  head.push(0x80 | (7 << 4) | bits, 0, 0);
+  for (var i = 0; i < gctSize; i++) { var c = pal[i] || [0, 0, 0]; head.push(c[0], c[1], c[2]); }
+  /* NETSCAPE2.0：無限ループ */
+  head.push(0x21, 0xFF, 0x0B, 0x4E, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45, 0x32, 0x2E, 0x30, 0x03, 0x01, 0x00, 0x00, 0x00);
+  this.parts.push(new Uint8Array(head));
+  this.w = w; this.h = h;
+  this.minCodeSize = Math.max(2, Math.log2(gctSize));
+}
+GifWriter.prototype.addFrame = function (indexed, delayCs) {
+  var w = this.w, h = this.h;
+  var ti = this.transparentIndex;
+  var disp = (this.transparentDisposal != null) ? this.transparentDisposal : 2;
+  var gcePacked = (ti >= 0) ? ((disp << 2) | 0x01) : 0x04; /* 透明ありなら透明フラグ付き */
+  var hdr = [0x21, 0xF9, 0x04, gcePacked, delayCs & 255, (delayCs >> 8) & 255, (ti >= 0) ? ti : 0, 0,
+             0x2C, 0, 0, 0, 0, w & 255, (w >> 8) & 255, h & 255, (h >> 8) & 255, 0,
+             this.minCodeSize];
+  var lzw = GifEnc.lzw(indexed, this.minCodeSize);
+  var arr = new Uint8Array(hdr.length + lzw.length);
+  arr.set(hdr, 0); arr.set(lzw, hdr.length);
+  this.parts.push(arr);
+};
+GifWriter.prototype.finish = function () {
+  this.parts.push(new Uint8Array([0x3B]));
+  var blob = new Blob(this.parts, { type: 'image/gif' });
+  this.parts = null;
+  return blob;
+};
+GifEnc.Writer = GifWriter;
+
+/* ===================== タブ2：動画からGIF変換 ===================== */
+var gifState = { file: null, url: null, dur: 0, vw: 0, vh: 0, busy: false, cancel: false, outUrl: null, token: 0 };
+var video = $('gif-video');
+video.muted = true; video.defaultMuted = true; video.playsInline = true;
+video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+
+function gifWidth() { return parseInt(document.querySelector('input[name="gw"]:checked').value, 10); }
+function gifFps() { return parseInt(document.querySelector('input[name="gf"]:checked').value, 10); }
+
+/* 長さの上限：最大30秒まで、かつ合計120コマ以内（選んだ fps によって変わる） */
+var GIF_MAX_SEC = 30, GIF_MAX_FRAMES = 120;
+function gifMaxLen(fps) { return Math.min(GIF_MAX_SEC, Math.floor(GIF_MAX_FRAMES / fps)); }
+function updateLenLimit(clamp) {
+  var fps = gifFps(), mx = gifMaxLen(fps);
+  var el = $('gif-len');
+  el.max = mx;
+  $('gif-len-note').textContent = '最大30秒まで・合計120コマ以内（今の設定 ' + fps + ' fps では最大' + mx + '秒）です。お使いの端末が重くならないようにしています。';
+  var v = parseFloat(el.value);
+  var note = $('gif-len-clamp');
+  if (clamp && v > mx) {
+    el.value = mx;
+    note.textContent = '長さを、今の設定で作れる上限の ' + mx + ' 秒に合わせました。';
+    note.hidden = false;
+  } else if (clamp && v > 0 && v < 0.2) {
+    el.value = 0.2;
+  }
+  if (!clamp || !(v > mx)) { if (clamp) note.hidden = true; }
+  return mx;
+}
+
+function gifPlan() {
+  var dur = gifState.dur;
+  var start = parseFloat($('gif-start').value); if (!(start >= 0)) start = 0;
+  if (start > Math.max(0, dur - 0.1)) start = Math.max(0, dur - 0.1);
+  var len = parseFloat($('gif-len').value); if (!(len > 0)) len = 5;
+  var maxLen = gifMaxLen(gifFps());
+  if (len > maxLen) len = maxLen;
+  if (start + len > dur) len = Math.max(0.1, dur - start);
+  var fps = gifFps();
+  var frames = Math.max(1, Math.round(len * fps));
+  if (frames > GIF_MAX_FRAMES) frames = GIF_MAX_FRAMES;
+  return { start: start, len: len, fps: fps, frames: frames };
+}
+function updateEstimate() {
+  if (!gifState.dur) return;
+  var p = gifPlan();
+  var w = gifWidth(), h = Math.max(1, Math.round(gifState.vh * w / gifState.vw));
+  $('gif-estimate').textContent = 'できあがるGIF：' + p.start.toFixed(1) + '秒 〜 ' + (p.start + p.len).toFixed(1) + '秒（' + p.frames + 'コマ、' + w + ' × ' + h + ' px）';
+}
+['input', 'change'].forEach(function (ev) {
+  ['gif-start', 'gif-len'].forEach(function (id) { $(id).addEventListener(ev, updateEstimate); });
+  document.querySelectorAll('input[name="gw"], input[name="gf"]').forEach(function (el) { el.addEventListener(ev, updateEstimate); });
+});
+$('gif-len').addEventListener('change', function () { updateLenLimit(true); updateEstimate(); });
+$('gif-len').addEventListener('input', function () { $('gif-len-clamp').hidden = true; });
+document.querySelectorAll('input[name="gf"]').forEach(function (el) { el.addEventListener('change', function () { updateLenLimit(true); updateEstimate(); }); });
+updateLenLimit(false);
+$('gif-use-time').addEventListener('click', function () { $('gif-start').value = (Math.floor(video.currentTime * 10) / 10).toFixed(1); updateEstimate(); });
+
+function handleVideoFile(file) {
+  if (gifState.busy) return;
+  showMsg($('gif-err'), '');
+  var ext = extOf(file.name);
+  if (!(/^video\//.test(file.type) || /^(mp4|mov|m4v|webm|ogv|3gp|mkv)$/.test(ext))) { showMsg($('gif-err'), '動画ファイルを選んでください。（MP4・MOV・WebM など）'); return; }
+  var token = ++gifState.token;
+  if (gifState.url) URL.revokeObjectURL(gifState.url);
+  gifState.file = file;
+  gifState.url = URL.createObjectURL(file);
+  gifState.dur = 0;
+  $('gif-result').hidden = true;
+  $('gif-settings').hidden = true;
+  $('gif-name').textContent = '選んだ動画：' + file.name + '（' + fmtSize(file.size) + '）';
+  var done = false;
+  function onMeta() {
+    if (done || token !== gifState.token) return;
+    var d = video.duration;
+    if (!isFinite(d) || d <= 0) return; /* 一部のWebMなどは後から長さが分かる */
+    done = true;
+    cleanup();
+    gifState.dur = d; gifState.vw = video.videoWidth; gifState.vh = video.videoHeight;
+    if (!gifState.vw || !gifState.vh) { showMsg($('gif-err'), 'この動画の映像を読み込めませんでした。別の動画で試してください。'); return; }
+    $('v-dur').textContent = d.toFixed(1) + ' 秒';
+    $('v-dim').textContent = gifState.vw + ' × ' + gifState.vh + ' px';
+    $('gif-start').value = 0;
+    $('gif-start').max = d;
+    $('gif-len').value = Math.min(5, Math.max(0.2, Math.floor(d * 10) / 10));
+    $('gif-settings').hidden = false;
+    updateEstimate();
+    /* iPad Safari でフレームを描けるように、一度だけ再生→停止しておく（ユーザー操作の流れの中で行う） */
+    try { var pr = video.play(); if (pr && pr.then) pr.then(function () { video.pause(); }).catch(function () {}); } catch (e) {}
+  }
+  function onErr() {
+    if (done || token !== gifState.token) return;
+    done = true; cleanup();
+    showMsg($('gif-err'), 'この動画は読み込めませんでした。MP4・MOV・WebM などの動画で試してください。');
+  }
+  var timer = setTimeout(function () {
+    if (done || token !== gifState.token) return;
+    if (isFinite(video.duration) && video.duration > 0 && video.duration > 1e7) {
+      /* 長さが不明な動画：最後まで送って長さを確かめる */
+      var onSeek = function () {
+        video.removeEventListener('seeked', onSeek);
+        var d = video.duration;
+        if (isFinite(d) && d > 0 && d < 1e7) { video.currentTime = 0; onMeta(); }
+      };
+      video.addEventListener('seeked', onSeek);
+      try { video.currentTime = 1e9; } catch (e) {}
+      setTimeout(function () { if (!done) onErr(); }, 5000);
+    } else onErr();
+  }, 15000);
+  function cleanup() { clearTimeout(timer); video.removeEventListener('loadedmetadata', onMeta); video.removeEventListener('durationchange', onMeta); video.removeEventListener('loadeddata', onMeta); video.removeEventListener('error', onErr); }
+  video.addEventListener('loadedmetadata', onMeta);
+  video.addEventListener('durationchange', onMeta);
+  video.addEventListener('loadeddata', onMeta);
+  video.addEventListener('error', onErr);
+  video.src = gifState.url;
+  video.load();
+}
+$('gif-file').addEventListener('change', function () { if (this.files && this.files[0]) handleVideoFile(this.files[0]); this.value = ''; });
+setupDrop($('gif-drop'), handleVideoFile);
+
+/* 指定した時間へ移動し、そのコマが表示されるまで待つ */
+function seekTo(t) {
+  return new Promise(function (resolve) {
+    var finished = false, timer = null;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      video.removeEventListener('seeked', onSeeked);
+      clearTimeout(timer);
+      /* 描画の準備ができるまで少し待つ */
+      if (video.requestVideoFrameCallback) {
+        var rvDone = false;
+        video.requestVideoFrameCallback(function () { if (!rvDone) { rvDone = true; resolve(); } });
+        setTimeout(function () { if (!rvDone) { rvDone = true; resolve(); } }, 250);
+      } else {
+        requestAnimationFrame(function () { setTimeout(resolve, 30); });
+      }
+    }
+    function onSeeked() {
+      if (video.readyState >= 2) finish();
+      else video.addEventListener('loadeddata', function once() { video.removeEventListener('loadeddata', once); finish(); });
+    }
+    timer = setTimeout(finish, 4000); /* 安全のためのタイムアウト */
+    video.addEventListener('seeked', onSeeked);
+    try {
+      if (Math.abs(video.currentTime - t) < 0.0005) { finish(); }
+      else video.currentTime = t;
+    } catch (e) { finish(); }
+  });
+}
+
+function setProgress(doneSteps, totalSteps, text) {
+  var pct = totalSteps ? Math.round(doneSteps / totalSteps * 100) : 0;
+  $('gif-bar').style.width = pct + '%';
+  $('gif-bar-wrap').setAttribute('aria-valuenow', pct);
+  $('gif-progress-text').textContent = text;
+}
+
+$('gif-cancel').addEventListener('click', function () { gifState.cancel = true; $('gif-progress-text').textContent = 'キャンセルしています…'; });
+
+$('gif-convert').addEventListener('click', async function () {
+  if (!gifState.dur || gifState.busy) return;
+  var btn = this;
+  showMsg($('gif-err'), '');
+  var plan = gifPlan();
+  var lenInput = parseFloat($('gif-len').value);
+  updateLenLimit(true);
+  plan = gifPlan();
+  var w = gifWidth();
+  var h = Math.max(1, Math.round(gifState.vh * w / gifState.vw));
+  var frames = plan.frames, fps = plan.fps;
+  gifState.busy = true; gifState.cancel = false;
+  btn.disabled = true;
+  $('gif-result').hidden = true;
+  $('gif-progress').hidden = false;
+  $('gif-cancel').disabled = false;
+  video.pause();
+  setProgress(0, frames * 2, '準備中…');
+  var canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var total = frames * 2;
+  var wasCancelled = function () { return gifState.cancel; };
+  try {
+    /* iPad 対策：念のため再生→停止 */
+    try { var pr = video.play(); if (pr && pr.then) await pr.then(function () { video.pause(); }).catch(function () {}); } catch (e) {}
+
+    function timeOf(i) {
+      var t = plan.start + (i + 0.5) / fps;
+      var last = Math.max(0, gifState.dur - 0.04);
+      return Math.min(t, last);
+    }
+    function grab() {
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(video, 0, 0, gifState.vw, gifState.vh, 0, 0, w, h);
+      return ctx.getImageData(0, 0, w, h).data;
+    }
+
+    /* 1回目：色を集めてパレットを作る */
+    var hist = Object.create(null), colorCount = 0;
+    for (var i = 0; i < frames; i++) {
+      if (wasCancelled()) throw { cancelled: true };
+      await seekTo(timeOf(i));
+      var d = grab();
+      var step = d.length > 480 * 480 * 4 ? 2 : 1; /* 大きいときは少し間引いて数える */
+      for (var p = 0; p < d.length; p += 4 * step) {
+        var key = ((d[p] & 0xF8) << 16) | ((d[p + 1] & 0xF8) << 8) | (d[p + 2] & 0xF8);
+        if (hist[key] === undefined) { hist[key] = 1; colorCount++; } else hist[key]++;
+      }
+      setProgress(i + 1, total, '色を調べています… ' + (i + 1) + ' / ' + frames + ' コマ目');
+      await raf();
+    }
+    var pal = GifEnc.buildPalette(hist, 256);
+    hist = null;
+    var mapper = GifEnc.makeMapper(pal);
+    var useDither = colorCount > 256;
+    var writer = new GifWriter(w, h, pal);
+
+    /* 2回目：各コマを変換して書き出す */
+    var delayCs = Math.max(2, Math.round(100 / fps)); /* 1fps→100、2fps→50、3fps→33 */
+    for (var j = 0; j < frames; j++) {
+      if (wasCancelled()) throw { cancelled: true };
+      await seekTo(timeOf(j));
+      var dd = grab();
+      var indexed = GifEnc.indexFrame(dd, w, h, pal, mapper, useDither);
+      writer.addFrame(indexed, delayCs);
+      setProgress(frames + j + 1, total, 'GIFを作っています… ' + (j + 1) + ' / ' + frames + ' コマ目');
+      await raf();
+    }
+    var blob = writer.finish();
+    if (gifState.outUrl) URL.revokeObjectURL(gifState.outUrl);
+    gifState.outUrl = URL.createObjectURL(blob);
+    gifState.lastBlob = blob;
+    var outName = baseName(gifState.file.name) + '.gif';
+    $('gif-out').src = gifState.outUrl;
+    $('g-dim').textContent = w + ' × ' + h + ' px';
+    $('g-size').textContent = fmtSize(blob.size);
+    $('g-frames').textContent = frames + ' コマ（' + fps + ' fps）';
+    $('g-len').textContent = (frames * delayCs / 100).toFixed(1) + ' 秒（くり返し再生）';
+    $('gif-dl').href = gifState.outUrl;
+    $('gif-dl').setAttribute('download', outName);
+    $('gif-result').hidden = false;
+    setProgress(total, total, '完成しました！');
+    try { $('gif-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  } catch (e) {
+    if (e && e.cancelled) showMsg($('gif-err'), '変換をキャンセルしました。', 'info');
+    else { console.error(e); showMsg($('gif-err'), '変換中に問題が起きました。横幅を小さくするか、長さを短くして、もう一度試してください。'); }
+  } finally {
+    gifState.busy = false;
+    btn.disabled = false;
+    $('gif-progress').hidden = true;
+    canvas.width = 0; canvas.height = 0;
+  }
+});
+
+
+/* ===================== GIF デコーダ（純JavaScript、GIF87a/89a） ===================== */
+var GifDec = {};
+GifDec.decode = function (u8) {
+  var p = 0;
+  function str(n) { var s = ''; for (var i = 0; i < n; i++) s += String.fromCharCode(u8[p++]); return s; }
+  function u16() { var v = u8[p] | (u8[p + 1] << 8); p += 2; return v; }
+  function readTable(n) { var t = u8.subarray(p, p + n * 3); p += n * 3; return t; }
+  function subBlocks() {
+    var parts = [], total = 0;
+    while (p < u8.length) { var n = u8[p++]; if (!n) break; parts.push(u8.subarray(p, p + n)); total += n; p += n; }
+    var out = new Uint8Array(total), o = 0;
+    parts.forEach(function (b) { out.set(b, o); o += b.length; });
+    return out;
+  }
+  var sig = str(6);
+  if (sig !== 'GIF87a' && sig !== 'GIF89a') throw new Error('GIFファイルではありません');
+  var sw = u16(), sh = u16();
+  var packed = u8[p++], bgIndex = u8[p++]; p++;
+  var gct = (packed & 0x80) ? readTable(2 << (packed & 7)) : null;
+  if (!sw || !sh) throw new Error('GIFのサイズが読めません');
+  var raw = [], gce = { delay: 0, transp: -1, disposal: 0 }, loop = null, truncated = false;
+  while (p < u8.length) {
+    var b = u8[p++];
+    if (b === 0x3B) break;
+    if (b === 0x21) {
+      var label = u8[p++];
+      if (label === 0xF9) {
+        var len = u8[p++];
+        var fl = u8[p], delay = u8[p + 1] | (u8[p + 2] << 8), ti = u8[p + 3];
+        gce = { delay: delay, transp: (fl & 1) ? ti : -1, disposal: (fl >> 2) & 7 };
+        p += len; if (u8[p] === 0) p++;
+      } else if (label === 0xFF) {
+        var n1 = u8[p++]; var name = str(n1);
+        var data = subBlocks();
+        if (name === 'NETSCAPE2.0' && data.length >= 3) loop = data[1] | (data[2] << 8);
+      } else {
+        subBlocks();
+      }
+    } else if (b === 0x2C) {
+      var left = u16(), top = u16(), w = u16(), h = u16();
+      var ip = u8[p++];
+      var lct = (ip & 0x80) ? readTable(2 << (ip & 7)) : null;
+      var interlaced = !!(ip & 0x40);
+      var minCode = u8[p++];
+      var data2 = subBlocks();
+      var idx;
+      try { idx = GifDec.lzw(data2, minCode, w * h); } catch (e) { idx = new Uint8Array(w * h); truncated = true; }
+      if (interlaced) idx = GifDec.deinterlace(idx, w, h);
+      raw.push({ left: left, top: top, w: w, h: h, idx: idx, ct: lct || gct, delay: gce.delay, transp: gce.transp, disposal: gce.disposal });
+      gce = { delay: 0, transp: -1, disposal: 0 };
+    } else {
+      /* 不明なブロックは読み飛ばす */
+      if (b === 0x00) continue;
+      truncated = true; break;
+    }
+  }
+  if (!raw.length) throw new Error('GIFに画像が入っていません');
+
+  /* キャンバスに合成して、各コマの完成した絵を作る */
+  var frames = [];
+  var canvas = new Uint8ClampedArray(sw * sh * 4); /* 透明で開始 */
+  var bg = null;
+  if (gct && raw[0].transp < 0 && bgIndex < gct.length / 3) bg = [gct[bgIndex * 3], gct[bgIndex * 3 + 1], gct[bgIndex * 3 + 2]];
+  for (var f = 0; f < raw.length; f++) {
+    var fr = raw[f];
+    var before = (fr.disposal === 3) ? canvas.slice() : null;
+    var ct = fr.ct;
+    for (var y = 0; y < fr.h; y++) {
+      var yy = fr.top + y; if (yy >= sh) break;
+      for (var x = 0; x < fr.w; x++) {
+        var xx = fr.left + x; if (xx >= sw) break;
+        var ci = fr.idx[y * fr.w + x];
+        if (ci === fr.transp) continue;
+        var o = (yy * sw + xx) * 4;
+        if (ct && ci * 3 + 2 < ct.length) { canvas[o] = ct[ci * 3]; canvas[o + 1] = ct[ci * 3 + 1]; canvas[o + 2] = ct[ci * 3 + 2]; canvas[o + 3] = 255; }
+      }
+    }
+    frames.push({ data: canvas.slice(), delay: fr.delay });
+    if (fr.disposal === 2) {
+      for (var y2 = fr.top; y2 < Math.min(sh, fr.top + fr.h); y2++) {
+        for (var x2 = fr.left; x2 < Math.min(sw, fr.left + fr.w); x2++) {
+          var o2 = (y2 * sw + x2) * 4;
+          canvas[o2] = 0; canvas[o2 + 1] = 0; canvas[o2 + 2] = 0; canvas[o2 + 3] = 0;
+        }
+      }
+    } else if (fr.disposal === 3 && before) {
+      canvas = before;
+    }
+  }
+  var totalDelay = 0;
+  frames.forEach(function (fr) { totalDelay += GifDec.normDelay(fr.delay); });
+  return { width: sw, height: sh, frames: frames, loop: loop, totalDelay: totalDelay, version: sig, truncated: truncated, bg: bg };
+};
+/* 0 や 1 の遅延は、ブラウザでは 10（0.1秒）として扱われる */
+GifDec.normDelay = function (d) { return d < 2 ? 10 : d; };
+GifDec.deinterlace = function (src, w, h) {
+  var out = new Uint8Array(w * h), row = 0;
+  var starts = [0, 4, 2, 1], steps = [8, 8, 4, 2];
+  for (var pass = 0; pass < 4; pass++) {
+    for (var y = starts[pass]; y < h; y += steps[pass]) {
+      out.set(src.subarray(row * w, row * w + w), y * w);
+      row++;
+    }
+  }
+  return out;
+};
+GifDec.lzw = function (data, minCodeSize, expected) {
+  if (minCodeSize < 2 || minCodeSize > 11) minCodeSize = 8;
+  var clear = 1 << minCodeSize, eoi = clear + 1;
+  var dict = new Array(4096);
+  function reset() {
+    for (var i = 0; i < clear; i++) dict[i] = [i];
+    dict[clear] = []; dict[eoi] = [];
+  }
+  reset();
+  var codeSize = minCodeSize + 1, next = eoi + 1;
+  var bitPos = 0, totalBits = data.length * 8;
+  var out = new Uint8Array(expected), oi = 0, prev = null;
+  function read() {
+    var v = 0;
+    for (var i = 0; i < codeSize; i++) {
+      var byte = data[bitPos >> 3];
+      if (byte === undefined) return eoi;
+      v |= ((byte >> (bitPos & 7)) & 1) << i;
+      bitPos++;
+    }
+    return v;
+  }
+  while (oi < expected) {
+    if (bitPos + codeSize > totalBits + codeSize) break;
+    var c = read();
+    if (c === eoi) break;
+    if (c === clear) { reset(); codeSize = minCodeSize + 1; next = eoi + 1; prev = null; continue; }
+    var entry;
+    if (c < next && dict[c] && dict[c].length) entry = dict[c];
+    else if (prev) entry = prev.concat([prev[0]]);
+    else break;
+    for (var k = 0; k < entry.length && oi < expected; k++) out[oi++] = entry[k];
+    if (prev) {
+      if (next < 4096) {
+        dict[next] = prev.concat([entry[0]]);
+        next++;
+        if (next === (1 << codeSize) && codeSize < 12) codeSize++;
+      }
+    }
+    prev = entry;
+  }
+  return out;
+};
+
+/* ===================== 共通：コマ画像から GIF を作る ===================== */
+function makeCanvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function drawScaled(ctx, src, sx, sy, sw, sh, dx, dy, dw, dh) {
+  /* 大きく縮めるときは段階的に縮めてきれいにする */
+  var cur = src, cw = sw, ch = sh;
+  if (src instanceof HTMLCanvasElement || (window.ImageBitmap && src instanceof ImageBitmap) || src instanceof HTMLImageElement) {
+    /* 切り出しが必要な場合は一度キャンバスに描く */
+    if (sx !== 0 || sy !== 0 || sw !== (src.naturalWidth || src.width) || sh !== (src.naturalHeight || src.height)) {
+      var t0 = makeCanvas(sw, sh); t0.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh); cur = t0;
+    }
+  }
+  while (cw >= dw * 2 && ch >= dh * 2) {
+    var nw = Math.max(dw, Math.floor(cw / 2)), nh = Math.max(dh, Math.floor(ch / 2));
+    var t = makeCanvas(nw, nh), tc = t.getContext('2d');
+    tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = 'high';
+    tc.drawImage(cur, 0, 0, cw, ch, 0, 0, nw, nh);
+    cur = t; cw = nw; ch = nh;
+  }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(cur, 0, 0, cw, ch, dx, dy, dw, dh);
+}
+function hexRgb(hex) {
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return [255, 255, 255];
+  var v = parseInt(m[1], 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+/* frames: [{canvas, delay}]  canvas は RGBA（透明あり） */
+async function encodeCanvases(frames, w, h, bgHex, onProgress, delta) {
+  var bg = hexRgb(bgHex);
+  var n = frames.length;
+  var datas = [];
+  var hasAlpha = false;
+  for (var i = 0; i < n; i++) {
+    var d = frames[i].canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    for (var q = 3; q < d.length; q += 4) { if (d[q] < 128) { hasAlpha = true; break; } }
+    datas.push(d);
+    if (onProgress) onProgress(i + 1, n * 3, '準備しています… ' + (i + 1) + ' / ' + n + ' コマ目');
+    await raf();
+  }
+  /* 色を数える（透明は背景色として数える） */
+  var hist = Object.create(null), colorCount = 0;
+  for (var a = 0; a < n; a++) {
+    var dd = datas[a];
+    var step = dd.length > 480 * 480 * 4 ? 2 : 1;
+    for (var p = 0; p < dd.length; p += 4 * step) {
+      var r, g, b;
+      if (dd[p + 3] < 128) { r = bg[0]; g = bg[1]; b = bg[2]; }
+      else if (dd[p + 3] < 255) {
+        var al = dd[p + 3] / 255;
+        r = Math.round(dd[p] * al + bg[0] * (1 - al)); g = Math.round(dd[p + 1] * al + bg[1] * (1 - al)); b = Math.round(dd[p + 2] * al + bg[2] * (1 - al));
+      } else { r = dd[p]; g = dd[p + 1]; b = dd[p + 2]; }
+      var key = ((r & 0xF8) << 16) | ((g & 0xF8) << 8) | (b & 0xF8);
+      if (hist[key] === undefined) { hist[key] = 1; colorCount++; } else hist[key]++;
+    }
+    if (onProgress) onProgress(n + a + 1, n * 3, '色を調べています… ' + (a + 1) + ' / ' + n + ' コマ目');
+    await raf();
+  }
+  var pal = GifEnc.buildPalette(hist, hasAlpha ? 255 : 256);
+  hist = null;
+  var transIndex = -1;
+  if (hasAlpha) { pal = pal.slice(0, 255); pal.push([bg[0], bg[1], bg[2]]); transIndex = pal.length - 1; }
+  /* コマ間の差分保存：前のコマと同じ画素を透明にして、容量を小さくする（disposal 1） */
+  var useDelta = !!delta && n > 1;
+  /* 透明部分がコマごとに変わるGIFでは、差分保存（disposal 1）だと前のコマの絵が残ってしまうので、差分保存をやめて各コマを透明つきで描く（disposal 2） */
+  if (useDelta && hasAlpha) {
+    var maskChanged = false, prevMask = null;
+    for (var fi = 0; fi < n && !maskChanged; fi++) {
+      var fd = datas[fi], cur = new Uint8Array(w * h);
+      for (var fp = 0; fp < cur.length; fp++) cur[fp] = fd[fp * 4 + 3] < 128 ? 1 : 0;
+      if (prevMask) { for (var fm = 0; fm < cur.length; fm++) { if (cur[fm] !== prevMask[fm]) { maskChanged = true; break; } } }
+      prevMask = cur;
+    }
+    if (maskChanged) useDelta = false;
+  }
+  if (useDelta && transIndex < 0) { pal = pal.slice(0, 255); pal.push([bg[0], bg[1], bg[2]]); transIndex = pal.length - 1; }
+  var mapper = GifEnc.makeMapper(pal);
+  var useDither = colorCount > (hasAlpha ? 255 : 256);
+  if (useDelta) useDither = false; /* ディザの模様がコマごとに変わると差分が効かなくなるため */
+  var writer = new GifWriter(w, h, pal);
+  if (transIndex >= 0) writer.transparentIndex = transIndex;
+  if (useDelta) writer.transparentDisposal = 1;
+  var prevShown = null;
+  for (var j = 0; j < n; j++) {
+    var src = datas[j];
+    var flat = new Uint8ClampedArray(src.length);
+    var mask = null;
+    for (var k = 0; k < src.length; k += 4) {
+      var aa = src[k + 3];
+      if (aa < 128) { flat[k] = bg[0]; flat[k + 1] = bg[1]; flat[k + 2] = bg[2]; if (!mask) mask = new Uint8Array(w * h); mask[k >> 2] = 1; }
+      else if (aa < 255) { var a2 = aa / 255; flat[k] = Math.round(src[k] * a2 + bg[0] * (1 - a2)); flat[k + 1] = Math.round(src[k + 1] * a2 + bg[1] * (1 - a2)); flat[k + 2] = Math.round(src[k + 2] * a2 + bg[2] * (1 - a2)); }
+      else { flat[k] = src[k]; flat[k + 1] = src[k + 1]; flat[k + 2] = src[k + 2]; }
+      flat[k + 3] = 255;
+    }
+    var indexed = GifEnc.indexFrame(flat, w, h, pal, mapper, useDither);
+    if (transIndex >= 0) {
+      for (var m = 0; m < indexed.length; m++) { if (mask && mask[m]) indexed[m] = transIndex; else if (indexed[m] === transIndex) indexed[m] = nearestExcept(pal, flat[m * 4], flat[m * 4 + 1], flat[m * 4 + 2], transIndex); }
+    }
+    if (useDelta) {
+      var shown = new Uint8Array(indexed.length);
+      for (var m2 = 0; m2 < indexed.length; m2++) {
+        var v = indexed[m2];
+        if (prevShown && v !== transIndex && prevShown[m2] === v) { shown[m2] = v; indexed[m2] = transIndex; }
+        else shown[m2] = (v === transIndex) ? (prevShown ? prevShown[m2] : transIndex) : v;
+      }
+      prevShown = shown;
+    }
+    writer.addFrame(indexed, Math.max(2, Math.min(65535, Math.round(frames[j].delay))));
+    if (onProgress) onProgress(n * 2 + j + 1, n * 3, 'GIFを作っています… ' + (j + 1) + ' / ' + n + ' コマ目');
+    await raf();
+  }
+  datas = null;
+  return { blob: writer.finish(), transparent: transIndex >= 0 };
+}
+function nearestExcept(pal, r, g, b, skip) {
+  var best = skip === 0 ? 1 : 0, bd = Infinity;
+  for (var i = 0; i < pal.length; i++) {
+    if (i === skip) continue;
+    var dr = r - pal[i][0], dg = g - pal[i][1], db = b - pal[i][2];
+    var d = dr * dr + dg * dg + db * db;
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+/* ===================== タブ3：画像からGIF ===================== */
+var i2g = { items: [], busy: false, outUrl: null, seq: 0 };
+var I2G_MAX = 60;
+function i2gWidthChoice() { return document.querySelector('input[name="i2w"]:checked').value; }
+function i2gDelay() { return parseInt(document.querySelector('input[name="i2d"]:checked').value, 10); }
+function i2gBg() {
+  var r = document.querySelector('input[name="i2b"]:checked');
+  if (r && r.value === 'custom') return $('i2g-bg-custom').value || '#ffffff';
+  return r ? r.value : '#ffffff';
+}
+function i2gOutSize() {
+  if (!i2g.items.length) return null;
+  var fw = i2g.items[0].w, fh = i2g.items[0].h;
+  var c = i2gWidthChoice();
+  var w = c === 'keep' ? fw : parseInt(c, 10);
+  w = Math.max(1, Math.min(w, 2000));
+  var h = Math.max(1, Math.round(fh * w / fw));
+  if (h > 2000) { h = 2000; w = Math.max(1, Math.round(fw * h / fh)); }
+  return { w: w, h: h };
+}
+function i2gUpdateEstimate() {
+  var s = i2gOutSize();
+  if (!s) { $('i2g-estimate').textContent = ''; return; }
+  var n = i2g.items.length, d = i2gDelay();
+  $('i2g-estimate').textContent = n === 1 ? 'できあがるGIF：静止画（1コマ、' + s.w + ' × ' + s.h + ' px）' :
+    'できあがるGIF：' + n + 'コマ、' + s.w + ' × ' + s.h + ' px、1コマ' + (d / 100).toFixed(1) + '秒（全体で約' + (n * d / 100).toFixed(1) + '秒）';
+}
+function i2gRender() {
+  var list = $('i2g-list');
+  list.innerHTML = '';
+  i2g.items.forEach(function (it, i) {
+    var li = document.createElement('li');
+    li.className = 'img-item';
+    var num = document.createElement('span'); num.className = 'img-num'; num.textContent = (i + 1);
+    var im = document.createElement('img'); im.src = it.url; im.alt = (i + 1) + '枚目の画像';
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.file.name + '（' + it.w + ' × ' + it.h + ' px）';
+    var acts = document.createElement('span'); acts.className = 'img-actions';
+    function mk(label, title, fn, disabled) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = label; b.title = title; b.setAttribute('aria-label', (i + 1) + '枚目を' + title); b.disabled = !!disabled;
+      b.addEventListener('click', fn); return b;
+    }
+    acts.appendChild(mk('↑', '上へ', function () { i2gMove(i, -1); }, i === 0));
+    acts.appendChild(mk('↓', '下へ', function () { i2gMove(i, 1); }, i === i2g.items.length - 1));
+    acts.appendChild(mk('✕', '削除', function () { i2gRemove(i); }, false));
+    li.appendChild(num); li.appendChild(im); li.appendChild(nm); li.appendChild(acts);
+    list.appendChild(li);
+  });
+  var n = i2g.items.length;
+  $('i2g-list-wrap').hidden = n === 0;
+  $('i2g-count').textContent = n ? '選んだ画像：' + n + '枚' : '';
+  i2gUpdateEstimate();
+}
+function i2gMove(i, dir) {
+  var j = i + dir;
+  if (j < 0 || j >= i2g.items.length) return;
+  var t = i2g.items[i]; i2g.items[i] = i2g.items[j]; i2g.items[j] = t;
+  i2gRender();
+  $('i2g-result').hidden = true;
+}
+function i2gRelease(it) { releaseBitmap(it.bitmap); if (it.url) URL.revokeObjectURL(it.url); }
+function i2gRemove(i) { i2gRelease(i2g.items[i]); i2g.items.splice(i, 1); i2gRender(); $('i2g-result').hidden = true; }
+function i2gClear() { i2g.items.forEach(i2gRelease); i2g.items = []; i2gRender(); $('i2g-result').hidden = true; showMsg($('i2g-err'), ''); }
+$('i2g-clear').addEventListener('click', i2gClear);
+
+async function i2gAddFiles(fileList) {
+  if (i2g.busy) return;
+  var files = Array.prototype.slice.call(fileList || []);
+  if (!files.length) return;
+  showMsg($('i2g-err'), '');
+  var failed = [], skipped = 0;
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i];
+    if (i2g.items.length >= I2G_MAX) { skipped++; continue; }
+    var ext = extOf(f.name);
+    if (!(/^image\//.test(f.type) || /^(png|jpe?g|webp|gif|bmp|svg|avif|heic|heif)$/.test(ext))) { failed.push(f.name); continue; }
+    try {
+      var bmp = await loadBitmap(f);
+      var w = bmp.naturalWidth || bmp.width, h = bmp.naturalHeight || bmp.height;
+      if (!w || !h) throw new Error('size');
+      i2g.items.push({ id: ++i2g.seq, file: f, bitmap: bmp, url: URL.createObjectURL(f), w: w, h: h });
+    } catch (e) { failed.push(f.name); }
+  }
+  i2gRender();
+  $('i2g-result').hidden = true;
+  var msgs = [];
+  if (failed.length) msgs.push('読み込めなかったファイル：' + failed.join('、'));
+  if (skipped) msgs.push('画像は最大' + I2G_MAX + '枚までです。' + skipped + '枚は追加しませんでした。');
+  if (msgs.length) showMsg($('i2g-err'), msgs.join('　'));
+}
+$('i2g-file').addEventListener('change', function () { i2gAddFiles(this.files); this.value = ''; });
+$('i2g-add').addEventListener('change', function () { i2gAddFiles(this.files); this.value = ''; });
+(function () {
+  var d = $('i2g-drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.remove('over'); }); });
+  d.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) i2gAddFiles(e.dataTransfer.files); });
+})();
+['change'].forEach(function (ev) {
+  document.querySelectorAll('input[name="i2w"], input[name="i2d"], input[name="i2b"]').forEach(function (el) {
+    el.addEventListener(ev, function () {
+      $('i2g-bg-custom-wrap').hidden = !document.querySelector('input[name="i2b"][value="custom"]').checked;
+      i2gUpdateEstimate();
+    });
+  });
+});
+$('i2g-bg-custom').addEventListener('input', function () { $('i2g-bg-custom-val').textContent = this.value; });
+
+function setBar(prefix, done, total, text) {
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $(prefix + '-bar').style.width = pct + '%';
+  $(prefix + '-bar-wrap').setAttribute('aria-valuenow', pct);
+  $(prefix + '-progress-text').textContent = text;
+}
+
+$('i2g-convert').addEventListener('click', async function () {
+  if (!i2g.items.length || i2g.busy) return;
+  var btn = this;
+  showMsg($('i2g-err'), '');
+  var s = i2gOutSize(), w = s.w, h = s.h;
+  var bg = i2gBg();
+  var delay = i2gDelay();
+  var items = i2g.items.slice();
+  i2g.busy = true; btn.disabled = true;
+  $('i2g-result').hidden = true;
+  $('i2g-progress').hidden = false;
+  setBar('i2g', 0, 1, '準備中…');
+  var frames = [];
+  try {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var c = makeCanvas(w, h), ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      /* 画像全体が入るように縮めて中央に置く */
+      var scale = Math.min(w / it.w, h / it.h);
+      var dw = Math.max(1, Math.round(it.w * scale)), dh = Math.max(1, Math.round(it.h * scale));
+      var dx = Math.round((w - dw) / 2), dy = Math.round((h - dh) / 2);
+      drawScaled(ctx, it.bitmap, 0, 0, it.w, it.h, dx, dy, dw, dh);
+      frames.push({ canvas: c, delay: delay });
+      setBar('i2g', i + 1, items.length * 4, '画像を並べています… ' + (i + 1) + ' / ' + items.length + ' 枚目');
+      await raf();
+    }
+    var res = await encodeCanvases(frames, w, h, bg, function (d, t, txt) { setBar('i2g', items.length + d * 3 / 4, items.length * 4, txt); });
+    if (i2g.outUrl) URL.revokeObjectURL(i2g.outUrl);
+    i2g.outUrl = URL.createObjectURL(res.blob);
+    var n = frames.length;
+    $('i2g-out').src = i2g.outUrl;
+    $('i2g-dim').textContent = w + ' × ' + h + ' px';
+    $('i2g-size').textContent = fmtSize(res.blob.size);
+    $('i2g-frames').textContent = n === 1 ? '1 コマ（静止GIF）' : n + ' コマ（1コマ ' + (delay / 100).toFixed(1) + ' 秒）';
+    $('i2g-len').textContent = n === 1 ? '－' : (n * delay / 100).toFixed(1) + ' 秒（くり返し再生）';
+    $('i2g-dl').href = i2g.outUrl;
+    $('i2g-dl').setAttribute('download', baseName(items[0].file.name) + (n > 1 ? '_anime' : '') + '.gif');
+    $('i2g-result').hidden = false;
+    try { $('i2g-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  } catch (e) {
+    console.error(e);
+    showMsg($('i2g-err'), 'GIFを作る途中で問題が起きました。横幅を小さくするか、画像の枚数を減らして、もう一度試してください。');
+  } finally {
+    frames.forEach(function (f) { f.canvas.width = 0; f.canvas.height = 0; });
+    i2g.busy = false; btn.disabled = false;
+    $('i2g-progress').hidden = true;
+  }
+});
+
+/* ===================== タブ4：GIFを軽く・小さく ===================== */
+var opt = { file: null, url: null, gif: null, busy: false, outUrl: null, token: 0 };
+var OPT_MAX_FRAMES = 300;
+function optChoice(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
+function optPlan() {
+  var g = opt.gif;
+  var wc = optChoice('opw');
+  var w = wc === 'keep' ? g.width : parseInt(wc, 10);
+  w = Math.max(1, Math.min(w, 2000));
+  var h = Math.max(1, Math.round(g.height * w / g.width));
+  var skip = parseInt(optChoice('ops'), 10) || 1;
+  var speed = parseFloat(optChoice('opp')) || 1;
+  var kept = [];
+  var fr = g.frames;
+  for (var i = 0; i < fr.length; i += skip) {
+    var sum = 0;
+    for (var k = i; k < Math.min(fr.length, i + skip); k++) sum += GifDec.normDelay(fr[k].delay);
+    kept.push({ src: i, delay: Math.max(2, Math.round(sum / speed)) });
+  }
+  var total = 0; kept.forEach(function (x) { total += x.delay; });
+  return { w: w, h: h, skip: skip, speed: speed, kept: kept, total: total };
+}
+function optUpdateEstimate() {
+  if (!opt.gif) return;
+  var p = optPlan();
+  $('opt-estimate').textContent = 'できあがるGIF：' + p.w + ' × ' + p.h + ' px、' + p.kept.length + 'コマ（元は' + opt.gif.frames.length + 'コマ）、長さ約' + (p.total / 100).toFixed(1) + '秒';
+}
+document.querySelectorAll('input[name="opw"], input[name="ops"], input[name="opp"]').forEach(function (el) { el.addEventListener('change', optUpdateEstimate); });
+
+function handleOptFile(file) {
+  if (opt.busy) return;
+  showMsg($('opt-err'), '');
+  var ext = extOf(file.name);
+  if (!(file.type === 'image/gif' || ext === 'gif')) { showMsg($('opt-err'), 'GIF画像（.gif）を選んでください。'); return; }
+  var token = ++opt.token;
+  file.arrayBuffer().then(function (buf) {
+    if (token !== opt.token) return;
+    var g = GifDec.decode(new Uint8Array(buf));
+    if (g.frames.length > OPT_MAX_FRAMES) throw { tooMany: g.frames.length };
+    if (opt.url) URL.revokeObjectURL(opt.url);
+    opt.file = file; opt.gif = g;
+    opt.url = URL.createObjectURL(file);
+    $('opt-name').textContent = '選んだGIF：' + file.name + '（' + fmtSize(file.size) + '）';
+    $('opt-src').src = opt.url;
+    $('opt-src-dim').textContent = g.width + ' × ' + g.height + ' px';
+    $('opt-src-size').textContent = fmtSize(file.size);
+    $('opt-src-frames').textContent = g.frames.length + ' コマ' + (g.frames.length === 1 ? '（静止画）' : '');
+    $('opt-src-len').textContent = g.frames.length === 1 ? '－' : (g.totalDelay / 100).toFixed(1) + ' 秒';
+    $('opt-settings').hidden = false;
+    $('opt-result').hidden = true;
+    if (g.truncated) showMsg($('opt-err'), 'このGIFは途中でデータが終わっているようです。読めたところまでで変換します。', 'info');
+    optUpdateEstimate();
+  }).catch(function (e) {
+    if (token !== opt.token) return;
+    if (e && e.tooMany) showMsg($('opt-err'), 'このGIFはコマ数が多すぎます（' + e.tooMany + 'コマ）。' + OPT_MAX_FRAMES + 'コマまでのGIFで試してください。');
+    else { console.error(e); showMsg($('opt-err'), 'このGIFは読み込めませんでした。別のGIF画像で試してください。'); }
+    $('opt-settings').hidden = true;
+  });
+}
+$('opt-file').addEventListener('change', function () { if (this.files && this.files[0]) handleOptFile(this.files[0]); this.value = ''; });
+setupDrop($('opt-drop'), handleOptFile);
+
+$('opt-convert').addEventListener('click', async function () {
+  if (!opt.gif || opt.busy) return;
+  var btn = this;
+  showMsg($('opt-err'), '');
+  var g = opt.gif, plan = optPlan();
+  var w = plan.w, h = plan.h;
+  opt.busy = true; btn.disabled = true;
+  $('opt-result').hidden = true;
+  $('opt-progress').hidden = false;
+  setBar('opt', 0, 1, '準備中…');
+  var frames = [];
+  try {
+    var full = makeCanvas(g.width, g.height), fctx = full.getContext('2d');
+    for (var i = 0; i < plan.kept.length; i++) {
+      var fr = g.frames[plan.kept[i].src];
+      fctx.putImageData(new ImageData(new Uint8ClampedArray(fr.data), g.width, g.height), 0, 0);
+      var c = makeCanvas(w, h), ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.clearRect(0, 0, w, h);
+      drawScaled(ctx, full, 0, 0, g.width, g.height, 0, 0, w, h);
+      frames.push({ canvas: c, delay: plan.kept[i].delay });
+      setBar('opt', i + 1, plan.kept.length * 4, 'コマを準備しています… ' + (i + 1) + ' / ' + plan.kept.length + ' コマ目');
+      await raf();
+    }
+    full.width = 0; full.height = 0;
+    /* 透明部分は白で数える（透明のまま保存する） */
+    var res = await encodeCanvases(frames, w, h, '#ffffff', function (d, t, txt) { setBar('opt', plan.kept.length + d * 3 / 4, plan.kept.length * 4, txt); }, true);
+    if (opt.outUrl) URL.revokeObjectURL(opt.outUrl);
+    opt.outUrl = URL.createObjectURL(res.blob);
+    var n = frames.length;
+    $('opt-before').src = opt.url;
+    $('opt-b-dim').textContent = g.width + ' × ' + g.height + ' px';
+    $('opt-b-size').textContent = fmtSize(opt.file.size);
+    $('opt-b-frames').textContent = g.frames.length + ' コマ';
+    $('opt-b-len').textContent = g.frames.length === 1 ? '－' : (g.totalDelay / 100).toFixed(1) + ' 秒';
+    $('opt-after').src = opt.outUrl;
+    $('opt-a-dim').textContent = w + ' × ' + h + ' px';
+    $('opt-a-size').textContent = fmtSize(res.blob.size);
+    $('opt-a-frames').textContent = n + ' コマ';
+    var outLen = 0; frames.forEach(function (f) { outLen += f.delay; });
+    $('opt-a-len').textContent = n === 1 ? '－' : (outLen / 100).toFixed(1) + ' 秒' + (plan.speed !== 1 ? '（' + plan.speed + '倍速）' : '');
+    var diff = opt.file.size ? (1 - res.blob.size / opt.file.size) * 100 : 0;
+    var txt = '容量：' + fmtSize(opt.file.size) + ' → ' + fmtSize(res.blob.size) + '　';
+    if (diff >= 0.05) txt += '（' + diff.toFixed(1) + '% 軽くなりました）';
+    else if (diff <= -0.05) txt += '（' + (-diff).toFixed(1) + '% 大きくなりました。横幅を小さくするか、コマを間引いてみてください）';
+    else txt += '（ほぼ同じです）';
+    $('opt-summary').textContent = txt;
+    $('opt-dl').href = opt.outUrl;
+    $('opt-dl').setAttribute('download', baseName(opt.file.name) + '_small.gif');
+    $('opt-result').hidden = false;
+    try { $('opt-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  } catch (e) {
+    console.error(e);
+    showMsg($('opt-err'), '変換中に問題が起きました。横幅を小さくするか、コマを間引いて、もう一度試してください。');
+  } finally {
+    frames.forEach(function (f) { f.canvas.width = 0; f.canvas.height = 0; });
+    opt.busy = false; btn.disabled = false;
+    $('opt-progress').hidden = true;
+  }
+});
+
+updateImgOpts();
+/* テスト用 */
+window.__gifTool = { GifEnc: GifEnc, GifDec: GifDec, imgState: imgState, gifState: gifState, i2g: i2g, opt: opt };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

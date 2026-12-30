@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>ナンプレ（数独）今日の問題＆4段階の難易度 | ひみつの空間</title>
+<meta name="description" content="ナンプレ（数独）を無料で楽しめるゲームです。毎日変わる今日の問題と、入門・初級・中級・上級の4段階の問題を用意。メモ・ヒント・自動ミスチェック・途中保存つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== ナンプレ UI ===== */
+.sd-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.sd-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sd-title { margin: 0; font-size: 1.25rem; }
+.sd-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.sd-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.sd-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.sd-btn:active { transform: translateY(1px); }
+.sd-btn[aria-pressed="false"] { color: #9aa8cc; }
+.sd-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.sd-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.sd-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.sd-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.sd-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.sd-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.sd-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.sd-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .sd-setup { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr); } }
+.sd-field { min-width: 0; }
+.sd-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.sd-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-seg .sd-btn { flex: 1 1 auto; padding: 4px 10px; }
+.sd-seg .sd-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.sd-seg .sd-btn[aria-pressed="false"] { color: #c3cdea; }
+.sd-daily-btn { width: 100%; min-height: 44px; border-color: #b8963a !important; }
+.sd-daily-btn[aria-pressed="true"] { background: linear-gradient(180deg, #5a4a1e, #3d3416) !important; border-color: #ffd76a !important; color: #fff4cf !important; box-shadow: inset 0 0 0 1px #ffd76a; }
+.sd-daily-btn .sd-daily-state { font-size: 0.8rem; font-weight: normal; color: #ffe39a; }
+.sd-level-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.sd-hidden { display: none !important; }
+
+.sd-infobar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  margin: 0 0 10px;
+}
+.sd-info {
+  padding: 6px 8px; border: 1px solid #2a3a66; border-radius: 10px; background: #141f3a; text-align: center; min-width: 0;
+}
+.sd-info b { display: block; color: #b9c8ee; font-size: 0.78rem; font-weight: bold; line-height: 1.3; }
+.sd-info span { display: block; font-variant-numeric: tabular-nums; font-size: 1.05rem; font-weight: bold; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-info span.sd-time { letter-spacing: 0.02em; }
+
+.sd-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+  min-height: 40px; margin: 0 0 10px; padding: 6px 12px;
+  border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92);
+  text-align: center; font-weight: bold; font-size: 0.95rem;
+}
+
+.sd-play { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 12px; }
+@media (min-width: 860px) { .sd-play { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); justify-content: center; } }
+
+.sd-board-frame {
+  position: relative; width: 100%; max-width: 540px; margin: 0 auto; padding: 6px;
+  border-radius: 12px; border: 1px solid #3d4d73;
+  background: #101833; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.sd-board {
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
+  width: 100%; aspect-ratio: 1 / 1;
+  border: 3px solid #1b2a4d; border-radius: 6px; overflow: hidden;
+  background: #f7f4ea; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.sd-cell {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-right: 1px solid #b9b3a3; border-bottom: 1px solid #b9b3a3;
+  background: #fbf9f2; color: #1d4fa8; cursor: pointer;
+  font-family: inherit; font-weight: bold; line-height: 1;
+  font-size: clamp(18px, 5.6vw, 30px);
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+.sd-cell:nth-child(9n) { border-right: 0; }
+.sd-cell:nth-child(n+73) { border-bottom: 0; }
+.sd-cell:nth-child(9n+3):not(:nth-child(9n)), .sd-cell:nth-child(9n+6) { border-right: 3px solid #1b2a4d; }
+.sd-cell:nth-child(n+19):nth-child(-n+27), .sd-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 3px solid #1b2a4d; }
+.sd-cell.given { color: #16213d; background: #ece8db; }
+.sd-cell.peer { background: #e3eaf8; }
+.sd-cell.given.peer { background: #dcdfee; }
+.sd-cell.same { background: #ffe39a; }
+.sd-cell.given.same { background: #f6d77f; }
+.sd-cell.sel { background: #9cc0ff; box-shadow: inset 0 0 0 3px #2d55b0; }
+.sd-cell.given.sel { background: #a9c6f7; }
+.sd-cell.err { color: #d3262e; }
+.sd-cell.err:not(.sel) { background: #ffd6d6; }
+.sd-cell.hinted { animation: sdHint 0.9s ease-out; }
+@keyframes sdHint { 0% { box-shadow: inset 0 0 0 4px #f0b400, inset 0 0 18px rgba(255,210,63,0.9); } 100% { box-shadow: inset 0 0 0 0 rgba(255,210,63,0); } }
+.sd-cell.pop .sd-num { animation: sdPop 0.18s ease-out; display: inline-block; }
+@keyframes sdPop { 0% { transform: scale(0.5); opacity: 0.3; } 100% { transform: scale(1); opacity: 1; } }
+.sd-cell:focus-visible { box-shadow: inset 0 0 0 3px #ffd23f; }
+.sd-notes {
+  position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+.sd-notes i {
+  display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: normal;
+  color: #4a5675; font-size: clamp(8px, 1.9vw, 11px); line-height: 1;
+}
+.sd-notes i.on-same { color: #8a4b00; font-weight: bold; background: rgba(255,196,60,0.55); border-radius: 3px; }
+
+.sd-overlay {
+  position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 12px; background: rgba(6,10,22,0.78);
+}
+.sd-overlay.pause { background: #0d1630; }
+.sd-dialog {
+  width: 100%; max-width: 360px; padding: 18px 16px; border-radius: 14px;
+  background: #141f3a; border: 1px solid #6f95ea; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55); animation: sdPopIn 0.3s ease-out;
+}
+@keyframes sdPopIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sd-dialog h3 { margin: 0 0 6px; font-size: 1.45rem; color: #ffd23f; }
+.sd-dialog .sd-dialog-sub { margin: 0 0 10px; color: #d5def0; font-size: 0.95rem; }
+.sd-clear-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 10px; }
+.sd-clear-grid div { padding: 6px 4px; border-radius: 8px; background: #101833; border: 1px solid #2a3a66; }
+.sd-clear-grid b { display: block; font-size: 0.75rem; color: #b9c8ee; }
+.sd-clear-grid span { font-size: 1.05rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+.sd-record {
+  display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #ffd76a, #e0a92a); color: #2a1f00; font-weight: bold; font-size: 0.9rem;
+  animation: sdShine 1.2s ease-in-out infinite alternate;
+}
+@keyframes sdShine { from { box-shadow: 0 0 4px rgba(255,215,106,0.4); } to { box-shadow: 0 0 16px rgba(255,215,106,0.95); } }
+.sd-dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sd-pause-icon { font-size: 2.4rem; line-height: 1; margin-bottom: 6px; }
+
+.sd-side { min-width: 0; }
+.sd-pad {
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin: 0 0 8px;
+}
+@media (min-width: 860px) { .sd-pad { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+.sd-num-btn {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 0; height: 52px; padding: 0; margin: 0;
+  border: 1px solid #4c6396; border-radius: 10px;
+  background: linear-gradient(180deg, #22325a, #18243f); color: #f5f7ff;
+  font-size: 1.5rem; font-weight: bold; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 860px) { .sd-num-btn { height: 64px; font-size: 1.9rem; } }
+.sd-num-btn:hover { border-color: #b9c8ee; }
+.sd-num-btn:active { transform: translateY(1px); }
+.sd-num-btn.active { border-color: #ffd76a; box-shadow: inset 0 0 0 2px #ffd76a; }
+.sd-num-btn .sd-left {
+  position: absolute; right: 3px; bottom: 2px; min-width: 15px; padding: 0 3px; border-radius: 999px;
+  background: #0c1428; color: #b9c8ee; font-size: 0.66rem; font-weight: normal; line-height: 15px; text-align: center;
+}
+.sd-num-btn.done { opacity: 0.38; }
+.sd-num-btn.done .sd-left { background: #1f6b3a; color: #d8ffe4; }
+.sd-num-btn.note-mode { border-style: dashed; }
+.sd-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 8px; }
+@media (min-width: 860px) { .sd-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.sd-tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-width: 0; min-height: 56px; padding: 4px 2px; margin: 0;
+  border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; color: #f5f7ff;
+  font-size: 0.78rem; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sd-tool .sd-ico { font-size: 1.25rem; line-height: 1.2; }
+.sd-tool:hover { border-color: #b9c8ee; background: #22325a; }
+.sd-tool:disabled { opacity: 0.45; cursor: default; }
+.sd-tool[aria-pressed="true"] { background: #2c4478; border-color: #8fb0f0; box-shadow: inset 0 0 0 1px #8fb0f0; font-weight: bold; }
+.sd-tool.gold { border-color: #b8963a; }
+.sd-newrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-newrow .sd-btn { flex: 1 1 140px; }
+.sd-kbd-note { margin: 8px 0 0; color: #aebbe0; font-size: 0.8rem; line-height: 1.6; }
+
+.sd-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .sd-stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.sd-stat {
+  padding: 8px 10px; border: 1px solid #2a3a66; border-radius: 10px; background: #101833; text-align: center;
+}
+.sd-stat b { display: block; color: #b9c8ee; font-size: 0.85rem; margin-bottom: 2px; }
+.sd-stat span { display: block; font-variant-numeric: tabular-nums; font-size: 0.92rem; line-height: 1.5; }
+.sd-stat.daily { border-color: #6b5a2a; }
+.sd-streak { margin: 10px 0 0; text-align: center; color: #d5def0; }
+.sd-streak strong { color: #ffd23f; }
+
+@media (max-width: 420px) {
+  .sd-title { font-size: 1.1rem; }
+  .sd-board-frame { padding: 4px; }
+  .sd-btn { padding: 4px 10px; font-size: 0.88rem; }
+  .sd-num-btn { height: 48px; font-size: 1.35rem; }
+  .sd-info span { font-size: 0.95rem; }
+  .sd-tool { font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-cell.hinted, .sd-cell.pop .sd-num, .sd-dialog, .sd-record { animation-duration: 0.01s; animation-iteration-count: 1; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+
+<main class="wrap">
+  <div class="sd-topbar">
+    <div class="sd-title-group">
+      <h2 class="sd-title">ナンプレ（数独）</h2>
+      <span class="sd-badge" id="modeBadge">今日の問題＆4段階</span>
+    </div>
+    <div class="sd-controls">
+      <button type="button" class="sd-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="sd-btn" id="btnCheck" aria-pressed="true" title="自動ミスチェックのオン・オフ">✅ ミスチェック ON</button>
+    </div>
+  </div>
+
+  <p class="sd-lead">9×9のマスに1〜9の数字を入れていく、世界中で親しまれている数字パズルです。毎日変わる「今日の問題」と、入門から上級までの4段階の問題を楽しめます。途中の状態は自動で保存されます。</p>
+
+  <div class="sd-panel">
+    <div class="sd-setup">
+      <div class="sd-field">
+        <span class="sd-label" id="lblDaily">デイリーチャレンジ</span>
+        <button type="button" class="sd-btn sd-daily-btn" id="btnDaily" aria-pressed="false">📅 今日の問題 <span class="sd-daily-state" id="dailyState"></span></button>
+      </div>
+      <div class="sd-field">
+        <span class="sd-label" id="lblLevel">難易度（新しい問題）</span>
+        <div class="sd-seg" role="group" aria-labelledby="lblLevel">
+          <button type="button" class="sd-btn" data-level="beginner" aria-pressed="false">入門</button>
+          <button type="button" class="sd-btn" data-level="easy" aria-pressed="true">初級</button>
+          <button type="button" class="sd-btn" data-level="normal" aria-pressed="false">中級</button>
+          <button type="button" class="sd-btn" data-level="hard" aria-pressed="false">上級</button>
+        </div>
+        <p class="sd-level-note" id="levelNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd-infobar">
+    <div class="sd-info"><b>問題</b><span id="infoMode">初級</span></div>
+    <div class="sd-info"><b>タイム</b><span class="sd-time" id="infoTime">00:00</span></div>
+    <div class="sd-info"><b>ミス</b><span id="infoMistakes">0</span></div>
+    <div class="sd-info"><b>ヒント</b><span id="infoHints">0</span></div>
+  </div>
+
+  <div class="sd-status" id="status" role="status" aria-live="polite">マスを選んで、数字を入れてください</div>
+
+  <div class="sd-play">
+    <div class="sd-board-frame" id="boardFrame">
+      <div class="sd-board" id="board" role="grid" aria-label="ナンプレの盤"></div>
+
+      <div class="sd-overlay pause sd-hidden" id="pauseOverlay">
+        <div class="sd-dialog" role="dialog" aria-modal="false" aria-labelledby="pauseTitle">
+          <div class="sd-pause-icon" aria-hidden="true">⏸️</div>
+          <h3 id="pauseTitle">一時停止中</h3>
+          <p class="sd-dialog-sub">タイマーを止めて、盤面を隠しています。</p>
+          <div class="sd-dialog-actions">
+            <button type="button" class="sd-btn primary" id="btnResume">▶ 再開する</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-overlay sd-hidden" id="clearOverlay">
+        <div class="sd-dialog" role="dialog" aria-modal="false" aria-labelledby="clearTitle">
+          <h3 id="clearTitle">🎉 クリア！</h3>
+          <p class="sd-dialog-sub" id="clearSub"></p>
+          <div class="sd-clear-grid">
+            <div><b>タイム</b><span id="clearTime">00:00</span></div>
+            <div><b>ミス</b><span id="clearMistakes">0</span></div>
+            <div><b>ヒント</b><span id="clearHints">0</span></div>
+          </div>
+          <div id="clearRecordWrap"><span class="sd-record sd-hidden" id="clearRecord">🏆 自己ベスト更新！</span></div>
+          <p class="sd-dialog-sub" id="clearExtra"></p>
+          <div class="sd-dialog-actions">
+            <button type="button" class="sd-btn primary" id="btnClearNext">🆕 次の問題</button>
+            <button type="button" class="sd-btn" id="btnClearClose">盤面を見る</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-overlay sd-hidden" id="confirmOverlay">
+        <div class="sd-dialog" role="dialog" aria-modal="false" aria-labelledby="confirmTitle">
+          <h3 id="confirmTitle">新しい問題にしますか？</h3>
+          <p class="sd-dialog-sub" id="confirmText">今の途中の問題は消えます。</p>
+          <div class="sd-dialog-actions">
+            <button type="button" class="sd-btn primary" id="btnConfirmYes">新しい問題にする</button>
+            <button type="button" class="sd-btn" id="btnConfirmNo">今の問題を続ける</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sd-side">
+      <div class="sd-pad" id="numPad" role="group" aria-label="数字パッド"></div>
+      <div class="sd-tools" role="group" aria-label="操作ボタン">
+        <button type="button" class="sd-tool" id="btnUndo" disabled><span class="sd-ico" aria-hidden="true">↩️</span><span>1手戻す</span></button>
+        <button type="button" class="sd-tool" id="btnErase"><span class="sd-ico" aria-hidden="true">🧽</span><span>消す</span></button>
+        <button type="button" class="sd-tool" id="btnNote" aria-pressed="false"><span class="sd-ico" aria-hidden="true">✏️</span><span id="noteLabel">メモ OFF</span></button>
+        <button type="button" class="sd-tool gold" id="btnHint"><span class="sd-ico" aria-hidden="true">💡</span><span>ヒント</span></button>
+        <button type="button" class="sd-tool" id="btnPause"><span class="sd-ico" aria-hidden="true">⏸️</span><span>一時停止</span></button>
+      </div>
+      <div class="sd-newrow">
+        <button type="button" class="sd-btn primary" id="btnNew">🆕 新しい問題</button>
+        <button type="button" class="sd-btn" id="btnRestart">🔄 最初からやり直す</button>
+      </div>
+      <p class="sd-kbd-note">パソコンのキーボードでも操作できます：矢印キーで移動、1〜9で入力、Backspace / Delete で消す、N でメモ切替、Z で1手戻す。</p>
+    </div>
+  </div>
+
+  <div class="sd-panel" id="statsPanel">
+    <span class="sd-label">成績（この端末に保存）</span>
+    <div class="sd-stats-grid" id="statsGrid"></div>
+    <p class="sd-streak">今日の問題の連続クリア <strong id="streakNow">0</strong> 日 ／ 最長 <strong id="streakBest">0</strong> 日</p>
+  </div>
+
+<section class="ed-guide" aria-labelledby="sdGuideTitle">
+<h2 class="ed-title" id="sdGuideTitle">ナンプレ（数独）の遊び方と解き方のコツ</h2>
+<p class="ed-intro">「ナンプレ」は、9×9のマス目に1から9までの数字を入れていく数字パズルです。海外では「数独（Sudoku）」という名前で知られ、日本でも新聞や雑誌の定番パズルとして長く親しまれてきました。ルールはとてもシンプルですが、数字の並びを推理していくうちに少しずつ盤面が埋まっていく楽しさがあり、子どもから大人まで幅広い世代に人気があります。計算は必要なく、論理的に考える力が自然と鍛えられるのも魅力です。ここでは、基本ルールと操作方法、解き方のコツ、難易度の選び方、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>ナンプレ（数独）の基本ルール</h3>
+<p>盤面は9×9の81マスで、太い線によって3×3のブロックが9個に区切られています。最初からいくつかのマスに数字が入っていて、これを手がかりにして残りの空きマスを埋めていきます。守るルールは次の3つだけです。</p>
+<ul>
+<li>どの<strong>横の列</strong>にも、1〜9の数字が1回ずつ入る。</li>
+<li>どの<strong>縦の列</strong>にも、1〜9の数字が1回ずつ入る。</li>
+<li>どの<strong>3×3のブロック</strong>にも、1〜9の数字が1回ずつ入る。</li>
+</ul>
+<p>つまり、同じ列・同じ行・同じブロックの中に同じ数字が2つあってはいけません。このページの問題は、すべて答えが1通りに決まるように作られています。正しい推理を積み重ねれば、あてずっぽうに頼らなくても必ず最後まで解けます。</p>
+
+<h4>操作方法（パソコン・スマートフォン・タブレット共通）</h4>
+<ul>
+<li>数字を入れたいマスをクリックまたはタップして選び、下（パソコンでは右側）の<strong>数字パッド</strong>で数字を押します。選んだマスと同じ行・列・ブロックはうっすら色が変わり、同じ数字が入っているマスは黄色く強調されるので、重複がないか確かめやすくなります。</li>
+<li>数字パッドの右下には、その数字があと何個必要かが表示されます。9個すべて正しく入ると「✓」に変わり、ボタンが薄くなります。</li>
+<li><strong>✏️ メモ</strong>をオンにすると、マスの中に候補の数字を小さく書き込めます。もう一度押すとメモが消え、メモを付けたまま確定の数字を入れると、そのメモは自動で消えます。さらに、同じ行・列・ブロックにある同じ数字のメモも自動で取り除かれます。</li>
+<li><strong>🧽 消す</strong>で、選んだマスの数字やメモを消せます。最初から入っている数字は消せません。</li>
+<li><strong>↩️ 1手戻す</strong>で、直前の操作を取り消せます。</li>
+<li><strong>💡 ヒント</strong>を押すと、選んでいる空きマス（選んでいないときはランダムな空きマス）に正解の数字が入ります。</li>
+<li><strong>⏸️ 一時停止</strong>でタイマーが止まり、盤面が隠れます。席を離れるときに便利です。</li>
+<li>画面上部の<strong>ミスチェック</strong>をオンにすると、ルールに反する数字や正解と違う数字が赤く表示され、ミスの回数が数えられます。自分の力だけで確かめたいときはオフにできます。</li>
+</ul>
+<p>パソコンではキーボードも使えます。矢印キーでマスを移動し、1〜9のキーで数字を入れ、BackspaceキーまたはDeleteキーで消します。Nキーでメモのオン・オフ、Zキーで1手戻すができます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>初心者から中級者まで使える解き方のコツ4選</h3>
+<h4>1. 1つだけ入るマスを探す（シングル）</h4>
+<p>あるマスの行・列・ブロックを見て、すでに使われている数字を除いていくと、入れられる数字が1つしか残らないことがあります。こうしたマスは必ずその数字になるので、見つけたらすぐに入れましょう。初心者のうちは、この方法だけでもかなり進められます。</p>
+<h4>2. ブロックの中で数字の置き場所を探す（ブロック消去）</h4>
+<p>今度は「この数字はどこに入るか」という見方をします。1つのブロックの中で、ある数字がまだ入っていないとき、同じ行や列にある他の数字の影響で、置けるマスが1つに絞られることがあります。ブロックごとに1〜9の数字を順に確かめると、見落としが減ります。</p>
+<h4>3. メモで候補を絞る</h4>
+<p>すぐに決まらないマスには、入れられそうな数字をメモしておきましょう。周りのマスが埋まるたびに候補が減っていき、候補が1つだけになったマスが見つかります。メモ機能を使うと、頭の中だけで覚える必要がなくなり、難しい問題でも落ち着いて考えられます。</p>
+<h4>4. ペアで候補を絞り込む（ペア絞り込み）</h4>
+<p>同じ行・列・ブロックの中に、候補が「2と5」だけのマスが2つあったら、その2つのマスには2と5のどちらかが入ります。すると、同じグループの他のマスからは2と5を候補から外すことができます。このように候補の組み合わせに注目すると、中級以上の問題でも突破口が見つかります。</p>
+<p>行きづまったときは、同じ数字がどこに入っているかを黄色の強調表示で追いかけてみると、新しい手がかりが見つかることがあります。</p>
+</section>
+
+<section class="ed-sec">
+<h3>「今日の問題」と4段階の難易度の楽しみ方</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>難易度</th><th>空きマスの目安</th><th>おすすめの人</th></tr>
+<tr><td>入門</td><td>約32マス</td><td>ナンプレをはじめて遊ぶ方、ルールを覚えたい方</td></tr>
+<tr><td>初級</td><td>約40マス</td><td>基本的な解き方に慣れてきた方</td></tr>
+<tr><td>中級</td><td>約48マス</td><td>メモを使いながらじっくり考えたい方</td></tr>
+<tr><td>上級</td><td>約54マス</td><td>ペア絞り込みなどのテクニックに挑戦したい方</td></tr>
+</table>
+</div>
+<p>「📅 今日の問題」は、日付をもとに作られる1日1問のデイリーチャレンジです。同じ日なら誰が遊んでも同じ問題になり、日付が変わると新しい問題に入れ替わります。クリアすると連続クリア日数が記録されるので、毎日コツコツ続けて記録を伸ばす楽しみ方ができます。今日の問題をクリアしたかどうかは、ボタンの表示でも確認できます。</p>
+<p>ふだんの練習では、難易度のボタンを押すたびに新しい問題が作られます。同じ難易度でも問題ごとに解きごたえが少しずつ違うので、何度でも遊べます。まずは入門や初級でクリアタイムを縮め、慣れてきたら中級・上級へ進むのがおすすめです。難易度ごとのクリア回数とベストタイムは、画面下の成績欄で確認できます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>途中でページを閉じても、続きから遊べますか？</dt>
+<dd>はい。盤面、メモ、タイム、ミス数、ヒントの回数は自動で保存されるので、ページを再読み込みしたり、あとで開き直したりしても続きから遊べます。保存はこの端末のブラウザ内だけで行われ、サーバーには送られません。</dd>
+<dt>「最初からやり直す」と「新しい問題」はどう違いますか？</dt>
+<dd>「最初からやり直す」は、今の問題を最初の状態に戻して、タイムやミス数もリセットします。「新しい問題」は、選んでいる難易度で別の問題を作ります。どちらも途中の問題があるときは確認画面が表示されます。</dd>
+<dt>間違った数字を入れても大丈夫ですか？</dt>
+<dd>はい。間違った数字も消せますし、「1手戻す」で取り消すこともできます。ミスチェックをオフにしている場合は赤い表示が出ないので、最後まで自分で確かめながら解きたい方におすすめです。すべてのマスが正しく埋まったときにクリアになります。</dd>
+<dt>音が出ません。</dt>
+<dd>画面上部の「🔊 音 ON」ボタンがオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。音は最初に画面を操作したときに鳴るようになります。</dd>
+<dt>今日の問題を解きかけたまま、別の難易度を遊ぶとどうなりますか？</dt>
+<dd>保存される途中の問題は1つだけなので、新しい問題を始めると前の途中の問題は消えます。切り替える前に確認画面が出るので、続けたい場合は「今の問題を続ける」を選んでください。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="reversi.html">リバーシ（オセロ）</a></li>
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="nazo-button.html">謎ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-sudoku-v1";
+  var LEVELS = ["beginner", "easy", "normal", "hard"];
+  var LEVEL_NAMES = { beginner: "入門", easy: "初級", normal: "中級", hard: "上級" };
+  var LEVEL_EMPTY = { beginner: 32, easy: 40, normal: 48, hard: 54 };
+  var LEVEL_NOTES = {
+    beginner: "入門：空きマス約32。1つだけ入るマスを探すだけで解きやすい問題です。",
+    easy: "初級：空きマス約40。基本の解き方で少しずつ進められる問題です。",
+    normal: "中級：空きマス約48。メモを使いながらじっくり考える問題です。",
+    hard: "上級：空きマス約54。ペア絞り込みなどのテクニックが役立つ手ごわい問題です。"
+  };
+  var DAILY_LEVELS = ["easy", "normal", "easy", "normal", "hard", "normal", "easy"];
+
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function dateKey(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayKey() { return dateKey(new Date()); }
+  function shiftDay(key, delta) {
+    var p = key.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta);
+    return dateKey(d);
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h > 0 ? h + ":" + pad2(m) : pad2(m)) + ":" + pad2(s);
+  }
+  function isDigitGrid(a) {
+    return Array.isArray(a) && a.length === 81 && a.every(function (v) { return typeof v === "number" && v >= 0 && v <= 9 && Math.floor(v) === v; });
+  }
+
+  /* ===== 乱数 ===== */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function randomRng() {
+    var seed;
+    try {
+      var a = new Uint32Array(1);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      seed = a[0];
+    } catch (e) { seed = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0; }
+    return mulberry32(seed);
+  }
+  function shuffle(a, rnd) {
+    for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  /* ===== 数独ソルバー（ビットマスク＋最小候補優先） ===== */
+  var ROWS = new Int32Array(9), COLS = new Int32Array(9), BOX = new Int32Array(9);
+  var FULL = 0x3FE;
+  var solCount = 0, solLimit = 2;
+  function boxOf(i) { return ((i / 27) | 0) * 3 + (((i % 9) / 3) | 0); }
+  function setupMasks(g) {
+    ROWS.fill(0); COLS.fill(0); BOX.fill(0);
+    for (var i = 0; i < 81; i++) {
+      if (g[i]) { var b = 1 << g[i]; ROWS[(i / 9) | 0] |= b; COLS[i % 9] |= b; BOX[boxOf(i)] |= b; }
+    }
+  }
+  function bitCount(m) { var n = 0; while (m) { n += m & 1; m >>= 1; } return n; }
+  function solveRec(g) {
+    var best = -1, bestMask = 0, bestN = 10;
+    for (var i = 0; i < 81; i++) {
+      if (g[i]) continue;
+      var m = FULL & ~(ROWS[(i / 9) | 0] | COLS[i % 9] | BOX[boxOf(i)]);
+      var n = bitCount(m);
+      if (n < bestN) { bestN = n; best = i; bestMask = m; if (n <= 1) break; }
+    }
+    if (best < 0) { solCount++; return solCount >= solLimit; }
+    if (bestN === 0) return false;
+    var r = (best / 9) | 0, c = best % 9, bx = boxOf(best);
+    for (var d = 1; d <= 9; d++) {
+      var bit = 1 << d;
+      if (!(bestMask & bit)) continue;
+      g[best] = d; ROWS[r] |= bit; COLS[c] |= bit; BOX[bx] |= bit;
+      var stop = solveRec(g);
+      g[best] = 0; ROWS[r] &= ~bit; COLS[c] &= ~bit; BOX[bx] &= ~bit;
+      if (stop) return true;
+    }
+    return false;
+  }
+  function countSolutions(grid, limit) {
+    var w = grid.slice();
+    setupMasks(w);
+    solCount = 0; solLimit = limit || 2;
+    solveRec(w);
+    return solCount;
+  }
+  function fillRandom(rnd) {
+    var g = new Array(81).fill(0);
+    setupMasks(g);
+    function rec(pos) {
+      if (pos === 81) return true;
+      var r = (pos / 9) | 0, c = pos % 9, bx = boxOf(pos);
+      var m = FULL & ~(ROWS[r] | COLS[c] | BOX[bx]);
+      var ds = [];
+      for (var d = 1; d <= 9; d++) if (m & (1 << d)) ds.push(d);
+      shuffle(ds, rnd);
+      for (var q = 0; q < ds.length; q++) {
+        var bit = 1 << ds[q];
+        g[pos] = ds[q]; ROWS[r] |= bit; COLS[c] |= bit; BOX[bx] |= bit;
+        if (rec(pos + 1)) return true;
+        g[pos] = 0; ROWS[r] &= ~bit; COLS[c] &= ~bit; BOX[bx] &= ~bit;
+      }
+      return false;
+    }
+    rec(0);
+    return g;
+  }
+  function generatePuzzle(level, rnd) {
+    var target = LEVEL_EMPTY[level] || 40;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var best = null;
+    for (var attempt = 0; attempt < 30; attempt++) {
+      var full = fillRandom(rnd);
+      var p = full.slice();
+      var order = shuffle(Array.from({ length: 81 }, function (_, i) { return i; }), rnd);
+      var empties = 0;
+      for (var k = 0; k < order.length && empties < target; k++) {
+        var i = order[k];
+        if (!p[i]) continue;
+        var j = 80 - i;
+        var rm = [i];
+        if (j !== i && p[j] && empties + 2 <= target) rm.push(j);
+        var saved = rm.map(function (x) { return p[x]; });
+        rm.forEach(function (x) { p[x] = 0; });
+        if (countSolutions(p, 2) === 1) {
+          empties += rm.length;
+        } else {
+          rm.forEach(function (x, q) { p[x] = saved[q]; });
+          if (rm.length === 2) {
+            p[i] = 0;
+            if (countSolutions(p, 2) === 1) empties++; else p[i] = full[i];
+          }
+        }
+      }
+      if (!best || empties > best.empties) best = { puzzle: p.slice(), solution: full.slice(), empties: empties };
+      if (empties >= target - 1) break;
+    }
+    var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+    best.ms = t1 - t0;
+    best.level = level;
+    return best;
+  }
+  function dailyLevelFor(key) {
+    var p = key.split("-");
+    var days = Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+    return DAILY_LEVELS[((days % 7) + 7) % 7];
+  }
+  function generateDaily(key) {
+    var rnd = mulberry32(hashStr("himitu-sudoku-daily-" + key));
+    var g = generatePuzzle(dailyLevelFor(key), rnd);
+    g.daily = key;
+    return g;
+  }
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    var st = {};
+    LEVELS.forEach(function (l) { st[l] = { clears: 0, best: 0 }; });
+    return { sound: true, autoCheck: true, level: "easy", stats: st, daily: { log: {}, bestStreak: 0 }, game: null };
+  }
+  function validGame(g) {
+    if (!g || typeof g !== "object") return false;
+    if (!isDigitGrid(g.givens) || !isDigitGrid(g.board) || !isDigitGrid(g.solution)) return false;
+    if (!Array.isArray(g.notes) || g.notes.length !== 81) return false;
+    if (g.solution.some(function (v) { return v < 1; })) return false;
+    if (g.mode !== "daily" && LEVELS.indexOf(g.level) < 0) return false;
+    for (var i = 0; i < 81; i++) {
+      if (g.givens[i] && g.givens[i] !== g.solution[i]) return false;
+      if (g.givens[i] && g.board[i] !== g.givens[i]) return false;
+    }
+    return true;
+  }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.autoCheck === "boolean") d.autoCheck = o.autoCheck;
+      if (LEVELS.indexOf(o.level) >= 0) d.level = o.level;
+      if (o.stats && typeof o.stats === "object") {
+        LEVELS.forEach(function (l) {
+          var s = o.stats[l];
+          if (s && typeof s === "object") {
+            if (typeof s.clears === "number" && s.clears >= 0) d.stats[l].clears = Math.floor(s.clears);
+            if (typeof s.best === "number" && s.best > 0) d.stats[l].best = Math.floor(s.best);
+          }
+        });
+      }
+      if (o.daily && typeof o.daily === "object") {
+        if (typeof o.daily.bestStreak === "number" && o.daily.bestStreak >= 0) d.daily.bestStreak = Math.floor(o.daily.bestStreak);
+        if (o.daily.log && typeof o.daily.log === "object") {
+          Object.keys(o.daily.log).forEach(function (k) {
+            var e = o.daily.log[k];
+            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && e && typeof e === "object") {
+              d.daily.log[k] = { time: Math.max(0, Math.floor(Number(e.time) || 0)), mistakes: Math.max(0, Math.floor(Number(e.mistakes) || 0)), hints: Math.max(0, Math.floor(Number(e.hints) || 0)), level: LEVELS.indexOf(e.level) >= 0 ? e.level : "normal" };
+            }
+          });
+        }
+      }
+      if (validGame(o.game)) d.game = o.game;
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  /* ===== 音 ===== */
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var noiseBuf = null, noiseCtx = null;
+  function noise(dur, freq, vol, delay) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      if (!noiseBuf || noiseCtx !== c) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.2), c.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        noiseCtx = c;
+      }
+      var t = c.currentTime + (delay || 0);
+      var s = c.createBufferSource(); s.buffer = noiseBuf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(freq, t); f.Q.value = 1.2;
+      var g = c.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+      s.onended = function () { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+
+
+  var sfx = {
+    place: function () { tone(740, 0.07, "sine", 0.14); tone(1180, 0.05, "triangle", 0.05, 0.01); },
+    note: function () { tone(1500, 0.035, "triangle", 0.06); },
+    bad: function () { tone(180, 0.16, "sawtooth", 0.07, 0, 120); tone(140, 0.12, "square", 0.03, 0.02); },
+    hint: function () { tone(1318.5, 0.12, "sine", 0.1); tone(1760, 0.2, "sine", 0.08, 0.1); },
+    erase: function () { tone(420, 0.08, "triangle", 0.08, 0, 260); },
+    undo: function () { tone(440, 0.12, "triangle", 0.1, 0, 330); },
+    click: function () { tone(660, 0.06, "sine", 0.08); },
+    clear: function () {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach(function (f, i) { tone(f, i === 5 ? 0.7 : 0.18, "triangle", 0.15, i * 0.1); });
+      tone(1046.5, 0.7, "sine", 0.07, 0.5);
+      tone(783.99, 0.7, "sine", 0.06, 0.5);
+    }
+  };
+
+
+  /* ===== ゲーム状態 ===== */
+  var game = null;      // { mode, level, daily, givens, solution, board, notes, elapsed, mistakes, hints, done, recorded, result }
+  var selected = -1;
+  var noteMode = false;
+  var paused = false;
+  var undoStack = [];
+  var pendingNew = null;
+  var timerId = 0;
+  var lastTick = 0;
+  var unsavedSeconds = 0;
+
+  function peersOf(i) {
+    var r = (i / 9) | 0, c = i % 9, b = boxOf(i), out = [];
+    for (var k = 0; k < 81; k++) {
+      if (k !== i && (((k / 9) | 0) === r || (k % 9) === c || boxOf(k) === b)) out.push(k);
+    }
+    return out;
+  }
+  var PEERS = [];
+  for (var pi = 0; pi < 81; pi++) PEERS.push(peersOf(pi));
+
+  function snapshot() {
+    return { board: game.board.slice(), notes: game.notes.slice(), mistakes: game.mistakes, hints: game.hints };
+  }
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > 300) undoStack.shift();
+  }
+
+  function newGameState(gen, mode) {
+    return {
+      mode: mode, level: gen.level, daily: mode === "daily" ? gen.daily : null,
+      givens: gen.puzzle.slice(), solution: gen.solution.slice(), board: gen.puzzle.slice(),
+      notes: new Array(81).fill(0), elapsed: 0, mistakes: 0, hints: 0, done: false, recorded: false, result: null
+    };
+  }
+  function restoreGame(g) {
+    return {
+      mode: g.mode === "daily" ? "daily" : "level",
+      level: LEVELS.indexOf(g.level) >= 0 ? g.level : "easy",
+      daily: typeof g.daily === "string" ? g.daily : null,
+      givens: g.givens.slice(), solution: g.solution.slice(), board: g.board.slice(),
+      notes: g.notes.map(function (n) { n = Math.floor(Number(n) || 0); return n & 0x3FE; }),
+      elapsed: Math.max(0, Math.floor(Number(g.elapsed) || 0)),
+      mistakes: Math.max(0, Math.floor(Number(g.mistakes) || 0)),
+      hints: Math.max(0, Math.floor(Number(g.hints) || 0)),
+      done: !!g.done, recorded: !!g.recorded,
+      result: g.result && typeof g.result === "object" ? g.result : null
+    };
+  }
+  function saveGame() {
+    if (!game) return;
+    save.game = {
+      mode: game.mode, level: game.level, daily: game.daily,
+      givens: game.givens, solution: game.solution, board: game.board, notes: game.notes,
+      elapsed: game.elapsed, mistakes: game.mistakes, hints: game.hints, done: game.done, recorded: game.recorded, result: game.result
+    };
+    persist();
+    unsavedSeconds = 0;
+  }
+  function hasProgress() {
+    if (!game || game.done) return false;
+    for (var i = 0; i < 81; i++) if (!game.givens[i] && (game.board[i] || game.notes[i])) return true;
+    return game.elapsed >= 30;
+  }
+
+  /* ===== タイマー ===== */
+  function startTimer() {
+    stopTimer();
+    lastTick = Date.now();
+    timerId = setInterval(tick, 500);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = 0; } }
+  function tick() {
+    if (!game || game.done || paused) { lastTick = Date.now(); return; }
+    var now = Date.now();
+    var diff = now - lastTick;
+    if (diff >= 1000) {
+      var add = Math.floor(diff / 1000);
+      game.elapsed += add;
+      lastTick += add * 1000;
+      unsavedSeconds += add;
+      $("infoTime").textContent = fmtTime(game.elapsed);
+      if (unsavedSeconds >= 5) saveGame();
+    }
+  }
+
+  /* ===== 判定 ===== */
+  function conflicts(i) {
+    var v = game.board[i];
+    if (!v) return false;
+    var ps = PEERS[i];
+    for (var k = 0; k < ps.length; k++) if (game.board[ps[k]] === v) return true;
+    return false;
+  }
+  function isWrong(i) {
+    if (!game.board[i] || game.givens[i]) return false;
+    return game.board[i] !== game.solution[i] || conflicts(i);
+  }
+  function isSolved() {
+    for (var i = 0; i < 81; i++) if (game.board[i] !== game.solution[i]) return false;
+    return true;
+  }
+  function isFull() {
+    for (var i = 0; i < 81; i++) if (!game.board[i]) return false;
+    return true;
+  }
+  function clearPeerNotes(i, d) {
+    var bit = 1 << d;
+    PEERS[i].forEach(function (k) { game.notes[k] &= ~bit; });
+  }
+
+  /* ===== 描画 ===== */
+  var cells = [];
+  var numBtns = [];
+  function buildBoard() {
+    var b = $("board");
+    b.innerHTML = "";
+    cells = [];
+    for (var i = 0; i < 81; i++) {
+      var c = document.createElement("button");
+      c.type = "button";
+      c.className = "sd-cell";
+      c.setAttribute("role", "gridcell");
+      c.dataset.i = String(i);
+      c.tabIndex = i === 0 ? 0 : -1;
+      b.appendChild(c);
+      cells.push(c);
+    }
+    b.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest(".sd-cell") : null;
+      if (!t) return;
+      selectCell(Number(t.dataset.i), true);
+    });
+  }
+  function buildPad() {
+    var p = $("numPad");
+    p.innerHTML = "";
+    numBtns = [];
+    for (var d = 1; d <= 9; d++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sd-num-btn";
+      b.dataset.d = String(d);
+      b.innerHTML = '<span class="sd-digit">' + d + '</span><span class="sd-left" aria-hidden="true"></span>';
+      p.appendChild(b);
+      numBtns.push(b);
+    }
+    p.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest(".sd-num-btn") : null;
+      if (!t) return;
+      inputDigit(Number(t.dataset.d));
+    });
+  }
+
+  function render() {
+    if (!game) return;
+    var selVal = selected >= 0 ? game.board[selected] : 0;
+    var sr = selected >= 0 ? (selected / 9) | 0 : -1, sc = selected >= 0 ? selected % 9 : -1, sb = selected >= 0 ? boxOf(selected) : -1;
+    for (var i = 0; i < 81; i++) {
+      var c = cells[i];
+      var v = game.board[i];
+      var cls = "sd-cell";
+      if (game.givens[i]) cls += " given";
+      if (selected >= 0 && i !== selected && (((i / 9) | 0) === sr || (i % 9) === sc || boxOf(i) === sb)) cls += " peer";
+      if (selVal && v === selVal && i !== selected) cls += " same";
+      if (i === selected) cls += " sel";
+      if (save.autoCheck && isWrong(i)) cls += " err";
+      if (c.dataset.hinted === "1") cls += " hinted";
+      if (c.dataset.pop === "1") cls += " pop";
+      c.className = cls;
+      c.tabIndex = (i === (selected >= 0 ? selected : 0)) ? 0 : -1;
+      var html;
+      if (v) html = '<span class="sd-num">' + v + "</span>";
+      else if (game.notes[i]) {
+        html = '<span class="sd-notes" aria-hidden="true">';
+        for (var d = 1; d <= 9; d++) {
+          var on = game.notes[i] & (1 << d);
+          html += "<i" + (on && selVal === d ? ' class="on-same"' : "") + ">" + (on ? d : "") + "</i>";
+        }
+        html += "</span>";
+      } else html = "";
+      if (c.dataset.html !== html) { c.innerHTML = html; c.dataset.html = html; }
+      var r = (i / 9) | 0, col = i % 9;
+      var label = (r + 1) + "行" + (col + 1) + "列 " + (v ? (game.givens[i] ? "最初から " : "") + v : "空き");
+      c.setAttribute("aria-label", label);
+      c.setAttribute("aria-selected", i === selected ? "true" : "false");
+    }
+    renderPad();
+    renderInfo();
+  }
+  function renderPad() {
+    var selVal = selected >= 0 ? game.board[selected] : 0;
+    for (var d = 1; d <= 9; d++) {
+      var cnt = 0;
+      for (var i = 0; i < 81; i++) if (game.board[i] === d && game.solution[i] === d) cnt++;
+      var left = Math.max(0, 9 - cnt);
+      var b = numBtns[d - 1];
+      b.querySelector(".sd-left").textContent = left === 0 ? "✓" : String(left);
+      b.classList.toggle("done", left === 0);
+      b.classList.toggle("note-mode", noteMode);
+      b.classList.toggle("active", !noteMode && selVal === d);
+      b.setAttribute("aria-label", d + (noteMode ? " をメモ" : " を入れる") + (left === 0 ? "（すべて入りました）" : "（あと" + left + "個）"));
+    }
+  }
+  function modeLabel() {
+    if (!game) return "";
+    if (game.mode === "daily") return "今日の問題";
+    return LEVEL_NAMES[game.level];
+  }
+  function renderInfo() {
+    $("infoMode").textContent = game.mode === "daily" ? "今日(" + LEVEL_NAMES[game.level] + ")" : LEVEL_NAMES[game.level];
+    $("infoTime").textContent = fmtTime(game.elapsed);
+    $("infoMistakes").textContent = String(game.mistakes);
+    $("infoHints").textContent = String(game.hints);
+    $("btnUndo").disabled = undoStack.length === 0 || game.done || paused;
+    $("btnHint").disabled = game.done || paused;
+    $("btnErase").disabled = game.done || paused;
+    $("btnNote").disabled = game.done || paused;
+    $("btnPause").disabled = game.done;
+    $("btnNote").setAttribute("aria-pressed", noteMode ? "true" : "false");
+    $("noteLabel").textContent = noteMode ? "メモ ON" : "メモ OFF";
+    var daily = game.mode === "daily";
+    $("btnDaily").setAttribute("aria-pressed", daily ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+      b.setAttribute("aria-pressed", (!daily && b.dataset.level === game.level) ? "true" : "false");
+    });
+    $("levelNote").textContent = daily
+      ? "今日の問題：" + game.daily + "（難易度 " + LEVEL_NAMES[game.level] + "）。同じ日なら誰でも同じ問題です。"
+      : LEVEL_NOTES[game.level];
+    renderDailyState();
+  }
+  function renderDailyState() {
+    var key = todayKey();
+    var e = save.daily.log[key];
+    var txt = key.replace(/-/g, "/") + (e ? " ✅ クリア済み " + fmtTime(e.time) : " 未クリア");
+    $("dailyState").textContent = txt;
+  }
+  function setStatus(msg) { $("status").textContent = msg; }
+
+  function selectCell(i, sound) {
+    if (paused || i < 0 || i > 80) return;
+    selected = i;
+    render();
+    try { cells[i].focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ===== 操作 ===== */
+  function canPlay() {
+    return game && !game.done && !paused && $("confirmOverlay").classList.contains("sd-hidden");
+  }
+  function inputDigit(d) {
+    if (!canPlay()) return;
+    if (selected < 0) { setStatus("先に、数字を入れたいマスを選んでください"); sfx.bad(); return; }
+    var i = selected;
+    if (game.givens[i]) { setStatus("最初から入っている数字は変えられません"); sfx.bad(); return; }
+    if (noteMode) {
+      if (game.board[i]) { setStatus("数字が入っているマスにはメモできません。先に消してください"); sfx.bad(); return; }
+      pushUndo();
+      game.notes[i] ^= (1 << d);
+      sfx.note();
+      setStatus("メモを" + ((game.notes[i] & (1 << d)) ? "書き込み" : "消し") + "ました");
+      saveGame(); render();
+      return;
+    }
+    if (game.board[i] === d) {
+      // 同じ数字をもう一度押したら消す
+      pushUndo();
+      game.board[i] = 0;
+      sfx.erase();
+      setStatus("数字を消しました");
+      saveGame(); render();
+      return;
+    }
+    pushUndo();
+    game.board[i] = d;
+    game.notes[i] = 0;
+    var wrong = d !== game.solution[i] || conflicts(i);
+    if (wrong) {
+      game.mistakes++;
+      sfx.bad();
+      setStatus(save.autoCheck ? "ミスです。同じ行・列・ブロックを見直してみましょう" : "数字を入れました");
+    } else {
+      clearPeerNotes(i, d);
+      sfx.place();
+      setStatus(d + " を入れました");
+    }
+    cells[i].dataset.pop = "1";
+    setTimeout(function () { cells[i].dataset.pop = ""; cells[i].classList.remove("pop"); }, 220);
+    saveGame();
+    render();
+    checkComplete();
+  }
+  function eraseCell() {
+    if (!canPlay()) return;
+    if (selected < 0) { setStatus("先に、消したいマスを選んでください"); return; }
+    var i = selected;
+    if (game.givens[i]) { setStatus("最初から入っている数字は消せません"); sfx.bad(); return; }
+    if (!game.board[i] && !game.notes[i]) { setStatus("このマスには消すものがありません"); return; }
+    pushUndo();
+    game.board[i] = 0;
+    game.notes[i] = 0;
+    sfx.erase();
+    setStatus("消しました");
+    saveGame(); render();
+  }
+  function undo() {
+    if (!canPlay() || undoStack.length === 0) return;
+    var s = undoStack.pop();
+    game.board = s.board; game.notes = s.notes; game.mistakes = s.mistakes; game.hints = s.hints;
+    sfx.undo();
+    setStatus("1手戻しました");
+    saveGame(); render();
+  }
+  function toggleNote() {
+    if (!canPlay()) return;
+    noteMode = !noteMode;
+    sfx.click();
+    setStatus(noteMode ? "メモモード ON：数字を押すと候補を小さく書き込みます" : "メモモード OFF");
+    render();
+  }
+  function hint() {
+    if (!canPlay()) return;
+    var target = -1;
+    if (selected >= 0 && !game.givens[selected] && game.board[selected] !== game.solution[selected]) target = selected;
+    if (target < 0) {
+      var empties = [];
+      for (var i = 0; i < 81; i++) if (!game.givens[i] && game.board[i] !== game.solution[i]) empties.push(i);
+      if (!empties.length) return;
+      target = empties[Math.floor(Math.random() * empties.length)];
+    }
+    pushUndo();
+    var d = game.solution[target];
+    game.board[target] = d;
+    game.notes[target] = 0;
+    clearPeerNotes(target, d);
+    game.hints++;
+    selected = target;
+    cells[target].dataset.hinted = "1";
+    setTimeout(function () { cells[target].dataset.hinted = ""; cells[target].classList.remove("hinted"); }, 950);
+    sfx.hint();
+    setStatus("ヒント：" + (((target / 9) | 0) + 1) + "行" + ((target % 9) + 1) + "列に " + d + " を入れました");
+    saveGame(); render();
+    checkComplete();
+  }
+  function checkComplete() {
+    if (isSolved()) { finishGame(); return; }
+    if (isFull()) setStatus("すべてのマスが埋まりましたが、まだ正しくない数字があります。赤いマスや重複を確認してください");
+  }
+
+  /* ===== デイリー連続記録 ===== */
+  function dailyStreak() {
+    var log = save.daily.log;
+    var today = todayKey();
+    var cur = log[today] ? today : (log[shiftDay(today, -1)] ? shiftDay(today, -1) : null);
+    var n = 0;
+    while (cur && log[cur]) { n++; cur = shiftDay(cur, -1); }
+    return n;
+  }
+
+  function finishGame() {
+    game.done = true;
+    stopTimer();
+    var res = { newRecord: false, prevBest: 0, firstClear: false, streak: 0 };
+    if (!game.recorded) {
+      game.recorded = true;
+      if (game.mode === "daily") {
+        var key = game.daily || todayKey();
+        if (!save.daily.log[key]) {
+          save.daily.log[key] = { time: game.elapsed, mistakes: game.mistakes, hints: game.hints, level: game.level };
+          res.firstClear = true;
+        }
+        res.streak = dailyStreak();
+        if (res.streak > save.daily.bestStreak) save.daily.bestStreak = res.streak;
+      } else {
+        var st = save.stats[game.level];
+        res.prevBest = st.best;
+        res.firstClear = st.clears === 0;
+        st.clears++;
+        if (!st.best || game.elapsed < st.best) { st.best = game.elapsed; res.newRecord = true; }
+      }
+    } else if (game.result) {
+      res = game.result;
+    }
+    game.result = res;
+    saveGame();
+    renderStats();
+    renderDailyState();
+    showClear(res);
+    sfx.clear();
+  }
+  function showClear(res) {
+    $("clearTitle").textContent = "🎉 クリア！";
+    $("clearSub").textContent = game.mode === "daily"
+      ? "今日の問題（" + (game.daily || "").replace(/-/g, "/") + "・" + LEVEL_NAMES[game.level] + "）を解き終えました！"
+      : "難易度「" + LEVEL_NAMES[game.level] + "」の問題を解き終えました！";
+    $("clearTime").textContent = fmtTime(game.elapsed);
+    $("clearMistakes").textContent = String(game.mistakes);
+    $("clearHints").textContent = String(game.hints);
+    var rec = $("clearRecord");
+    var extra = "";
+    if (game.mode === "daily") {
+      rec.textContent = "📅 連続クリア " + (res.streak || dailyStreak()) + " 日目！";
+      rec.classList.remove("sd-hidden");
+      extra = "また明日の問題にも挑戦してみましょう。";
+      $("btnClearNext").textContent = "🆕 " + LEVEL_NAMES[save.level] + "の新しい問題";
+    } else {
+      $("btnClearNext").textContent = "🆕 次の問題";
+      if (res.newRecord) {
+        rec.textContent = res.firstClear ? "🏆 はじめてのクリア！" : "🏆 自己ベスト更新！";
+        rec.classList.remove("sd-hidden");
+        extra = res.prevBest ? "前回までのベスト " + fmtTime(res.prevBest) : "";
+      } else {
+        rec.classList.add("sd-hidden");
+        extra = "この難易度のベストタイム " + fmtTime(save.stats[game.level].best);
+      }
+    }
+    if (game.mistakes === 0 && game.hints === 0) extra = (extra ? extra + "　" : "") + "✨ ノーミス・ヒントなしの完璧クリア！";
+    $("clearExtra").textContent = extra;
+    $("clearOverlay").classList.remove("sd-hidden");
+    setStatus("クリアしました！ タイム " + fmtTime(game.elapsed));
+  }
+
+  function renderStats() {
+    var g = $("statsGrid");
+    var html = "";
+    LEVELS.forEach(function (l) {
+      var s = save.stats[l];
+      html += '<div class="sd-stat"><b>' + LEVEL_NAMES[l] + "</b><span>クリア " + s.clears + " 回</span><span>ベスト " + (s.best ? fmtTime(s.best) : "--:--") + "</span></div>";
+    });
+    var total = Object.keys(save.daily.log).length;
+    var todayDone = !!save.daily.log[todayKey()];
+    html += '<div class="sd-stat daily"><b>📅 今日の問題</b><span>累計 ' + total + " 日</span><span>" + (todayDone ? "今日 ✅ クリア" : "今日 未クリア") + "</span></div>";
+    g.innerHTML = html;
+    $("streakNow").textContent = String(dailyStreak());
+    $("streakBest").textContent = String(save.daily.bestStreak);
+  }
+
+  /* ===== 新しい問題 ===== */
+  function startGenerated(mode, level) {
+    var gen;
+    if (mode === "daily") gen = generateDaily(todayKey());
+    else gen = generatePuzzle(level, randomRng());
+    game = newGameState(gen, mode);
+    undoStack = [];
+    selected = -1;
+    paused = false;
+    noteMode = false;
+    $("pauseOverlay").classList.add("sd-hidden");
+    $("clearOverlay").classList.add("sd-hidden");
+    $("confirmOverlay").classList.add("sd-hidden");
+    cells.forEach(function (c) { c.dataset.hinted = ""; c.dataset.pop = ""; });
+    saveGame();
+    render();
+    setStatus(mode === "daily" ? "今日の問題です。マスを選んで、数字を入れてください" : "新しい" + LEVEL_NAMES[level] + "の問題です。マスを選んで、数字を入れてください");
+    startTimer();
+    return gen;
+  }
+  function requestNew(mode, level) {
+    if (game && game.mode === mode && mode === "daily" && game.daily === todayKey() && !game.done) {
+      setStatus("今日の問題はすでに表示されています");
+      return;
+    }
+    if (hasProgress()) {
+      pendingNew = { mode: mode, level: level, restart: false };
+      $("confirmTitle").textContent = "新しい問題にしますか？";
+      $("confirmText").textContent = "今の途中の問題（" + modeLabel() + "）は消えます。";
+      $("btnConfirmYes").textContent = "新しい問題にする";
+      $("confirmOverlay").classList.remove("sd-hidden");
+      return;
+    }
+    sfx.click();
+    startGenerated(mode, level);
+  }
+  function restartGame() {
+    if (!game) return;
+    if (hasProgress()) {
+      pendingNew = { restart: true };
+      $("confirmTitle").textContent = "最初からやり直しますか？";
+      $("confirmText").textContent = "今の問題を最初の状態に戻し、タイム・ミス・ヒントの回数もリセットします。";
+      $("btnConfirmYes").textContent = "やり直す";
+      $("confirmOverlay").classList.remove("sd-hidden");
+      return;
+    }
+    doRestart();
+  }
+  function doRestart() {
+    game.board = game.givens.slice();
+    game.notes = new Array(81).fill(0);
+    game.elapsed = 0; game.mistakes = 0; game.hints = 0;
+    game.done = false; game.recorded = false; game.result = null;
+    undoStack = []; selected = -1; paused = false;
+    $("pauseOverlay").classList.add("sd-hidden");
+    $("clearOverlay").classList.add("sd-hidden");
+    saveGame(); render();
+    setStatus("最初からやり直します");
+    startTimer();
+  }
+
+  function pauseGame() {
+    if (!game || game.done || paused) return;
+    tick();
+    paused = true;
+    stopTimer();
+    $("pauseOverlay").classList.remove("sd-hidden");
+    sfx.click();
+    saveGame();
+    render();
+  }
+  function resumeGame() {
+    if (!paused) return;
+    paused = false;
+    $("pauseOverlay").classList.add("sd-hidden");
+    sfx.click();
+    render();
+    setStatus("再開しました");
+    if (!game.done) startTimer();
+    if (selected >= 0) { try { cells[selected].focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* ===== キーボード ===== */
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (!$("confirmOverlay").classList.contains("sd-hidden")) {
+      if (e.key === "Escape") { $("btnConfirmNo").click(); e.preventDefault(); }
+      return;
+    }
+    if (paused) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { resumeGame(); e.preventDefault(); }
+      return;
+    }
+    var k = e.key;
+    if (k === "ArrowUp" || k === "ArrowDown" || k === "ArrowLeft" || k === "ArrowRight") {
+      e.preventDefault();
+      if (selected < 0) { selectCell(0); return; }
+      var r = (selected / 9) | 0, c = selected % 9;
+      if (k === "ArrowUp") r = (r + 8) % 9;
+      if (k === "ArrowDown") r = (r + 1) % 9;
+      if (k === "ArrowLeft") c = (c + 8) % 9;
+      if (k === "ArrowRight") c = (c + 1) % 9;
+      selectCell(r * 9 + c);
+      return;
+    }
+    if (/^[1-9]$/.test(k)) { e.preventDefault(); inputDigit(Number(k)); return; }
+    if (k.indexOf("Numpad") === 0) return;
+    if (k === "Backspace" || k === "Delete" || k === "0") { e.preventDefault(); eraseCell(); return; }
+    if (k === "n" || k === "N") { e.preventDefault(); toggleNote(); return; }
+    if (k === "z" || k === "Z") { e.preventDefault(); undo(); return; }
+  });
+  // テンキー対応
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var m = /^Numpad([1-9])$/.exec(e.code || "");
+    if (m) { e.preventDefault(); inputDigit(Number(m[1])); }
+    else if (e.code === "Numpad0") { e.preventDefault(); eraseCell(); }
+  });
+
+  /* ===== ボタン ===== */
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshPrefs();
+    if (save.sound) sfx.click();
+  });
+  $("btnCheck").addEventListener("click", function () {
+    save.autoCheck = !save.autoCheck; persist(); refreshPrefs(); sfx.click();
+    setStatus(save.autoCheck ? "自動ミスチェックをオンにしました" : "自動ミスチェックをオフにしました");
+    render();
+  });
+  function refreshPrefs() {
+    $("btnSound").setAttribute("aria-pressed", save.sound ? "true" : "false");
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    $("btnCheck").setAttribute("aria-pressed", save.autoCheck ? "true" : "false");
+    $("btnCheck").textContent = save.autoCheck ? "✅ ミスチェック ON" : "⬜ ミスチェック OFF";
+  }
+  $("btnDaily").addEventListener("click", function () { requestNew("daily"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () {
+      var l = b.dataset.level;
+      save.level = l; persist();
+      requestNew("level", l);
+    });
+  });
+  $("btnNew").addEventListener("click", function () {
+    requestNew("level", game && game.mode !== "daily" ? game.level : save.level);
+  });
+  $("btnRestart").addEventListener("click", function () { restartGame(); });
+  $("btnUndo").addEventListener("click", undo);
+  $("btnErase").addEventListener("click", eraseCell);
+  $("btnNote").addEventListener("click", toggleNote);
+  $("btnHint").addEventListener("click", hint);
+  $("btnPause").addEventListener("click", pauseGame);
+  $("btnResume").addEventListener("click", resumeGame);
+  $("btnClearClose").addEventListener("click", function () { $("clearOverlay").classList.add("sd-hidden"); sfx.click(); });
+  $("btnClearNext").addEventListener("click", function () {
+    $("clearOverlay").classList.add("sd-hidden");
+    sfx.click();
+    startGenerated("level", game && game.mode !== "daily" ? game.level : save.level);
+  });
+  $("btnConfirmYes").addEventListener("click", function () {
+    $("confirmOverlay").classList.add("sd-hidden");
+    var p = pendingNew; pendingNew = null;
+    sfx.click();
+    if (!p) return;
+    if (p.restart) { doRestart(); return; }
+    if (p.mode === "daily") { startGenerated("daily"); return; }
+    startGenerated("level", p.level);
+  });
+  $("btnConfirmNo").addEventListener("click", function () {
+    $("confirmOverlay").classList.add("sd-hidden");
+    pendingNew = null;
+    render();
+  });
+  window.addEventListener("pagehide", function () { if (game && !game.done) tick(); saveGame(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { if (game && !game.done) tick(); saveGame(); }
+    else lastTick = Date.now();
+  });
+
+  /* ===== 開始 ===== */
+  buildBoard();
+  buildPad();
+  refreshPrefs();
+  var resumed = false;
+  if (save.game) {
+    game = restoreGame(save.game);
+    resumed = true;
+  } else {
+    game = newGameState(generatePuzzle(save.level, randomRng()), "level");
+  }
+  renderStats();
+  render();
+  if (game.done) {
+    setStatus("前回の問題はクリア済みです。「新しい問題」で次の問題に挑戦できます");
+    if (game.result) showClear(game.result);
+  } else if (resumed) {
+    setStatus("前回の続きから再開しました（" + modeLabel() + "）");
+    startTimer();
+  } else {
+    setStatus("マスを選んで、数字を入れてください");
+    saveGame();
+    startTimer();
+  }
+
+  // 動作確認用（外部からは読み取りのみ）
+  window.__sudokuDebug = function () {
+    return {
+      mode: game.mode, level: game.level, daily: game.daily,
+      givens: game.givens.slice(), solution: game.solution.slice(), board: game.board.slice(), notes: game.notes.slice(),
+      elapsed: game.elapsed, mistakes: game.mistakes, hints: game.hints, done: game.done, paused: paused,
+      selected: selected, noteMode: noteMode, undo: undoStack.length, autoCheck: save.autoCheck, sound: save.sound,
+      empties: game.givens.filter(function (v) { return !v; }).length,
+      today: todayKey()
+    };
+  };
+  window.__sudokuGen = function (level, seed) {
+    var g = generatePuzzle(level, seed == null ? randomRng() : mulberry32(seed >>> 0));
+    return { level: level, empties: g.empties, ms: g.ms, solutions: countSolutions(g.puzzle, 2), puzzle: g.puzzle, solution: g.solution };
+  };
+  window.__sudokuDaily = function (key) {
+    var g = generateDaily(key || todayKey());
+    return { key: key || todayKey(), level: g.level, empties: g.empties, ms: g.ms, solutions: countSolutions(g.puzzle, 2), puzzle: g.puzzle, solution: g.solution };
+  };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

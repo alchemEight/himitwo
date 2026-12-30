@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>リバーシ（オセロ）AI対戦・2人対戦 | ひみつの空間</title>
+<meta name="description" content="リバーシ（オセロ）を、4段階の強さから選べるAIとの対戦、または1台の画面で交互に遊ぶ2人対戦で楽しめる無料ゲームです。待った・ヒント機能つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== リバーシ UI ===== */
+.rv-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.rv-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.rv-title { margin: 0; font-size: 1.25rem; }
+.rv-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.rv-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rv-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.rv-btn:active { transform: translateY(1px); }
+.rv-btn[aria-pressed="false"] { color: #9aa8cc; }
+.rv-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.rv-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.rv-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.rv-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.rv-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.rv-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.rv-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.rv-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .rv-setup { grid-template-columns: 1fr 1fr; } }
+.rv-field { min-width: 0; }
+.rv-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.rv-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.rv-seg .rv-btn { flex: 1 1 auto; padding: 4px 10px; }
+.rv-seg .rv-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.rv-seg .rv-btn[aria-pressed="false"] { color: #c3cdea; }
+.rv-level-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.rv-hidden { display: none !important; }
+
+/* スコア・ゲージ */
+.rv-scorebar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  margin: 0 0 10px; padding: 10px 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.rv-side-score { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rv-side-score.white { flex-direction: row-reverse; text-align: right; }
+.rv-chip {
+  width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.45), inset 0 -2px 3px rgba(0,0,0,0.25);
+  transition: box-shadow 0.2s;
+}
+.rv-chip.black { background: radial-gradient(circle at 32% 28%, #5a5f6b, #1a1c22 55%, #050507); border: 1px solid #000; }
+.rv-chip.white { background: radial-gradient(circle at 32% 28%, #ffffff, #e6e8ee 55%, #b9bec9); border: 1px solid #8d93a1; }
+.rv-side-score.turn .rv-chip { box-shadow: 0 0 0 3px #ffd23f, 0 0 12px rgba(255,210,63,0.7); }
+.rv-side-name { display: block; font-size: 0.78rem; color: #b9c8ee; line-height: 1.2; white-space: nowrap; }
+.rv-side-count { display: block; font-size: 1.45rem; font-weight: bold; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.rv-gauge-wrap { min-width: 0; }
+.rv-gauge {
+  display: flex; width: 100%; height: 16px; border-radius: 999px; overflow: hidden;
+  border: 1px solid #3d4d73; background: #0b1224;
+}
+.rv-gauge-b { background: linear-gradient(180deg, #3a3e49, #0c0d11); transition: width 0.45s ease; }
+.rv-gauge-w { background: linear-gradient(180deg, #ffffff, #c9cdd6); transition: width 0.45s ease; }
+.rv-gauge-info { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; color: #b9c8ee; font-size: 0.8rem; }
+
+/* ステータス */
+.rv-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  min-height: 44px; margin: 0 0 10px; padding: 8px 12px;
+  border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92);
+  text-align: center; font-weight: bold;
+}
+.rv-think { display: inline-flex; align-items: center; gap: 6px; color: #b9c8ee; font-weight: normal; font-size: 0.92rem; }
+.rv-think i { width: 7px; height: 7px; border-radius: 50%; background: #8fb0f0; display: inline-block; animation: rvDots 1s infinite ease-in-out; }
+.rv-think i:nth-child(2) { animation-delay: 0.15s; }
+.rv-think i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes rvDots { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* 盤 */
+.rv-board-outer { display: flex; justify-content: center; margin: 0 0 12px; }
+.rv-board-frame {
+  position: relative; width: 100%; max-width: 560px; padding: 8px;
+  border-radius: 12px; border: 1px solid #3d4d73;
+  background: #101833; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.rv-board {
+  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 100%; aspect-ratio: 1 / 1; gap: 0;
+  border-radius: 6px; overflow: hidden;
+  border: 2px solid var(--line);
+  background: var(--line);
+  touch-action: manipulation;
+}
+.rv-board.theme-green { --sq: #1f8a4c; --sq2: #1c8247; --line: #0d4a28; --dot: rgba(255,255,255,0.55); --frame: #0f3d22; }
+.rv-board.theme-night { --sq: #1d2f5c; --sq2: #1a2b55; --line: #3b5490; --dot: rgba(160,195,255,0.7); --frame: #0e1a36; }
+.rv-board.theme-wood {
+  --sq: #c8955a; --sq2: #c28e53; --line: #6b4423; --dot: rgba(60,30,10,0.5); --frame: #5a381b;
+}
+.rv-board-frame.theme-green { background: #0f3d22; border-color: #1d6a3c; }
+.rv-board-frame.theme-night { background: #0e1a36; border-color: #3b5490; }
+.rv-board-frame.theme-wood { background: linear-gradient(135deg, #7a4d26, #5a381b); border-color: #8a5a30; }
+
+.rv-cell {
+  position: relative; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: var(--sq); cursor: default; -webkit-tap-highlight-color: transparent;
+  perspective: 500px;
+}
+.rv-cell:nth-child(16n+2), .rv-cell:nth-child(16n+4), .rv-cell:nth-child(16n+6), .rv-cell:nth-child(16n+8),
+.rv-cell:nth-child(16n+9), .rv-cell:nth-child(16n+11), .rv-cell:nth-child(16n+13), .rv-cell:nth-child(16n+15) { background: var(--sq2); }
+.rv-board.theme-wood .rv-cell {
+  background-image: repeating-linear-gradient(90deg, rgba(90,50,20,0.10) 0 2px, rgba(255,230,190,0.06) 2px 5px, rgba(90,50,20,0.05) 5px 9px);
+}
+.rv-cell:nth-child(8n) { border-right: 0; }
+.rv-cell:nth-child(n+57) { border-bottom: 0; }
+.rv-cell.legal { cursor: pointer; }
+.rv-cell.legal:hover { filter: brightness(1.12); }
+.rv-cell:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+
+.rv-dot {
+  position: absolute; left: 50%; top: 50%; width: 24%; height: 24%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--dot); pointer-events: none; display: none;
+}
+.rv-cell.legal.show-dot .rv-dot { display: block; }
+
+.rv-disc {
+  position: absolute; left: 8%; top: 8%; width: 84%; height: 84%;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  pointer-events: none; display: none;
+}
+.rv-disc.on { display: block; }
+.rv-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+.rv-face.black { background: radial-gradient(circle at 32% 28%, #5d626e 0%, #23262e 45%, #08090c 100%); border: 1px solid rgba(0,0,0,0.7); }
+.rv-face.white { background: radial-gradient(circle at 32% 28%, #ffffff 0%, #eceef3 50%, #b7bcc7 100%); border: 1px solid rgba(120,126,140,0.8); }
+.rv-face.back { transform: rotateY(180deg); }
+.rv-disc.flip { animation: rvFlip 0.5s ease-in-out forwards; }
+@keyframes rvFlip {
+  0% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(90deg) scale(1.08); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+.rv-disc.place { animation: rvPlace 0.28s ease-out; }
+@keyframes rvPlace {
+  0% { transform: translateY(-30%) scale(0.6); opacity: 0.2; }
+  70% { transform: translateY(0) scale(1.06); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.rv-cell.last .rv-disc::after {
+  content: ""; position: absolute; inset: -7%; border-radius: 50%;
+  border: 3px solid #ff9f43; box-shadow: 0 0 6px rgba(255,159,67,0.8);
+}
+.rv-cell.hint::before {
+  content: ""; position: absolute; inset: 6%; border-radius: 50%; z-index: 2;
+  border: 4px solid #ffd23f; box-shadow: 0 0 10px #ffd23f, inset 0 0 8px rgba(255,210,63,0.6);
+  animation: rvPulse 1s ease-in-out infinite; pointer-events: none;
+}
+@keyframes rvPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.86); opacity: 0.55; }
+}
+.rv-cell.bad { animation: rvShake 0.3s; }
+@keyframes rvShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+/* 盤上の通知 */
+.rv-banner {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 5; max-width: 90%; padding: 12px 18px; border-radius: 12px;
+  background: rgba(8,14,30,0.9); border: 2px solid #ffd23f; color: #fff;
+  font-weight: bold; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  animation: rvPop 0.25s ease-out;
+}
+@keyframes rvPop { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.rv-overlay {
+  position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 12px; background: rgba(6,10,22,0.72);
+}
+.rv-result {
+  width: 100%; max-width: 340px; padding: 18px 16px; border-radius: 14px;
+  background: #141f3a; border: 1px solid #6f95ea; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55); animation: rvPop 0.3s ease-out;
+}
+.rv-result h3 { margin: 0 0 8px; font-size: 1.4rem; }
+.rv-result.win h3 { color: #ffd23f; }
+.rv-result.lose h3 { color: #b9c8ee; }
+.rv-result-score { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 6px 0 10px; font-size: 1.6rem; font-weight: bold; }
+.rv-result-score span { display: inline-flex; align-items: center; gap: 6px; }
+.rv-result-score .rv-chip { width: 26px; height: 26px; }
+.rv-result p { margin: 0 0 12px; color: #d5def0; }
+.rv-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.rv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.rv-actions .rv-btn { flex: 1 1 120px; max-width: 220px; }
+
+.rv-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .rv-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rv-stat {
+  padding: 8px 10px; border: 1px solid #2a3a66; border-radius: 10px; background: #101833; text-align: center;
+}
+.rv-stat b { display: block; color: #b9c8ee; font-size: 0.85rem; margin-bottom: 2px; }
+.rv-stat span { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.rv-streak { margin: 10px 0 0; text-align: center; color: #d5def0; }
+.rv-streak strong { color: #ffd23f; }
+
+@media (max-width: 420px) {
+  .rv-title { font-size: 1.1rem; }
+  .rv-board-frame { padding: 5px; }
+  .rv-chip { width: 24px; height: 24px; }
+  .rv-side-count { font-size: 1.25rem; }
+  .rv-side-name { font-size: 0.72rem; }
+  .rv-scorebar { gap: 6px; padding: 8px; }
+  .rv-btn { padding: 4px 10px; font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-disc.flip, .rv-disc.place, .rv-cell.hint::before, .rv-think i { animation-duration: 0.01s; animation-iteration-count: 1; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="rv-topbar">
+    <div class="rv-title-group">
+      <h2 class="rv-title">リバーシ（オセロ）</h2>
+      <span class="rv-badge">AI対戦・2人対戦</span>
+    </div>
+    <div class="rv-controls">
+      <button type="button" class="rv-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="rv-btn" id="btnGuide" aria-pressed="true" title="置ける場所の印のオン・オフ">● 置ける場所の印 ON</button>
+    </div>
+  </div>
+
+  <p class="rv-lead">黒と白の石で相手の石をはさみ、自分の色に裏返していくボードゲームです。AIと対戦する1人プレイと、1台の画面で交互に遊ぶ2人対戦を選べます。</p>
+
+  <div class="rv-panel">
+    <div class="rv-setup">
+      <div class="rv-field">
+        <span class="rv-label" id="lblMode">対戦モード</span>
+        <div class="rv-seg" role="group" aria-labelledby="lblMode">
+          <button type="button" class="rv-btn" id="modeAI" aria-pressed="true">🤖 1人プレイ（AI対戦）</button>
+          <button type="button" class="rv-btn" id="mode2P" aria-pressed="false">👥 2人対戦</button>
+        </div>
+      </div>
+      <div class="rv-field">
+        <span class="rv-label" id="lblTheme">盤のデザイン</span>
+        <div class="rv-seg" role="group" aria-labelledby="lblTheme">
+          <button type="button" class="rv-btn" data-theme="green" aria-pressed="true">クラシック緑</button>
+          <button type="button" class="rv-btn" data-theme="night" aria-pressed="false">ナイトブルー</button>
+          <button type="button" class="rv-btn" data-theme="wood" aria-pressed="false">和風木目</button>
+        </div>
+      </div>
+      <div class="rv-field" id="sideField">
+        <span class="rv-label" id="lblSide">あなたの石</span>
+        <div class="rv-seg" role="group" aria-labelledby="lblSide">
+          <button type="button" class="rv-btn" id="sideBlack" aria-pressed="true">⚫ 黒（先攻）</button>
+          <button type="button" class="rv-btn" id="sideWhite" aria-pressed="false">⚪ 白（後攻）</button>
+        </div>
+      </div>
+      <div class="rv-field" id="levelField">
+        <span class="rv-label" id="lblLevel">AIの強さ</span>
+        <div class="rv-seg" role="group" aria-labelledby="lblLevel">
+          <button type="button" class="rv-btn" data-level="beginner" aria-pressed="false">入門</button>
+          <button type="button" class="rv-btn" data-level="easy" aria-pressed="true">初級</button>
+          <button type="button" class="rv-btn" data-level="normal" aria-pressed="false">中級</button>
+          <button type="button" class="rv-btn" data-level="hard" aria-pressed="false">上級</button>
+        </div>
+        <p class="rv-level-note" id="levelNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rv-scorebar" aria-live="off">
+    <div class="rv-side-score" id="scoreBlackBox">
+      <span class="rv-chip black" aria-hidden="true"></span>
+      <span><span class="rv-side-name" id="nameBlack">黒</span><span class="rv-side-count" id="countBlack">2</span></span>
+    </div>
+    <div class="rv-gauge-wrap">
+      <div class="rv-gauge" role="img" id="gauge" aria-label="黒2、白2">
+        <div class="rv-gauge-b" id="gaugeB" style="width:50%"></div>
+        <div class="rv-gauge-w" id="gaugeW" style="width:50%"></div>
+      </div>
+      <div class="rv-gauge-info"><span id="moveCounter">0手目</span><span id="emptyCounter">空き60</span></div>
+    </div>
+    <div class="rv-side-score white" id="scoreWhiteBox">
+      <span class="rv-chip white" aria-hidden="true"></span>
+      <span><span class="rv-side-name" id="nameWhite">白</span><span class="rv-side-count" id="countWhite">2</span></span>
+    </div>
+  </div>
+
+  <div class="rv-status" id="status" role="status" aria-live="polite">黒の番です</div>
+
+  <div class="rv-board-outer">
+    <div class="rv-board-frame theme-green" id="boardFrame">
+      <div class="rv-board theme-green" id="board" role="grid" aria-label="リバーシの盤"></div>
+      <div class="rv-banner rv-hidden" id="passBanner" role="status"></div>
+      <div class="rv-overlay rv-hidden" id="resultOverlay">
+        <div class="rv-result" id="resultBox" role="dialog" aria-modal="false" aria-labelledby="resultTitle">
+          <h3 id="resultTitle">対局終了</h3>
+          <div class="rv-result-score">
+            <span><span class="rv-chip black" aria-hidden="true"></span><span id="resultBlack">0</span></span>
+            <span aria-hidden="true">-</span>
+            <span><span class="rv-chip white" aria-hidden="true"></span><span id="resultWhite">0</span></span>
+          </div>
+          <p id="resultText"></p>
+          <div class="rv-result-actions">
+            <button type="button" class="rv-btn primary" id="btnRematch">🔄 もう一度対局</button>
+            <button type="button" class="rv-btn" id="btnReview">盤面を見る</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rv-actions">
+    <button type="button" class="rv-btn" id="btnUndo" disabled>↩️ 待った</button>
+    <button type="button" class="rv-btn gold" id="btnHint">💡 ヒント</button>
+    <button type="button" class="rv-btn primary" id="btnNew">🆕 新しい対局</button>
+  </div>
+
+  <div class="rv-panel" id="statsPanel">
+    <span class="rv-label">AI対戦の成績（この端末に保存）</span>
+    <div class="rv-stats-grid" id="statsGrid"></div>
+    <p class="rv-streak">現在の連勝 <strong id="streakNow">0</strong> ／ 最高連勝 <strong id="streakBest">0</strong></p>
+  </div>
+
+<section class="ed-guide" aria-labelledby="rvGuideTitle">
+<h2 class="ed-title" id="rvGuideTitle">リバーシ（オセロ）の遊び方と勝つためのコツ</h2>
+<p class="ed-intro">「リバーシ」は、8×8の盤に黒と白の石を置き、相手の石を自分の石ではさんで裏返していく、世界中で親しまれているボードゲームです。「オセロ」という名前でもよく知られています。ルールはシンプルですが、ちょっとした判断で形勢が大きく入れ替わる奥深さがあります。ここでは、基本ルールと操作方法、4段階のAIの特徴、勝率を上げるコツ、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>リバーシの基本ルールと操作方法</h3>
+<p>盤の中央に黒2つ・白2つが斜めに並んだ状態から始まり、黒が先に打ちます。自分の石で相手の石をはさめるマスにだけ置けます。はさむ方向は縦・横・斜めの8方向で、複数の方向をはさめばまとめて裏返せます。</p>
+<p>置ける場所がないときは「パス」となり、相手が続けて打ちます。両者とも置けなくなると対局終了で、石が多いほうが勝ち、同じ数なら引き分けです。</p>
+<h4>操作方法（パソコン・スマートフォン・タブレット共通）</h4>
+<ul>
+<li>置ける場所には小さな丸い印が表示されます。置きたいマスをクリックまたはタップすると、石が置かれてはさんだ石が裏返ります。</li>
+<li>印が必要ないときは、画面上部の「置ける場所の印」ボタンで表示をオフにできます。</li>
+<li>直前に置かれた石にはオレンジ色の輪が付くので、相手がどこに打ったかがすぐにわかります。</li>
+<li>「💡 ヒント」を押すと、おすすめのマスが金色の輪で点滅します。</li>
+<li>「↩️ 待った」を押すと、1人プレイではAIの手と自分の直前の手をまとめて取り消し、自分の番からやり直せます。2人対戦では1手だけ戻ります。</li>
+<li>盤の上のゲージは、黒と白の石の数の割合をリアルタイムで表しています。手数と空きマスの数も一緒に表示されます。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>4段階AIの特徴とおすすめの遊び方</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>強さ</th><th>特徴</th><th>おすすめの人</th></tr>
+<tr><td>入門</td><td>ほとんどランダムに打ちます。角が取れる場面でも見逃すことがあります。</td><td>ルールを覚えたばかりの方、まず勝ちを味わいたい方</td></tr>
+<tr><td>初級</td><td>その手で取れる石の数を重視し、角も少し意識して打ちます。</td><td>基本ルールに慣れてきた方</td></tr>
+<tr><td>中級</td><td>マスの位置の良し悪しと、置ける場所の多さを評価し、2手先まで読みます。</td><td>コツを覚えて腕試しをしたい方</td></tr>
+<tr><td>上級</td><td>4手先まで読み、終盤は最後まで読み切ります。角やX打ち・C打ちも厳しく評価します。</td><td>しっかり考え抜いて勝負したい方</td></tr>
+</table>
+</div>
+<p>1人プレイでは、自分の石を「黒（先攻）」か「白（後攻）」から選べます。まずは入門や初級で黒を持ち、勝てるようになったら白や上の段階に挑戦すると、無理なくステップアップできます。AIが考えている間は「AIが考え中…」と表示されます。</p>
+<p>2人対戦は、1台のパソコン・スマートフォン・タブレットで、家族や友だちと交互に打つモードです。</p>
+<p>盤のデザインは「クラシック緑」「ナイトブルー」「和風木目」の3種類から選べます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>勝率を上げる5つのコツ</h3>
+<h4>1. 角を取る</h4>
+<p>四隅の角の石は、どの方向からもはさまれないため最後まで裏返りません。角を取ると、辺に沿って安定した石を増やしやすくなります。</p>
+<h4>2. X打ち・C打ちを避ける</h4>
+<p>角の斜め内側のマスは「X打ち」、角の隣の辺のマスは「C打ち」と呼ばれます。角が空いているうちにここへ打つと、相手に角を取られるきっかけになりやすい危険な場所です。</p>
+<h4>3. 序盤は少なく取る</h4>
+<p>序盤にたくさん石を取ると、自分の石が外側に広がり、相手に打てる場所を多く与えてしまいます。序盤はあえて少なく返し、石を中央付近にまとめておきましょう。</p>
+<h4>4. 中割りを意識する</h4>
+<p>「中割り」とは、相手の石が並ぶ列の内側に自分の石を置く打ち方です。相手の並びの内側に打てると、相手の形を崩して主導権を握りやすくなります。</p>
+<h4>5. 相手の置ける場所を減らす</h4>
+<p>リバーシでは、石の数よりも打てる場所の多さが大切な場面が多くあります。相手の置ける場所を減らし、打ちたくない場所に打たせる状況を作ると、角などの良い場所を取りやすくなります。打つ前に「この手のあと、相手はどこに置けるか」を考える習慣をつけましょう。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>置ける場所がなくなってパスになったときはどうなりますか？</dt>
+<dd>「置ける場所がないためパスです」というお知らせが盤の上に表示され、自動的に相手の番になります。自分で操作する必要はありません。両者とも置けなくなった時点で対局が終わり、結果が表示されます。</dd>
+<dt>成績や設定は保存されますか？</dt>
+<dd>AIとの対戦成績（強さごとの勝ち・負け・引き分け）、連勝数、選んだ盤のデザイン、音や置ける場所の印の設定は、お使いの端末のブラウザ内に自動で保存され、サーバーには送られません。別の端末には引き継がれず、サイトデータを削除すると消えます。</dd>
+<dt>対局が終わったあとでも「待った」は使えますか？</dt>
+<dd>はい、「盤面を見る」を押してから「待った」を押すと終盤から打ち直せます。その対局の成績は取り消されます。</dd>
+<dt>音が出ません。</dt>
+<dd>画面上部の「🔊 音 ON」ボタンがオフになっていないか、端末の音量やマナーモード（消音モード）を確認してください。音は最初に画面を操作したときに鳴るようになります。</dd>
+<dt>AIの強さや石の色を途中で変えるとどうなりますか？</dt>
+<dd>切り替えると新しい対局が最初から始まります。盤のデザインは途中でも切り替えられます。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="nazo-button.html">謎ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-reversi-v1";
+  var BLACK = 1, WHITE = 2;
+  var LEVELS = ["beginner", "easy", "normal", "hard"];
+  var LEVEL_NAMES = { beginner: "入門", easy: "初級", normal: "中級", hard: "上級" };
+  var LEVEL_NOTES = {
+    beginner: "入門：ほとんどランダムに打つので、はじめての方でも勝ちやすい相手です。",
+    easy: "初級：たくさん取れる手や角を少し意識して打ちます。",
+    normal: "中級：マスの位置の良し悪しと、置ける場所の多さを考えて2手先まで読みます。",
+    hard: "上級：4手先まで読み、終盤は最後まで読み切ります。角やX打ち・C打ちも厳しく評価します。"
+  };
+  var THEMES = ["green", "night", "wood"];
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    var st = {};
+    LEVELS.forEach(function (l) { st[l] = { w: 0, l: 0, d: 0 }; });
+    return { sound: true, guide: true, theme: "green", mode: "ai", side: BLACK, level: "easy", stats: st, streak: 0, bestStreak: 0 };
+  }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.guide === "boolean") d.guide = o.guide;
+      if (THEMES.indexOf(o.theme) >= 0) d.theme = o.theme;
+      if (o.mode === "ai" || o.mode === "2p") d.mode = o.mode;
+      if (o.side === BLACK || o.side === WHITE) d.side = o.side;
+      if (LEVELS.indexOf(o.level) >= 0) d.level = o.level;
+      if (o.stats && typeof o.stats === "object") {
+        LEVELS.forEach(function (l) {
+          var s = o.stats[l];
+          if (s && typeof s === "object") {
+            ["w", "l", "d"].forEach(function (k) { if (typeof s[k] === "number" && s[k] >= 0) d.stats[l][k] = Math.floor(s[k]); });
+          }
+        });
+      }
+      if (typeof o.streak === "number" && o.streak >= 0) d.streak = Math.floor(o.streak);
+      if (typeof o.bestStreak === "number" && o.bestStreak >= 0) d.bestStreak = Math.floor(o.bestStreak);
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var noiseBuf = null, noiseCtx = null;
+  function noise(dur, freq, vol, delay) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      if (!noiseBuf || noiseCtx !== c) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.2), c.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        noiseCtx = c;
+      }
+      var t = c.currentTime + (delay || 0);
+      var s = c.createBufferSource(); s.buffer = noiseBuf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(freq, t); f.Q.value = 1.2;
+      var g = c.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+      s.onended = function () { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    // 木や石を盤に置く「コトッ」という音
+    place: function () {
+      noise(0.06, 1800, 0.35);
+      tone(320, 0.09, "triangle", 0.28, 0, 140);
+      tone(1100, 0.03, "sine", 0.08);
+    },
+    // 裏返るときの軽いチャイム
+    flip: function (n) {
+      var k = Math.min(n || 1, 4);
+      for (var i = 0; i < k; i++) {
+        tone(880 + i * 110, 0.16, "sine", 0.09, 0.08 + i * 0.06);
+        tone(1760 + i * 220, 0.1, "triangle", 0.03, 0.08 + i * 0.06);
+      }
+    },
+    pass: function () { tone(520, 0.16, "triangle", 0.14); tone(390, 0.26, "triangle", 0.14, 0.16); },
+    win: function () { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) { tone(f, i === 4 ? 0.5 : 0.18, "triangle", 0.16, i * 0.11); }); tone(1046.5, 0.5, "sine", 0.08, 0.44); },
+    lose: function () { tone(392, 0.4, "sine", 0.13); tone(329.63, 0.45, "sine", 0.12, 0.3); tone(261.63, 0.7, "sine", 0.11, 0.62); },
+    draw: function () { tone(523.25, 0.25, "triangle", 0.13); tone(523.25, 0.35, "triangle", 0.12, 0.28); },
+    hint: function () { tone(1318.5, 0.12, "sine", 0.1); tone(1760, 0.18, "sine", 0.08, 0.1); },
+    undo: function () { tone(440, 0.12, "triangle", 0.1, 0, 330); },
+    click: function () { tone(660, 0.06, "sine", 0.08); }
+  };
+
+  /* ===== リバーシのルール ===== */
+  var DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  function opp(c) { return c === BLACK ? WHITE : BLACK; }
+  function initialBoard() {
+    var b = new Array(64).fill(0);
+    b[27] = WHITE; b[28] = BLACK; b[35] = BLACK; b[36] = WHITE;
+    return b;
+  }
+  function flipsFor(b, idx, color) {
+    if (b[idx] !== 0) return [];
+    var r = Math.floor(idx / 8), c = idx % 8, out = [], o = opp(color);
+    for (var d = 0; d < 8; d++) {
+      var dr = DIRS[d][0], dc = DIRS[d][1], rr = r + dr, cc = c + dc, line = [];
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === o) { line.push(rr * 8 + cc); rr += dr; cc += dc; }
+      if (line.length && rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === color) out = out.concat(line);
+    }
+    return out;
+  }
+  function legalMoves(b, color) {
+    var m = [];
+    for (var i = 0; i < 64; i++) if (b[i] === 0 && flipsFor(b, i, color).length) m.push(i);
+    return m;
+  }
+  function countDiscs(b) {
+    var bl = 0, wh = 0, em = 0;
+    for (var i = 0; i < 64; i++) { if (b[i] === BLACK) bl++; else if (b[i] === WHITE) wh++; else em++; }
+    return { black: bl, white: wh, empty: em };
+  }
+  function applyOn(b, idx, color) {
+    var f = flipsFor(b, idx, color);
+    b[idx] = color;
+    for (var i = 0; i < f.length; i++) b[f[i]] = color;
+    return f;
+  }
+
+  /* ===== AI ===== */
+  var POS = [
+    120, -20,  20,   5,   5,  20, -20, 120,
+    -20, -40,  -5,  -5,  -5,  -5, -40, -20,
+     20,  -5,  15,   3,   3,  15,  -5,  20,
+      5,  -5,   3,   3,   3,   3,  -5,   5,
+      5,  -5,   3,   3,   3,   3,  -5,   5,
+     20,  -5,  15,   3,   3,  15,  -5,  20,
+    -20, -40,  -5,  -5,  -5,  -5, -40, -20,
+    120, -20,  20,   5,   5,  20, -20, 120
+  ];
+  var CORNERS = [0, 7, 56, 63];
+  var CORNER_ADJ = { 0: [1, 8, 9], 7: [6, 15, 14], 56: [48, 57, 49], 63: [55, 62, 54] };
+  function isCorner(i) { return i === 0 || i === 7 || i === 56 || i === 63; }
+  function isX(i) { return i === 9 || i === 14 || i === 49 || i === 54; }
+
+  function positional(b, me, advanced) {
+    var o = opp(me), s = 0, i;
+    var w = POS.slice();
+    // 角がすでに取られていれば、隣のX打ち・C打ちの危険は小さくなる
+    for (var k = 0; k < 4; k++) {
+      var cn = CORNERS[k];
+      if (b[cn] !== 0) {
+        var adj = CORNER_ADJ[cn];
+        for (var a = 0; a < adj.length; a++) w[adj[a]] = Math.max(w[adj[a]], 0) + (b[cn] === me ? 4 : 0);
+      }
+    }
+    var myCount = 0, opCount = 0, empty = 0;
+    for (i = 0; i < 64; i++) {
+      if (b[i] === me) { s += w[i]; myCount++; }
+      else if (b[i] === o) { s -= w[i]; opCount++; }
+      else empty++;
+    }
+    if (advanced) {
+      // 角の数
+      for (k = 0; k < 4; k++) { if (b[CORNERS[k]] === me) s += 25; else if (b[CORNERS[k]] === o) s -= 25; }
+      // 辺の石（安定しやすい）
+      for (i = 0; i < 64; i++) {
+        var r = Math.floor(i / 8), c = i % 8;
+        if ((r === 0 || r === 7 || c === 0 || c === 7) && !isCorner(i)) {
+          if (b[i] === me) s += 4; else if (b[i] === o) s -= 4;
+        }
+      }
+    }
+    // 序盤・中盤は石が少ないほうが有利になりやすい
+    var diff = myCount - opCount;
+    if (empty > 40) s -= diff * 2;
+    else if (empty > 16) s += diff * 0.5;
+    else s += diff * 6;
+    return s;
+  }
+  function mobilityScore(b, me) {
+    var o = opp(me);
+    var mm = legalMoves(b, me).length, om = legalMoves(b, o).length;
+    if (mm + om === 0) return 0;
+    return 100 * (mm - om) / (mm + om);
+  }
+  function frontierScore(b, me) {
+    var o = opp(me), fm = 0, fo = 0;
+    for (var i = 0; i < 64; i++) {
+      if (b[i] === 0) continue;
+      var r = Math.floor(i / 8), c = i % 8, adj = false;
+      for (var d = 0; d < 8 && !adj; d++) {
+        var rr = r + DIRS[d][0], cc = c + DIRS[d][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === 0) adj = true;
+      }
+      if (adj) { if (b[i] === me) fm++; else fo++; }
+    }
+    if (fm + fo === 0) return 0;
+    return 100 * (fo - fm) / (fm + fo);
+  }
+  function evaluate(b, me, advanced) {
+    var cnt = countDiscs(b);
+    if (cnt.empty <= 10) {
+      var my = me === BLACK ? cnt.black : cnt.white, op = me === BLACK ? cnt.white : cnt.black;
+      return positional(b, me, advanced) * 0.3 + (my - op) * 12 + mobilityScore(b, me) * 0.2;
+    }
+    var s = positional(b, me, advanced) + mobilityScore(b, me) * (advanced ? 0.9 : 0.6);
+    if (advanced) s += frontierScore(b, me) * 0.25;
+    return s;
+  }
+  function orderMoves(b, moves, color, advanced) {
+    return moves.map(function (m) {
+      var t = b.slice();
+      var f = applyOn(t, m, color);
+      var v = POS[m] * 2 - legalMoves(t, opp(color)).length * 3 + (isCorner(m) ? 100 : 0);
+      if (!advanced) v += f.length;
+      return { m: m, v: v };
+    }).sort(function (x, y) { return y.v - x.v; }).map(function (x) { return x.m; });
+  }
+  function terminal(b, me) {
+    var cnt = countDiscs(b);
+    var my = me === BLACK ? cnt.black : cnt.white, op = me === BLACK ? cnt.white : cnt.black;
+    if (my > op) return 100000 + (my - op);
+    if (my < op) return -100000 + (my - op);
+    return 0;
+  }
+  // negamax（アルファベータ）
+  function search(b, color, depth, alpha, beta, exact, advanced) {
+    var moves = legalMoves(b, color);
+    if (!moves.length) {
+      if (!legalMoves(b, opp(color)).length) return terminal(b, color);
+      if (!exact && depth <= 0) return evaluate(b, color, advanced);
+      return -search(b, opp(color), exact ? depth : depth - 1, -beta, -alpha, exact, advanced);
+    }
+    if (!exact && depth <= 0) return evaluate(b, color, advanced);
+    moves = orderMoves(b, moves, color, advanced);
+    var best = -Infinity;
+    for (var i = 0; i < moves.length; i++) {
+      var t = b.slice();
+      applyOn(t, moves[i], color);
+      var v = -search(t, opp(color), exact ? depth : depth - 1, -beta, -alpha, exact, advanced);
+      if (v > best) best = v;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+  function bestBySearch(b, color, depth, advanced, exactLimit) {
+    var moves = legalMoves(b, color);
+    if (!moves.length) return -1;
+    var empty = countDiscs(b).empty;
+    var exact = empty <= exactLimit;
+    moves = orderMoves(b, moves, color, advanced);
+    var best = -Infinity, bestMoves = [], alpha = -Infinity;
+    for (var i = 0; i < moves.length; i++) {
+      var t = b.slice();
+      applyOn(t, moves[i], color);
+      var v = -search(t, opp(color), exact ? 64 : depth - 1, -Infinity, -alpha, exact, advanced);
+      if (v > best + 1e-9) { best = v; bestMoves = [moves[i]]; alpha = v; }
+      else if (Math.abs(v - best) <= 1e-9) bestMoves.push(moves[i]);
+    }
+    return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+  }
+  function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function aiChoose(b, color, level) {
+    var moves = legalMoves(b, color);
+    if (!moves.length) return -1;
+    if (level === "beginner") {
+      // ランダム寄り。角が取れても半分は見逃す
+      if (Math.random() < 0.8) {
+        var notCorner = moves.filter(function (m) { return !isCorner(m); });
+        if (notCorner.length && Math.random() < 0.5) return pickRandom(notCorner);
+        return pickRandom(moves);
+      }
+      // たまに少なめに取る手
+      var sorted = moves.slice().sort(function (x, y) { return flipsFor(b, x, color).length - flipsFor(b, y, color).length; });
+      return sorted[0];
+    }
+    if (level === "easy") {
+      var best = -Infinity, cands = [];
+      moves.forEach(function (m) {
+        var s = flipsFor(b, m, color).length * 2 + Math.random() * 1.5;
+        if (isCorner(m)) s += 40;
+        if (isX(m)) {
+          var cn = m === 9 ? 0 : m === 14 ? 7 : m === 49 ? 56 : 63;
+          if (b[cn] === 0) s -= 18;
+        }
+        var r = Math.floor(m / 8), c = m % 8;
+        if ((r === 0 || r === 7 || c === 0 || c === 7) && !isCorner(m)) s += 2;
+        if (s > best) { best = s; cands = [m]; }
+        else if (s === best) cands.push(m);
+      });
+      return pickRandom(cands);
+    }
+    if (level === "normal") return bestBySearch(b, color, 2, false, 0);
+    return bestBySearch(b, color, 4, true, 11);
+  }
+  function hintMove(b, color) {
+    var moves = legalMoves(b, color);
+    if (!moves.length) return -1;
+    var empty = countDiscs(b).empty;
+    // 序盤は深さ4、中盤以降は深さ3〜4で十分速く返る
+    return bestBySearch(b, color, empty > 44 ? 4 : 4, true, 12);
+  }
+
+  /* ===== ゲーム状態 ===== */
+  var board = initialBoard();
+  var turn = BLACK;
+  var lastMove = -1;
+  var moveNo = 0;
+  var history = []; // { board, turn, lastMove, moveNo, mover }
+  var over = false;
+  var busy = false; // アニメーション・パス処理中
+  var aiTimer = 0, passTimer = 0, animTimer = 0;
+  var seq = 0; // 非同期処理の無効化用
+  var hintIdx = -1;
+  var recorded = null;
+  var resultDismissed = false;
+
+  var mode = save.mode;      // "ai" | "2p"
+  var playerSide = save.side;
+  var level = save.level;
+
+  var boardEl = $("board"), frameEl = $("boardFrame");
+  var cells = [];
+  var shown = new Array(64).fill(0); // 画面上の石の色
+
+  function buildBoard() {
+    boardEl.innerHTML = "";
+    cells = [];
+    for (var i = 0; i < 64; i++) {
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "rv-cell";
+      cell.setAttribute("role", "gridcell");
+      cell.dataset.i = String(i);
+      var disc = document.createElement("span");
+      disc.className = "rv-disc";
+      var f1 = document.createElement("span"), f2 = document.createElement("span");
+      f1.className = "rv-face front"; f2.className = "rv-face back";
+      disc.appendChild(f1); disc.appendChild(f2);
+      var dot = document.createElement("span");
+      dot.className = "rv-dot";
+      cell.appendChild(disc); cell.appendChild(dot);
+      (function (idx) { cell.addEventListener("click", function () { onCell(idx); }); })(i);
+      boardEl.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+  function setDiscInstant(i, color) {
+    var disc = cells[i].firstChild;
+    disc.classList.remove("flip", "place");
+    disc.style.transform = "";
+    if (color === 0) { disc.classList.remove("on"); shown[i] = 0; return; }
+    disc.classList.add("on");
+    var front = disc.children[0], back = disc.children[1];
+    front.className = "rv-face front " + (color === BLACK ? "black" : "white");
+    back.className = "rv-face back " + (color === BLACK ? "white" : "black");
+    shown[i] = color;
+  }
+  function placeDisc(i, color) {
+    setDiscInstant(i, color);
+    var disc = cells[i].firstChild;
+    void disc.offsetWidth;
+    disc.classList.add("place");
+  }
+  function flipDisc(i, toColor) {
+    var disc = cells[i].firstChild;
+    var from = shown[i];
+    if (from === 0 || from === toColor) { setDiscInstant(i, toColor); return; }
+    disc.classList.remove("flip", "place");
+    disc.style.transform = "";
+    var front = disc.children[0], back = disc.children[1];
+    front.className = "rv-face front " + (from === BLACK ? "black" : "white");
+    back.className = "rv-face back " + (toColor === BLACK ? "black" : "white");
+    void disc.offsetWidth;
+    disc.classList.add("flip");
+    shown[i] = toColor;
+  }
+  function settleDiscs() {
+    for (var i = 0; i < 64; i++) setDiscInstant(i, board[i]);
+  }
+
+  function isHumanTurn() {
+    if (over) return false;
+    if (mode === "2p") return true;
+    return turn === playerSide;
+  }
+  function colorName(c) { return c === BLACK ? "黒" : "白"; }
+  function sideLabel(c) {
+    if (mode === "2p") return colorName(c);
+    return c === playerSide ? "あなた（" + colorName(c) + "）" : "AI（" + colorName(c) + "）";
+  }
+
+  function renderAll(animateMove) {
+    var legal = over ? [] : legalMoves(board, turn);
+    var human = isHumanTurn() && !busy;
+    for (var i = 0; i < 64; i++) {
+      var cell = cells[i];
+      if (!animateMove) setDiscInstant(i, board[i]);
+      var isLegal = human && legal.indexOf(i) >= 0;
+      cell.classList.toggle("legal", isLegal);
+      cell.classList.toggle("show-dot", isLegal && save.guide);
+      cell.classList.toggle("last", i === lastMove && board[i] !== 0);
+      cell.classList.toggle("hint", i === hintIdx && board[i] === 0);
+      var r = Math.floor(i / 8) + 1, c = i % 8 + 1;
+      var desc = board[i] === BLACK ? "黒石" : board[i] === WHITE ? "白石" : (isLegal ? "置けます" : "空き");
+      cell.setAttribute("aria-label", r + "行" + c + "列 " + desc);
+    }
+    var cnt = countDiscs(board);
+    $("countBlack").textContent = String(cnt.black);
+    $("countWhite").textContent = String(cnt.white);
+    var total = cnt.black + cnt.white;
+    var pb = total ? (cnt.black / total * 100) : 50;
+    $("gaugeB").style.width = pb + "%";
+    $("gaugeW").style.width = (100 - pb) + "%";
+    $("gauge").setAttribute("aria-label", "黒" + cnt.black + "、白" + cnt.white);
+    $("moveCounter").textContent = moveNo + "手目";
+    $("emptyCounter").textContent = "空き" + cnt.empty;
+    $("scoreBlackBox").classList.toggle("turn", !over && turn === BLACK);
+    $("scoreWhiteBox").classList.toggle("turn", !over && turn === WHITE);
+    $("nameBlack").textContent = mode === "ai" ? (playerSide === BLACK ? "黒・あなた" : "黒・AI") : "黒";
+    $("nameWhite").textContent = mode === "ai" ? (playerSide === WHITE ? "白・あなた" : "白・AI") : "白";
+    updateUndoButton();
+    $("btnHint").disabled = over || busy || !isHumanTurn();
+  }
+
+  function setStatus(text, thinking) {
+    var s = $("status");
+    s.textContent = "";
+    var span = document.createElement("span");
+    span.textContent = text;
+    s.appendChild(span);
+    if (thinking) {
+      var t = document.createElement("span");
+      t.className = "rv-think";
+      t.innerHTML = "AIが考え中…<i></i><i></i><i></i>";
+      s.appendChild(t);
+    }
+  }
+  function updateTurnStatus() {
+    if (over) return;
+    if (mode === "2p") setStatus(colorName(turn) + "の番です");
+    else if (turn === playerSide) setStatus("あなたの番です（" + colorName(turn) + "）");
+    else setStatus("", true);
+  }
+
+  function showBanner(text, ms) {
+    var b = $("passBanner");
+    b.textContent = text;
+    b.classList.remove("rv-hidden");
+    clearTimeout(passTimer);
+    passTimer = setTimeout(function () { b.classList.add("rv-hidden"); }, ms || 1500);
+  }
+  function hideBanner() { clearTimeout(passTimer); $("passBanner").classList.add("rv-hidden"); }
+
+  function cancelAsync() {
+    seq++;
+    clearTimeout(aiTimer); clearTimeout(animTimer);
+    busy = false;
+  }
+
+  function snapshot() {
+    return { board: board.slice(), turn: turn, lastMove: lastMove, moveNo: moveNo };
+  }
+
+  function onCell(i) {
+    if (over || busy) return;
+    if (!isHumanTurn()) return;
+    var f = flipsFor(board, i, turn);
+    if (!f.length) {
+      if (board[i] === 0) {
+        var cell = cells[i];
+        cell.classList.remove("bad"); void cell.offsetWidth; cell.classList.add("bad");
+        setStatus("そこには置けません。相手の石をはさめるマスを選んでください。");
+      }
+      return;
+    }
+    hintIdx = -1;
+    playMove(i, true);
+  }
+
+  function playMove(i, byHuman) {
+    var mover = turn;
+    history.push({ board: board.slice(), turn: turn, lastMove: lastMove, moveNo: moveNo, mover: mover });
+    var flipped = applyOn(board, i, mover);
+    lastMove = i;
+    moveNo++;
+    busy = true;
+    var mySeq = seq;
+    placeDisc(i, mover);
+    sfx.place();
+    flipped.forEach(function (k, n) {
+      setTimeout(function () { if (mySeq === seq) flipDisc(k, mover); }, 90 + n * 45);
+    });
+    if (flipped.length) setTimeout(function () { if (mySeq === seq) sfx.flip(flipped.length); }, 120);
+    turn = opp(mover);
+    renderAll(true);
+    var wait = 260 + Math.min(flipped.length, 8) * 45 + 220;
+    animTimer = setTimeout(function () {
+      if (mySeq !== seq) return;
+      settleDiscs();
+      busy = false;
+      afterMove();
+    }, wait);
+  }
+
+  function afterMove() {
+    if (legalMoves(board, turn).length) { renderAll(false); updateTurnStatus(); scheduleAI(); return; }
+    var other = opp(turn);
+    if (legalMoves(board, other).length) {
+      // パス
+      var passed = turn;
+      busy = true;
+      var mySeq = seq;
+      renderAll(false);
+      sfx.pass();
+      showBanner(sideLabel(passed) + "は置ける場所がないためパスです", 1600);
+      setStatus(colorName(passed) + "はパスです");
+      passTimer2(mySeq, function () {
+        turn = other;
+        busy = false;
+        renderAll(false);
+        updateTurnStatus();
+        scheduleAI();
+      });
+      return;
+    }
+    endGame();
+  }
+  var passTimerHandle = 0;
+  function passTimer2(mySeq, fn) {
+    clearTimeout(passTimerHandle);
+    passTimerHandle = setTimeout(function () { if (mySeq === seq) fn(); }, 1500);
+  }
+
+  function scheduleAI() {
+    if (over || mode !== "ai" || turn === playerSide) return;
+    var mySeq = seq;
+    busy = true;
+    renderAll(false);
+    setStatus("", true);
+    var delay = 280 + Math.floor(Math.random() * 120);
+    aiTimer = setTimeout(function () {
+      if (mySeq !== seq) return;
+      // 描画を確実に済ませてから計算する
+      setTimeout(function () {
+        if (mySeq !== seq) return;
+        var m = aiChoose(board, turn, level);
+        busy = false;
+        if (m < 0) { afterMove(); return; }
+        playMove(m, false);
+      }, 20);
+    }, delay);
+  }
+
+  function endGame() {
+    over = true;
+    busy = false;
+    hintIdx = -1;
+    renderAll(false);
+    var cnt = countDiscs(board);
+    var winner = cnt.black > cnt.white ? BLACK : cnt.white > cnt.black ? WHITE : 0;
+    var title, text, cls = "";
+    if (mode === "ai") {
+      if (winner === 0) { title = "引き分けです"; text = "同じ数で並びました。もう一度挑戦してみましょう。"; sfx.draw(); recordResult("d"); }
+      else if (winner === playerSide) { title = "🎉 あなたの勝ちです！"; text = "おめでとうございます！"; cls = "win"; sfx.win(); recordResult("w"); }
+      else { title = "AIの勝ちです"; text = "おしい！ヒントや待ったを使って、もう一度挑戦してみましょう。"; cls = "lose"; sfx.lose(); recordResult("l"); }
+    } else {
+      if (winner === 0) { title = "引き分けです"; sfx.draw(); }
+      else { title = "🎉 " + colorName(winner) + "の勝ちです！"; cls = "win"; sfx.win(); }
+      text = "おつかれさまでした。";
+    }
+    setStatus("対局終了：黒 " + cnt.black + " - 白 " + cnt.white + (winner ? "（" + colorName(winner) + "の勝ち）" : "（引き分け）"));
+    $("resultBlack").textContent = String(cnt.black);
+    $("resultWhite").textContent = String(cnt.white);
+    $("resultTitle").textContent = title;
+    $("resultText").textContent = text;
+    var box = $("resultBox");
+    box.classList.remove("win", "lose");
+    if (cls) box.classList.add(cls);
+    resultDismissed = false;
+    $("resultOverlay").classList.remove("rv-hidden");
+    renderStats();
+  }
+
+  function recordResult(res) {
+    var s = save.stats[level];
+    var prev = { streak: save.streak, best: save.bestStreak };
+    if (res === "w") { s.w++; save.streak++; if (save.streak > save.bestStreak) save.bestStreak = save.streak; }
+    else if (res === "l") { s.l++; save.streak = 0; }
+    else { s.d++; save.streak = 0; }
+    recorded = { level: level, res: res, prev: prev };
+    persist();
+  }
+  function unrecord() {
+    if (!recorded) return;
+    var s = save.stats[recorded.level];
+    if (recorded.res === "w") s.w = Math.max(0, s.w - 1);
+    else if (recorded.res === "l") s.l = Math.max(0, s.l - 1);
+    else s.d = Math.max(0, s.d - 1);
+    save.streak = recorded.prev.streak;
+    save.bestStreak = recorded.prev.best;
+    recorded = null;
+    persist();
+    renderStats();
+  }
+
+  function renderStats() {
+    var g = $("statsGrid");
+    g.innerHTML = "";
+    LEVELS.forEach(function (l) {
+      var d = document.createElement("div");
+      d.className = "rv-stat";
+      var b = document.createElement("b");
+      b.textContent = LEVEL_NAMES[l];
+      var s = document.createElement("span");
+      var st = save.stats[l];
+      s.textContent = st.w + "勝 " + st.l + "敗 " + st.d + "分";
+      d.appendChild(b); d.appendChild(s);
+      g.appendChild(d);
+    });
+    $("streakNow").textContent = String(save.streak);
+    $("streakBest").textContent = String(save.bestStreak);
+  }
+
+  /* ===== 待った ===== */
+  function canUndo() {
+    if (busy && !over) return false;
+    if (!history.length) return false;
+    if (mode === "2p") return true;
+    return history.some(function (h) { return h.mover === playerSide; });
+  }
+  function updateUndoButton() { $("btnUndo").disabled = !canUndo(); }
+  function undo() {
+    if (!canUndo()) return;
+    if (over) unrecord();
+    clearTimeout(passTimerHandle);
+    cancelAsync();
+    hideBanner();
+    over = false;
+    hintIdx = -1;
+    $("resultOverlay").classList.add("rv-hidden");
+    var target = null;
+    if (mode === "2p") {
+      target = history.pop();
+    } else {
+      // プレイヤーの直前の手まで戻す（その後のAIの手も取り消す）
+      while (history.length) {
+        var h = history.pop();
+        target = h;
+        if (h.mover === playerSide) break;
+      }
+    }
+    if (target) {
+      board = target.board.slice(); turn = target.turn; lastMove = target.lastMove; moveNo = target.moveNo;
+    }
+    recorded = null;
+    sfx.undo();
+    renderAll(false);
+    updateTurnStatus();
+    if (mode === "ai" && turn !== playerSide) scheduleAI();
+  }
+
+  /* ===== ヒント ===== */
+  function hint() {
+    if (over || busy || !isHumanTurn()) return;
+    var mySeq = seq;
+    $("btnHint").disabled = true;
+    setStatus("ヒントを考え中…");
+    setTimeout(function () {
+      if (mySeq !== seq) return;
+      var m = hintMove(board, turn);
+      hintIdx = m;
+      sfx.hint();
+      renderAll(false);
+      if (m >= 0) {
+        var r = Math.floor(m / 8) + 1, c = m % 8 + 1;
+        setStatus("ヒント：金色に光っているマス（" + r + "行" + c + "列）がおすすめです");
+      } else updateTurnStatus();
+    }, 30);
+  }
+
+  /* ===== 新しい対局 ===== */
+  function newGame() {
+    clearTimeout(passTimerHandle);
+    cancelAsync();
+    hideBanner();
+    board = initialBoard();
+    turn = BLACK;
+    lastMove = -1;
+    moveNo = 0;
+    history = [];
+    over = false;
+    hintIdx = -1;
+    recorded = null;
+    shown = new Array(64).fill(-1);
+    $("resultOverlay").classList.add("rv-hidden");
+    renderAll(false);
+    if (!legalMoves(board, turn).length) { afterMove(); return; }
+    updateTurnStatus();
+    scheduleAI();
+  }
+
+  /* ===== 設定UI ===== */
+  function setPressed(el, on) { el.setAttribute("aria-pressed", on ? "true" : "false"); }
+  function refreshSettingsUI() {
+    setPressed($("btnSound"), save.sound);
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    setPressed($("btnGuide"), save.guide);
+    $("btnGuide").textContent = save.guide ? "● 置ける場所の印 ON" : "○ 置ける場所の印 OFF";
+    setPressed($("modeAI"), mode === "ai");
+    setPressed($("mode2P"), mode === "2p");
+    $("sideField").classList.toggle("rv-hidden", mode !== "ai");
+    $("levelField").classList.toggle("rv-hidden", mode !== "ai");
+    setPressed($("sideBlack"), playerSide === BLACK);
+    setPressed($("sideWhite"), playerSide === WHITE);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) { setPressed(b, b.dataset.level === level); });
+    $("levelNote").textContent = LEVEL_NOTES[level];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) { setPressed(b, b.dataset.theme === save.theme); });
+    ["green", "night", "wood"].forEach(function (t) {
+      boardEl.classList.toggle("theme-" + t, save.theme === t);
+      frameEl.classList.toggle("theme-" + t, save.theme === t);
+    });
+  }
+
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSettingsUI();
+    if (save.sound) sfx.click();
+  });
+  $("btnGuide").addEventListener("click", function () {
+    save.guide = !save.guide; persist(); refreshSettingsUI(); renderAll(false); sfx.click();
+  });
+  $("modeAI").addEventListener("click", function () { if (mode === "ai") return; mode = "ai"; save.mode = mode; persist(); refreshSettingsUI(); sfx.click(); newGame(); });
+  $("mode2P").addEventListener("click", function () { if (mode === "2p") return; mode = "2p"; save.mode = mode; persist(); refreshSettingsUI(); sfx.click(); newGame(); });
+  $("sideBlack").addEventListener("click", function () { if (playerSide === BLACK) return; playerSide = BLACK; save.side = BLACK; persist(); refreshSettingsUI(); sfx.click(); newGame(); });
+  $("sideWhite").addEventListener("click", function () { if (playerSide === WHITE) return; playerSide = WHITE; save.side = WHITE; persist(); refreshSettingsUI(); sfx.click(); newGame(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () {
+      var l = b.dataset.level;
+      if (l === level) return;
+      level = l; save.level = l; persist(); refreshSettingsUI(); sfx.click(); newGame();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) {
+    b.addEventListener("click", function () {
+      save.theme = b.dataset.theme; persist(); refreshSettingsUI(); sfx.click();
+    });
+  });
+  $("btnUndo").addEventListener("click", undo);
+  $("btnHint").addEventListener("click", hint);
+  $("btnNew").addEventListener("click", function () { sfx.click(); newGame(); });
+  $("btnRematch").addEventListener("click", function () { sfx.click(); newGame(); });
+  $("btnReview").addEventListener("click", function () { $("resultOverlay").classList.add("rv-hidden"); resultDismissed = true; });
+
+  // 動作確認用（外部からは読み取りのみ）
+  window.__reversiDebug = function () {
+    return { board: board.slice(), turn: turn, over: over, busy: busy, mode: mode, level: level, playerSide: playerSide, moveNo: moveNo, history: history.length, hintIdx: hintIdx, legal: legalMoves(board, turn) };
+  };
+
+  buildBoard();
+  refreshSettingsUI();
+  renderStats();
+  newGame();
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

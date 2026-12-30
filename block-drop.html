@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>落ちものブロックパズル（ブロックドロップ） | ひみつの空間</title>
+<meta name="description" content="上から落ちてくるブロックを動かして回転させ、横一列をそろえて消していく落ちものブロックパズルです。ホールド・ゴーストピース・ネクスト表示つきで、ゆったり・標準・40ライン早消しの3モードを楽しめます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== ブロックドロップ UI ===== */
+.bd-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.bd-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bd-title { margin: 0; font-size: 1.25rem; }
+.bd-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.bd-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.bd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.bd-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.bd-btn:active { transform: translateY(1px); }
+.bd-btn[aria-pressed="false"] { color: #9aa8cc; }
+.bd-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.bd-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.bd-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.bd-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.bd-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.bd-setup { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.bd-field { flex: 1 1 320px; min-width: 0; }
+.bd-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.bd-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.bd-seg .bd-btn { flex: 1 1 auto; padding: 4px 10px; }
+.bd-seg .bd-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.bd-seg .bd-btn[aria-pressed="false"] { color: #c3cdea; }
+.bd-mode-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.bd-hidden { display: none !important; }
+
+/* プレイエリア */
+.bd-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) auto minmax(0, 150px);
+  justify-content: center;
+  align-items: start;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #2a3a66; border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 0%, #1a2a52 0%, #0f1830 70%);
+}
+.bd-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bd-box {
+  padding: 8px; border: 1px solid #2f4270; border-radius: 10px; background: rgba(12,20,40,0.75);
+  text-align: center;
+}
+.bd-box-title { margin: 0 0 4px; color: #b9c8ee; font-size: 0.8rem; font-weight: bold; letter-spacing: 0.04em; }
+.bd-box canvas { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.bd-stat {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  padding: 5px 2px; border-bottom: 1px dotted #2f4270;
+}
+.bd-stat:last-child { border-bottom: 0; }
+.bd-stat span { color: #b9c8ee; font-size: 0.8rem; white-space: nowrap; }
+.bd-stat b { color: #ffffff; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bd-stat b.gold { color: #ffd76a; }
+.bd-board-col { position: relative; }
+.bd-board-wrap {
+  position: relative; line-height: 0;
+  border: 2px solid #4c6396; border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(20,31,58,0.9), 0 10px 30px rgba(0,0,0,0.45), 0 0 24px rgba(80,130,230,0.18);
+  overflow: hidden;
+}
+#bdBoard { display: block; background: #070c1a; touch-action: manipulation; }
+.bd-overlay {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px;
+  background: rgba(6,10,22,0.78);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  line-height: 1.5;
+}
+.bd-overlay-card {
+  width: 100%; max-width: 280px; max-height: 100%; overflow-y: auto;
+  padding: 14px 12px; text-align: center;
+  border: 1px solid #4c6396; border-radius: 12px; background: rgba(20,31,58,0.96);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.bd-overlay-card h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.bd-overlay-card p { margin: 0 0 8px; color: #d5def0; font-size: 0.9rem; }
+.bd-record {
+  display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #ffd76a, #e0a92e); color: #2a2000; font-weight: bold; font-size: 0.9rem;
+}
+.bd-result { width: 100%; margin: 0 0 10px; border-collapse: collapse; font-size: 0.9rem; }
+.bd-result th, .bd-result td { padding: 3px 6px; border-bottom: 1px dotted #2f4270; }
+.bd-result th { text-align: left; color: #b9c8ee; font-weight: normal; }
+.bd-result td { text-align: right; color: #fff; font-weight: bold; font-variant-numeric: tabular-nums; }
+.bd-overlay-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bd-keys { margin: 8px 0 0; color: #9fb0d8; font-size: 0.78rem; line-height: 1.6; }
+
+/* タッチ操作パッド */
+.bd-pad {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 640px; margin: 12px auto 0;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.bd-pad-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 62px; padding: 4px 2px;
+  border: 1px solid #3d4d73; border-radius: 12px;
+  background: linear-gradient(180deg, #22325a, #18243f);
+  color: #f5f7ff; font-size: 0.8rem; cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 0 #0a1024;
+}
+.bd-pad-btn .ic { font-size: 1.35rem; line-height: 1.1; font-weight: bold; }
+.bd-pad-btn.pressed, .bd-pad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a1024; background: #2c4478; border-color: #8fb0f0; }
+.bd-pad-btn.drop { border-color: #b8963a; }
+.bd-pad-btn.hold { border-color: #5b8a7a; }
+.bd-pad-btn:disabled { opacity: 0.45; }
+.bd-hint { margin: 8px 0 0; text-align: center; color: #9fb0d8; font-size: 0.82rem; }
+
+@media (max-width: 720px) {
+  .bd-stage { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; padding: 10px 8px; }
+  .bd-box { padding: 6px 4px; }
+}
+@media (max-width: 480px) {
+  .bd-title { font-size: 1.1rem; }
+  .bd-stage { gap: 6px; padding: 8px 6px; }
+  .bd-stat { flex-direction: column; align-items: center; gap: 0; padding: 3px 0; }
+  .bd-stat b { font-size: 0.98rem; }
+  .bd-pad { gap: 6px; }
+  .bd-pad-btn { min-height: 58px; font-size: 0.72rem; border-radius: 10px; }
+  .bd-pad-btn .ic { font-size: 1.2rem; }
+  .bd-overlay-card { padding: 10px 8px; }
+  .bd-overlay-card h3 { font-size: 1.05rem; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="bd-topbar">
+    <div class="bd-title-group">
+      <h2 class="bd-title">落ちものブロックパズル</h2>
+      <span class="bd-badge">ブロックドロップ</span>
+    </div>
+    <div class="bd-controls">
+      <button type="button" class="bd-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="bd-btn" id="btnGhost" aria-pressed="true" title="ゴーストピースのオン・オフ">👻 ゴースト ON</button>
+    </div>
+  </div>
+
+  <p class="bd-lead">上から落ちてくるブロックを左右に動かしたり回転させたりして、横一列をすき間なくそろえると消えるパズルゲームです。ホールド・ゴーストピース・ネクスト表示つきで、パソコンでもスマートフォンやタブレットでも遊べます。</p>
+
+  <div class="bd-panel">
+    <div class="bd-setup">
+      <div class="bd-field">
+        <span class="bd-label" id="lblMode">モード</span>
+        <div class="bd-seg" role="group" aria-labelledby="lblMode">
+          <button type="button" class="bd-btn" id="modeRelax" data-mode="relax" aria-pressed="false">🌙 ゆったり</button>
+          <button type="button" class="bd-btn" id="modeNormal" data-mode="normal" aria-pressed="true">🎮 標準</button>
+          <button type="button" class="bd-btn" id="modeSprint" data-mode="sprint" aria-pressed="false">⏱ 40ライン早消し</button>
+        </div>
+        <p class="bd-mode-note" id="modeNote"></p>
+      </div>
+      <div class="bd-controls">
+        <button type="button" class="bd-btn" id="btnPause">⏸ 一時停止</button>
+        <button type="button" class="bd-btn primary" id="btnRestart">↻ 最初から</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bd-stage" id="bdStage">
+    <div class="bd-side bd-left">
+      <div class="bd-box">
+        <p class="bd-box-title">ホールド</p>
+        <canvas id="cvHold" width="120" height="72" aria-label="ホールド中のブロック"></canvas>
+      </div>
+      <div class="bd-box">
+        <div class="bd-stat"><span>スコア</span><b id="stScore">0</b></div>
+        <div class="bd-stat"><span>ベスト</span><b class="gold" id="stBest">0</b></div>
+        <div class="bd-stat"><span>コンボ</span><b id="stCombo">0</b></div>
+      </div>
+    </div>
+
+    <div class="bd-board-col">
+      <div class="bd-board-wrap" id="bdBoardWrap">
+        <canvas id="bdBoard" width="300" height="600" aria-label="落ちものブロックパズルのプレイ画面"></canvas>
+        <div class="bd-overlay" id="bdOverlay">
+          <div class="bd-overlay-card">
+            <h3 id="ovTitle">落ちものブロックパズル</h3>
+            <p id="ovText">モードを選んでスタートしましょう。</p>
+            <div id="ovRecord" class="bd-record bd-hidden">🏆 新記録！</div>
+            <table class="bd-result bd-hidden" id="ovResult"><tbody></tbody></table>
+            <div class="bd-overlay-btns">
+              <button type="button" class="bd-btn primary" id="ovMain">▶ スタート</button>
+            </div>
+            <p class="bd-keys">キーボード：←→ 移動 ／ ↓ ゆっくり落とす ／ Space 一気に落とす ／ ↑・X 右回転 ／ Z 左回転 ／ C・Shift ホールド ／ P 一時停止</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bd-side bd-right">
+      <div class="bd-box">
+        <p class="bd-box-title">ネクスト</p>
+        <canvas id="cvNext" width="120" height="216" aria-label="次に出てくるブロック"></canvas>
+      </div>
+      <div class="bd-box">
+        <div class="bd-stat"><span>ライン</span><b id="stLines">0</b></div>
+        <div class="bd-stat"><span>レベル</span><b id="stLevel">1</b></div>
+        <div class="bd-stat"><span id="stTimeLabel">タイム</span><b id="stTime">0:00.0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bd-pad" id="bdPad" aria-label="タッチ操作用ボタン">
+    <button type="button" class="bd-pad-btn hold" data-act="hold" aria-label="ホールド"><span class="ic">▣</span><span>ホールド</span></button>
+    <button type="button" class="bd-pad-btn" data-act="ccw" aria-label="左回転"><span class="ic">↺</span><span>左回転</span></button>
+    <button type="button" class="bd-pad-btn" data-act="left" aria-label="左へ移動"><span class="ic">◀</span><span>左</span></button>
+    <button type="button" class="bd-pad-btn" data-act="right" aria-label="右へ移動"><span class="ic">▶</span><span>右</span></button>
+    <button type="button" class="bd-pad-btn" data-act="down" aria-label="下へ落とす"><span class="ic">▼</span><span>下</span></button>
+    <button type="button" class="bd-pad-btn" data-act="cw" aria-label="右回転"><span class="ic">↻</span><span>右回転</span></button>
+    <button type="button" class="bd-pad-btn drop" data-act="drop" aria-label="ハードドロップ" style="grid-column: 1 / -1; min-height: 50px; flex-direction: row; gap: 8px;"><span class="ic">⤓</span><span>ハードドロップ（一気に落とす）</span></button>
+  </div>
+  <p class="bd-hint">左・右・下のボタンは押し続けると連続で動きます。</p>
+
+  <section class="ed-guide" id="guide">
+    <h2 class="ed-title">落ちものブロックパズルの遊び方と高得点のコツ</h2>
+    <p class="ed-intro">落ちものブロックパズルは、上から次々と落ちてくるブロックを並べて、横一列をそろえて消していく定番のパズルゲームです。ルールはとてもシンプルですが、どこにどの向きで置くかを考える奥深さがあり、短い時間でもじっくり遊べます。このページでは、基本ルールと操作方法、3つのモードの楽しみ方、スコアを伸ばすためのコツ、よくある質問をまとめました。</p>
+
+    <section class="ed-sec">
+      <h3>基本ルール</h3>
+      <p>プレイ画面は横10マス×縦20マスのフィールドです。ブロックは4つの正方形を組み合わせた7種類（棒・正方形・T字・S字・Z字・L字・逆L字）があり、どれも同じくらいの割合で出てきます。ブロックは時間とともに1段ずつ下へ落ちていき、床やほかのブロックに着くとしばらくして固定されます。横一列がすべて埋まると、その列が消えて上のブロックが下に落ちます。一度に2列、3列、4列をまとめて消すこともでき、まとめて消すほど高い得点になります。ブロックがフィールドの上まで積み上がり、新しいブロックが出てこられなくなるとゲームオーバーです。</p>
+      <p>このゲームでは、今のブロックを一時的にしまっておける<strong>ホールド</strong>、次に落ちてくる3個のブロックを表示する<strong>ネクスト</strong>、ブロックがどこに着地するかを薄く示す<strong>ゴーストピース</strong>を使えます。壁や床の近くで回転させたときも、ブロックが自然にずれて回れるようになっています。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>操作方法</h3>
+      <h4>スマートフォン・タブレットでの操作</h4>
+      <p>プレイ画面の下にあるボタンで操作します。「◀」「▶」で左右に移動、「▼」でゆっくり下へ落とし、「⤓ ハードドロップ」で一気に着地させます。「↺」「↻」はそれぞれ左回転・右回転、「ホールド」は今のブロックをしまう操作です。左・右・下のボタンは押し続けると連続して動くので、端まで一気に寄せたいときにも便利です。</p>
+      <h4>パソコンでのキーボード操作</h4>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead><tr><th>キー</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>← / →</td><td>ブロックを左 / 右へ移動</td></tr>
+            <tr><td>↓</td><td>ゆっくり下へ落とす（ソフトドロップ）</td></tr>
+            <tr><td>Space</td><td>一気に着地させる（ハードドロップ）</td></tr>
+            <tr><td>↑ または X</td><td>右回転（時計回り）</td></tr>
+            <tr><td>Z</td><td>左回転（反時計回り）</td></tr>
+            <tr><td>C または Shift</td><td>ホールド（ブロックをしまう・入れ替える）</td></tr>
+            <tr><td>P</td><td>一時停止 / 再開</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>画面上部の「一時停止」ボタンでも、いつでもゲームを止めたり再開したりできます。別の画面やアプリに切り替えたときは、自動的に一時停止になります。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>3つのモードの楽しみ方</h3>
+      <ul>
+        <li><strong>ゆったり（初心者向け）</strong>：ブロックがゆっくり落ち、レベルが上がっても極端には速くなりません。操作に慣れたい方や、落ち着いて考えながら遊びたい方におすすめです。</li>
+        <li><strong>標準（クラシック）</strong>：10ライン消すごとにレベルが上がり、ブロックの落ちるスピードが少しずつ速くなっていきます。どこまで長く続けられるか、ハイスコアを目指して挑戦しましょう。</li>
+        <li><strong>40ライン早消しチャレンジ（スプリント）</strong>：40ラインを消すまでのタイムを競うモードです。速さよりも正確さと手順の組み立てが大切で、自己ベストのタイムを縮めていく楽しさがあります。</li>
+      </ul>
+      <p>モードごとのベストスコアや、40ライン早消しのベストタイム、これまでに消したライン数やプレイ回数などは、お使いのブラウザに自動で保存されます。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>高得点を狙う5つのコツ</h3>
+      <ol>
+        <li><strong>なるべく平らに積む</strong>：一部だけ高く積み上がると、その周りに穴ができやすくなります。ブロックの上面をできるだけ平らに保つと、どんな形のブロックが来ても置きやすくなります。</li>
+        <li><strong>右端（または左端）の1列を空けて、4ライン消しを狙う</strong>：端の1列だけを空けておき、ほかの列を4段分ためてから、縦にした棒ブロックを落とすと、一度に4ライン消せます。4ライン消しは大きな得点になるので、高得点を狙うならぜひ練習してみてください。</li>
+        <li><strong>ホールドとネクストを活用する</strong>：今すぐ使いたくないブロックはホールドにしまっておき、必要な場面で取り出せます。ネクストに表示されている次の3個も見ておくと、少し先の置き方まで考えられます。</li>
+        <li><strong>ゴーストピースでミスを減らす</strong>：ゴーストピースを見れば、ハードドロップしたときにブロックがどこへ着地するかが一目でわかります。すき間に入れるときや、端に寄せるときの置き間違いを減らせます。</li>
+        <li><strong>コンボをつなぐ</strong>：ラインを消した直後に、続けて次のブロックでもラインを消すとコンボになり、ボーナス点が入ります。消したあとに上のブロックが落ちて、さらにそろう形を作っておくとコンボがつながりやすくなります。</li>
+      </ol>
+    </section>
+
+    <section class="ed-sec">
+      <h3>よくある質問</h3>
+      <dl class="ed-qa">
+        <dt>ブロックが床に着いても、すぐに固定されないのはなぜですか？</dt>
+        <dd>着地してから約0.5秒のあいだは、ブロックを左右に動かしたり回転させたりできる「猶予時間」があるためです。ぎりぎりで置き場所を直したいときに役立ちます。</dd>
+        <dt>ホールドは何度でも使えますか？</dt>
+        <dd>ホールドは1つのブロックにつき1回までです。ホールドを使うと次のブロックが出てきて、そのブロックを置いたあとに、またホールドが使えるようになります。</dd>
+        <dt>ゴーストピースを消すことはできますか？</dt>
+        <dd>はい。画面上部の「ゴースト」ボタンで、表示のオン・オフを切り替えられます。設定は次回も引き継がれます。</dd>
+        <dt>スコアはどうやって決まりますか？</dt>
+        <dd>消したライン数とレベルによって得点が決まります。1ラインより2ライン、2ラインより3ライン、そして4ライン消しが最も高く、コンボや、ゆっくり落とす・一気に落とす操作でも少しずつ点が入ります。</dd>
+        <dt>記録はどこに保存されますか？</dt>
+        <dd>ベストスコアやベストタイムなどの記録は、お使いのブラウザ内に保存されます。ブラウザのデータを消去すると記録も消えるのでご注意ください。</dd>
+      </dl>
+    </section>
+
+    <section class="ed-sec">
+      <h3>関連ゲーム</h3>
+      <ul class="ed-links">
+        <li><a href="reversi.html">リバーシ（オセロ）</a></li>
+        <li><a href="memory-game.html">記憶ゲーム</a></li>
+        <li><a href="calc-game.html">四則計算トレーニング</a></li>
+        <li><a href="puzzle.html">ジグソーパズル</a></li>
+        <li><a href="nazo-button.html">謎ボタン</a></li>
+        <li><a href="game.html">ゲームコーナー一覧</a></li>
+      </ul>
+    </section>
+  </section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-block-drop-v1";
+  var COLS = 10, ROWS = 20, HIDDEN = 2, TOTAL_ROWS = ROWS + HIDDEN;
+  var LOCK_DELAY = 450, MAX_LOCK_RESETS = 15;
+  var DAS = 160, ARR = 40, SOFT_ARR = 35;
+  var CLEAR_ANIM = 300;
+  var MODES = ["relax", "normal", "sprint"];
+  var MODE_NAMES = { relax: "ゆったり", normal: "標準", sprint: "40ライン早消し" };
+  var MODE_NOTES = {
+    relax: "ゆったり：ブロックがゆっくり落ちる初心者向けモードです。落ち着いて置き場所を考えられます。",
+    normal: "標準：10ラインごとにレベルが上がり、落ちるスピードが速くなっていきます。ハイスコアを目指しましょう。",
+    sprint: "40ライン早消し：40ラインを消すまでのタイムを競います。自己ベスト更新を目指しましょう。"
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    return { sound: true, ghost: true, mode: "normal", best: { relax: 0, normal: 0, sprint: 0 }, bestSprintMs: 0,
+      totalLines: 0, gamesPlayed: 0, maxCombo: 0 };
+  }
+  function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : null; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.ghost === "boolean") d.ghost = o.ghost;
+      if (MODES.indexOf(o.mode) >= 0) d.mode = o.mode;
+      if (o.best && typeof o.best === "object") MODES.forEach(function (m) { var n = num(o.best[m]); if (n !== null) d.best[m] = n; });
+      ["bestSprintMs", "totalLines", "gamesPlayed", "maxCombo"].forEach(function (k) { var n = num(o[k]); if (n !== null) d[k] = n; });
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var noiseBuf = null, noiseCtx = null;
+  function noise(dur, freq, vol, delay) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      if (!noiseBuf || noiseCtx !== c) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.2), c.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        noiseCtx = c;
+      }
+      var t = c.currentTime + (delay || 0);
+      var s = c.createBufferSource(); s.buffer = noiseBuf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(freq, t); f.Q.value = 1.2;
+      var g = c.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+      s.onended = function () { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    move: function () { tone(620, 0.035, "square", 0.05); },
+    rotate: function () { tone(740, 0.06, "triangle", 0.12, 0, 980); },
+    hold: function () { tone(520, 0.07, "sine", 0.14); tone(780, 0.09, "sine", 0.12, 0.06); },
+    soft: function () { tone(300, 0.03, "triangle", 0.05); },
+    hard: function () { noise(0.08, 900, 0.28); tone(160, 0.12, "triangle", 0.3, 0, 70); },
+    lock: function () { noise(0.05, 1200, 0.16); tone(220, 0.07, "triangle", 0.16, 0, 140); },
+    clear: function (n, combo) {
+      var base = [523.25, 659.25, 783.99, 1046.5];
+      var count = Math.min(3 + n, 6);
+      for (var i = 0; i < count; i++) tone(base[i % 4] * (i >= 4 ? 2 : 1), 0.14, "triangle", 0.15, i * 0.055);
+      if (n >= 4) {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f) { tone(f, 0.55, "sine", 0.07, 0.3); tone(f * 2, 0.4, "triangle", 0.03, 0.32); });
+      }
+      if (combo > 0) tone(1200 + combo * 80, 0.12, "sine", 0.1, 0.1);
+    },
+    levelup: function () { [659.25, 783.99, 987.77, 1318.5].forEach(function (f, i) { tone(f, 0.16, "square", 0.07, i * 0.08); }); },
+    over: function () { [523.25, 440, 349.23, 261.63].forEach(function (f, i) { tone(f, i === 3 ? 0.7 : 0.22, "triangle", 0.16, i * 0.2); }); },
+    sprint: function () { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach(function (f, i) { tone(f, i === 5 ? 0.6 : 0.16, "triangle", 0.16, i * 0.1); }); },
+    pause: function () { tone(500, 0.08, "sine", 0.1); }
+  };
+
+  /* ===== ブロック定義（SRS） ===== */
+  var TYPES = ["I", "O", "T", "S", "Z", "J", "L"];
+  var BASE = {
+    I: [[0, 1], [1, 1], [2, 1], [3, 1]],
+    O: [[1, 0], [2, 0], [1, 1], [2, 1]],
+    T: [[1, 0], [0, 1], [1, 1], [2, 1]],
+    S: [[1, 0], [2, 0], [0, 1], [1, 1]],
+    Z: [[0, 0], [1, 0], [1, 1], [2, 1]],
+    J: [[0, 0], [0, 1], [1, 1], [2, 1]],
+    L: [[2, 0], [0, 1], [1, 1], [2, 1]]
+  };
+  var COLORS = {
+    I: ["#7df0ff", "#22c3e6", "#0e7fa3"],
+    O: ["#fff1a0", "#f5c93a", "#b88a10"],
+    T: ["#dcb4ff", "#a765ea", "#6d34ad"],
+    S: ["#a8f5b0", "#46cc62", "#1f8a3c"],
+    Z: ["#ffb0b8", "#f0505f", "#a82636"],
+    J: ["#a8c4ff", "#4a7cf0", "#2448a8"],
+    L: ["#ffd2a0", "#f5933a", "#b05e12"]
+  };
+  var SHAPES = {};
+  (function buildShapes() {
+    TYPES.forEach(function (t) {
+      var rots = [BASE[t].map(function (c) { return [c[0], c[1]]; })];
+      for (var r = 1; r < 4; r++) {
+        var prev = rots[r - 1];
+        rots.push(prev.map(function (c) {
+          var x = c[0], y = c[1];
+          if (t === "O") return [x, y];
+          if (t === "I") return [3 - y, x];
+          return [2 - y, x];
+        }));
+      }
+      SHAPES[t] = rots;
+    });
+  })();
+  // SRS キック（y は下向き正に変換済み）
+  function k(list) { return list.map(function (p) { return [p[0], -p[1]]; }); }
+  var KICK_J = {
+    "01": k([[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]]),
+    "10": k([[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]]),
+    "12": k([[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]]),
+    "21": k([[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]]),
+    "23": k([[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]]),
+    "32": k([[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]]),
+    "30": k([[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]]),
+    "03": k([[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]])
+  };
+  var KICK_I = {
+    "01": k([[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]]),
+    "10": k([[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]]),
+    "12": k([[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]]),
+    "21": k([[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]]),
+    "23": k([[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]]),
+    "32": k([[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]]),
+    "30": k([[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]]),
+    "03": k([[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]])
+  };
+
+  /* ===== ゲーム状態 ===== */
+  var board = [];
+  var mode = save.mode;
+  var state = "ready"; // ready | playing | paused | clearing | over | clear
+  var bag = [], queue = [];
+  var cur = null; // {type, rot, x, y}
+  var holdType = null, holdUsed = false;
+  var score = 0, lines = 0, level = 1, combo = -1, maxComboGame = 0, piecesPlaced = 0;
+  var elapsed = 0, lastTs = 0;
+  var gravityAcc = 0, lockTimer = 0, lockResets = 0, grounded = false;
+  var clearRows = [], clearTimer = 0, pendingClear = null;
+  var popups = [], particles = [], flashCells = [], landFlash = 0;
+  var newRecord = false, sprintDone = false;
+  var lowestY = 0;
+
+  function emptyBoard() {
+    var b = [];
+    for (var y = 0; y < TOTAL_ROWS; y++) { var row = []; for (var x = 0; x < COLS; x++) row.push(null); b.push(row); }
+    return b;
+  }
+  function refillBag() {
+    var b = TYPES.slice();
+    for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
+    bag = bag.concat(b);
+  }
+  function nextFromBag() { if (bag.length < 7) refillBag(); return bag.shift(); }
+
+  function cellsOf(p) {
+    return SHAPES[p.type][p.rot].map(function (c) { return [p.x + c[0], p.y + c[1]]; });
+  }
+  function collides(p) {
+    var cs = cellsOf(p);
+    for (var i = 0; i < cs.length; i++) {
+      var x = cs[i][0], y = cs[i][1];
+      if (x < 0 || x >= COLS || y >= TOTAL_ROWS) return true;
+      if (y >= 0 && board[y][x]) return true;
+    }
+    return false;
+  }
+  function spawnPiece(type) {
+    var p = { type: type, rot: 0, x: 3, y: type === "I" ? 1 : 2 };
+    cur = p;
+    holdUsed = false;
+    gravityAcc = 0; lockTimer = 0; lockResets = 0;
+    lowestY = p.y;
+    if (collides(p)) { gameOver(); return false; }
+    updateGrounded();
+    return true;
+  }
+  function spawnNext() {
+    while (queue.length < 4) queue.push(nextFromBag());
+    var t = queue.shift();
+    while (queue.length < 4) queue.push(nextFromBag());
+    drawSide();
+    return spawnPiece(t);
+  }
+  function isGrounded() {
+    if (!cur) return false;
+    return collides({ type: cur.type, rot: cur.rot, x: cur.x, y: cur.y + 1 });
+  }
+  function updateGrounded() {
+    grounded = isGrounded();
+    if (!grounded) lockTimer = 0;
+  }
+  function afterMoveOrRotate(changed) {
+    if (!changed) return;
+    var wasGrounded = grounded;
+    updateGrounded();
+    if (cur.y > lowestY) { lowestY = cur.y; lockResets = 0; lockTimer = 0; }
+    else if (wasGrounded && lockResets < MAX_LOCK_RESETS) { lockTimer = 0; lockResets++; }
+  }
+
+  function move(dx) {
+    if (state !== "playing" || !cur) return false;
+    var p = { type: cur.type, rot: cur.rot, x: cur.x + dx, y: cur.y };
+    if (collides(p)) return false;
+    cur.x = p.x;
+    afterMoveOrRotate(true);
+    sfx.move();
+    return true;
+  }
+  function rotate(dir) {
+    if (state !== "playing" || !cur) return false;
+    if (cur.type === "O") { sfx.rotate(); return true; }
+    var from = cur.rot, to = (cur.rot + (dir > 0 ? 1 : 3)) % 4;
+    var table = cur.type === "I" ? KICK_I : KICK_J;
+    var kicks = table["" + from + to] || [[0, 0]];
+    for (var i = 0; i < kicks.length; i++) {
+      var p = { type: cur.type, rot: to, x: cur.x + kicks[i][0], y: cur.y + kicks[i][1] };
+      if (!collides(p)) {
+        cur.rot = to; cur.x = p.x; cur.y = p.y;
+        afterMoveOrRotate(true);
+        sfx.rotate();
+        return true;
+      }
+    }
+    return false;
+  }
+  function softDrop() {
+    if (state !== "playing" || !cur) return false;
+    var p = { type: cur.type, rot: cur.rot, x: cur.x, y: cur.y + 1 };
+    if (collides(p)) return false;
+    cur.y = p.y;
+    score += 1;
+    gravityAcc = 0;
+    if (cur.y > lowestY) { lowestY = cur.y; lockResets = 0; }
+    lockTimer = 0;
+    updateGrounded();
+    updateStats();
+    return true;
+  }
+  function ghostY() {
+    if (!cur) return 0;
+    var y = cur.y;
+    while (!collides({ type: cur.type, rot: cur.rot, x: cur.x, y: y + 1 })) y++;
+    return y;
+  }
+  function hardDrop() {
+    if (state !== "playing" || !cur) return;
+    var gy = ghostY();
+    var d = gy - cur.y;
+    cur.y = gy;
+    score += d * 2;
+    sfx.hard();
+    landFlash = 1;
+    lockPiece();
+  }
+  function hold() {
+    if (state !== "playing" || !cur || holdUsed) return;
+    var t = cur.type;
+    sfx.hold();
+    if (holdType) {
+      var h = holdType;
+      holdType = t;
+      spawnPiece(h);
+    } else {
+      holdType = t;
+      spawnNext();
+    }
+    holdUsed = true;
+    drawSide();
+  }
+
+  function lockPiece() {
+    if (!cur) return;
+    var cs = cellsOf(cur);
+    var above = true;
+    cs.forEach(function (c) {
+      if (c[1] >= 0) board[c[1]][c[0]] = cur.type;
+      if (c[1] >= HIDDEN) above = false;
+      if (c[1] >= HIDDEN) flashCells.push({ x: c[0], y: c[1], t: 0 });
+    });
+    piecesPlaced++;
+    cur = null;
+    if (above) { gameOver(); return; }
+    var full = [];
+    for (var y = 0; y < TOTAL_ROWS; y++) {
+      var ok = true;
+      for (var x = 0; x < COLS; x++) if (!board[y][x]) { ok = false; break; }
+      if (ok) full.push(y);
+    }
+    if (full.length) {
+      clearRows = full;
+      clearTimer = 0;
+      state = "clearing";
+      combo++;
+      if (combo > maxComboGame) maxComboGame = combo;
+      if (maxComboGame > save.maxCombo) save.maxCombo = maxComboGame;
+      var n = full.length;
+      var base = [0, 100, 300, 500, 800][n] || 800;
+      var gained = base * level;
+      if (combo > 0) gained += 50 * combo * level;
+      score += gained;
+      var prevLevel = level;
+      lines += n;
+      save.totalLines += n;
+      level = startLevel() + Math.floor(lines / 10);
+      addClearPopups(n, combo, gained, full);
+      sfx.clear(n, combo);
+      if (level > prevLevel) setTimeout(function () { sfx.levelup(); }, 350);
+      spawnParticles(full, n);
+      persist();
+    } else {
+      combo = -1;
+      sfx.lock();
+      spawnNext();
+    }
+    updateStats();
+  }
+  function startLevel() { return 1; }
+
+  function finishClear() {
+    clearRows.sort(function (a, b) { return a - b; });
+    clearRows.forEach(function (y) {
+      board.splice(y, 1);
+      var row = []; for (var x = 0; x < COLS; x++) row.push(null);
+      board.unshift(row);
+    });
+    clearRows = [];
+    state = "playing";
+    if (mode === "sprint" && lines >= 40) { sprintClear(); return; }
+    spawnNext();
+    updateStats();
+  }
+
+  function gravityMs() {
+    if (mode === "relax") return Math.max(380, 1500 - (level - 1) * 90);
+    var l = Math.min(level, 20);
+    return Math.max(50, Math.pow(0.8 - (l - 1) * 0.007, l - 1) * 1000);
+  }
+
+  function startGame(m) {
+    if (m && MODES.indexOf(m) >= 0) mode = m;
+    save.mode = mode;
+    board = emptyBoard();
+    bag = []; queue = [];
+    holdType = null; holdUsed = false;
+    score = 0; lines = 0; level = 1; combo = -1; maxComboGame = 0; piecesPlaced = 0;
+    elapsed = 0; lastTs = 0;
+    popups = []; particles = []; flashCells = []; clearRows = [];
+    newRecord = false; sprintDone = false;
+    state = "playing";
+    save.gamesPlayed++;
+    persist();
+    spawnNext();
+    hideOverlay();
+    updateModeUI();
+    updateStats();
+    drawSide();
+  }
+
+  function gameOver() {
+    state = "over";
+    cur = null;
+    releaseAllRepeats();
+    var rec = false;
+    if (score > save.best[mode]) { save.best[mode] = score; rec = score > 0; }
+    persist();
+    sfx.over();
+    showResult("ゲームオーバー", rec);
+    updateStats();
+  }
+  function sprintClear() {
+    state = "clear";
+    cur = null;
+    sprintDone = true;
+    releaseAllRepeats();
+    var rec = false;
+    if (score > save.best.sprint) save.best.sprint = score;
+    if (!save.bestSprintMs || elapsed < save.bestSprintMs) { save.bestSprintMs = Math.round(elapsed); rec = true; }
+    persist();
+    sfx.sprint();
+    showResult("40ライン クリア！", rec);
+    updateStats();
+  }
+
+  function pauseGame(auto) {
+    if (state !== "playing" && state !== "clearing") return;
+    state = "paused";
+    releaseAllRepeats();
+    if (!auto) sfx.pause();
+    showOverlay("一時停止中", "「再開」ボタンか P キーで再開します。", "▶ 再開", "resume");
+    $("btnPause").textContent = "▶ 再開";
+  }
+  function resumeGame() {
+    if (state !== "paused") return;
+    state = clearRows.length ? "clearing" : "playing";
+    lastTs = 0;
+    hideOverlay();
+    $("btnPause").textContent = "⏸ 一時停止";
+  }
+
+  /* ===== オーバーレイ ===== */
+  var overlayAction = "start";
+  function showOverlay(title, text, btn, action) {
+    $("ovTitle").textContent = title;
+    $("ovText").textContent = text;
+    $("ovMain").textContent = btn;
+    $("ovRecord").classList.add("bd-hidden");
+    $("ovResult").classList.add("bd-hidden");
+    overlayAction = action;
+    $("bdOverlay").classList.remove("bd-hidden");
+  }
+  function hideOverlay() { $("bdOverlay").classList.add("bd-hidden"); $("btnPause").textContent = "⏸ 一時停止"; }
+  function fmtTime(ms) {
+    var t = Math.max(0, ms) / 1000;
+    var m = Math.floor(t / 60);
+    var s = t - m * 60;
+    return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1);
+  }
+  function showResult(title, rec) {
+    var rows = [
+      ["モード", MODE_NAMES[mode]],
+      ["スコア", score.toLocaleString("ja-JP")],
+      ["ライン", String(lines)],
+      ["レベル", String(level)],
+      ["最大コンボ", String(maxComboGame)],
+      ["タイム", fmtTime(elapsed)]
+    ];
+    if (mode === "sprint") rows.push(["ベストタイム", save.bestSprintMs ? fmtTime(save.bestSprintMs) : "—"]);
+    rows.push(["ベストスコア", save.best[mode].toLocaleString("ja-JP")]);
+    var tb = $("ovResult").querySelector("tbody");
+    tb.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th"); th.textContent = r[0];
+      var td = document.createElement("td"); td.textContent = r[1];
+      tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+    });
+    $("ovTitle").textContent = title;
+    $("ovText").textContent = state === "clear" ? "お見事です！さらにタイムを縮めてみましょう。" : "おつかれさまでした。もう一度挑戦してみましょう。";
+    $("ovMain").textContent = "↻ もう一度";
+    overlayAction = "start";
+    $("ovRecord").classList.toggle("bd-hidden", !rec);
+    $("ovResult").classList.remove("bd-hidden");
+    $("bdOverlay").classList.remove("bd-hidden");
+  }
+
+  /* ===== 演出 ===== */
+  function addClearPopups(n, combo, gained, rows) {
+    var names = ["", "SINGLE", "DOUBLE", "TRIPLE", "4-LINE CLEAR!"];
+    var cy = 0;
+    rows.forEach(function (r) { cy += r - HIDDEN; });
+    cy = cy / rows.length;
+    var yPix = Math.max(1.5, Math.min(ROWS - 2, cy + 0.5));
+    popups.push({ text: names[n] || "CLEAR", sub: "+" + gained, x: COLS / 2, y: yPix, t: 0, big: n >= 4, color: n >= 4 ? "#ffd76a" : "#ffffff" });
+    if (combo > 0) popups.push({ text: "COMBO x" + (combo + 1), sub: "", x: COLS / 2, y: yPix + 2.2, t: -0.15, big: false, color: "#8ff0ff" });
+  }
+  function spawnParticles(rows, n) {
+    rows.forEach(function (r) {
+      for (var x = 0; x < COLS; x++) {
+        var cnt = n >= 4 ? 3 : 2;
+        for (var i = 0; i < cnt; i++) {
+          particles.push({
+            x: x + Math.random(), y: r - HIDDEN + Math.random(),
+            vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 5 - 1,
+            t: 0, life: 0.6 + Math.random() * 0.4,
+            color: n >= 4 ? (Math.random() < 0.5 ? "#ffd76a" : "#ffffff") : "#bfe6ff"
+          });
+        }
+      }
+    });
+  }
+
+  /* ===== 描画 ===== */
+  var cv = $("bdBoard"), ctx = cv.getContext("2d");
+  var cvHold = $("cvHold"), cvNext = $("cvNext");
+  var cell = 30, dpr = 1;
+
+  function setupCanvas(c, w, h) {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    c.style.width = w + "px";
+    c.style.height = h + "px";
+    var g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return g;
+  }
+  function layout() {
+    var stage = $("bdStage");
+    var sw = stage.clientWidth;
+    var narrow = window.innerWidth <= 720;
+    var sideW = narrow ? (window.innerWidth <= 480 ? 64 : 84) : 140;
+    var pad = narrow ? (window.innerWidth <= 480 ? 6 : 8) : 14;
+    var gap = narrow ? (window.innerWidth <= 480 ? 6 : 8) : 14;
+    var avail = sw - pad * 2 - gap * 2 - sideW * 2 - 4;
+    var maxH = Math.max(360, Math.min(window.innerHeight * 0.78, 680));
+    cell = Math.floor(Math.min(avail / COLS, maxH / ROWS, 34));
+    cell = Math.max(cell, 14);
+    setupCanvas(cv, cell * COLS, cell * ROWS);
+    var mini = Math.max(10, Math.min(Math.floor(sideW / 4.6), 24));
+    setupCanvas(cvHold, mini * 4.4, mini * 2.6);
+    cvHold.__mini = mini;
+    setupCanvas(cvNext, mini * 4.4, mini * 8.6);
+    cvNext.__mini = mini;
+    drawSide();
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function drawBlock(g, px, py, s, type, alpha, ghost) {
+    var col = COLORS[type];
+    g.save();
+    g.globalAlpha = alpha == null ? 1 : alpha;
+    var inset = Math.max(1, s * 0.05);
+    var x = px + inset, y = py + inset, w = s - inset * 2, r = Math.max(2, s * 0.16);
+    if (ghost) {
+      g.fillStyle = col[1];
+      g.globalAlpha = 0.18;
+      roundRect(g, x, y, w, w, r); g.fill();
+      g.globalAlpha = 0.75;
+      g.strokeStyle = col[0];
+      g.lineWidth = Math.max(1.5, s * 0.07);
+      g.setLineDash([Math.max(3, s * 0.16), Math.max(2, s * 0.1)]);
+      roundRect(g, x, y, w, w, r); g.stroke();
+      g.restore();
+      return;
+    }
+    var grad = g.createLinearGradient(x, y, x + w, y + w);
+    grad.addColorStop(0, col[0]);
+    grad.addColorStop(0.45, col[1]);
+    grad.addColorStop(1, col[2]);
+    g.fillStyle = grad;
+    roundRect(g, x, y, w, w, r); g.fill();
+    // 内側のベベル
+    var b = Math.max(1.5, s * 0.12);
+    g.fillStyle = "rgba(255,255,255,0.28)";
+    roundRect(g, x + b * 0.6, y + b * 0.6, w - b * 1.2, w - b * 1.2, r * 0.6); g.fill();
+    var inner = g.createLinearGradient(x, y, x, y + w);
+    inner.addColorStop(0, col[0]);
+    inner.addColorStop(1, col[1]);
+    g.fillStyle = inner;
+    roundRect(g, x + b, y + b, w - b * 2, w - b * 2, r * 0.5); g.fill();
+    // つや
+    g.fillStyle = "rgba(255,255,255,0.55)";
+    roundRect(g, x + b * 1.3, y + b * 1.1, w * 0.42, Math.max(1.5, s * 0.1), s * 0.05); g.fill();
+    g.strokeStyle = "rgba(0,0,0,0.35)";
+    g.lineWidth = 1;
+    roundRect(g, x + 0.5, y + 0.5, w - 1, w - 1, r); g.stroke();
+    g.restore();
+  }
+
+  function drawBoard(dt) {
+    var W = cell * COLS, H = cell * ROWS;
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0b1328");
+    bg.addColorStop(1, "#060a16");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(120,150,220,0.10)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (var x = 1; x < COLS; x++) { ctx.moveTo(x * cell + 0.5, 0); ctx.lineTo(x * cell + 0.5, H); }
+    for (var y = 1; y < ROWS; y++) { ctx.moveTo(0, y * cell + 0.5); ctx.lineTo(W, y * cell + 0.5); }
+    ctx.stroke();
+
+    var clearing = state === "clearing";
+    var prog = clearing ? Math.min(1, clearTimer / CLEAR_ANIM) : 0;
+    for (y = HIDDEN; y < TOTAL_ROWS; y++) {
+      var isClear = clearing && clearRows.indexOf(y) >= 0;
+      for (x = 0; x < COLS; x++) {
+        var t = board[y][x];
+        if (!t) continue;
+        var py = (y - HIDDEN) * cell;
+        if (isClear) {
+          var shrink = prog;
+          ctx.save();
+          ctx.globalAlpha = 1 - prog * 0.6;
+          drawBlock(ctx, x * cell, py, cell, t, 1, false);
+          ctx.fillStyle = "rgba(255,255,255," + Math.min(1, prog * 1.6) + ")";
+          ctx.fillRect(x * cell, py, cell, cell);
+          ctx.restore();
+          void shrink;
+        } else {
+          drawBlock(ctx, x * cell, py, cell, t, state === "paused" ? 0.35 : 1, false);
+        }
+      }
+    }
+    // 着地フラッシュ
+    for (var i = flashCells.length - 1; i >= 0; i--) {
+      var fc = flashCells[i];
+      fc.t += dt;
+      var a = 1 - fc.t / 0.25;
+      if (a <= 0) { flashCells.splice(i, 1); continue; }
+      if (state === "paused") continue;
+      ctx.fillStyle = "rgba(255,255,255," + (a * 0.55) + ")";
+      ctx.fillRect(fc.x * cell, (fc.y - HIDDEN) * cell, cell, cell);
+    }
+
+    if (cur && state !== "paused") {
+      if (save.ghost) {
+        var gy = ghostY();
+        if (gy !== cur.y) {
+          cellsOf({ type: cur.type, rot: cur.rot, x: cur.x, y: gy }).forEach(function (c) {
+            if (c[1] >= HIDDEN) drawBlock(ctx, c[0] * cell, (c[1] - HIDDEN) * cell, cell, cur.type, 1, true);
+          });
+        }
+      }
+      // 接地中はロックまでの残りで少し明るさが変わる
+      cellsOf(cur).forEach(function (c) {
+        if (c[1] >= HIDDEN) drawBlock(ctx, c[0] * cell, (c[1] - HIDDEN) * cell, cell, cur.type, 1, false);
+      });
+    }
+
+    // パーティクル
+    for (i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      if (state !== "paused") {
+        p.t += dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 12 * dt;
+      }
+      if (p.t >= p.life) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = 1 - p.t / p.life;
+      ctx.fillStyle = p.color;
+      var ps = Math.max(2, cell * 0.16);
+      ctx.fillRect(p.x * cell, p.y * cell, ps, ps);
+      ctx.globalAlpha = 1;
+    }
+
+    // ポップアップ
+    for (i = popups.length - 1; i >= 0; i--) {
+      var pu = popups[i];
+      if (state !== "paused") pu.t += dt;
+      if (pu.t >= 1.3) { popups.splice(i, 1); continue; }
+      if (pu.t < 0) continue;
+      var tt = pu.t / 1.3;
+      var alpha = tt < 0.1 ? tt / 0.1 : (tt > 0.7 ? (1 - tt) / 0.3 : 1);
+      var scale = tt < 0.15 ? 0.6 + (tt / 0.15) * 0.5 : 1.1 - Math.min(0.1, (tt - 0.15) * 0.3);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.translate(pu.x * cell, (pu.y - tt * 1.2) * cell);
+      ctx.scale(scale, scale);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      var fs = Math.max(12, cell * (pu.big ? 0.62 : 0.55));
+      ctx.font = "bold " + fs + "px 'Arial Black', Arial, sans-serif";
+      ctx.lineWidth = Math.max(3, fs * 0.18);
+      ctx.strokeStyle = "rgba(5,8,20,0.9)";
+      ctx.strokeText(pu.text, 0, 0);
+      ctx.fillStyle = pu.color;
+      if (pu.big) { ctx.shadowColor = "#ffd76a"; ctx.shadowBlur = 14; }
+      ctx.fillText(pu.text, 0, 0);
+      if (pu.sub) {
+        ctx.shadowBlur = 0;
+        ctx.font = "bold " + Math.max(10, fs * 0.6) + "px Arial, sans-serif";
+        ctx.strokeText(pu.sub, 0, fs * 0.95);
+        ctx.fillStyle = "#ffe9a8";
+        ctx.fillText(pu.sub, 0, fs * 0.95);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawMiniPiece(g, type, cx, cy, mini, dim) {
+    if (!type) return;
+    var cs = SHAPES[type][0];
+    var minX = 9, maxX = -9, minY = 9, maxY = -9;
+    cs.forEach(function (c) { minX = Math.min(minX, c[0]); maxX = Math.max(maxX, c[0]); minY = Math.min(minY, c[1]); maxY = Math.max(maxY, c[1]); });
+    var w = (maxX - minX + 1) * mini, h = (maxY - minY + 1) * mini;
+    var ox = cx - w / 2 - minX * mini, oy = cy - h / 2 - minY * mini;
+    cs.forEach(function (c) { drawBlock(g, ox + c[0] * mini, oy + c[1] * mini, mini, type, dim ? 0.45 : 1, false); });
+  }
+  function drawSide() {
+    var g = cvHold.getContext("2d");
+    var mini = cvHold.__mini || 20;
+    var w = cvHold.width / dpr, h = cvHold.height / dpr;
+    g.clearRect(0, 0, w, h);
+    drawMiniPiece(g, holdType, w / 2, h / 2, mini, holdUsed && state === "playing");
+    g = cvNext.getContext("2d");
+    mini = cvNext.__mini || 20;
+    w = cvNext.width / dpr; h = cvNext.height / dpr;
+    g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 3; i++) {
+      var slot = h / 3;
+      if (i > 0) { g.strokeStyle = "rgba(120,150,220,0.18)"; g.beginPath(); g.moveTo(4, slot * i + 0.5); g.lineTo(w - 4, slot * i + 0.5); g.stroke(); }
+      drawMiniPiece(g, queue[i], w / 2, slot * i + slot / 2, i === 0 ? mini : mini * 0.86, false);
+    }
+  }
+
+  function updateStats() {
+    $("stScore").textContent = score.toLocaleString("ja-JP");
+    $("stBest").textContent = (mode === "sprint" && save.bestSprintMs) ? fmtTime(save.bestSprintMs) : save.best[mode].toLocaleString("ja-JP");
+    $("stCombo").textContent = String(Math.max(0, combo));
+    $("stLines").textContent = mode === "sprint" ? Math.min(lines, 40) + " / 40" : String(lines);
+    $("stLevel").textContent = String(level);
+    $("stTime").textContent = fmtTime(elapsed);
+  }
+  function updateModeUI() {
+    MODES.forEach(function (m) {
+      $({ relax: "modeRelax", normal: "modeNormal", sprint: "modeSprint" }[m]).setAttribute("aria-pressed", m === mode ? "true" : "false");
+    });
+    $("modeNote").textContent = MODE_NOTES[mode];
+    var bestLabel = document.querySelector("#stBest").previousElementSibling;
+    bestLabel.textContent = mode === "sprint" ? "ベスト" : "ベスト";
+    $("btnSound").setAttribute("aria-pressed", save.sound ? "true" : "false");
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    $("btnGhost").setAttribute("aria-pressed", save.ghost ? "true" : "false");
+    $("btnGhost").textContent = save.ghost ? "👻 ゴースト ON" : "👻 ゴースト OFF";
+  }
+
+  /* ===== メインループ ===== */
+  function loop(ts) {
+    var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+    lastTs = ts;
+    if (state === "playing" || state === "clearing") {
+      elapsed += dt * 1000;
+      updateRepeats(dt);
+    }
+    if (state === "playing" && cur) {
+      gravityAcc += dt * 1000;
+      var g = gravityMs();
+      while (gravityAcc >= g && state === "playing" && cur) {
+        gravityAcc -= g;
+        if (!isGrounded()) {
+          cur.y++;
+          if (cur.y > lowestY) { lowestY = cur.y; lockResets = 0; }
+          lockTimer = 0;
+        } else break;
+      }
+      if (state === "playing" && cur) {
+        updateGrounded();
+        if (grounded) {
+          lockTimer += dt * 1000;
+          if (lockTimer >= LOCK_DELAY) lockPiece();
+        }
+      }
+    } else if (state === "clearing") {
+      clearTimer += dt * 1000;
+      if (clearTimer >= CLEAR_ANIM) finishClear();
+    }
+    drawBoard(state === "paused" ? 0 : dt);
+    if (state === "playing" || state === "clearing") $("stTime").textContent = fmtTime(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  /* ===== 入力：リピート（DAS/ARR） ===== */
+  var repeats = {}; // key -> {act, t, started, delay}
+  function pressAction(key, act) {
+    if (repeats[key]) return;
+    if (act === "left") move(-1);
+    else if (act === "right") move(1);
+    else if (act === "down") { if (softDrop()) sfx.soft(); }
+    else if (act === "cw") rotate(1);
+    else if (act === "ccw") rotate(-1);
+    else if (act === "drop") hardDrop();
+    else if (act === "hold") hold();
+    if (act === "left" || act === "right" || act === "down") repeats[key] = { act: act, t: 0, started: false };
+  }
+  function releaseAction(key) { delete repeats[key]; }
+  function releaseAllRepeats() { repeats = {}; Array.prototype.forEach.call(document.querySelectorAll(".bd-pad-btn.pressed"), function (b) { b.classList.remove("pressed"); }); }
+  function updateRepeats(dt) {
+    Object.keys(repeats).forEach(function (key) {
+      var r = repeats[key];
+      r.t += dt * 1000;
+      var interval = r.act === "down" ? SOFT_ARR : ARR;
+      if (!r.started) {
+        if (r.act === "down") { if (r.t >= SOFT_ARR * 2) { r.started = true; r.t = 0; } else return; }
+        else if (r.t >= DAS) { r.started = true; r.t = 0; doRepeat(r.act); return; }
+        else return;
+      }
+      while (r.t >= interval) { r.t -= interval; doRepeat(r.act); }
+    });
+  }
+  function doRepeat(act) {
+    if (act === "left") move(-1);
+    else if (act === "right") move(1);
+    else if (act === "down") softDrop();
+  }
+
+  /* ===== キーボード ===== */
+  var keyMap = {
+    ArrowLeft: "left", ArrowRight: "right", ArrowDown: "down", " ": "drop", Spacebar: "drop",
+    ArrowUp: "cw", x: "cw", X: "cw", z: "ccw", Z: "ccw", c: "hold", C: "hold", Shift: "hold"
+  };
+  window.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var k = e.key;
+    if (k === "p" || k === "P") {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (state === "paused") resumeGame(); else pauseGame(false);
+      return;
+    }
+    var act = keyMap[k];
+    if (!act && e.code === "Space") act = "drop";
+    if (!act) return;
+    if (state === "ready" || state === "over" || state === "clear") {
+      if (act === "drop" || k === "Enter") { /* スタートはボタンで */ }
+      if (k.indexOf("Arrow") === 0 || act === "drop") e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    if (state === "paused") return;
+    if (e.repeat) return; // OSのキーリピートは使わず自前のDAS/ARR
+    pressAction("k:" + act + ":" + k, act);
+  });
+  window.addEventListener("keyup", function (e) {
+    var k = e.key;
+    var act = keyMap[k];
+    if (!act && e.code === "Space") act = "drop";
+    if (!act) return;
+    releaseAction("k:" + act + ":" + k);
+  });
+  window.addEventListener("blur", releaseAllRepeats);
+
+  /* ===== タッチパッド ===== */
+  Array.prototype.forEach.call(document.querySelectorAll(".bd-pad-btn"), function (btn) {
+    var act = btn.getAttribute("data-act");
+    var active = {};
+    function down(e) {
+      e.preventDefault();
+      if (state === "ready" || state === "over" || state === "clear") return;
+      if (state === "paused") return;
+      var id = e.pointerId != null ? e.pointerId : "m";
+      active[id] = true;
+      btn.classList.add("pressed");
+      try { if (btn.setPointerCapture && e.pointerId != null) btn.setPointerCapture(e.pointerId); } catch (err) {}
+      pressAction("p:" + act + ":" + id, act);
+    }
+    function up(e) {
+      var id = e.pointerId != null ? e.pointerId : "m";
+      if (!active[id]) return;
+      delete active[id];
+      btn.classList.remove("pressed");
+      releaseAction("p:" + act + ":" + id);
+    }
+    if (window.PointerEvent) {
+      btn.addEventListener("pointerdown", down);
+      btn.addEventListener("pointerup", up);
+      btn.addEventListener("pointercancel", up);
+      btn.addEventListener("lostpointercapture", up);
+    } else {
+      btn.addEventListener("touchstart", down, { passive: false });
+      btn.addEventListener("touchend", up);
+      btn.addEventListener("touchcancel", up);
+      btn.addEventListener("mousedown", down);
+      btn.addEventListener("mouseup", up);
+      btn.addEventListener("mouseleave", up);
+    }
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  });
+  document.addEventListener("dblclick", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".bd-pad, .bd-stage")) e.preventDefault();
+  });
+
+  /* ===== ボタン ===== */
+  $("ovMain").addEventListener("click", function () {
+    if (overlayAction === "resume") resumeGame();
+    else startGame(mode);
+  });
+  $("btnPause").addEventListener("click", function () {
+    if (state === "paused") resumeGame();
+    else pauseGame(false);
+  });
+  $("btnRestart").addEventListener("click", function () { startGame(mode); });
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); updateModeUI();
+    if (save.sound) sfx.rotate();
+  });
+  $("btnGhost").addEventListener("click", function () {
+    save.ghost = !save.ghost; persist(); updateModeUI();
+  });
+  MODES.forEach(function (m) {
+    $({ relax: "modeRelax", normal: "modeNormal", sprint: "modeSprint" }[m]).addEventListener("click", function () {
+      if (m === mode && state !== "ready") { startGame(m); return; }
+      mode = m; save.mode = m; persist();
+      if (state === "ready") { updateModeUI(); updateStats(); showOverlay("落ちものブロックパズル", "「" + MODE_NAMES[m] + "」でスタートします。", "▶ スタート", "start"); }
+      else startGame(m);
+    });
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") pauseGame(true);
+  });
+
+  /* ===== 初期化 ===== */
+  board = emptyBoard();
+  while (queue.length < 4) queue.push(nextFromBag());
+  updateModeUI();
+  layout();
+  updateStats();
+  showOverlay("落ちものブロックパズル", "「" + MODE_NAMES[mode] + "」でスタートします。モードは上のボタンで選べます。", "▶ スタート", "start");
+  window.addEventListener("resize", layout);
+  window.addEventListener("orientationchange", function () { setTimeout(layout, 200); });
+  requestAnimationFrame(loop);
+
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

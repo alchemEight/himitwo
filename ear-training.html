@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>音感トレーニング（聴音・音程・和音・メロディ記憶） | ひみつの空間</title>
+<meta name="description" content="ピアノの音で耳を鍛える無料の音感トレーニング。単音当て（聴音）、音程当て、和音当て、メロディ記憶の4モードを、10問チャレンジやエンドレス練習で楽しめます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== 音感トレーニング UI ===== */
+.et-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.et-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.et-title { margin: 0; font-size: 1.25rem; }
+.et-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.et-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.et-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.et-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.et-btn:active { transform: translateY(1px); }
+.et-btn[aria-pressed="false"] { color: #9aa8cc; }
+.et-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.et-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.et-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.et-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.et-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.et-vol { display: inline-flex; align-items: center; gap: 6px; color: #b9c8ee; font-size: 0.85rem; }
+.et-vol input[type="range"] { width: 110px; accent-color: #6f95ea; }
+.et-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.et-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+@media (min-width: 700px) { .et-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.et-tab {
+  min-height: 52px; padding: 6px 8px; border: 1px solid #3d4d73; border-radius: 10px;
+  background: #141f3a; color: #c3cdea; font-size: 0.95rem; cursor: pointer; line-height: 1.35;
+}
+.et-tab small { display: block; font-size: 0.75rem; color: #8fa0cc; }
+.et-tab:hover { border-color: #b9c8ee; }
+.et-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #34508f, #263c70); border-color: #9fbcf5; color: #fff; font-weight: bold;
+  box-shadow: 0 0 0 1px #9fbcf5 inset;
+}
+.et-tab[aria-selected="true"] small { color: #dbe6ff; }
+
+.et-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.et-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .et-setup { grid-template-columns: 1fr 1fr; } }
+.et-field { min-width: 0; }
+.et-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.et-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.et-seg .et-btn { flex: 1 1 auto; padding: 4px 10px; }
+.et-seg .et-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.et-seg .et-btn[aria-pressed="false"] { color: #c3cdea; }
+.et-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; }
+.et-hidden { display: none !important; }
+.et-check {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px;
+  border: 1px solid #3d4d73; border-radius: 9px; background: #18243f; cursor: pointer; font-size: 0.92rem;
+}
+.et-check input { width: 18px; height: 18px; accent-color: #6f95ea; margin: 0; }
+.et-check.on { background: #2c4478; border-color: #8fb0f0; font-weight: bold; }
+
+/* ステージ */
+.et-stage {
+  position: relative; margin: 0 0 12px; padding: 14px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: #101833;
+}
+.et-status {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
+  margin: 0 0 8px; color: #b9c8ee; font-size: 0.9rem; font-variant-numeric: tabular-nums;
+}
+.et-status strong { color: #ffd23f; }
+.et-prompt {
+  min-height: 3.2em; margin: 0 0 10px; padding: 10px 12px; border-radius: 10px;
+  background: #141f3a; border: 1px solid #2a3a66; text-align: center; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px;
+}
+.et-prompt.ok { border-color: #3fbf7f; background: #12301f; color: #d6ffe8; }
+.et-prompt.ng { border-color: #e0606a; background: #34161b; color: #ffe0e3; }
+.et-prompt.play { border-color: #6f95ea; }
+.et-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.et-actions .et-btn { flex: 1 1 140px; max-width: 240px; }
+
+.et-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+@media (min-width: 620px) { .et-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .et-choices.many { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.et-choice {
+  min-height: 52px; padding: 6px 8px; border: 1px solid #3d4d73; border-radius: 10px;
+  background: #18243f; color: #f5f7ff; font-size: 0.98rem; cursor: pointer; line-height: 1.3;
+}
+.et-choice small { display: block; color: #aebbe0; font-size: 0.78rem; }
+.et-choice:hover:not(:disabled) { border-color: #b9c8ee; background: #22325a; }
+.et-choice:disabled { cursor: default; }
+.et-choice.correct { background: #1d6b43; border-color: #5fe0a0; color: #fff; font-weight: bold; }
+.et-choice.correct small { color: #d6ffe8; }
+.et-choice.wrong { background: #7a2630; border-color: #ff8a94; color: #fff; }
+.et-choice.wrong small { color: #ffe0e3; }
+.et-choice.dim { opacity: 0.55; }
+
+/* メロディ表示 */
+.et-melody { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; min-height: 40px; }
+.et-slot {
+  min-width: 40px; height: 40px; padding: 0 6px; border-radius: 8px; border: 1px dashed #3d4d73;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.95rem;
+  color: #8fa0cc; background: #141f3a;
+}
+.et-slot.filled { border-style: solid; border-color: #6f95ea; color: #fff; }
+.et-slot.ok { background: #1d6b43; border-color: #5fe0a0; color: #fff; }
+.et-slot.ng { background: #7a2630; border-color: #ff8a94; color: #fff; }
+.et-slot.answer { background: #2c4478; border-style: solid; border-color: #ffd23f; color: #fff; }
+.et-slot.playing { box-shadow: 0 0 0 2px #ffd23f; }
+
+/* 鍵盤 */
+.et-kb-wrap { margin: 0 0 6px; }
+.et-kb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.et-kb-tools .et-seg .et-btn { min-height: 34px; font-size: 0.85rem; }
+.et-kb {
+  position: relative; display: flex; width: 100%; height: 190px;
+  padding: 6px 6px 8px; border-radius: 10px;
+  background: linear-gradient(180deg, #2a1d14, #1a120c);
+  border: 1px solid #4a3524; box-shadow: inset 0 3px 6px rgba(0,0,0,0.6);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.et-kb.two { height: 170px; }
+.et-key {
+  position: relative; margin: 0; padding: 0; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  font-family: inherit;
+}
+.et-white {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f5f8 80%, #d9dce4 100%);
+  border: 1px solid #8d93a3; border-top: 0; border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12);
+  color: #2a3050;
+}
+.et-white + .et-white { margin-left: 1px; }
+.et-black {
+  position: absolute; top: 6px; height: 60%; z-index: 2;
+  background: linear-gradient(180deg, #3a3d47 0%, #15171d 70%, #05060a 100%);
+  border: 1px solid #000; border-top: 0; border-radius: 0 0 5px 5px;
+  box-shadow: 0 3px 4px rgba(0,0,0,0.5), inset 0 -3px 0 rgba(255,255,255,0.08);
+  color: #f5f7ff;
+}
+.et-lab, .et-kbhint { white-space: nowrap; }
+.et-key .et-lab {
+  position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+  font-size: 0.8rem; font-weight: bold; pointer-events: none; line-height: 1.1;
+}
+.et-black .et-lab { font-size: 0.62rem; bottom: 4px; }
+.et-key .et-kbhint {
+  position: absolute; left: 0; right: 0; text-align: center; pointer-events: none;
+  font-size: 0.68rem; opacity: 0.55; line-height: 1;
+}
+.et-white .et-kbhint { bottom: 26px; }
+.et-black .et-kbhint { bottom: 18px; }
+.et-key.down { filter: brightness(0.9); transform: translateY(1px); }
+.et-white.down { background: linear-gradient(180deg, #dfe8ff, #c9d8fb); }
+.et-black.down { background: linear-gradient(180deg, #4a5f96, #26365e); }
+.et-white.playing { background: linear-gradient(180deg, #fff4c2, #ffe27a); }
+.et-black.playing { background: linear-gradient(180deg, #d8b23a, #8a6a12); }
+.et-key.correct { background: linear-gradient(180deg, #b9f5d3, #4fd18c) !important; color: #0b2a18 !important; }
+.et-key.wrong { background: linear-gradient(180deg, #ffc2c7, #ef6b76) !important; color: #3a0a0f !important; }
+.et-key.answer { box-shadow: inset 0 0 0 4px #2fbf71, inset 0 -4px 0 rgba(0,0,0,0.12); }
+.et-key.chord { background: linear-gradient(180deg, #d9c8ff, #9d7cf0) !important; color: #1d1040 !important; }
+.et-key.root { box-shadow: inset 0 0 0 4px #ffd23f; }
+.et-kb.locked .et-key { cursor: default; }
+.et-kb-caption { margin: 6px 0 0; color: #aebbe0; font-size: 0.82rem; text-align: center; }
+.et-free-banner {
+  margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; text-align: center;
+  background: #2a2a3e; border: 1px solid #b8963a; color: #ffe6a0; font-size: 0.9rem;
+}
+
+/* 結果 */
+.et-result {
+  margin: 0 0 12px; padding: 14px; border-radius: 12px; text-align: center;
+  border: 1px solid #6f95ea; background: #141f3a;
+}
+.et-result h3 { margin: 0 0 6px; color: #ffd23f; font-size: 1.25rem; }
+.et-result p { margin: 0 0 10px; }
+
+/* 記録 */
+.et-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .et-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.et-stat {
+  padding: 8px 10px; border: 1px solid #2a3a66; border-radius: 10px; background: #101833; text-align: center;
+}
+.et-stat b { display: block; color: #b9c8ee; font-size: 0.85rem; margin-bottom: 2px; }
+.et-stat span { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.et-stats-title { margin: 0 0 8px; font-size: 1rem; color: #f5f7ff; }
+.et-stats-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+.et-stats-foot .et-btn { min-height: 34px; font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  /* タッチ操作が中心の画面ではパソコンのキー表示を隠して、音名を読みやすくする */
+  .et-kbhint { display: none; }
+  .et-white .et-lab { bottom: 8px; }
+  .et-black .et-lab { bottom: 5px; font-size: 0.6rem; }
+}
+@media (max-width: 560px) {
+  .et-kb.two .et-white .et-lab { font-size: 0.58rem; }
+  .et-kb.two .et-black .et-lab { display: none; }
+}
+@media (max-width: 420px) {
+  .et-title { font-size: 1.1rem; }
+  .et-btn { padding: 4px 10px; font-size: 0.88rem; }
+  .et-stage { padding: 10px; }
+  .et-kb { height: 170px; padding: 5px 4px 6px; }
+  .et-kb.two { height: 150px; }
+  .et-lab, .et-kbhint { white-space: nowrap; }
+.et-key .et-lab { font-size: 0.66rem; }
+  .et-black .et-lab { font-size: 0.52rem; }
+  .et-vol input[type="range"] { width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-btn, .et-key { transition: none; }
+}
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="et-topbar">
+    <div class="et-title-group">
+      <h2 class="et-title">音感トレーニング</h2>
+      <span class="et-badge">聴音・音程・和音・メロディ記憶</span>
+    </div>
+    <div class="et-controls">
+      <button type="button" class="et-btn" id="btnSound" aria-pressed="true" title="音のオン・オフ">🔊 音 ON</button>
+      <label class="et-vol" for="volRange">音量 <input type="range" id="volRange" min="0" max="100" step="1" value="80" aria-label="音量"></label>
+    </div>
+  </div>
+
+  <p class="et-lead">ピアノの音を聴いて、聞こえた音や音の高さの差、和音の種類を当てる耳のトレーニングです。4つのモードから選んで、10問チャレンジやエンドレス練習で少しずつ耳を鍛えていきましょう。</p>
+
+  <div class="et-tabs" role="tablist" aria-label="トレーニングモード">
+    <button type="button" class="et-tab" role="tab" id="tab-single" data-mode="single" aria-selected="true">① 単音当て<small>聴音</small></button>
+    <button type="button" class="et-tab" role="tab" id="tab-interval" data-mode="interval" aria-selected="false">② 音程当て<small>インターバル</small></button>
+    <button type="button" class="et-tab" role="tab" id="tab-chord" data-mode="chord" aria-selected="false">③ 和音当て<small>コード聴き分け</small></button>
+    <button type="button" class="et-tab" role="tab" id="tab-melody" data-mode="melody" aria-selected="false">④ メロディ記憶<small>サイモン風</small></button>
+  </div>
+
+  <div class="et-panel">
+    <div class="et-setup">
+      <div class="et-field">
+        <span class="et-label" id="lblLen">練習の形式</span>
+        <div class="et-seg" role="group" aria-labelledby="lblLen">
+          <button type="button" class="et-btn" id="lenSession" aria-pressed="true">10問チャレンジ</button>
+          <button type="button" class="et-btn" id="lenEndless" aria-pressed="false">エンドレス練習</button>
+        </div>
+      </div>
+      <div class="et-field" id="diffField">
+        <span class="et-label" id="lblDiff">むずかしさ</span>
+        <div class="et-seg" role="group" aria-labelledby="lblDiff" id="diffSeg"></div>
+        <p class="et-note" id="diffNote"></p>
+      </div>
+      <div class="et-field" id="refField">
+        <span class="et-label">基準音</span>
+        <label class="et-check" id="refLabel"><input type="checkbox" id="refToggle"> 基準音（ド / C4）を先に鳴らす</label>
+        <p class="et-note">オンにすると「ド」を基準にした相対音感の練習、オフにすると音そのものを当てる絶対音感の練習になります。</p>
+      </div>
+      <div class="et-field">
+        <span class="et-label">フリー演奏</span>
+        <label class="et-check" id="freeLabel"><input type="checkbox" id="freeToggle"> 🎹 フリー演奏（試し弾き）</label>
+        <p class="et-note">オンにすると、問題とは関係なく鍵盤を自由に弾いて音を確かめられます。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="et-stage" id="stage">
+    <div class="et-status">
+      <span id="stProgress">準備中</span>
+      <span>正解 <strong id="stCorrect">0</strong> ／ 連続 <strong id="stStreak">0</strong></span>
+    </div>
+    <div class="et-prompt" id="prompt" aria-live="polite">「スタート」を押すと問題の音が鳴ります。</div>
+
+    <div class="et-melody et-hidden" id="melodyRow" aria-label="メロディの入力状況"></div>
+
+    <div class="et-actions" id="playActions">
+      <button type="button" class="et-btn primary" id="btnStart">▶ スタート</button>
+      <button type="button" class="et-btn" id="btnReplay" disabled>🔁 音をもう一度聴く</button>
+      <button type="button" class="et-btn et-hidden" id="btnReplayAlt" disabled>🎵 同時に鳴らして聴く</button>
+      <button type="button" class="et-btn gold" id="btnRefC">🎼 基準音ド(C4)</button>
+      <button type="button" class="et-btn et-hidden" id="btnNext">次の問題 ▶</button>
+      <button type="button" class="et-btn et-hidden" id="btnStop">■ 練習を終える</button>
+    </div>
+
+    <div class="et-result et-hidden" id="resultBox" aria-live="polite"></div>
+
+    <div class="et-choices et-hidden" id="choices" aria-label="答えの選択肢"></div>
+
+    <div class="et-free-banner et-hidden" id="freeBanner">🎹 フリー演奏中：鍵盤を自由に弾けます（答えにはなりません）</div>
+
+    <div class="et-kb-wrap">
+      <div class="et-kb-tools">
+        <span class="et-label" id="lblLabels" style="margin:0">鍵盤のラベル</span>
+        <div class="et-seg" role="group" aria-labelledby="lblLabels">
+          <button type="button" class="et-btn" data-label="jp" aria-pressed="true">ドレミ</button>
+          <button type="button" class="et-btn" data-label="en" aria-pressed="false">C D E</button>
+          <button type="button" class="et-btn" data-label="off" aria-pressed="false">ラベル非表示</button>
+        </div>
+      </div>
+      <div class="et-kb" id="keyboard" role="group" aria-label="ピアノの鍵盤"></div>
+      <p class="et-kb-caption" id="kbCaption"></p>
+    </div>
+  </div>
+
+  <div class="et-panel" id="statsPanel">
+    <h3 class="et-stats-title" id="statsTitle">これまでの記録</h3>
+    <div class="et-stats-grid" id="statsGrid"></div>
+    <div class="et-stats-foot"><button type="button" class="et-btn" id="btnResetStats">このモードの記録をリセット</button></div>
+  </div>
+
+<section class="ed-guide" aria-labelledby="etGuideTitle">
+<h2 class="ed-title" id="etGuideTitle">音感トレーニングの楽しみ方と、耳を育てるコツ</h2>
+<p class="ed-intro">音感とは、聞こえてきた音の高さや音と音の関係、和音の響きを聴き分ける力のことです。歌を歌うとき、楽器を演奏するとき、好きな曲を耳コピするときなど、音楽を楽しむさまざまな場面で役立ちます。このページの「音感トレーニング」は、あたたかいピアノの音色を使って、単音・音程・和音・メロディの4つの角度から耳を鍛えられる無料の練習ゲームです。パソコンでもスマートフォンでもタブレットでも、画面の鍵盤やボタンを押すだけで遊べます。</p>
+
+<section class="ed-sec">
+<h3>4つのモードの特徴と効果的な練習の進め方</h3>
+<h4>① 単音当て（聴音）</h4>
+<p>1つの音が鳴るので、それが「ド」「レ」などのどの音かを鍵盤で答えます。初級は白鍵だけの8音、中級は黒鍵をふくむ1オクターブ、上級は低い音を加えた2オクターブから出題されます。まずは初級で白鍵の音の響きを覚え、慣れてきたら黒鍵や低い音へ広げていくのがおすすめです。</p>
+<h4>② 音程当て（インターバル）</h4>
+<p>2つの音が続けて鳴るので、その2音の高さの差（音程）を選びます。初級は長2度・長3度・完全4度・完全5度・長6度・オクターブの6種類、上級は短2度から完全8度までの12種類すべてが出ます。「もう一度聴く（順番）」と「同時に鳴らして聴く」を使い分けると、旋律としての響きと和音としての響きの両方から確かめられます。</p>
+<h4>③ 和音当て（コード聴き分け）</h4>
+<p>同時に鳴った和音が、メジャーなのかマイナーなのかなどを当てます。初級は4種類、上級はセブンスコードや sus4 を加えた8種類です。答えたあとは鍵盤の上に和音の構成音が表示され、分散和音（1音ずつ順番に鳴らす形）でも聴き直せるので、耳と目の両方で覚えられます。</p>
+<h4>④ メロディ記憶（サイモン風）</h4>
+<p>短いメロディを聴いて、同じ順番で鍵盤を押して再現します。3音から始まり、クリアするごとに1音ずつ長くなります。音の高さを覚えるだけでなく、順番を覚えておく記憶力も使うので、耳のトレーニングと脳のトレーニングを同時に楽しめます。</p>
+<h4>練習の進め方のコツ</h4>
+<ul>
+<li>1回に10問チャレンジを1〜2セット、毎日少しずつ続けると効果的です。</li>
+<li>単音当て → 音程当て → 和音当て → メロディ記憶の順に進むと、段階的に耳が慣れていきます。</li>
+<li>まちがえたときは、正解の音をもう一度聴いて「さっきの音との違い」を意識すると、次から聞き分けやすくなります。</li>
+<li>「10問チャレンジ」は成績を比べるのに、「エンドレス練習」は自分のペースでじっくり取り組むのに向いています。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>絶対音感と相対音感の違い</h3>
+<p><strong>絶対音感</strong>は、基準になる音がなくても、聞こえた音が「ド」なのか「ソ」なのかを言い当てられる力です。<strong>相対音感</strong>は、ある音を基準にして、そこからどれだけ上がったか・下がったかを感じ取る力です。たとえば「ド」を聴いたあとに鳴った音が「ソ」だとわかる、というように、音と音の関係で判断します。</p>
+<p>絶対音感は幼いころの訓練で身につきやすいと言われますが、相対音感は大人になってからでも練習によって伸ばせます。歌や楽器の演奏、作曲や耳コピでは、メロディの動きや和音の流れをとらえる相対音感がとても役立ちます。</p>
+<h4>大人からでも鍛えられる相対音感のコツ</h4>
+<ul>
+<li>単音当てで「基準音（ド / C4）を先に鳴らす」をオンにして、ドからどれくらい離れているかを感じながら答えましょう。</li>
+<li>音程ごとに、よく知っている曲の出だしを思い浮かべると覚えやすくなります。たとえば完全5度は、多くの人が知っている曲の「ド→ソ」の跳躍としてイメージできます。</li>
+<li>音程当てで慣れてきたら、メロディの中で音程がどうつながっているかを意識してみましょう。</li>
+<li>フリー演奏（試し弾き）で鍵盤を自由に弾き、音の名前と響きを結びつけておくと、答えるときの手がかりになります。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>和音（メジャー・マイナー・セブンスなど）を聴き分ける響きのイメージ</h3>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>和音</th><th>構成音の例</th><th>響きのイメージ</th></tr></thead>
+<tbody>
+<tr><td>メジャー</td><td>ド・ミ・ソ</td><td>明るく、安定していて、晴れやかな響き。</td></tr>
+<tr><td>マイナー</td><td>ド・ミ♭・ソ</td><td>少し暗く、しっとりとした、もの悲しい響き。</td></tr>
+<tr><td>ディミニッシュ</td><td>ド・ミ♭・ソ♭</td><td>不安定で、緊張感があり、次へ進みたがる響き。</td></tr>
+<tr><td>オーギュメント</td><td>ド・ミ・ソ♯</td><td>ふわふわと浮いたような、不思議で幻想的な響き。</td></tr>
+<tr><td>メジャー7th</td><td>ド・ミ・ソ・シ</td><td>メジャーに少し切なさが加わった、おしゃれで柔らかい響き。</td></tr>
+<tr><td>マイナー7th</td><td>ド・ミ♭・ソ・シ♭</td><td>マイナーの落ち着きに、大人っぽさが加わった響き。</td></tr>
+<tr><td>ドミナント7th</td><td>ド・ミ・ソ・シ♭</td><td>明るさの中に緊張があり、次の和音へ解決したくなる響き。</td></tr>
+<tr><td>sus4</td><td>ド・ファ・ソ</td><td>明るいか暗いかが決まらない、宙に浮いたような響き。</td></tr>
+</tbody>
+</table>
+</div>
+<p>最初は「明るい・暗い」の大きな違いから聴き分け、次に「安定している・不安定」という感覚をつかむと、ディミニッシュやオーギュメントも見分けやすくなります。セブンスコードは、3つの音の和音に4つ目の音が重なって、響きが少し濁ったり広がったりするように聞こえます。答えのあとに表示される構成音を鍵盤で確かめながら、分散和音で1音ずつ聴くと、どの音が響きの印象を決めているのかがわかってきます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>音が出ないときはどうすればいいですか？</dt>
+<dd>まず、画面右上の「音 ON / OFF」が ON になっているか、音量スライダーが 0 になっていないかを確認してください。端末本体の音量や消音モード（マナーモード）も確認しましょう。ブラウザは、画面をタップするなどの操作があるまで音を鳴らさない仕組みになっているため、「スタート」や「基準音ド(C4)」を押してから音が鳴ります。ほかのアプリに切り替えたり、しばらく画面を閉じたりしたあとに音が出なくなった場合は、画面をもう一度タップすると復帰するようにしています。それでも鳴らないときは、ページを再読み込みしてお試しください。</dd>
+<dt>記録は保存されますか？</dt>
+<dd>はい。各モードの挑戦数・正解数・正答率・最高連続正解・10問チャレンジのベスト、メロディ記憶の最長メロディなどは、お使いのブラウザの中に自動で保存されます。ページを閉じたり再読み込みしたりしても残りますが、ブラウザの履歴やデータを消去した場合や、別の端末・別のブラウザで開いた場合には引き継がれません。記録はサーバーには送られません。</dd>
+<dt>パソコンのキーボードでも答えられますか？</dt>
+<dd>はい。1オクターブの鍵盤では A S D F G H J K が白鍵、W E T Y U が黒鍵です。2オクターブの鍵盤では Z〜M が低いほうの白鍵、Q〜U が高いほうの白鍵になります。音程当てと和音当てでは、数字キー 1〜9 で選択肢を選ぶこともできます。スマートフォンやタブレットでは、画面の鍵盤やボタンをタップして答えてください。</dd>
+<dt>鍵盤の文字を変えたり消したりできますか？</dt>
+<dd>鍵盤の上にある「ドレミ」「C D E」「ラベル非表示」で切り替えられます。ラベルを隠すと、見た目の手がかりなしで耳だけを頼りに答える練習ができます。</dd>
+<dt>ヘッドホンは使ったほうがいいですか？</dt>
+<dd>必須ではありませんが、ヘッドホンやイヤホンを使うと周りの音に邪魔されにくく、細かな響きの違いを聴き取りやすくなります。スピーカーで聴く場合は、静かな場所で、音量を上げすぎないようにするとよいでしょう。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="piano.html">ピアノ譜読み練習</a></li>
+<li><a href="piano-midi.html">MIDIピアノ演奏＆譜読み</a></li>
+<li><a href="reversi.html">リバーシ（オセロ）</a></li>
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-ear-training-v1";
+  var MODES = ["single", "interval", "chord", "melody"];
+  var MODE_NAMES = { single: "① 単音当て", interval: "② 音程当て", chord: "③ 和音当て", melody: "④ メロディ記憶" };
+  var SESSION_LEN = 10;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 音名・鍵盤の定義 ===== */
+  var JP = ["ド", "ド#", "レ", "レ#", "ミ", "ファ", "ファ#", "ソ", "ソ#", "ラ", "ラ#", "シ"];
+  var EN = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  var BLACK_PC = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
+  function isBlack(m) { return !!BLACK_PC[m % 12]; }
+  function octaveOf(m) { return Math.floor(m / 12) - 1; }
+  function noteName(m, style) {
+    var pc = m % 12;
+    if (style === "en") return EN[pc] + octaveOf(m);
+    return (octaveOf(m) === 3 ? "低い" : octaveOf(m) === 5 ? "高い" : "") + JP[pc].replace("#", "\u2060#");
+  }
+  function shortName(m) {
+    var s = save.labels === "en" ? EN[m % 12] : JP[m % 12];
+    if (octaveOf(m) === 3) s += "↓";
+    return s;
+  }
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  var RANGES = {
+    one: { lo: 60, hi: 72 },   // C4〜C5
+    two: { lo: 48, hi: 71 }    // C3〜B4
+  };
+
+  /* ===== 保存 ===== */
+  function emptyMode() { return { total: 0, correct: 0, bestStreak: 0, bestSession: -1, maxLen: 0, sessions: 0 }; }
+  function defaultSave() {
+    var st = {};
+    MODES.forEach(function (m) { st[m] = emptyMode(); });
+    return {
+      sound: true, volume: 80, labels: "jp", refNote: false, mode: "single", length: "session",
+      diff: { single: "easy", interval: "easy", chord: "easy", melody: "white" },
+      stats: st
+    };
+  }
+  function num(v, min) { return typeof v === "number" && isFinite(v) && v >= min ? Math.floor(v) : null; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.refNote === "boolean") d.refNote = o.refNote;
+      var v = num(o.volume, 0); if (v !== null && v <= 100) d.volume = v;
+      if (["jp", "en", "off"].indexOf(o.labels) >= 0) d.labels = o.labels;
+      if (MODES.indexOf(o.mode) >= 0) d.mode = o.mode;
+      if (o.length === "session" || o.length === "endless") d.length = o.length;
+      if (o.diff && typeof o.diff === "object") {
+        if (["easy", "normal", "hard"].indexOf(o.diff.single) >= 0) d.diff.single = o.diff.single;
+        if (["easy", "hard"].indexOf(o.diff.interval) >= 0) d.diff.interval = o.diff.interval;
+        if (["easy", "hard"].indexOf(o.diff.chord) >= 0) d.diff.chord = o.diff.chord;
+        if (["white", "black"].indexOf(o.diff.melody) >= 0) d.diff.melody = o.diff.melody;
+      }
+      if (o.stats && typeof o.stats === "object") {
+        MODES.forEach(function (m) {
+          var s = o.stats[m];
+          if (!s || typeof s !== "object") return;
+          ["total", "correct", "bestStreak", "maxLen", "sessions"].forEach(function (k) {
+            var n = num(s[k], 0); if (n !== null) d.stats[m][k] = n;
+          });
+          var b = num(s.bestSession, 0); if (b !== null && b <= SESSION_LEN) d.stats[m].bestSession = b;
+        });
+      }
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音（iPad / iPhone Safari 音声自動復帰対策） ===== */
+  var actx = null;
+  var master = null, masterCtx = null;
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null; master = null; masterCtx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function masterOut(c) {
+    if (master && masterCtx === c) return master;
+    master = c.createGain();
+    master.gain.value = 0.9;
+    var comp = null;
+    try { comp = c.createDynamicsCompressor(); } catch (e) { comp = null; }
+    if (comp) { master.connect(comp); comp.connect(c.destination); }
+    else master.connect(c.destination);
+    masterCtx = c;
+    return master;
+  }
+  function volLevel() { return Math.max(0, Math.min(1, save.volume / 100)); }
+
+  /* あたたかいピアノ風の音：基音＋2倍音＋3倍音、ローパス、指数減衰、軽いハンマー音 */
+  var hammerBuf = null, hammerCtx = null;
+  function piano(m, delay, dur, level) {
+    if (!save.sound || save.volume <= 0) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0) + 0.005;
+      var f = midiFreq(m);
+      var out = masterOut(c);
+      var amp = (level || 1) * volLevel();
+      var decay = dur || 1.6;
+      // 高い音ほど早く減衰
+      decay = decay * Math.max(0.55, Math.min(1.2, 440 / f * 0.6 + 0.4));
+
+      var lp = c.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.Q.value = 0.6;
+      lp.frequency.setValueAtTime(Math.min(9000, f * 7 + 1200), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(500, f * 1.8), t + decay * 0.8);
+
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.32 * amp, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.12 * amp + 0.0001, t + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+      lp.connect(g); g.connect(out);
+
+      var parts = [
+        { mult: 1, type: "triangle", gain: 1.0, detune: 0 },
+        { mult: 1, type: "sine", gain: 0.55, detune: 3 },
+        { mult: 2, type: "sine", gain: 0.32, detune: -2 },
+        { mult: 3, type: "sine", gain: 0.12, detune: 4 },
+        { mult: 4, type: "sine", gain: 0.04, detune: 0 }
+      ];
+      var stopAt = t + decay + 0.1;
+      parts.forEach(function (p) {
+        var o = c.createOscillator();
+        o.type = p.type;
+        o.frequency.setValueAtTime(f * p.mult, t);
+        o.detune.setValueAtTime(p.detune, t);
+        var pg = c.createGain();
+        pg.gain.setValueAtTime(p.gain, t);
+        if (p.mult > 1) {
+          // 倍音は早めに消えて丸い音になる
+          pg.gain.exponentialRampToValueAtTime(Math.max(0.0001, p.gain * 0.15), t + decay * 0.35);
+        }
+        o.connect(pg); pg.connect(lp);
+        o.start(t); o.stop(stopAt);
+        o.onended = function () { try { o.disconnect(); pg.disconnect(); } catch (e) {} };
+      });
+
+      // ハンマーのアタック（短いノイズ）
+      if (!hammerBuf || hammerCtx !== c) {
+        hammerBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.05), c.sampleRate);
+        var d = hammerBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+        hammerCtx = c;
+      }
+      var hs = c.createBufferSource(); hs.buffer = hammerBuf;
+      var hf = c.createBiquadFilter(); hf.type = "bandpass"; hf.frequency.setValueAtTime(Math.min(5000, f * 3), t); hf.Q.value = 0.9;
+      var hg = c.createGain();
+      hg.gain.setValueAtTime(0.10 * amp, t);
+      hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      hs.connect(hf); hf.connect(hg); hg.connect(out);
+      hs.start(t); hs.stop(t + 0.06);
+      hs.onended = function () { try { hs.disconnect(); hf.disconnect(); hg.disconnect(); g.disconnect(); lp.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  function chordSound(notes, delay, level) {
+    notes.forEach(function (m) { piano(m, delay || 0, 2.2, (level || 1) * 0.7); });
+  }
+  function sfxCorrect() {
+    piano(84, 0, 0.5, 0.5); piano(88, 0.09, 0.5, 0.5); piano(91, 0.18, 0.8, 0.5);
+  }
+  function sfxWrong() {
+    piano(50, 0, 0.5, 0.6); piano(49, 0.12, 0.6, 0.5);
+  }
+
+  /* ===== 再生の予約管理 ===== */
+  var timers = [];
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers() { timers.forEach(function (id) { clearTimeout(id); }); timers = []; }
+
+  var keyEls = {};
+  function flashKey(m, cls, ms) {
+    var el = keyEls[m]; if (!el) return;
+    el.classList.add(cls);
+    later(function () { el.classList.remove(cls); }, ms || 350);
+  }
+
+  /* ===== 状態 ===== */
+  var mode = save.mode;
+  var freePlay = false;
+  var run = null; // 現在の練習
+  // run = { active, length, qIndex, correct, streak, answered, phase, question, melodyLen, input, maxReached }
+
+  /* ===== 鍵盤 ===== */
+  var kbRange = RANGES.one;
+  var KEYMAPS = {
+    one: { 65: 60, 87: 61, 83: 62, 69: 63, 68: 64, 70: 65, 84: 66, 71: 67, 89: 68, 72: 69, 85: 70, 74: 71, 75: 72 },
+    two: { 90: 48, 83: 49, 88: 50, 68: 51, 67: 52, 86: 53, 71: 54, 66: 55, 72: 56, 78: 57, 74: 58, 77: 59,
+           81: 60, 50: 61, 87: 62, 51: 63, 69: 64, 82: 65, 53: 66, 84: 67, 54: 68, 89: 69, 55: 70, 85: 71 }
+  };
+  var KEYLABELS = {
+    one: { 60: "A", 61: "W", 62: "S", 63: "E", 64: "D", 65: "F", 66: "T", 67: "G", 68: "Y", 69: "H", 70: "U", 71: "J", 72: "K" },
+    two: { 48: "Z", 49: "S", 50: "X", 51: "D", 52: "C", 53: "V", 54: "G", 55: "B", 56: "H", 57: "N", 58: "J", 59: "M",
+           60: "Q", 61: "2", 62: "W", 63: "3", 64: "E", 65: "R", 66: "5", 67: "T", 68: "6", 69: "Y", 70: "7", 71: "U" }
+  };
+  function rangeKey() { return kbRange === RANGES.two ? "two" : "one"; }
+
+  function buildKeyboard(range) {
+    kbRange = range;
+    var kb = $("keyboard");
+    kb.innerHTML = "";
+    keyEls = {};
+    kb.classList.toggle("two", range === RANGES.two);
+    var whites = [];
+    for (var m = range.lo; m <= range.hi; m++) if (!isBlack(m)) whites.push(m);
+    var labels = KEYLABELS[rangeKey()];
+    whites.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "et-key et-white";
+      b.dataset.midi = String(w);
+      b.setAttribute("aria-label", noteName(w, "jp"));
+      b.innerHTML = '<span class="et-lab"></span><span class="et-kbhint">' + (labels[w] || "") + "</span>";
+      kb.appendChild(b);
+      keyEls[w] = b;
+    });
+    var wCount = whites.length;
+    for (var n = range.lo; n <= range.hi; n++) {
+      if (!isBlack(n)) continue;
+      var idx = whites.indexOf(n - 1); // 左隣の白鍵
+      var b2 = document.createElement("button");
+      b2.type = "button";
+      b2.className = "et-key et-black";
+      b2.dataset.midi = String(n);
+      b2.setAttribute("aria-label", noteName(n, "jp"));
+      var widthPct = 100 / wCount * 0.62;
+      b2.style.width = "calc(" + widthPct.toFixed(3) + "% - 2px)";
+      b2.style.left = "calc(" + (((idx + 1) / wCount) * 100).toFixed(3) + "% - " + (widthPct / 2).toFixed(3) + "%)";
+      b2.innerHTML = '<span class="et-lab"></span><span class="et-kbhint">' + (labels[n] || "") + "</span>";
+      kb.appendChild(b2);
+      keyEls[n] = b2;
+    }
+    applyLabels();
+    updateCaption();
+  }
+  function applyLabels() {
+    Object.keys(keyEls).forEach(function (k) {
+      var m = Number(k);
+      var lab = keyEls[k].querySelector(".et-lab");
+      if (save.labels === "off") lab.textContent = "";
+      else if (save.labels === "en") lab.textContent = EN[m % 12] + (m % 12 === 0 ? octaveOf(m) : "");
+      else lab.textContent = JP[m % 12].replace("#", "\u2060#") + (m % 12 === 0 && octaveOf(m) !== 4 ? octaveOf(m) : "");
+    });
+    document.querySelectorAll("[data-label]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.label === save.labels ? "true" : "false");
+    });
+  }
+  function updateCaption() {
+    var rk = rangeKey();
+    var keys = rk === "two" ? "パソコンでは Z〜M が低いド〜シ、Q〜U が高いド〜シ、数字キーなどが黒鍵です。" : "パソコンでは A S D F G H J K が白鍵、W E T Y U が黒鍵です。";
+    $("kbCaption").textContent = (rk === "two" ? "2オクターブ（低いド〜シ）" : "1オクターブ（ド〜高いド）") + "　" + keys;
+  }
+  function clearKeyMarks() {
+    Object.keys(keyEls).forEach(function (k) {
+      keyEls[k].classList.remove("correct", "wrong", "answer", "chord", "root", "playing");
+    });
+  }
+  function keyboardAllowed(m) {
+    if (mode === "single") {
+      var d = save.diff.single;
+      if (d === "easy" && isBlack(m)) return false;
+    }
+    if (mode === "melody" && save.diff.melody === "white" && isBlack(m)) return false;
+    return true;
+  }
+  function updateKeyboardLock() {
+    var kb = $("keyboard");
+    var locked = false;
+    if (!freePlay) {
+      if (mode === "interval" || mode === "chord") locked = true;
+      else if (!run || !run.active) locked = true;
+    }
+    kb.classList.toggle("locked", locked);
+    Object.keys(keyEls).forEach(function (k) {
+      var m = Number(k);
+      var dim = !keyboardAllowed(m) && !(freePlay);
+      keyEls[k].style.opacity = dim ? "0.45" : "";
+    });
+  }
+
+  function pressKeyVisual(m) {
+    var el = keyEls[m]; if (!el) return;
+    el.classList.add("down");
+    setTimeout(function () { el.classList.remove("down"); }, 160);
+  }
+
+  function onKeyPress(m) {
+    if (m < kbRange.lo || m > kbRange.hi) return;
+    pressKeyVisual(m);
+    if (freePlay) { piano(m, 0, 1.8); return; }
+    if (mode === "single") { piano(m, 0, 1.6); answerSingle(m); return; }
+    if (mode === "melody") { piano(m, 0, 1.2); answerMelody(m); return; }
+    // 音程・和音モードでは鍵盤は試し弾きとして鳴らす
+    piano(m, 0, 1.6);
+  }
+
+  (function installKeyboardInput() {
+    var kb = $("keyboard");
+    var activePointers = {};
+    kb.addEventListener("pointerdown", function (e) {
+      var t = e.target.closest ? e.target.closest(".et-key") : null;
+      if (!t) return;
+      e.preventDefault();
+      var m = Number(t.dataset.midi);
+      activePointers[e.pointerId] = m;
+      onKeyPress(m);
+    });
+    function release(e) { delete activePointers[e.pointerId]; }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    // 黒鍵の上をかすめても誤爆しないよう、押した瞬間だけ反応させる
+    kb.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+    window.addEventListener("keydown", function (e) {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var code = e.keyCode || e.which;
+      // 選択肢モードは数字キーで回答
+      if ((mode === "interval" || mode === "chord") && !freePlay && run && run.active && !run.answered) {
+        var n = -1;
+        if (code >= 49 && code <= 57) n = code - 49;
+        if (n >= 0) {
+          var btns = $("choices").querySelectorAll(".et-choice");
+          if (btns[n]) { e.preventDefault(); btns[n].click(); return; }
+        }
+      }
+      var map = KEYMAPS[rangeKey()];
+      if (Object.prototype.hasOwnProperty.call(map, code)) {
+        e.preventDefault();
+        onKeyPress(map[code]);
+      }
+    });
+  })();
+
+  /* ===== 問題づくり ===== */
+  function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+  function poolSingle() {
+    var d = save.diff.single, arr = [], m;
+    if (d === "easy") { for (m = 60; m <= 72; m++) if (!isBlack(m)) arr.push(m); }
+    else if (d === "normal") { for (m = 60; m <= 72; m++) arr.push(m); }
+    else { for (m = 48; m <= 71; m++) arr.push(m); }
+    return arr;
+  }
+  var INTERVALS = {
+    1: ["短2度", "ミ→ファ"], 2: ["長2度", "ド→レ"], 3: ["短3度", "レ→ファ"], 4: ["長3度", "ド→ミ"],
+    5: ["完全4度", "ド→ファ"], 6: ["増4度", "ファ→シ"], 7: ["完全5度", "ド→ソ"], 8: ["短6度", "ミ→ド"],
+    9: ["長6度", "ド→ラ"], 10: ["短7度", "ソ→ファ"], 11: ["長7度", "ド→シ"], 12: ["完全8度", "ド→高いド"]
+  };
+  function intervalChoices() {
+    return save.diff.interval === "easy" ? [2, 4, 5, 7, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  }
+  var CHORDS = {
+    maj: { name: "メジャー", en: "Major", tones: [0, 4, 7] },
+    min: { name: "マイナー", en: "Minor", tones: [0, 3, 7] },
+    dim: { name: "ディミニッシュ", en: "dim", tones: [0, 3, 6] },
+    aug: { name: "オーギュメント", en: "aug", tones: [0, 4, 8] },
+    maj7: { name: "メジャー7th", en: "M7", tones: [0, 4, 7, 11] },
+    min7: { name: "マイナー7th", en: "m7", tones: [0, 3, 7, 10] },
+    dom7: { name: "ドミナント7th", en: "7", tones: [0, 4, 7, 10] },
+    sus4: { name: "sus4", en: "サスフォー", tones: [0, 5, 7] }
+  };
+  function chordChoices() {
+    return save.diff.chord === "easy" ? ["maj", "min", "dim", "aug"] : ["maj", "min", "dim", "aug", "maj7", "min7", "dom7", "sus4"];
+  }
+  function melodyPool() {
+    var arr = [];
+    for (var m = 60; m <= 72; m++) if (save.diff.melody === "black" || !isBlack(m)) arr.push(m);
+    return arr;
+  }
+
+  /* ===== 表示ヘルパー ===== */
+  function setPrompt(text, cls) {
+    var p = $("prompt");
+    p.textContent = text;
+    p.className = "et-prompt" + (cls ? " " + cls : "");
+  }
+  function updateStatus() {
+    var prog;
+    if (!run || !run.active) prog = "「スタート」で開始";
+    else if (mode === "melody") prog = "ラウンド " + (run.qIndex + 1) + (run.length === "session" ? " / " + SESSION_LEN : "") + "　メロディ " + run.melodyLen + "音";
+    else prog = "問題 " + Math.min(run.qIndex + 1, run.length === "session" ? SESSION_LEN : 99999) + (run.length === "session" ? " / " + SESSION_LEN : "（エンドレス）");
+    $("stProgress").textContent = prog;
+    $("stCorrect").textContent = run ? String(run.correct) : "0";
+    $("stStreak").textContent = run ? String(run.streak) : "0";
+  }
+  function show(id, on) { $(id).classList.toggle("et-hidden", !on); }
+
+  function renderChoices() {
+    var box = $("choices");
+    box.innerHTML = "";
+    if (mode === "interval") {
+      var list = intervalChoices();
+      box.classList.toggle("many", list.length > 6);
+      list.forEach(function (semi, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "et-choice"; b.dataset.value = String(semi);
+        b.innerHTML = INTERVALS[semi][0] + "（" + INTERVALS[semi][1] + "）<small>" + semi + "半音" + (i < 9 ? "　[" + (i + 1) + "]" : "") + "</small>";
+        b.addEventListener("click", function () { answerChoice(String(semi), b); });
+        box.appendChild(b);
+      });
+      show("choices", true);
+    } else if (mode === "chord") {
+      var cl = chordChoices();
+      box.classList.toggle("many", cl.length > 6);
+      cl.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "et-choice"; b.dataset.value = k;
+        b.innerHTML = CHORDS[k].name + "<small>" + CHORDS[k].en + "　[" + (i + 1) + "]</small>";
+        b.addEventListener("click", function () { answerChoice(k, b); });
+        box.appendChild(b);
+      });
+      show("choices", true);
+    } else {
+      show("choices", false);
+    }
+  }
+  function resetChoices() {
+    $("choices").querySelectorAll(".et-choice").forEach(function (b) {
+      b.classList.remove("correct", "wrong", "dim");
+      b.disabled = false;
+    });
+  }
+  function lockChoices() {
+    $("choices").querySelectorAll(".et-choice").forEach(function (b) { b.disabled = true; });
+  }
+
+  function renderMelodyRow() {
+    var row = $("melodyRow");
+    if (mode !== "melody") { show("melodyRow", false); return; }
+    show("melodyRow", true);
+    row.innerHTML = "";
+    if (!run || !run.active || !run.question) return;
+    var mel = run.question;
+    for (var i = 0; i < mel.length; i++) {
+      var s = document.createElement("span");
+      s.className = "et-slot";
+      if (i < run.input.length) {
+        var got = run.input[i];
+        s.textContent = shortName(got);
+        s.classList.add("filled", got === mel[i] ? "ok" : "ng");
+      } else if (run.reveal) {
+        s.textContent = shortName(mel[i]);
+        s.classList.add("answer");
+      } else {
+        s.textContent = "?";
+      }
+      if (run.playingIdx === i) s.classList.add("playing");
+      row.appendChild(s);
+    }
+  }
+
+  /* ===== 出題の再生 ===== */
+  function playQuestion(variant) {
+    if (!run || !run.active || !run.question) return;
+    clearTimers();
+    Object.keys(keyEls).forEach(function (k) { keyEls[k].classList.remove("playing"); });
+    var q = run.question;
+    if (mode === "single") {
+      var d = 0;
+      if (save.refNote) {
+        piano(60, 0, 1.2);
+        later(function () { flashKey(60, "playing", 500); }, 0);
+        d = 1.1;
+      }
+      piano(q, d, 1.6);
+      later(function () { setPrompt(save.refNote ? "基準音ドのあとに鳴った音は何でしょう？ 鍵盤で答えてください。" : "鳴った音は何でしょう？ 鍵盤で答えてください。", "play"); }, 0);
+    } else if (mode === "interval") {
+      if (variant === "harmonic") {
+        piano(q.root, 0, 2.0, 0.85); piano(q.root + q.semi, 0, 2.0, 0.85);
+      } else {
+        piano(q.root, 0, 1.2);
+        piano(q.root + q.semi, 0.75, 1.6);
+      }
+      setPrompt(variant === "harmonic" ? "2つの音を同時に鳴らしました。音程を選んでください。" : "2つの音が順番に鳴ります。音程を選んでください。", "play");
+    } else if (mode === "chord") {
+      if (variant === "arp") {
+        q.notes.forEach(function (m, i) { piano(m, i * 0.38, 1.4, 0.9); });
+      } else {
+        chordSound(q.notes, 0, 1);
+      }
+      setPrompt(variant === "arp" ? "和音を1音ずつ順番に鳴らしました。和音の種類を選んでください。" : "和音が鳴りました。和音の種類を選んでください。", "play");
+    } else if (mode === "melody") {
+      run.playingIdx = -1;
+      var gap = 0.62;
+      q.forEach(function (m, i) {
+        piano(m, 0.3 + i * gap, 0.9, 0.95);
+        later(function () {
+          if (!run) return;
+          run.playingIdx = i; renderMelodyRow();
+          flashKey(m, "playing", 380);
+        }, (0.3 + i * gap) * 1000);
+      });
+      later(function () { if (run) { run.playingIdx = -1; renderMelodyRow(); } }, (0.3 + q.length * gap) * 1000);
+      setPrompt("メロディをよく聴いて、同じ順番で鍵盤を押してください。（" + q.length + "音）", "play");
+    }
+  }
+
+  /* ===== 練習の進行 ===== */
+  function startRun() {
+    clearTimers();
+    audio();
+    run = { active: true, length: save.length, qIndex: 0, correct: 0, streak: 0, bestRunStreak: 0, answered: false, question: null, melodyLen: 3, input: [], reveal: false, playingIdx: -1, melBest: 0, finished: false };
+    show("resultBox", false);
+    show("btnStart", false);
+    show("btnStop", save.length === "endless");
+    show("btnNext", false);
+    $("btnReplay").disabled = false;
+    $("btnReplayAlt").disabled = false;
+    nextQuestion();
+  }
+
+  function makeQuestion() {
+    var prev = run.question;
+    if (mode === "single") {
+      var pool = poolSingle(), m, guard = 0;
+      do { m = pick(pool); guard++; } while (prev === m && guard < 20);
+      return m;
+    }
+    if (mode === "interval") {
+      var semis = intervalChoices(), s, g2 = 0;
+      do { s = pick(semis); g2++; } while (prev && prev.semi === s && g2 < 20);
+      var root = randInt(55, 72 - s);
+      return { semi: s, root: root };
+    }
+    if (mode === "chord") {
+      var cs = chordChoices(), k, g3 = 0;
+      do { k = pick(cs); g3++; } while (prev && prev.kind === k && g3 < 20);
+      var top = Math.max.apply(null, CHORDS[k].tones);
+      var r = randInt(48, 71 - top);
+      return { kind: k, root: r, notes: CHORDS[k].tones.map(function (t) { return r + t; }) };
+    }
+    // melody
+    var mp = melodyPool(), mel = [], last = -1;
+    for (var i = 0; i < run.melodyLen; i++) {
+      var x, g4 = 0;
+      do { x = pick(mp); g4++; } while (x === last && g4 < 10);
+      mel.push(x); last = x;
+    }
+    return mel;
+  }
+
+  function nextQuestion() {
+    if (!run || !run.active) return;
+    clearTimers();
+    clearKeyMarks();
+    resetChoices();
+    run.answered = false;
+    run.input = [];
+    run.reveal = false;
+    run.question = makeQuestion();
+    show("btnNext", false);
+    updateStatus();
+    renderMelodyRow();
+    updateKeyboardLock();
+    playQuestion();
+  }
+
+  function recordAnswer(ok) {
+    var st = save.stats[mode];
+    st.total++;
+    if (ok) st.correct++;
+    if (run.streak > st.bestStreak) st.bestStreak = run.streak;
+    persist();
+    renderStats();
+  }
+
+  function afterAnswer(ok) {
+    run.answered = true;
+    if (ok) { run.correct++; run.streak++; if (run.streak > run.bestRunStreak) run.bestRunStreak = run.streak; }
+    else run.streak = 0;
+    recordAnswer(ok);
+    updateStatus();
+    var last = run.length === "session" && run.qIndex + 1 >= SESSION_LEN;
+    if (mode === "melody" && run.length === "endless" && !ok) {
+      // エンドレスのメロディは間違えたら終了
+      later(function () { finishRun(true); }, 1800);
+      return;
+    }
+    var nb = $("btnNext");
+    nb.textContent = last ? "結果を見る ▶" : (mode === "melody" ? "次のラウンド ▶" : "次の問題 ▶");
+    show("btnNext", true);
+  }
+
+  function goNext() {
+    if (!run || !run.active || !run.answered) return;
+    var last = run.length === "session" && run.qIndex + 1 >= SESSION_LEN;
+    if (last) { finishRun(false); return; }
+    run.qIndex++;
+    nextQuestion();
+  }
+
+  function finishRun(melodyFailed) {
+    if (!run) return;
+    clearTimers();
+    run.active = false;
+    run.finished = true;
+    var st = save.stats[mode];
+    var total = mode === "melody" ? run.qIndex + (run.answered ? 1 : 0) : run.qIndex + (run.answered ? 1 : 0);
+    if (run.length === "session" && total >= SESSION_LEN && mode !== "melody") {
+      if (run.correct > st.bestSession) st.bestSession = run.correct;
+      st.sessions++;
+    }
+    if (mode === "melody" && run.length === "session" && total >= SESSION_LEN) st.sessions++;
+    if (run.bestRunStreak > st.bestStreak) st.bestStreak = run.bestRunStreak;
+    persist();
+    renderStats();
+    var box = $("resultBox");
+    var title, body;
+    if (mode === "melody") {
+      title = melodyFailed ? "メロディ記憶 終了" : "メロディ記憶 おつかれさまでした";
+      body = "クリアしたラウンド：<strong>" + run.correct + "</strong>　／　再現できた最長メロディ：<strong>" + run.melBest + "音</strong>　／　最高連続クリア：<strong>" + run.bestRunStreak + "</strong>";
+    } else {
+      title = run.length === "session" ? "10問チャレンジ 結果" : "エンドレス練習 結果";
+      var pct = total ? Math.round(run.correct / total * 100) : 0;
+      body = total + "問中 <strong>" + run.correct + "</strong>問正解（正答率 " + pct + "%）　最高連続正解：<strong>" + run.bestRunStreak + "</strong>";
+      if (run.length === "session" && total >= SESSION_LEN) {
+        if (run.correct === SESSION_LEN) body += "<br>全問正解です！すばらしい耳ですね。";
+        else if (run.correct >= 8) body += "<br>とても良い成績です。";
+        else if (run.correct >= 5) body += "<br>半分以上正解できました。くり返すほど耳は育ちます。";
+        else body += "<br>まちがえた音をもう一度聴き比べてみましょう。";
+      }
+    }
+    box.innerHTML = "<h3>" + title + "</h3><p>" + body + '</p><button type="button" class="et-btn primary" id="btnAgain">もう一度挑戦する</button>';
+    show("resultBox", true);
+    $("btnAgain").addEventListener("click", startRun);
+    show("btnStart", false);
+    show("btnStop", false);
+    show("btnNext", false);
+    $("btnReplay").disabled = true;
+    $("btnReplayAlt").disabled = true;
+    lockChoices();
+    updateStatus();
+    $("stProgress").textContent = "終了";
+    updateKeyboardLock();
+    if (mode !== "melody" && run.correct >= Math.max(1, total * 0.8)) sfxCorrect();
+  }
+
+  function stopRun() {
+    if (!run || !run.active) return;
+    if (mode === "melody" && !run.answered && run.qIndex > 0) { /* 途中ラウンドは数えない */ }
+    finishRun(false);
+  }
+
+  /* ===== 回答 ===== */
+  function answerSingle(m) {
+    if (!run || !run.active || run.answered) return;
+    if (!keyboardAllowed(m)) return;
+    clearTimers();
+    var q = run.question;
+    var ok = m === q;
+    if (ok) {
+      keyEls[m].classList.add("correct");
+      setPrompt("正解！ 「" + noteName(q, "jp") + "（" + EN[q % 12] + octaveOf(q) + "）」でした。", "ok");
+      sfxCorrect();
+    } else {
+      keyEls[m].classList.add("wrong");
+      if (keyEls[q]) keyEls[q].classList.add("answer");
+      setPrompt("ざんねん… 押したのは「" + noteName(m, "jp") + "」、正解は「" + noteName(q, "jp") + "（" + EN[q % 12] + octaveOf(q) + "）」でした。緑の枠の鍵盤が正解です。", "ng");
+      later(function () { piano(q, 0, 1.4); flashKey(q, "playing", 700); }, 0.7);
+    }
+    afterAnswer(ok);
+  }
+
+  function answerChoice(val, btn) {
+    if (!run || !run.active || run.answered) return;
+    clearTimers();
+    var q = run.question;
+    var correctVal = mode === "interval" ? String(q.semi) : q.kind;
+    var ok = val === correctVal;
+    lockChoices();
+    var btns = $("choices").querySelectorAll(".et-choice");
+    btns.forEach(function (b) {
+      if (b.dataset.value === correctVal) b.classList.add("correct");
+      else if (b === btn) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    if (mode === "interval") {
+      var nm = INTERVALS[q.semi][0] + "（" + INTERVALS[q.semi][1] + "）";
+      if (ok) setPrompt("正解！ " + nm + " でした。", "ok");
+      else setPrompt("ざんねん… 正解は " + nm + " でした。もう一度聴いて、正解の響きを確かめましょう。", "ng");
+    } else {
+      var cn = CHORDS[q.kind].name;
+      var names = q.notes.map(function (n) { return noteName(n, "jp"); }).join("・");
+      if (ok) setPrompt("正解！ " + cn + " でした。構成音：" + names, "ok");
+      else setPrompt("ざんねん… 正解は " + cn + " でした。構成音：" + names, "ng");
+      q.notes.forEach(function (n, i) {
+        if (keyEls[n]) { keyEls[n].classList.add("chord"); if (i === 0) keyEls[n].classList.add("root"); }
+      });
+      later(function () { q.notes.forEach(function (n, i) { piano(n, i * 0.35, 1.2, 0.8); }); }, 0.9);
+    }
+    if (ok) sfxCorrect();
+    afterAnswer(ok);
+  }
+
+  function answerMelody(m) {
+    if (!run || !run.active || run.answered) return;
+    if (!keyboardAllowed(m)) return;
+    var mel = run.question;
+    var i = run.input.length;
+    run.input.push(m);
+    if (m !== mel[i]) {
+      clearTimers();
+      run.reveal = true;
+      renderMelodyRow();
+      keyEls[m] && keyEls[m].classList.add("wrong");
+      if (keyEls[mel[i]]) keyEls[mel[i]].classList.add("answer");
+      setPrompt("ざんねん… " + (i + 1) + "音目は「" + noteName(mel[i], "jp") + "」でした。正しいメロディをもう一度鳴らします。", "ng");
+      var gap = 0.55;
+      mel.forEach(function (x, j) {
+        later(function () { piano(x, 0, 0.8, 0.9); flashKey(x, "playing", 350); }, 900 + j * gap * 1000);
+      });
+      afterAnswer(false);
+      run.melodyLen = 3;
+      return;
+    }
+    renderMelodyRow();
+    if (run.input.length === mel.length) {
+      clearTimers();
+      if (mel.length > run.melBest) run.melBest = mel.length;
+      var st = save.stats.melody;
+      if (mel.length > st.maxLen) { st.maxLen = mel.length; }
+      setPrompt("クリア！ " + mel.length + "音のメロディを正しく再現できました。", "ok");
+      sfxCorrect();
+      run.melodyLen = Math.min(run.melodyLen + 1, 30);
+      afterAnswer(true);
+      persist(); renderStats();
+    } else {
+      setPrompt("その調子！ あと " + (mel.length - run.input.length) + "音です。", "play");
+    }
+  }
+
+  /* ===== 記録表示 ===== */
+  function pct(a, b) { return b ? Math.round(a / b * 100) + "%" : "－"; }
+  function statBox(label, value) { return '<div class="et-stat"><b>' + label + "</b><span>" + value + "</span></div>"; }
+  function renderStats() {
+    var st = save.stats[mode];
+    $("statsTitle").textContent = "これまでの記録（" + MODE_NAMES[mode] + "）";
+    var h = "";
+    if (mode === "melody") {
+      h += statBox("挑戦したラウンド", st.total);
+      h += statBox("クリアしたラウンド", st.correct);
+      h += statBox("クリア率", pct(st.correct, st.total));
+      h += statBox("最長メロディ", st.maxLen ? st.maxLen + "音" : "－");
+      h += statBox("最高連続クリア", st.bestStreak);
+    } else {
+      h += statBox("挑戦した問題", st.total);
+      h += statBox("正解数", st.correct);
+      h += statBox("正答率", pct(st.correct, st.total));
+      h += statBox("最高連続正解", st.bestStreak);
+      h += statBox("10問のベスト", st.bestSession >= 0 ? st.bestSession + " / " + SESSION_LEN : "－");
+    }
+    $("statsGrid").innerHTML = h;
+  }
+
+  /* ===== 設定UI ===== */
+  var DIFFS = {
+    single: [["easy", "初級"], ["normal", "中級"], ["hard", "上級"]],
+    interval: [["easy", "初級"], ["hard", "上級"]],
+    chord: [["easy", "初級"], ["hard", "上級"]],
+    melody: [["white", "白鍵のみ"], ["black", "黒鍵あり"]]
+  };
+  var DIFF_NOTES = {
+    single: { easy: "初級：白鍵だけ（ド〜高いド）の8音から出題します。", normal: "中級：黒鍵をふくむ1オクターブ（13音）から出題します。", hard: "上級：低いドから2オクターブ（低いド〜シ）の24音から出題します。" },
+    interval: { easy: "初級：長2度・長3度・完全4度・完全5度・長6度・オクターブの6種類です。", hard: "上級：短2度〜完全8度までの全12種類の音程が出ます。" },
+    chord: { easy: "初級：メジャー・マイナー・ディミニッシュ・オーギュメントの4種類です。", hard: "上級：メジャー7th・マイナー7th・ドミナント7th・sus4 を加えた8種類です。" },
+    melody: { white: "白鍵だけでメロディが作られます。3音から始まり、クリアするごとに1音ずつ長くなります。", black: "黒鍵もふくめてメロディが作られます。3音から始まり、クリアするごとに1音ずつ長くなります。" }
+  };
+
+  function renderDiff() {
+    var seg = $("diffSeg");
+    seg.innerHTML = "";
+    DIFFS[mode].forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "et-btn"; b.dataset.diff = d[0];
+      b.textContent = d[1];
+      b.setAttribute("aria-pressed", save.diff[mode] === d[0] ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (save.diff[mode] === d[0]) return;
+        save.diff[mode] = d[0]; persist();
+        renderDiff(); renderChoices(); applyModeKeyboard(); resetToIdle("むずかしさを変えました。「スタート」で新しい練習が始まります。");
+      });
+      seg.appendChild(b);
+    });
+    $("diffNote").textContent = DIFF_NOTES[mode][save.diff[mode]] || "";
+  }
+
+  function applyModeKeyboard() {
+    var want = RANGES.one;
+    if (mode === "single" && save.diff.single === "hard") want = RANGES.two;
+    if (mode === "chord") want = RANGES.two;
+    if (want !== kbRange || !$("keyboard").children.length) buildKeyboard(want);
+    else updateCaption();
+    updateKeyboardLock();
+  }
+
+  function resetToIdle(msg) {
+    clearTimers();
+    clearKeyMarks();
+    run = null;
+    show("resultBox", false);
+    show("btnStart", true);
+    show("btnStop", false);
+    show("btnNext", false);
+    $("btnReplay").disabled = true;
+    $("btnReplayAlt").disabled = true;
+    resetChoices(); lockChoices();
+    setPrompt(msg || "「スタート」を押すと問題の音が鳴ります。");
+    updateStatus();
+    renderMelodyRow();
+    updateKeyboardLock();
+  }
+
+  function applyMode() {
+    document.querySelectorAll(".et-tab").forEach(function (t) {
+      t.setAttribute("aria-selected", t.dataset.mode === mode ? "true" : "false");
+    });
+    show("refField", mode === "single");
+    var alt = $("btnReplayAlt");
+    if (mode === "interval") { show("btnReplayAlt", true); $("btnReplay").textContent = "🔁 もう一度聴く（順番）"; alt.textContent = "🎵 同時に鳴らして聴く"; }
+    else if (mode === "chord") { show("btnReplayAlt", true); $("btnReplay").textContent = "🔁 もう一度聴く（和音）"; alt.textContent = "🎶 分散和音で聴く"; }
+    else { show("btnReplayAlt", false); $("btnReplay").textContent = mode === "melody" ? "🔁 メロディをもう一度聴く" : "🔁 音をもう一度聴く"; }
+    $("lenSession").textContent = mode === "melody" ? "10ラウンドチャレンジ" : "10問チャレンジ";
+    renderDiff();
+    renderChoices();
+    applyModeKeyboard();
+    renderStats();
+  }
+
+  function applySoundUI() {
+    var b = $("btnSound");
+    b.setAttribute("aria-pressed", save.sound ? "true" : "false");
+    b.textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    $("volRange").value = String(save.volume);
+  }
+
+  /* ===== イベント ===== */
+  document.querySelectorAll(".et-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (t.dataset.mode === mode) return;
+      mode = t.dataset.mode; save.mode = mode; persist();
+      applyMode();
+      resetToIdle();
+    });
+  });
+  $("lenSession").addEventListener("click", function () {
+    save.length = "session"; persist();
+    $("lenSession").setAttribute("aria-pressed", "true"); $("lenEndless").setAttribute("aria-pressed", "false");
+    if (run && run.active) resetToIdle("練習の形式を変えました。「スタート」で新しい練習が始まります。");
+  });
+  $("lenEndless").addEventListener("click", function () {
+    save.length = "endless"; persist();
+    $("lenSession").setAttribute("aria-pressed", "false"); $("lenEndless").setAttribute("aria-pressed", "true");
+    if (run && run.active) resetToIdle("練習の形式を変えました。「スタート」で新しい練習が始まります。");
+  });
+  $("refToggle").addEventListener("change", function () {
+    save.refNote = this.checked; persist();
+    $("refLabel").classList.toggle("on", save.refNote);
+  });
+  $("freeToggle").addEventListener("change", function () {
+    freePlay = this.checked;
+    $("freeLabel").classList.toggle("on", freePlay);
+    show("freeBanner", freePlay);
+    updateKeyboardLock();
+  });
+  document.querySelectorAll("[data-label]").forEach(function (b) {
+    b.addEventListener("click", function () { save.labels = b.dataset.label; persist(); applyLabels(); renderMelodyRow(); });
+  });
+  $("btnSound").addEventListener("click", function () { save.sound = !save.sound; persist(); applySoundUI(); if (save.sound) piano(72, 0, 0.6, 0.6); });
+  $("volRange").addEventListener("input", function () { save.volume = Math.max(0, Math.min(100, Number(this.value) || 0)); persist(); });
+  $("volRange").addEventListener("change", function () { piano(72, 0, 0.6, 0.6); });
+
+  $("btnStart").addEventListener("click", startRun);
+  $("btnNext").addEventListener("click", goNext);
+  $("btnStop").addEventListener("click", stopRun);
+  $("btnReplay").addEventListener("click", function () { if (run && run.active) playQuestion(); });
+  $("btnReplayAlt").addEventListener("click", function () {
+    if (!run || !run.active) return;
+    playQuestion(mode === "interval" ? "harmonic" : "arp");
+  });
+  $("btnRefC").addEventListener("click", function () {
+    audio();
+    piano(60, 0, 1.6);
+    if (keyEls[60]) flashKey(60, "playing", 800);
+  });
+  $("btnResetStats").addEventListener("click", function () {
+    if (!window.confirm(MODE_NAMES[mode] + " の記録をリセットしますか？")) return;
+    save.stats[mode] = emptyMode(); persist(); renderStats();
+  });
+
+  /* ===== 初期化 ===== */
+  $("lenSession").setAttribute("aria-pressed", save.length === "session" ? "true" : "false");
+  $("lenEndless").setAttribute("aria-pressed", save.length === "endless" ? "true" : "false");
+  $("refToggle").checked = save.refNote;
+  $("refLabel").classList.toggle("on", save.refNote);
+  applySoundUI();
+  buildKeyboard(RANGES.one);
+  applyMode();
+  resetToIdle();
+
+  // テスト・確認用
+  window.__earTraining = {
+    getRun: function () { return run; },
+    getMode: function () { return mode; },
+    getSave: function () { return save; },
+    key: function () { return SAVE_KEY; },
+    ctxState: function () { return actx ? actx.state : "none"; }
+  };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

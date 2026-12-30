@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>反射神経・動体視力・脳トレ測定（4種目） | ひみつの空間</title>
+<meta name="description" content="瞬間反応スピード、数字早押し1〜25（シュルテ表）、ぴったりストップウォッチ、カラー判断（ストループテスト）の4種目で、反射神経・動体視力・集中力を測定できる無料の脳トレゲームです。総合ランク診断つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== 反射神経テスト UI ===== */
+.rt-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.rt-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.rt-title { margin: 0; font-size: 1.25rem; }
+.rt-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.rt-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.rt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rt-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.rt-btn:active { transform: translateY(1px); }
+.rt-btn[aria-pressed="false"] { color: #9aa8cc; }
+.rt-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.rt-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.rt-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.rt-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.rt-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.rt-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+.rt-hidden { display: none !important; }
+
+.rt-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.rt-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 62px; padding: 6px 4px; border: 1px solid #3d4d73; border-radius: 10px;
+  background: #18243f; color: #d5def0; cursor: pointer; text-align: center; line-height: 1.3;
+}
+.rt-tab .rt-tab-ico { font-size: 1.15rem; }
+.rt-tab .rt-tab-name { font-size: 0.86rem; font-weight: bold; }
+.rt-tab .rt-tab-sub { font-size: 0.72rem; color: #9fb0d8; }
+.rt-tab:hover { border-color: #b9c8ee; background: #22325a; }
+.rt-tab[aria-selected="true"] { background: #2c4478; border-color: #8fb0f0; color: #fff; box-shadow: inset 0 0 0 1px #8fb0f0; }
+.rt-tab[aria-selected="true"] .rt-tab-sub { color: #dbe6ff; }
+@media (max-width: 640px) {
+  .rt-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rt-tab { grid-column: span 2; }
+  .rt-tab:nth-child(4) { grid-column: 2 / span 2; }
+  .rt-tab:nth-child(5) { grid-column: 4 / span 2; }
+  .rt-tab .rt-tab-name { font-size: 0.8rem; }
+}
+
+.rt-panel {
+  padding: 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.rt-ev-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin: 0 0 6px; }
+.rt-ev-title { margin: 0; font-size: 1.15rem; }
+.rt-ev-best { color: #ffd76a; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.rt-ev-desc { margin: 0 0 12px; color: #c3cdea; font-size: 0.92rem; line-height: 1.8; }
+.rt-kbd { display: inline-block; padding: 0 6px; border: 1px solid #4c6396; border-bottom-width: 2px; border-radius: 5px; background: #101833; font-size: 0.85em; color: #dbe6ff; }
+@media (pointer: coarse) { .rt-pc-only { display: none; } }
+
+.rt-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.rt-stat { padding: 6px 8px; border: 1px solid #2a3a66; border-radius: 9px; background: #101833; text-align: center; min-width: 0; }
+.rt-stat .k { display: block; font-size: 0.76rem; color: #b9c8ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-stat .v { display: block; font-size: 1.2rem; font-weight: bold; font-variant-numeric: tabular-nums; line-height: 1.3; }
+@media (max-width: 480px) { .rt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rt-stat .v { font-size: 1.1rem; } }
+
+.rt-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 0; }
+.rt-actions .rt-btn { min-width: 140px; min-height: 46px; font-size: 1rem; }
+
+/* ランク表示 */
+.rt-rank {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2em; height: 2em; padding: 0 0.35em; border-radius: 8px;
+  font-weight: bold; font-size: 1.1rem; line-height: 1; border: 1px solid transparent;
+}
+.rt-rank.big { min-width: 2.4em; height: 2.4em; font-size: 2rem; border-radius: 12px; }
+.rt-rank.S { background: linear-gradient(180deg, #ffe58a, #e0a820); color: #3a2a00; border-color: #fff1b8; }
+.rt-rank.A { background: linear-gradient(180deg, #ff9a8a, #d94a3a); color: #fff; border-color: #ffb8ad; }
+.rt-rank.B { background: linear-gradient(180deg, #7fb2ff, #3b6fd6); color: #fff; border-color: #a9c9ff; }
+.rt-rank.C { background: linear-gradient(180deg, #7fd6a8, #2f9a66); color: #fff; border-color: #a8e8c6; }
+.rt-rank.D { background: #3a4666; color: #d5def0; border-color: #5a6a92; }
+.rt-rank.none { background: #1a2440; color: #6b7aa3; border-color: #2a3a66; }
+
+/* ① 反応 */
+.rt-pad {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 280px; padding: 20px 14px; margin: 0;
+  border: 2px solid #4c6396; border-radius: 16px; cursor: pointer;
+  background: #1b2a4d; color: #f5f7ff; text-align: center;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background 0.08s;
+}
+.rt-pad .rt-pad-main { font-size: 1.8rem; font-weight: bold; line-height: 1.3; }
+.rt-pad .rt-pad-sub { font-size: 1rem; opacity: 0.92; }
+.rt-pad.idle { background: linear-gradient(180deg, #22325a, #18243f); }
+.rt-pad.wait { background: linear-gradient(180deg, #b8342c, #8a1f1a); border-color: #e0705f; }
+.rt-pad.go { background: linear-gradient(180deg, #1fd18a, #0a9a62); border-color: #7df0bd; color: #03261a; }
+.rt-pad.early { background: linear-gradient(180deg, #c98a12, #94620a); border-color: #ffd76a; }
+.rt-pad.hit { background: linear-gradient(180deg, #2c4478, #22325a); border-color: #8fb0f0; }
+.rt-pad.done { background: linear-gradient(180deg, #2a2f55, #1c2140); border-color: #b8963a; }
+@media (max-width: 480px) { .rt-pad { min-height: 230px; } .rt-pad .rt-pad-main { font-size: 1.5rem; } }
+.rt-trials { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+.rt-trial { padding: 6px 2px; border: 1px solid #2a3a66; border-radius: 8px; background: #101833; text-align: center; font-variant-numeric: tabular-nums; }
+.rt-trial .n { display: block; font-size: 0.72rem; color: #9fb0d8; }
+.rt-trial .t { display: block; font-size: 0.95rem; font-weight: bold; }
+.rt-trial.fastest { border-color: #ffd76a; }
+.rt-trial.fastest .t { color: #ffd76a; }
+
+/* ② シュルテ */
+.rt-schulte-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 10px; }
+.rt-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #d5def0; font-size: 0.92rem; -webkit-user-select: none; user-select: none; }
+.rt-check input { width: 20px; height: 20px; accent-color: #6f95ea; margin: 0; }
+.rt-schulte-wrap { position: relative; width: 100%; max-width: 480px; margin: 0 auto; }
+.rt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.rt-cell {
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  border: 1px solid #4c6396; border-radius: 10px; background: linear-gradient(180deg, #22325a, #18243f);
+  color: #f5f7ff; font-size: clamp(1.3rem, 6vw, 2rem); font-weight: bold; cursor: pointer; padding: 0;
+  font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.rt-cell:active { transform: scale(0.97); }
+.rt-cell.cleared { background: #121b33; border-color: #24345a; color: #4d5d85; opacity: 0.75; }
+.rt-cell.cleared::after { content: "✓"; position: absolute; font-size: 0.6em; transform: translate(1.1em, -0.9em); color: #3f7a5c; }
+.rt-cell { position: relative; }
+.rt-cell.miss { animation: rt-shake 0.3s; border-color: #ff6b6b; }
+@keyframes rt-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.rt-cover {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 12px; background: rgba(12,20,40,0.86); text-align: center; padding: 12px;
+}
+.rt-cover p { margin: 0; color: #dbe6ff; }
+.rt-next-target { font-size: 1.3rem; }
+.rt-next-target b { font-size: 1.6rem; color: #ffd76a; }
+
+/* ③ ストップウォッチ */
+.rt-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.rt-seg .rt-btn { flex: 1 1 auto; padding: 4px 10px; }
+.rt-seg .rt-btn[aria-pressed="true"] { background: #2c4478; border-color: #8fb0f0; color: #fff; font-weight: bold; box-shadow: inset 0 0 0 1px #8fb0f0; }
+.rt-seg .rt-btn[aria-pressed="false"] { color: #c3cdea; }
+.rt-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.rt-sw-display {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 190px; margin: 10px 0; padding: 16px; border: 2px solid #4c6396; border-radius: 16px;
+  background: #0a1022; text-align: center;
+}
+.rt-sw-time { font-size: clamp(3rem, 14vw, 5rem); font-weight: bold; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; line-height: 1.1; color: #7df0bd; }
+.rt-sw-time.hidden-time { color: #b9c8ee; }
+.rt-sw-time.result { color: #ffd76a; }
+.rt-sw-note { color: #b9c8ee; font-size: 0.92rem; min-height: 1.5em; }
+.rt-sw-btn { width: 100%; max-width: 420px; min-height: 64px; font-size: 1.3rem; font-weight: bold; display: block; margin: 0 auto; }
+.rt-sw-btn.stop { background: linear-gradient(180deg, #e0564a, #b8342c); border-color: #ff9a8a; }
+.rt-center { text-align: center; }
+
+/* ④ ストループ */
+.rt-stroop-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 170px; margin: 0 0 10px; padding: 14px; border: 2px solid #4c6396; border-radius: 16px; background: #0a1022;
+  text-align: center; position: relative;
+}
+.rt-stroop-word { font-size: clamp(3rem, 15vw, 5rem); font-weight: bold; line-height: 1.2; letter-spacing: 0.08em; }
+.rt-stroop-msg { color: #c3cdea; font-size: 1rem; }
+.rt-stroop-feedback { position: absolute; top: 8px; right: 12px; font-weight: bold; font-size: 0.95rem; min-height: 1.4em; }
+.rt-stroop-feedback.ok { color: #7df0bd; }
+.rt-stroop-feedback.ng { color: #ff9a8a; }
+.rt-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rt-color-btn {
+  min-height: 70px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
+  font-size: 1.2rem; font-weight: bold; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.rt-color-btn .key { font-size: 0.75rem; opacity: 0.85; font-weight: normal; }
+.rt-color-btn:active { transform: translateY(2px); }
+.rt-color-btn:disabled { cursor: default; opacity: 0.55; }
+.rt-color-btn.c0 { background: #d6342c; }
+.rt-color-btn.c1 { background: #2563d8; }
+.rt-color-btn.c2 { background: #1f9a55; }
+.rt-color-btn.c3 { background: #e0b400; color: #2a2200; text-shadow: none; }
+@media (max-width: 480px) { .rt-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rt-color-btn { min-height: 62px; } }
+@media (pointer: coarse) { .rt-color-btn .key { display: none; } }
+.rt-timebar { height: 10px; border-radius: 999px; background: #101833; border: 1px solid #2a3a66; overflow: hidden; margin: 0 0 10px; }
+.rt-timebar > div { height: 100%; width: 100%; background: linear-gradient(90deg, #3f6fd8, #7df0bd); transition: width 0.1s linear; }
+
+/* 結果カード */
+.rt-result {
+  margin: 12px 0 0; padding: 14px; border: 1px solid #b8963a; border-radius: 12px; background: rgba(42,42,62,0.7);
+}
+.rt-result-head { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.rt-result-head h4 { margin: 0; font-size: 1.1rem; }
+.rt-result-head .rt-result-comment { display: block; color: #ffd76a; font-weight: bold; }
+.rt-result p { margin: 4px 0; }
+.rt-newbest { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #e0a820; color: #3a2a00; font-size: 0.8rem; font-weight: bold; }
+
+/* 履歴 */
+.rt-history { margin: 12px 0 0; }
+.rt-history h4 { margin: 0 0 6px; font-size: 0.95rem; color: #b9c8ee; }
+.rt-history ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.rt-history li { padding: 3px 10px; border: 1px solid #2a3a66; border-radius: 999px; background: #101833; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.rt-history .empty { color: #6b7aa3; font-size: 0.88rem; }
+
+/* 総合 */
+.rt-overall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+@media (max-width: 760px) { .rt-overall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rt-ocard { padding: 12px 10px; border: 1px solid #2a3a66; border-radius: 12px; background: #101833; text-align: center; min-width: 0; }
+.rt-ocard .nm { display: block; font-size: 0.85rem; color: #b9c8ee; margin-bottom: 6px; line-height: 1.4; }
+.rt-ocard .bv { display: block; margin-top: 6px; font-size: 1.15rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+.rt-ocard .rk-label { display: block; font-size: 0.78rem; color: #9fb0d8; margin-top: 2px; }
+.rt-ocard .go-btn { margin-top: 8px; min-height: 34px; font-size: 0.82rem; padding: 2px 10px; }
+.rt-overall-card {
+  padding: 18px 14px; border: 1px solid #b8963a; border-radius: 14px; text-align: center;
+  background: radial-gradient(circle at 50% 0%, #2e3358, #171c36 70%);
+}
+.rt-overall-card .lbl { color: #b9c8ee; font-size: 0.9rem; }
+.rt-overall-card .score { font-size: 2.4rem; font-weight: bold; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rt-overall-card .score small { font-size: 1rem; color: #b9c8ee; font-weight: normal; }
+.rt-overall-card .title { margin: 8px 0 4px; font-size: 1.35rem; font-weight: bold; color: #ffd76a; }
+.rt-overall-card .desc { margin: 0 auto; max-width: 620px; color: #d5def0; line-height: 1.8; }
+.rt-overall-rankwrap { margin: 6px 0; }
+.rt-meter { max-width: 420px; height: 12px; margin: 10px auto 0; border-radius: 999px; background: #101833; border: 1px solid #2a3a66; overflow: hidden; }
+.rt-meter > div { height: 100%; background: linear-gradient(90deg, #3b6fd6, #7df0bd, #ffd76a); }
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="rt-topbar">
+    <div class="rt-title-group">
+      <h2 class="rt-title">反射神経・動体視力・脳トレ測定</h2>
+      <span class="rt-badge">4種目＋総合ランク診断</span>
+    </div>
+    <div class="rt-controls">
+      <button type="button" class="rt-btn" id="btnSound" aria-pressed="true">🔊 効果音 ON</button>
+      <button type="button" class="rt-btn gold" id="btnOverallTop">🏅 総合ランクを見る</button>
+    </div>
+  </div>
+
+  <p class="rt-lead">4つのミニ測定で、反応の速さ・目の使い方・体内時計・判断力をチェックしましょう。記録はこの端末に自動で保存され、2種目以上を終えると総合ランクと称号が出ます。</p>
+
+  <div class="rt-tabs" role="tablist" aria-label="種目">
+    <button type="button" class="rt-tab" role="tab" id="tab-reaction" data-view="reaction" aria-selected="true"><span class="rt-tab-ico" aria-hidden="true">⚡</span><span class="rt-tab-name">① 瞬間反応</span><span class="rt-tab-sub">5回平均</span></button>
+    <button type="button" class="rt-tab" role="tab" id="tab-schulte" data-view="schulte" aria-selected="false"><span class="rt-tab-ico" aria-hidden="true">🔢</span><span class="rt-tab-name">② 数字早押し</span><span class="rt-tab-sub">1〜25</span></button>
+    <button type="button" class="rt-tab" role="tab" id="tab-stop" data-view="stop" aria-selected="false"><span class="rt-tab-ico" aria-hidden="true">⏱️</span><span class="rt-tab-name">③ ぴったり時計</span><span class="rt-tab-sub">体内時計</span></button>
+    <button type="button" class="rt-tab" role="tab" id="tab-stroop" data-view="stroop" aria-selected="false"><span class="rt-tab-ico" aria-hidden="true">🎨</span><span class="rt-tab-name">④ カラー判断</span><span class="rt-tab-sub">30秒</span></button>
+    <button type="button" class="rt-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="false"><span class="rt-tab-ico" aria-hidden="true">🏅</span><span class="rt-tab-name">総合ランク</span><span class="rt-tab-sub" id="tabOverallSub">診断カード</span></button>
+  </div>
+
+  <!-- ① 瞬間反応 -->
+  <section class="rt-panel" id="view-reaction" role="tabpanel" aria-labelledby="tab-reaction">
+    <div class="rt-ev-head">
+      <h3 class="rt-ev-title">① 瞬間反応スピード（5回平均）</h3>
+      <span class="rt-ev-best" id="bestReaction">自己ベスト：記録なし</span>
+    </div>
+    <p class="rt-ev-desc">パッドが赤いうちは待ち、「今すぐタップ！」と緑に変わった瞬間にタップします。緑になる前に押すとフライングです。5回の平均タイムで判定します。<span class="rt-pc-only">パソコンでは <span class="rt-kbd">Space</span> キーでも操作できます。</span></p>
+    <div class="rt-stats">
+      <div class="rt-stat"><span class="k">回数</span><span class="v" id="rxCount">0 / 5</span></div>
+      <div class="rt-stat"><span class="k">前回</span><span class="v" id="rxLast">--</span></div>
+      <div class="rt-stat"><span class="k">フライング</span><span class="v" id="rxEarly">0</span></div>
+      <div class="rt-stat"><span class="k">平均ベスト</span><span class="v" id="rxBest">--</span></div>
+    </div>
+    <button type="button" class="rt-pad idle" id="rxPad" aria-live="polite">
+      <span class="rt-pad-main" id="rxPadMain">タップしてスタート</span>
+      <span class="rt-pad-sub" id="rxPadSub">緑に変わったら、できるだけ早くタップ！</span>
+    </button>
+    <div class="rt-trials" id="rxTrials" aria-label="今回の5回の記録"></div>
+    <div id="rxResult"></div>
+    <div class="rt-history" id="histReaction"></div>
+  </section>
+
+  <!-- ② 数字早押し -->
+  <section class="rt-panel rt-hidden" id="view-schulte" role="tabpanel" aria-labelledby="tab-schulte">
+    <div class="rt-ev-head">
+      <h3 class="rt-ev-title">② 数字早押し 1〜25（シュルテ表）</h3>
+      <span class="rt-ev-best" id="bestSchulte">自己ベスト：記録なし</span>
+    </div>
+    <p class="rt-ev-desc">ばらばらに並んだ1〜25の数字を、1から順番にできるだけ早くタップします。目線はなるべく真ん中に置いたまま、まわりの視野で数字を探すのがコツです。</p>
+    <div class="rt-schulte-opts">
+      <label class="rt-check"><input type="checkbox" id="scKeep"> 押した数字を消さない（上級）</label>
+    </div>
+    <div class="rt-stats">
+      <div class="rt-stat"><span class="k">次の数字</span><span class="v rt-next-target" id="scNext">1</span></div>
+      <div class="rt-stat"><span class="k">タイム</span><span class="v" id="scTime">0.00秒</span></div>
+      <div class="rt-stat"><span class="k">ミス</span><span class="v" id="scMiss">0</span></div>
+      <div class="rt-stat"><span class="k">ベスト</span><span class="v" id="scBest">--</span></div>
+    </div>
+    <div class="rt-schulte-wrap">
+      <div class="rt-grid" id="scGrid" aria-label="1から25の数字"></div>
+      <div class="rt-cover" id="scCover">
+        <p>1 → 2 → 3 → … → 25 の順にタップ！</p>
+        <button type="button" class="rt-btn primary" id="scStart">スタート</button>
+      </div>
+    </div>
+    <div class="rt-actions">
+      <button type="button" class="rt-btn rt-hidden" id="scRestart">やり直す</button>
+    </div>
+    <div id="scResult"></div>
+    <div class="rt-history" id="histSchulte"></div>
+  </section>
+
+  <!-- ③ ストップウォッチ -->
+  <section class="rt-panel rt-hidden" id="view-stop" role="tabpanel" aria-labelledby="tab-stop">
+    <div class="rt-ev-head">
+      <h3 class="rt-ev-title">③ ぴったりストップウォッチ（体内時計チャレンジ）</h3>
+      <span class="rt-ev-best" id="bestStop">自己ベスト：記録なし</span>
+    </div>
+    <p class="rt-ev-desc">スタートしたら心の中で秒数を数え、目標の時間ぴったりでストップします。途中から表示が「??.??」に隠れるので、自分の体内時計だけが頼りです。<span class="rt-pc-only">パソコンでは <span class="rt-kbd">Space</span> キーでもスタート・ストップできます。</span></p>
+    <div style="margin:0 0 4px">
+      <span class="rt-label" id="lblTarget">目標タイム</span>
+      <div class="rt-seg" role="group" aria-labelledby="lblTarget">
+        <button type="button" class="rt-btn" id="swT5" data-target="5" aria-pressed="true">5.00秒</button>
+        <button type="button" class="rt-btn" id="swT10" data-target="10" aria-pressed="false">10.00秒</button>
+      </div>
+    </div>
+    <div class="rt-sw-display" aria-live="off">
+      <div class="rt-sw-time" id="swTime">0.00</div>
+      <div class="rt-sw-note" id="swNote">目標 5.00秒 ぴったりで止めよう</div>
+    </div>
+    <button type="button" class="rt-btn primary rt-sw-btn" id="swBtn">スタート</button>
+    <div id="swResult"></div>
+    <div class="rt-history" id="histStop"></div>
+  </section>
+
+  <!-- ④ ストループ -->
+  <section class="rt-panel rt-hidden" id="view-stroop" role="tabpanel" aria-labelledby="tab-stroop">
+    <div class="rt-ev-head">
+      <h3 class="rt-ev-title">④ カラー判断（ストループテスト・30秒）</h3>
+      <span class="rt-ev-best" id="bestStroop">自己ベスト：記録なし</span>
+    </div>
+    <p class="rt-ev-desc">表示された文字の「意味」ではなく、<b>文字の色（見た目の色）</b>と同じ色のボタンを押します。たとえば青い文字で「あか」と書かれていたら、押すのは「あお」です。30秒間で何問正解できるか挑戦しましょう。<span class="rt-pc-only">パソコンでは <span class="rt-kbd">1</span>〜<span class="rt-kbd">4</span> キーでも答えられます。</span></p>
+    <div class="rt-timebar" aria-hidden="true"><div id="stBar"></div></div>
+    <div class="rt-stats">
+      <div class="rt-stat"><span class="k">残り時間</span><span class="v" id="stRemain">30.0秒</span></div>
+      <div class="rt-stat"><span class="k">正解</span><span class="v" id="stCorrect">0</span></div>
+      <div class="rt-stat"><span class="k">コンボ</span><span class="v" id="stCombo">0</span></div>
+      <div class="rt-stat"><span class="k">正解率</span><span class="v" id="stAcc">--</span></div>
+    </div>
+    <div class="rt-stroop-stage" aria-live="off">
+      <div class="rt-stroop-feedback" id="stFeedback"></div>
+      <div class="rt-stroop-word rt-hidden" id="stWord">あか</div>
+      <div class="rt-stroop-msg" id="stMsg">「スタート」を押すと30秒チャレンジが始まります</div>
+    </div>
+    <div class="rt-colors" id="stColors">
+      <button type="button" class="rt-color-btn c0" data-color="0" disabled>あか<span class="key">キー 1</span></button>
+      <button type="button" class="rt-color-btn c1" data-color="1" disabled>あお<span class="key">キー 2</span></button>
+      <button type="button" class="rt-color-btn c2" data-color="2" disabled>みどり<span class="key">キー 3</span></button>
+      <button type="button" class="rt-color-btn c3" data-color="3" disabled>きいろ<span class="key">キー 4</span></button>
+    </div>
+    <div class="rt-actions">
+      <button type="button" class="rt-btn primary" id="stStart">スタート</button>
+    </div>
+    <div id="stResult"></div>
+    <div class="rt-history" id="histStroop"></div>
+  </section>
+
+  <!-- 総合 -->
+  <section class="rt-panel rt-hidden" id="view-overall" role="tabpanel" aria-labelledby="tab-overall">
+    <div class="rt-ev-head">
+      <h3 class="rt-ev-title">🏅 総合ランク診断カード</h3>
+      <span class="rt-ev-best" id="overallPlays">プレイ回数：0回</span>
+    </div>
+    <p class="rt-ev-desc">4種目それぞれの自己ベストとランクを並べて表示します。2種目以上の記録がそろうと、総合スコア・総合ランク・あなたの得意分野を表す称号が出ます。</p>
+    <div class="rt-overall-grid" id="overallGrid"></div>
+    <div class="rt-overall-card" id="overallCard"></div>
+    <div class="rt-actions">
+      <button type="button" class="rt-btn" id="btnResetStats">記録をリセット</button>
+    </div>
+    <p class="rt-center" id="resetNote" style="color:#9fb0d8;font-size:0.85rem;min-height:1.4em"></p>
+  </section>
+
+  <!-- ===== 解説 ===== -->
+  <article class="ed-guide" id="guide">
+    <h2 class="ed-title">反射神経・動体視力・脳トレ測定の遊び方と記録を伸ばすコツ</h2>
+    <p class="ed-intro">「反射神経・動体視力・脳トレ測定」は、瞬間的な反応の速さ、視野の使い方、体内時計の正確さ、そして頭の切り替えの速さを、4つの短い種目で気軽にチェックできる無料の測定ゲームです。1種目あたり数十秒から1分ほどで終わるので、ちょっとした待ち時間や休憩時間にも楽しめます。パソコン、スマートフォン、タブレットのどれでも、画面のタップやクリックで同じように遊べます。ここでは、それぞれの種目の遊び方とスコアの目安、記録を伸ばすためのコツ、よくある質問をまとめました。</p>
+
+    <section class="ed-sec">
+      <h3>4種目の遊び方とスコアの目安</h3>
+      <h4>① 瞬間反応スピード（5回平均）</h4>
+      <p>大きなパッドをタップすると赤（またはオレンジ）の「待って…」の状態になります。待ち時間は毎回1.5〜4.2秒のあいだでランダムに変わるので、タイミングを予測することはできません。パッドが明るい緑に変わって「今すぐタップ！」と表示されたら、できるだけ早くタップ（またはクリック）してください。緑になる前に押してしまうと「フライング！やり直し」となり、その回はカウントされずに同じ回をやり直します。5回分の記録がそろうと、それぞれのタイム、最速タイム、平均タイム（ミリ秒＝ms）とランクが表示されます。</p>
+      <p>人が目で見た刺激に反応するまでの時間は、一般的に平均で250ミリ秒（0.25秒）前後といわれています。200ミリ秒を切るとかなり速く、300ミリ秒を超えると少しゆっくりめ、という感覚で見るとよいでしょう。体調や睡眠、集中の度合いでも数十ミリ秒は変わるので、1回の結果だけで判断せず、何回か挑戦した平均で比べるのがおすすめです。</p>
+
+      <h4>② 数字早押し 1〜25（シュルテ表）</h4>
+      <p>シュルテ表は、5×5のマスに1〜25の数字をばらばらに並べ、順番に探していくトレーニングです。もともとは周辺視野（目の端で見える範囲）を広げる練習として使われてきたといわれています。「次は○」の表示を見ながら、1から25まで順番にタップしてください。押した数字は薄くなってチェックが付きますが、「押した数字を消さない（上級）」にチェックを入れると見た目が変わらないので、どこまで押したかを自分で覚えておく必要があります。タイムは0.01秒単位で表示され、間違った数字を押した回数もミスとして数えられます。</p>
+      <p>目安としては、30秒前後で終えられれば十分速く、20秒台前半まで縮められればかなりの上級者です。はじめての方は45秒〜1分ほどかかることも多いですが、慣れると少しずつ短くなっていきます。</p>
+
+      <h4>③ ぴったりストップウォッチ（体内時計チャレンジ）</h4>
+      <p>目標は「5.00秒」と「10.00秒」から選べます。スタートを押すと時間が進みますが、5秒コースでは2秒後、10秒コースでは3秒後に表示が「??.??」に隠れます。そこからは自分の感覚で秒数を数え、目標の時間だと思ったところで「ストップ！」を押してください。止めた時間と目標との差が「±0.08秒」のように表示され、差が小さいほど高いランクになります。差が±0.05秒以内なら「神業！」、±0.15秒以内なら「すごい！」、±0.30秒以内なら「お見事！」といったコメントが出ます。</p>
+
+      <h4>④ カラー判断（ストループテスト・30秒チャレンジ）</h4>
+      <p>ストループ効果とは、文字の意味と文字の色が食い違っていると、答えるまでに時間がかかったり間違えやすくなったりする現象のことです。たとえば赤い文字で「あお」と書かれていると、つい「あお」と読みたくなってしまいます。このゲームでは、文字の意味ではなく<b>文字の色（見た目の色）</b>に合わせてボタンを押します。30秒のあいだに正解した数、連続正解のコンボ、正解率が記録され、正解数と正確さをもとにスコアとランクが決まります。</p>
+
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead><tr><th>種目</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td>① 瞬間反応（5回平均）</td><td>200ms以下</td><td>250ms以下</td><td>300ms以下</td><td>380ms以下</td><td>381ms以上</td></tr>
+            <tr><td>② 数字早押し（通常）</td><td>20秒以下</td><td>28秒以下</td><td>38秒以下</td><td>52秒以下</td><td>53秒以上</td></tr>
+            <tr><td>③ ぴったり時計（差）</td><td>±0.05秒以内</td><td>±0.15秒以内</td><td>±0.30秒以内</td><td>±0.60秒以内</td><td>±0.61秒以上</td></tr>
+            <tr><td>④ カラー判断（スコア）</td><td>450以上</td><td>340以上</td><td>240以上</td><td>140以上</td><td>139以下</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>数字早押しの「上級（押した数字を消さない）」では、通常より少し長めのタイムでも同じランクになるように基準を調整しています。ランクはあくまでゲームとしての目安であり、能力を医学的に判定するものではありません。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>総合ランク診断カードの見方</h3>
+      <p>「総合ランク」タブでは、4種目それぞれの自己ベストとランクが並んで表示されます。2種目以上の記録がそろうと、各ランクを点数（S＝100点、A＝80点、B＝60点、C＝40点、D＝20点）に置きかえた平均が総合スコアになり、総合ランク（S〜D）が決まります。さらに、いちばん得意な種目に合わせて「電光石火のスプリンター」「視野の広いサーチャー」「精密な体内時計マスター」「冷静沈着のカラー判定士」などの称号が付きます。4種目すべてが高いレベルでそろっている場合は「万能オールラウンダー」の称号になります。記録は自己ベストで判定されるので、苦手な種目を練習して更新すると総合ランクも上がっていきます。</p>
+    </section>
+
+    <section class="ed-sec">
+      <h3>記録を伸ばすための集中力・目の使い方のコツ</h3>
+      <ul>
+        <li><b>反応スピードは「待つ」より「見る」：</b>緑に変わる瞬間を予測しようとするとフライングしやすくなります。パッド全体をぼんやり眺めるように見て、色の変化を感じたら考える前に指を動かす意識を持つと安定します。</li>
+        <li><b>指の準備：</b>タップする指をパッドのすぐ上に構えておくと、移動の時間が減ります。画面との距離が近すぎたり遠すぎたりしない、見やすい姿勢も大切です。</li>
+        <li><b>シュルテ表は真ん中を見る：</b>目で数字を追いかけ回すのではなく、盤面の中央あたりに視線を置き、まわりの視野で次の数字を見つける練習をすると、探す時間が短くなります。順番に「1、2、3…」と心の中で唱えながら進めるのも効果的です。</li>
+        <li><b>体内時計は一定のリズムで：</b>「いち、に、さん…」と心の中で一定のリズムを刻むと、毎回のずれが小さくなります。途中で表示が隠れても、スタート直後に感じたリズムをそのまま続けるのがコツです。</li>
+        <li><b>カラー判断は色だけに注目：</b>文字を読もうとせず、色の印象だけを拾うつもりで見ると、意味に引っぱられにくくなります。迷ったときは焦らず、正確さを優先したほうがスコアが安定します。</li>
+        <li><b>コンディションを整える：</b>睡眠不足や疲れているときは反応が遅くなりがちです。短い休憩をはさみ、リラックスした状態で挑戦すると記録が伸びやすくなります。</li>
+      </ul>
+    </section>
+
+    <section class="ed-sec">
+      <h3>よくある質問</h3>
+      <dl class="ed-qa">
+        <dt>記録はどこに保存されますか？</dt>
+        <dd>お使いのブラウザの保存領域（localStorage）に保存されます。種目ごとの自己ベスト、直近5回の結果、プレイ回数、効果音の設定が残り、ページを閉じたり再読み込みしたりしても消えません。サーバーには送信されませんが、ブラウザのデータを消去すると記録も消えます。</dd>
+        <dt>スマートフォンやタブレットでも遊べますか？</dt>
+        <dd>はい。すべての種目がタップ操作だけで遊べるように作られています。パソコンでは、瞬間反応とストップウォッチはスペースキー、カラー判断は1〜4の数字キーでも操作できます。</dd>
+        <dt>反応タイムが思ったより遅いのはなぜですか？</dt>
+        <dd>反応タイムには、画面が色を切り替えてから目に届くまでの時間や、タッチやクリックが伝わるまでのわずかな遅れも含まれます。端末やブラウザによって数十ミリ秒ほど差が出ることがあるので、同じ環境で比べるのがおすすめです。</dd>
+        <dt>フライングしたらどうなりますか？</dt>
+        <dd>その回は無効になり、「フライング！やり直し」と表示されます。パッドをもう一度タップすると同じ回からやり直せるので、5回の平均には影響しません。</dd>
+        <dt>効果音が鳴らないときは？</dt>
+        <dd>画面上部の「効果音」ボタンがONになっているか確認してください。端末がスリープしたり別のアプリに切り替えたりした後でも、次に画面をタップしたときに音が鳴るように自動で復帰する仕組みになっています。端末本体がマナーモードや消音になっている場合は音が出ないことがあります。</dd>
+        <dt>記録を消したいときは？</dt>
+        <dd>「総合ランク」タブの下にある「記録をリセット」ボタンから、このゲームの記録だけを消せます。ほかのゲームの保存データには影響しません。</dd>
+      </dl>
+    </section>
+
+    <section class="ed-sec">
+      <h3>ほかのゲームも楽しむ</h3>
+      <p>「ひみつの空間」のゲームコーナーには、パズルやクイズ、脳トレなど、いろいろな無料ゲームがあります。ぜひあわせて遊んでみてください。</p>
+      <ul class="ed-links">
+        <li><a href="game.html">ゲームコーナーへ</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-reflex-test-v1";
+  var EVENTS = ["reaction", "schulte", "stop", "stroop"];
+  var EV_NAMES = { reaction: "① 瞬間反応", schulte: "② 数字早押し", stop: "③ ぴったり時計", stroop: "④ カラー判断" };
+  var RANK_POINTS = { S: 100, A: 80, B: 60, C: 40, D: 20 };
+
+  function $(id) { return document.getElementById(id); }
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function isNum(x) { return typeof x === "number" && isFinite(x); }
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    return {
+      sound: true,
+      schulteKeep: false,
+      stopTarget: 5,
+      totalPlays: 0,
+      plays: { reaction: 0, schulte: 0, stop: 0, stroop: 0 },
+      best: { reaction: null, schulte: null, schulteHard: null, stop: null, stroop: null },
+      recent: { reaction: [], schulte: [], stop: [], stroop: [] }
+    };
+  }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (typeof o.schulteKeep === "boolean") d.schulteKeep = o.schulteKeep;
+      if (o.stopTarget === 5 || o.stopTarget === 10) d.stopTarget = o.stopTarget;
+      if (isNum(o.totalPlays) && o.totalPlays >= 0) d.totalPlays = Math.floor(o.totalPlays);
+      if (o.plays && typeof o.plays === "object") EVENTS.forEach(function (k) { if (isNum(o.plays[k]) && o.plays[k] >= 0) d.plays[k] = Math.floor(o.plays[k]); });
+      if (o.best && typeof o.best === "object") Object.keys(d.best).forEach(function (k) { if (isNum(o.best[k]) && o.best[k] >= 0) d.best[k] = o.best[k]; });
+      if (o.recent && typeof o.recent === "object") EVENTS.forEach(function (k) {
+        if (Array.isArray(o.recent[k])) d.recent[k] = o.recent[k].filter(function (r) { return r && typeof r === "object" && isNum(r.v); }).slice(0, 5);
+      });
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+/* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    cue: function () { tone(1320, 0.09, "square", 0.12); },
+    start: function () { tone(660, 0.08, "triangle", 0.16); tone(880, 0.1, "triangle", 0.16, 0.08); },
+    tick: function () { tone(900, 0.035, "triangle", 0.12, 0, 600); },
+    correct: function () { tone(880, 0.09, "sine", 0.18); tone(1318, 0.14, "sine", 0.16, 0.07); },
+    buzz: function () { tone(160, 0.22, "sawtooth", 0.14, 0, 90); tone(120, 0.22, "square", 0.08, 0.02); },
+    click: function () { tone(700, 0.04, "triangle", 0.1); },
+    fanfare: function () {
+      [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.18, "triangle", 0.18, i * 0.11); });
+      tone(1319, 0.4, "sine", 0.14, 0.44);
+    }
+  };
+
+  /* ===== ランク判定 ===== */
+  function rankReaction(ms) { return ms <= 200 ? "S" : ms <= 250 ? "A" : ms <= 300 ? "B" : ms <= 380 ? "C" : "D"; }
+  function rankSchulte(sec, hard) {
+    var t = hard ? [24, 33, 44, 60] : [20, 28, 38, 52];
+    return sec <= t[0] ? "S" : sec <= t[1] ? "A" : sec <= t[2] ? "B" : sec <= t[3] ? "C" : "D";
+  }
+  function rankStop(diff) { var d = Math.abs(diff); return d <= 0.05 ? "S" : d <= 0.15 ? "A" : d <= 0.30 ? "B" : d <= 0.60 ? "C" : "D"; }
+  function rankStroop(score) { return score >= 450 ? "S" : score >= 340 ? "A" : score >= 240 ? "B" : score >= 140 ? "C" : "D"; }
+  function rankFromPoints(p) { return p >= 90 ? "S" : p >= 70 ? "A" : p >= 50 ? "B" : p >= 30 ? "C" : "D"; }
+  function rankBadge(r, big) { return '<span class="rt-rank ' + (r || "none") + (big ? " big" : "") + '">' + (r || "－") + "</span>"; }
+
+  function fmtMs(v) { return Math.round(v) + "ms"; }
+  function fmtSec(v) { return v.toFixed(2) + "秒"; }
+
+  // 種目ごとの「自己ベスト」（ランク判定に使う値）
+  function bestRankOf(ev) {
+    var b = save.best;
+    if (ev === "reaction") return b.reaction == null ? null : rankReaction(b.reaction);
+    if (ev === "schulte") {
+      var cands = [];
+      if (b.schulte != null) cands.push(rankSchulte(b.schulte, false));
+      if (b.schulteHard != null) cands.push(rankSchulte(b.schulteHard, true));
+      if (!cands.length) return null;
+      cands.sort();
+      return cands[0];
+    }
+    if (ev === "stop") return b.stop == null ? null : rankStop(b.stop);
+    if (ev === "stroop") return b.stroop == null ? null : rankStroop(b.stroop);
+    return null;
+  }
+  function bestTextOf(ev) {
+    var b = save.best;
+    if (ev === "reaction") return b.reaction == null ? "記録なし" : "平均 " + fmtMs(b.reaction);
+    if (ev === "schulte") {
+      var parts = [];
+      if (b.schulte != null) parts.push(fmtSec(b.schulte));
+      if (b.schulteHard != null) parts.push("上級 " + fmtSec(b.schulteHard));
+      return parts.length ? parts.join(" / ") : "記録なし";
+    }
+    if (ev === "stop") return b.stop == null ? "記録なし" : "差 ±" + b.stop.toFixed(2) + "秒";
+    if (ev === "stroop") return b.stroop == null ? "記録なし" : b.stroop + "点";
+    return "";
+  }
+
+  function pushRecent(ev, entry) {
+    save.recent[ev].unshift(entry);
+    save.recent[ev] = save.recent[ev].slice(0, 5);
+    save.plays[ev] = (save.plays[ev] || 0) + 1;
+    save.totalPlays = (save.totalPlays || 0) + 1;
+  }
+
+  function renderHistory(ev) {
+    var box = $({ reaction: "histReaction", schulte: "histSchulte", stop: "histStop", stroop: "histStroop" }[ev]);
+    var list = save.recent[ev] || [];
+    var html = '<h4>最近の記録（最大5件）</h4>';
+    if (!list.length) html += '<div class="empty">まだ記録がありません</div>';
+    else {
+      html += "<ol>" + list.map(function (r) {
+        var txt;
+        if (ev === "reaction") txt = "平均 " + fmtMs(r.v);
+        else if (ev === "schulte") txt = fmtSec(r.v) + (r.hard ? "（上級）" : "") + "・ミス" + (r.miss || 0);
+        else if (ev === "stop") txt = (r.target || 5) + "秒：±" + Math.abs(r.v).toFixed(2) + "秒";
+        else txt = r.v + "点（" + (r.correct || 0) + "問正解）";
+        return "<li>" + txt + " " + rankBadge(r.rank) .replace('class="rt-rank', 'style="min-width:1.6em;height:1.6em;font-size:0.8rem" class="rt-rank') + "</li>";
+      }).join("") + "</ol>";
+    }
+    box.innerHTML = html;
+  }
+
+  function renderBests() {
+    $("bestReaction").textContent = "自己ベスト：" + bestTextOf("reaction");
+    $("bestSchulte").textContent = "自己ベスト：" + bestTextOf("schulte");
+    $("bestStop").textContent = "自己ベスト：" + bestTextOf("stop");
+    $("bestStroop").textContent = "自己ベスト：" + bestTextOf("stroop");
+    $("rxBest").textContent = save.best.reaction == null ? "--" : fmtMs(save.best.reaction);
+    var sb = save.schulteKeep ? save.best.schulteHard : save.best.schulte;
+    $("scBest").textContent = sb == null ? "--" : fmtSec(sb);
+    EVENTS.forEach(renderHistory);
+    renderOverall();
+  }
+
+  /* ===== 総合ランク ===== */
+  var TITLES = {
+    reaction: { t: "電光石火のスプリンター", d: "緑に変わった瞬間に反応できる、スタートダッシュ型の持ち主です。とっさの判断や動き出しの速さに自信を持ってよさそうです。" },
+    schulte: { t: "視野の広いサーチャー", d: "広い範囲を一度に見わたして目的を見つけ出すのが得意なタイプ。たくさんの情報の中から必要なものを素早く拾えます。" },
+    stop: { t: "精密な体内時計マスター", d: "時間の流れを感覚で正確にとらえられるタイプ。焦らず一定のリズムを刻む落ち着きが武器です。" },
+    stroop: { t: "冷静沈着のカラー判定士", d: "まぎらわしい情報に引っぱられず、必要な情報だけを選び取るのが得意なタイプ。頭の切り替えが速く正確です。" }
+  };
+  function renderOverall() {
+    var grid = $("overallGrid");
+    var recorded = [];
+    grid.innerHTML = EVENTS.map(function (ev) {
+      var r = bestRankOf(ev);
+      if (r) recorded.push({ ev: ev, rank: r, pts: RANK_POINTS[r] });
+      return '<div class="rt-ocard" data-ev="' + ev + '"><span class="nm">' + EV_NAMES[ev] + '</span>' + rankBadge(r, true) +
+        '<span class="bv">' + bestTextOf(ev) + '</span><span class="rk-label">' + (r ? "ランク " + r : "未挑戦") + '</span>' +
+        '<button type="button" class="rt-btn go-btn" data-goto="' + ev + '">' + (r ? "挑戦する" : "挑戦してみる") + "</button></div>";
+    }).join("");
+    $("overallPlays").textContent = "プレイ回数：" + (save.totalPlays || 0) + "回";
+    var sub = $("tabOverallSub");
+    var card = $("overallCard");
+    if (recorded.length < 2) {
+      sub.textContent = "診断カード";
+      card.innerHTML = '<div class="lbl">総合ランク</div><div class="rt-overall-rankwrap">' + rankBadge(null, true) + '</div>' +
+        '<div class="title">あと' + (2 - recorded.length) + '種目で診断できます</div>' +
+        '<p class="desc">2種目以上の記録がそろうと、総合スコア・総合ランク・称号が表示されます。まずは好きな種目から挑戦してみましょう。</p>';
+      return;
+    }
+    var sum = recorded.reduce(function (a, x) { return a + x.pts; }, 0);
+    var score = Math.round(sum / recorded.length);
+    var rank = rankFromPoints(score);
+    sub.textContent = "総合 " + rank;
+    var sorted = recorded.slice().sort(function (a, b) { return b.pts - a.pts; });
+    var title, desc;
+    var allTop = recorded.length === 4 && recorded.every(function (x) { return x.pts >= 80; });
+    if (allTop) {
+      title = "万能オールラウンダー";
+      desc = "4種目すべてでAランク以上。反応の速さ、視野の広さ、体内時計、判断力が高いレベルでそろった、まさに万能タイプです！";
+    } else if (sorted.length > 1 && sorted[0].pts === sorted[sorted.length - 1].pts) {
+      title = "バランス感覚の持ち主";
+      desc = "記録のある種目がどれも同じくらいのランク。かたよりのない、安定したバランス型です。どれか1種目を伸ばすと総合ランクも上がります。";
+    } else {
+      var top = sorted.filter(function (x) { return x.pts === sorted[0].pts; });
+      var pick = TITLES[top[0].ev];
+      title = top.length > 1 ? top.map(function (x) { return TITLES[x.ev].t; }).join(" ＆ ") : pick.t;
+      desc = pick.d;
+      if (recorded.length < 4) desc += "（残り" + (4 - recorded.length) + "種目も記録すると、より正確な診断になります）";
+    }
+    var rankMsg = { S: "すばらしい！トップクラスの記録です。", A: "とても良い記録です！", B: "平均以上の良いペースです。", C: "練習すればまだまだ伸びます。", D: "まずは気軽に続けてみましょう。" }[rank];
+    card.innerHTML = '<div class="lbl">総合ランク（' + recorded.length + '種目の自己ベストから算出）</div>' +
+      '<div class="rt-overall-rankwrap">' + rankBadge(rank, true) + '</div>' +
+      '<div class="score">' + score + '<small> / 100点</small></div>' +
+      '<div class="rt-meter" aria-hidden="true"><div style="width:' + score + '%"></div></div>' +
+      '<div class="title">称号：' + title + '</div>' +
+      '<p class="desc">' + rankMsg + desc + "</p>";
+    card.dataset.rank = rank;
+    card.dataset.score = String(score);
+  }
+
+  /* ===== 画面切替 ===== */
+  var currentView = "reaction";
+  function showView(v) {
+    if (["reaction", "schulte", "stop", "stroop", "overall"].indexOf(v) < 0) return;
+    if (v !== currentView) stopAllRunning();
+    currentView = v;
+    ["reaction", "schulte", "stop", "stroop", "overall"].forEach(function (k) {
+      $("view-" + k).classList.toggle("rt-hidden", k !== v);
+      $("tab-" + k).setAttribute("aria-selected", k === v ? "true" : "false");
+    });
+    if (v === "overall") renderOverall();
+  }
+  function stopAllRunning() {
+    rxAbort();
+    scAbort();
+    swAbort();
+    stAbort();
+  }
+
+  /* ===== ① 瞬間反応 ===== */
+  var rx = { state: "idle", times: [], early: 0, timer: 0, goAt: 0, delay: 0 };
+  function rxSetPad(cls, main, sub) {
+    var p = $("rxPad");
+    p.className = "rt-pad " + cls;
+    $("rxPadMain").textContent = main;
+    $("rxPadSub").textContent = sub;
+  }
+  function rxRenderTrials() {
+    var fastest = rx.times.length ? Math.min.apply(null, rx.times) : null;
+    var html = "";
+    for (var i = 0; i < 5; i++) {
+      var t = rx.times[i];
+      var isFast = t != null && rx.times.length === 5 && t === fastest;
+      html += '<div class="rt-trial' + (isFast ? " fastest" : "") + '"><span class="n">' + (i + 1) + '回目</span><span class="t">' + (t != null ? fmtMs(t) : "--") + "</span></div>";
+    }
+    $("rxTrials").innerHTML = html;
+    $("rxCount").textContent = rx.times.length + " / 5";
+    $("rxLast").textContent = rx.times.length ? fmtMs(rx.times[rx.times.length - 1]) : "--";
+    $("rxEarly").textContent = String(rx.early);
+  }
+  function rxAbort() {
+    clearTimeout(rx.timer);
+    if (rx.state === "wait" || rx.state === "go" || rx.state === "hit" || rx.state === "early") {
+      rx.state = "idle";
+      rx.times = []; rx.early = 0;
+      rxSetPad("idle", "タップしてスタート", "緑に変わったら、できるだけ早くタップ！");
+      rxRenderTrials();
+    }
+  }
+  function rxBeginTrial() {
+    rx.state = "wait";
+    rxSetPad("wait", "待って…", "緑に変わるまで押さないで！");
+    rx.delay = 1500 + Math.random() * 2700;
+    clearTimeout(rx.timer);
+    rx.timer = setTimeout(function () {
+      if (rx.state !== "wait") return;
+      rx.state = "go";
+      rxSetPad("go", "今すぐタップ！", "");
+      rx.goAt = now();
+      sfx.cue();
+    }, rx.delay);
+  }
+  function rxStartSession() {
+    rx.times = []; rx.early = 0;
+    $("rxResult").innerHTML = "";
+    rxRenderTrials();
+    sfx.start();
+    rxBeginTrial();
+  }
+  function rxFinish() {
+    rx.state = "done";
+    var avg = rx.times.reduce(function (a, b) { return a + b; }, 0) / rx.times.length;
+    avg = Math.round(avg);
+    var fastest = Math.min.apply(null, rx.times);
+    var rank = rankReaction(avg);
+    var isBest = save.best.reaction == null || avg < save.best.reaction;
+    if (isBest) save.best.reaction = avg;
+    pushRecent("reaction", { v: avg, fastest: fastest, rank: rank, times: rx.times.slice() });
+    persist();
+    var comment = { S: "電光石火の反応です！", A: "とても速い反応です！", B: "平均的で良い反応です。", C: "もう少し速くできそう！", D: "リラックスして再挑戦してみよう。" }[rank];
+    rxSetPad("done", "結果：平均 " + fmtMs(avg) + "（ランク " + rank + "）", "タップするともう一度挑戦できます");
+    $("rxResult").innerHTML = '<div class="rt-result" id="rxResultCard"><div class="rt-result-head">' + rankBadge(rank, true) +
+      '<div><h4>5回の平均 ' + fmtMs(avg) + (isBest ? '<span class="rt-newbest">自己ベスト更新！</span>' : "") + '</h4><span class="rt-result-comment">' + comment + "</span></div></div>" +
+      "<p>各回のタイム：" + rx.times.map(function (t) { return fmtMs(t); }).join("、") + "</p>" +
+      "<p>最速タイム：" + fmtMs(fastest) + "　／　フライング：" + rx.early + "回</p>" +
+      '<div class="rt-actions"><button type="button" class="rt-btn primary" id="rxAgain">もう一度挑戦</button><button type="button" class="rt-btn gold" data-goto="overall">総合ランクを見る</button></div></div>';
+    rxRenderTrials();
+    renderBests();
+    sfx.fanfare();
+  }
+  function rxPress() {
+    if (currentView !== "reaction") return;
+    if (rx.state === "idle" || rx.state === "done") { rxStartSession(); return; }
+    if (rx.state === "wait") {
+      clearTimeout(rx.timer);
+      rx.early++;
+      rx.state = "early";
+      rxSetPad("early", "フライング！やり直し", "タップするともう一度この回を待ちます（" + (rx.times.length + 1) + "回目）");
+      rxRenderTrials();
+      sfx.buzz();
+      return;
+    }
+    if (rx.state === "early") { rxBeginTrial(); sfx.tick(); return; }
+    if (rx.state === "go") {
+      var rt = Math.max(1, Math.round(now() - rx.goAt));
+      rx.times.push(rt);
+      sfx.tick();
+      rxRenderTrials();
+      if (rx.times.length >= 5) { rxFinish(); return; }
+      rx.state = "hit";
+      rxSetPad("hit", fmtMs(rt), "次の回の準備中…");
+      clearTimeout(rx.timer);
+      rx.timer = setTimeout(function () { if (rx.state === "hit") rxBeginTrial(); }, 900);
+      return;
+    }
+  }
+  $("rxPad").addEventListener("pointerdown", function (e) { if (e.button != null && e.button !== 0) return; e.preventDefault(); rxPress(); });
+  $("rxPad").addEventListener("click", function (e) { if (e.detail === 0) rxPress(); });
+  $("rxPad").addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  rxRenderTrials();
+
+  /* ===== ② 数字早押し ===== */
+  var sc = { state: "idle", next: 1, miss: 0, startAt: 0, raf: 0, hard: false, cells: [] };
+  function scBuildGrid(preview) {
+    var nums = [];
+    for (var i = 1; i <= 25; i++) nums.push(i);
+    for (var j = nums.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = nums[j]; nums[j] = nums[k]; nums[k] = tmp; }
+    var g = $("scGrid");
+    g.innerHTML = nums.map(function (n) { return '<button type="button" class="rt-cell" data-n="' + n + '">' + n + "</button>"; }).join("");
+    sc.cells = Array.prototype.slice.call(g.querySelectorAll(".rt-cell"));
+    if (preview) sc.cells.forEach(function (c) { c.disabled = true; });
+  }
+  function scTick() {
+    if (sc.state !== "running") return;
+    $("scTime").textContent = fmtSec((now() - sc.startAt) / 1000);
+    sc.raf = requestAnimationFrame(scTick);
+  }
+  function scAbort() {
+    if (sc.state === "running") {
+      cancelAnimationFrame(sc.raf);
+      sc.state = "idle";
+      scShowCover("1 → 2 → 3 → … → 25 の順にタップ！", "スタート");
+      $("scRestart").classList.add("rt-hidden");
+    }
+  }
+  function scShowCover(msg, btn) {
+    var c = $("scCover");
+    c.classList.remove("rt-hidden");
+    c.querySelector("p").textContent = msg;
+    $("scStart").textContent = btn;
+  }
+  function scStart() {
+    sc.state = "running";
+    sc.next = 1; sc.miss = 0;
+    sc.hard = !!$("scKeep").checked;
+    scBuildGrid(false);
+    $("scCover").classList.add("rt-hidden");
+    $("scNext").textContent = "1";
+    $("scMiss").textContent = "0";
+    $("scTime").textContent = "0.00秒";
+    $("scResult").innerHTML = "";
+    $("scRestart").classList.remove("rt-hidden");
+    sfx.start();
+    sc.startAt = now();
+    cancelAnimationFrame(sc.raf);
+    sc.raf = requestAnimationFrame(scTick);
+  }
+  function scFinish() {
+    var sec = Math.round((now() - sc.startAt) / 10) / 100;
+    cancelAnimationFrame(sc.raf);
+    sc.state = "done";
+    $("scTime").textContent = fmtSec(sec);
+    $("scNext").textContent = "完了";
+    var rank = rankSchulte(sec, sc.hard);
+    var key = sc.hard ? "schulteHard" : "schulte";
+    var isBest = save.best[key] == null || sec < save.best[key];
+    if (isBest) save.best[key] = sec;
+    pushRecent("schulte", { v: sec, miss: sc.miss, hard: sc.hard, rank: rank });
+    persist();
+    var comment = { S: "驚異的なスピード！", A: "とても速い！", B: "良いペースです。", C: "慣れるともっと速くなります。", D: "あわてず順番に探してみよう。" }[rank];
+    $("scResult").innerHTML = '<div class="rt-result" id="scResultCard"><div class="rt-result-head">' + rankBadge(rank, true) +
+      '<div><h4>タイム ' + fmtSec(sec) + (sc.hard ? "（上級）" : "") + (isBest ? '<span class="rt-newbest">自己ベスト更新！</span>' : "") + '</h4><span class="rt-result-comment">' + comment + "</span></div></div>" +
+      "<p>ミス：" + sc.miss + "回　／　1個あたり平均 " + (sec / 25).toFixed(2) + "秒</p>" +
+      '<div class="rt-actions"><button type="button" class="rt-btn primary" id="scAgain">もう一度挑戦</button><button type="button" class="rt-btn gold" data-goto="overall">総合ランクを見る</button></div></div>';
+    scShowCover("タイム " + fmtSec(sec) + "　ランク " + rank, "もう一度");
+    $("scRestart").classList.add("rt-hidden");
+    renderBests();
+    sfx.fanfare();
+  }
+  $("scGrid").addEventListener("pointerdown", function (e) {
+    var c = e.target.closest ? e.target.closest(".rt-cell") : null;
+    if (!c || sc.state !== "running") return;
+    e.preventDefault();
+    scTap(c);
+  });
+  $("scGrid").addEventListener("click", function (e) {
+    if (e.detail !== 0) return;
+    var c = e.target.closest ? e.target.closest(".rt-cell") : null;
+    if (!c || sc.state !== "running") return;
+    scTap(c);
+  });
+  function scTap(c) {
+    var n = parseInt(c.dataset.n, 10);
+    if (n === sc.next) {
+      if (!sc.hard) c.classList.add("cleared");
+      c.dataset.done = "1";
+      sc.next++;
+      sfx.tick();
+      if (sc.next > 25) { scFinish(); return; }
+      $("scNext").textContent = String(sc.next);
+    } else {
+      sc.miss++;
+      $("scMiss").textContent = String(sc.miss);
+      c.classList.remove("miss");
+      void c.offsetWidth;
+      c.classList.add("miss");
+      sfx.buzz();
+    }
+  }
+  $("scStart").addEventListener("click", scStart);
+  $("scRestart").addEventListener("click", function () { cancelAnimationFrame(sc.raf); scStart(); });
+  $("scKeep").addEventListener("change", function () {
+    save.schulteKeep = $("scKeep").checked; persist();
+    if (sc.state === "running") { cancelAnimationFrame(sc.raf); scStart(); }
+    renderBests();
+  });
+  scBuildGrid(true);
+
+  /* ===== ③ ストップウォッチ ===== */
+  var sw = { state: "idle", target: save.stopTarget, startAt: 0, raf: 0 };
+  function swRenderTarget() {
+    $("swT5").setAttribute("aria-pressed", sw.target === 5 ? "true" : "false");
+    $("swT10").setAttribute("aria-pressed", sw.target === 10 ? "true" : "false");
+  }
+  function swResetDisplay() {
+    $("swTime").textContent = "0.00";
+    $("swTime").className = "rt-sw-time";
+    $("swNote").textContent = "目標 " + sw.target.toFixed(2) + "秒 ぴったりで止めよう";
+    $("swBtn").textContent = "スタート";
+    $("swBtn").className = "rt-btn primary rt-sw-btn";
+  }
+  function swTick() {
+    if (sw.state !== "running") return;
+    var el = (now() - sw.startAt) / 1000;
+    var hideAfter = sw.target === 5 ? 2 : 3;
+    if (el >= hideAfter) {
+      $("swTime").textContent = "??.??";
+      $("swTime").classList.add("hidden-time");
+      $("swNote").textContent = "表示はかくれました。心の中で数えて止めよう！";
+    } else {
+      $("swTime").textContent = el.toFixed(2);
+    }
+    sw.raf = requestAnimationFrame(swTick);
+  }
+  function swAbort() {
+    if (sw.state === "running") { cancelAnimationFrame(sw.raf); sw.state = "idle"; swResetDisplay(); }
+  }
+  function swStart() {
+    sw.state = "running";
+    $("swResult").innerHTML = "";
+    $("swTime").className = "rt-sw-time";
+    $("swTime").textContent = "0.00";
+    $("swNote").textContent = "計測中… 目標 " + sw.target.toFixed(2) + "秒";
+    $("swBtn").textContent = "ストップ！";
+    $("swBtn").className = "rt-btn rt-sw-btn stop";
+    sfx.start();
+    sw.startAt = now();
+    cancelAnimationFrame(sw.raf);
+    sw.raf = requestAnimationFrame(swTick);
+  }
+  function swStop() {
+    var el = Math.round((now() - sw.startAt) / 10) / 100;
+    cancelAnimationFrame(sw.raf);
+    sw.state = "done";
+    var diff = Math.round((el - sw.target) * 100) / 100;
+    var ad = Math.abs(diff);
+    var rank = rankStop(diff);
+    var comment = ad <= 0.05 ? "神業！" : ad <= 0.15 ? "すごい！" : ad <= 0.30 ? "お見事！" : ad <= 0.60 ? "おしい！もう少し。" : "リズムを意識して再挑戦！";
+    var isBest = save.best.stop == null || ad < save.best.stop;
+    if (isBest) save.best.stop = ad;
+    pushRecent("stop", { v: diff, target: sw.target, stopped: el, rank: rank });
+    persist();
+    $("swTime").textContent = el.toFixed(2);
+    $("swTime").className = "rt-sw-time result";
+    var sign = diff > 0 ? "+" : diff < 0 ? "−" : "±";
+    $("swNote").textContent = "目標 " + sw.target.toFixed(2) + "秒 との差：" + sign + ad.toFixed(2) + "秒";
+    $("swBtn").textContent = "もう一度スタート";
+    $("swBtn").className = "rt-btn primary rt-sw-btn";
+    var dir = diff > 0 ? "少し遅かった" : diff < 0 ? "少し早かった" : "ぴったり";
+    $("swResult").innerHTML = '<div class="rt-result" id="swResultCard"><div class="rt-result-head">' + rankBadge(rank, true) +
+      '<div><h4>止めた時間 ' + fmtSec(el) + (isBest ? '<span class="rt-newbest">自己ベスト更新！</span>' : "") + '</h4><span class="rt-result-comment">' + comment + "</span></div></div>" +
+      "<p>目標 " + sw.target.toFixed(2) + "秒 との差：" + sign + ad.toFixed(2) + "秒（" + dir + "）</p>" +
+      '<div class="rt-actions"><button type="button" class="rt-btn gold" data-goto="overall">総合ランクを見る</button></div></div>';
+    renderBests();
+    if (rank === "S" || rank === "A") sfx.fanfare(); else sfx.correct();
+  }
+  function swPress() {
+    if (sw.state === "running") swStop();
+    else swStart();
+  }
+  $("swBtn").addEventListener("click", swPress);
+  [$("swT5"), $("swT10")].forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = parseInt(b.dataset.target, 10);
+      if (sw.state === "running") { cancelAnimationFrame(sw.raf); sw.state = "idle"; }
+      sw.target = t; save.stopTarget = t; persist();
+      swRenderTarget(); swResetDisplay(); $("swResult").innerHTML = ""; sfx.click();
+    });
+  });
+  swRenderTarget();
+
+  /* ===== ④ カラー判断 ===== */
+  var WORDS = ["あか", "あお", "みどり", "きいろ"];
+  var INK = ["#ff4d4d", "#4d8dff", "#3ddc84", "#ffd93b"];
+  var st = { state: "idle", startAt: 0, raf: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, word: 0, ink: 0, lastInk: -1 };
+  function stNext() {
+    var w = Math.floor(Math.random() * 4);
+    var ink;
+    do { ink = Math.floor(Math.random() * 4); } while (ink === w);
+    st.word = w; st.ink = ink;
+    var el = $("stWord");
+    el.textContent = WORDS[w];
+    el.style.color = INK[ink];
+    el.classList.remove("rt-hidden");
+  }
+  function stSetButtons(on) {
+    Array.prototype.forEach.call(document.querySelectorAll(".rt-color-btn"), function (b) { b.disabled = !on; });
+  }
+  function stRender() {
+    var total = st.correct + st.wrong;
+    $("stCorrect").textContent = String(st.correct);
+    $("stCombo").textContent = String(st.combo);
+    $("stAcc").textContent = total ? Math.round(st.correct / total * 100) + "%" : "--";
+  }
+  function stTick() {
+    if (st.state !== "running") return;
+    var remain = Math.max(0, 30 - (now() - st.startAt) / 1000);
+    $("stRemain").textContent = remain.toFixed(1) + "秒";
+    $("stBar").style.width = (remain / 30 * 100) + "%";
+    if (remain <= 0) { stFinish(); return; }
+    st.raf = requestAnimationFrame(stTick);
+  }
+  function stAbort() {
+    if (st.state === "running") {
+      cancelAnimationFrame(st.raf);
+      st.state = "idle";
+      stSetButtons(false);
+      $("stWord").classList.add("rt-hidden");
+      $("stMsg").textContent = "「スタート」を押すと30秒チャレンジが始まります";
+      $("stStart").classList.remove("rt-hidden");
+      $("stRemain").textContent = "30.0秒";
+      $("stBar").style.width = "100%";
+    }
+  }
+  function stStart() {
+    st.state = "running";
+    st.correct = 0; st.wrong = 0; st.combo = 0; st.maxCombo = 0;
+    stRender();
+    $("stResult").innerHTML = "";
+    $("stFeedback").textContent = "";
+    $("stMsg").textContent = "文字の「色」と同じボタンを押そう！";
+    $("stStart").classList.add("rt-hidden");
+    stSetButtons(true);
+    stNext();
+    sfx.start();
+    st.startAt = now();
+    cancelAnimationFrame(st.raf);
+    st.raf = requestAnimationFrame(stTick);
+  }
+  function stAnswer(idx) {
+    if (st.state !== "running") return;
+    var fb = $("stFeedback");
+    if (idx === st.ink) {
+      st.correct++; st.combo++;
+      if (st.combo > st.maxCombo) st.maxCombo = st.combo;
+      fb.textContent = st.combo >= 3 ? "正解！ " + st.combo + "コンボ" : "正解！";
+      fb.className = "rt-stroop-feedback ok";
+      sfx.correct();
+    } else {
+      st.wrong++; st.combo = 0;
+      fb.textContent = "おしい！ 正解は「" + WORDS[st.ink] + "」";
+      fb.className = "rt-stroop-feedback ng";
+      sfx.buzz();
+    }
+    stRender();
+    stNext();
+  }
+  function stFinish() {
+    cancelAnimationFrame(st.raf);
+    st.state = "done";
+    stSetButtons(false);
+    $("stRemain").textContent = "0.0秒";
+    $("stBar").style.width = "0%";
+    $("stWord").classList.add("rt-hidden");
+    $("stMsg").textContent = "タイムアップ！";
+    $("stStart").textContent = "もう一度挑戦";
+    $("stStart").classList.remove("rt-hidden");
+    var total = st.correct + st.wrong;
+    var acc = total ? st.correct / total : 0;
+    var score = Math.round(st.correct * 10 * (0.5 + 0.5 * acc) + st.maxCombo * 2);
+    var rank = rankStroop(score);
+    var isBest = save.best.stroop == null || score > save.best.stroop;
+    if (isBest) save.best.stroop = score;
+    pushRecent("stroop", { v: score, correct: st.correct, wrong: st.wrong, rank: rank });
+    persist();
+    var comment = { S: "驚異の判断力！", A: "すばやい切り替えです！", B: "良いペースです。", C: "色だけに注目すると伸びます。", D: "まずは正確さを意識してみよう。" }[rank];
+    $("stResult").innerHTML = '<div class="rt-result" id="stResultCard"><div class="rt-result-head">' + rankBadge(rank, true) +
+      '<div><h4>スコア ' + score + '点' + (isBest ? '<span class="rt-newbest">自己ベスト更新！</span>' : "") + '</h4><span class="rt-result-comment">' + comment + "</span></div></div>" +
+      "<p>正解 " + st.correct + "問　／　ミス " + st.wrong + "問　／　正解率 " + (total ? Math.round(acc * 100) : 0) + "%　／　最大コンボ " + st.maxCombo + "</p>" +
+      '<div class="rt-actions"><button type="button" class="rt-btn gold" data-goto="overall">総合ランクを見る</button></div></div>';
+    renderBests();
+    sfx.fanfare();
+  }
+  $("stStart").addEventListener("click", stStart);
+  Array.prototype.forEach.call(document.querySelectorAll(".rt-color-btn"), function (b) {
+    b.addEventListener("pointerdown", function (e) { if (b.disabled) return; e.preventDefault(); stAnswer(parseInt(b.dataset.color, 10)); });
+    b.addEventListener("click", function (e) { if (e.detail === 0 && !b.disabled) stAnswer(parseInt(b.dataset.color, 10)); });
+  });
+
+  /* ===== キーボード ===== */
+  window.addEventListener("keydown", function (e) {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "Space" || e.key === " " || e.key === "Spacebar") {
+      if (currentView === "reaction") { e.preventDefault(); rxPress(); }
+      else if (currentView === "stop") { e.preventDefault(); swPress(); }
+      return;
+    }
+    if (currentView === "stroop" && /^[1-4]$/.test(e.key)) {
+      e.preventDefault();
+      stAnswer(parseInt(e.key, 10) - 1);
+    }
+  });
+
+  /* ===== タブ・共通ボタン ===== */
+  Array.prototype.forEach.call(document.querySelectorAll(".rt-tab"), function (b) {
+    b.addEventListener("click", function () { sfx.click(); showView(b.dataset.view); });
+  });
+  $("btnOverallTop").addEventListener("click", function () { sfx.click(); showView("overall"); $("view-overall").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (g) { sfx.click(); showView(g.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (e.target.id === "rxAgain") { rxStartSession(); }
+    if (e.target.id === "scAgain") { scStart(); }
+  });
+  function renderSound() {
+    var b = $("btnSound");
+    b.setAttribute("aria-pressed", save.sound ? "true" : "false");
+    b.textContent = save.sound ? "🔊 効果音 ON" : "🔇 効果音 OFF";
+  }
+  $("btnSound").addEventListener("click", function () { save.sound = !save.sound; persist(); renderSound(); if (save.sound) sfx.click(); });
+  var resetArmed = false, resetTimer = 0;
+  $("btnResetStats").addEventListener("click", function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      $("btnResetStats").textContent = "本当にリセットする（もう一度押す）";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; $("btnResetStats").textContent = "記録をリセット"; }, 4000);
+      return;
+    }
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    var sound = save.sound;
+    save = defaultSave();
+    save.sound = sound;
+    persist();
+    $("btnResetStats").textContent = "記録をリセット";
+    $("resetNote").textContent = "このゲームの記録をリセットしました。";
+    $("scKeep").checked = false;
+    sw.target = 5; swRenderTarget(); swResetDisplay();
+    renderBests();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && rx.state === "go") {
+      // 画面が隠れた間のタイムは不正確になるため、この回だけやり直す
+      rx.state = "early";
+      rxSetPad("early", "一時中断しました", "タップするともう一度この回を待ちます");
+    }
+  });
+
+  // 動作確認用（外部からは読み取りのみ）
+  window.__reflexDebug = function () {
+    return {
+      view: currentView,
+      reaction: { state: rx.state, times: rx.times.slice(), early: rx.early, delay: rx.delay },
+      schulte: { state: sc.state, next: sc.next, miss: sc.miss, hard: sc.hard, order: sc.cells.map(function (c) { return parseInt(c.dataset.n, 10); }) },
+      stop: { state: sw.state, target: sw.target },
+      stroop: { state: st.state, correct: st.correct, wrong: st.wrong, combo: st.combo, word: st.word, ink: st.ink },
+      save: JSON.parse(JSON.stringify(save))
+    };
+  };
+
+  $("scKeep").checked = !!save.schulteKeep;
+  renderSound();
+  renderBests();
+  showView("reaction");
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

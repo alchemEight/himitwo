@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>漢字・ことわざ・四字熟語クイズ | ひみつの空間</title>
+<meta name="description" content="難読漢字の読み、ことわざ・慣用句、四字熟語の全300問に挑戦できる無料の日本語クイズです。10問チャレンジ、エンドレス練習、苦手復習モードと、正解したことばが集まる「ことば図鑑」つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+
+/* ===== 漢字・ことわざ・四字熟語クイズ UI ===== */
+.kq-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.kq-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.kq-title { margin: 0; font-size: 1.25rem; }
+.kq-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.kq-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.kq-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 6px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.95rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.kq-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.kq-btn:active { transform: translateY(1px); }
+.kq-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.kq-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.kq-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.kq-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.kq-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.kq-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+.kq-panel {
+  padding: 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.kq-setup { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.kq-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.kq-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.kq-seg .kq-btn { flex: 1 1 auto; padding: 6px 10px; }
+.kq-seg .kq-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.kq-seg .kq-btn[aria-pressed="false"] { color: #c3cdea; }
+.kq-note { margin: 8px 0 0; color: #aebbe0; font-size: 0.88rem; min-height: 1.4em; }
+.kq-start-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.kq-start-row .kq-btn { flex: 1 1 180px; min-height: 48px; font-size: 1.02rem; }
+.kq-hidden { display: none !important; }
+
+.kq-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px;
+}
+.kq-stat {
+  padding: 8px 6px; text-align: center;
+  border: 1px solid #2a3a66; border-radius: 10px; background: #141f3a;
+}
+.kq-stat span { display: block; color: #b9c8ee; font-size: 0.76rem; }
+.kq-stat b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .kq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.kq-play-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  margin: 0 0 10px; color: #d5def0; font-size: 0.92rem;
+}
+.kq-progress {
+  height: 10px; border-radius: 999px; overflow: hidden; margin: 0 0 12px;
+  border: 1px solid #3d4d73; background: #0b1224;
+}
+.kq-progress > div { height: 100%; width: 0; background: linear-gradient(90deg, #3f6fd8, #7ea2f2); transition: width 0.3s ease; }
+.kq-qcard {
+  padding: 18px 16px; margin: 0 0 12px; text-align: center;
+  border: 1px solid #3d4d73; border-radius: 14px;
+  background: radial-gradient(circle at 50% 0%, #1d2d52, #121c36 70%);
+}
+.kq-qmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+.kq-chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid #4c6396; background: #22325a; color: #dbe6ff; font-size: 0.8rem; font-weight: bold;
+}
+.kq-chip.weak { border-color: #c98a4a; color: #ffd7a8; background: #3a2c22; }
+.kq-qlabel { margin: 0 0 6px; color: #b9c8ee; font-size: 0.9rem; }
+.kq-prompt {
+  margin: 0; font-size: clamp(1.6rem, 6vw, 2.6rem); line-height: 1.45; font-weight: bold;
+  letter-spacing: 0.04em; overflow-wrap: anywhere; word-break: break-word;
+}
+.kq-prompt.small { font-size: clamp(1.15rem, 4.2vw, 1.6rem); font-weight: bold; letter-spacing: 0; }
+.kq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+@media (max-width: 420px) { .kq-choices { grid-template-columns: 1fr; } }
+.kq-choice {
+  display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px;
+  border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; color: #f5f7ff;
+  font-size: 1.15rem; text-align: left; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.kq-choice:hover:not(:disabled) { border-color: #b9c8ee; background: #22325a; }
+.kq-choice:disabled { cursor: default; opacity: 1; }
+.kq-num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; background: #0f1830; border: 1px solid #4c6396;
+  color: #dbe6ff; font-size: 0.9rem; font-weight: bold;
+}
+.kq-choice-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+.kq-choice.correct { background: #1d4d35; border-color: #5ddea0; box-shadow: inset 0 0 0 1px #5ddea0; }
+.kq-choice.wrong { background: #5a2430; border-color: #ff8a9a; box-shadow: inset 0 0 0 1px #ff8a9a; }
+.kq-choice.dim { opacity: 0.62; }
+.kq-keyhint { margin: 0 0 12px; color: #9aa8cc; font-size: 0.82rem; text-align: center; }
+
+.kq-feedback {
+  padding: 14px; margin: 0 0 12px;
+  border: 1px solid #3d4d73; border-radius: 12px; background: #141f3a;
+}
+.kq-feedback.ok { border-color: #3f9d6e; }
+.kq-feedback.ng { border-color: #c45b6c; }
+.kq-judge { margin: 0 0 6px; font-size: 1.2rem; font-weight: bold; }
+.kq-feedback.ok .kq-judge { color: #7ddea8; }
+.kq-feedback.ng .kq-judge { color: #ff9aaa; }
+.kq-answerline { margin: 0 0 6px; font-size: 1.05rem; }
+.kq-answerline b { color: #ffe08a; }
+.kq-reading { margin: 0 0 6px; color: #d5def0; }
+.kq-expl { margin: 0; line-height: 1.85; color: #e6ecfb; }
+.kq-example { margin: 6px 0 0; color: #c9d4f0; line-height: 1.8; }
+.kq-next-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kq-next-row .kq-btn { flex: 1 1 160px; min-height: 46px; }
+
+.kq-result {
+  padding: 18px 16px; margin: 0 0 12px; text-align: center;
+  border: 1px solid #b8963a; border-radius: 14px; background: #1a2038;
+}
+.kq-result h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.kq-rank { margin: 4px 0; font-size: 3rem; line-height: 1.1; font-weight: bold; color: #ffd76a; }
+.kq-result p { margin: 4px 0; }
+.kq-review-list { list-style: none; margin: 12px 0 0; padding: 0; text-align: left; }
+.kq-review-list li {
+  padding: 8px 10px; margin: 0 0 6px; border-radius: 8px; border: 1px solid #2a3a66; background: #141f3a;
+  line-height: 1.6;
+}
+.kq-review-list li.ng { border-color: #8a4552; }
+.kq-review-list li.ok { border-color: #2f6d50; }
+
+.kq-book-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.kq-book-head h3 { margin: 0; font-size: 1.15rem; }
+.kq-book-progress { margin: 10px 0 6px; color: #d5def0; font-size: 0.95rem; }
+.kq-book-bar {
+  height: 12px; border-radius: 999px; overflow: hidden; margin: 0 0 12px;
+  border: 1px solid #3d4d73; background: #0b1224;
+}
+.kq-book-bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #c9a227, #ffe08a); transition: width 0.3s ease; }
+.kq-book-tools { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 12px; }
+.kq-search {
+  width: 100%; min-height: 42px; padding: 8px 12px;
+  border: 1px solid #3d4d73; border-radius: 9px; background: #0f1830; color: #f5f7ff; font-size: 1rem;
+}
+.kq-search::placeholder { color: #8ea0c8; }
+.kq-book-count { margin: 0 0 8px; color: #aebbe0; font-size: 0.88rem; }
+.kq-book-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 760px) { .kq-book-list { grid-template-columns: 1fr 1fr; } }
+.kq-entry {
+  padding: 10px 12px; border: 1px solid #2a3a66; border-radius: 10px; background: #121c36; min-width: 0;
+}
+.kq-entry.locked { background: #10182c; color: #9aa8cc; }
+.kq-entry-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.kq-entry-word { font-size: 1.2rem; font-weight: bold; overflow-wrap: anywhere; }
+.kq-entry-read { color: #ffe08a; font-size: 0.95rem; }
+.kq-entry p { margin: 4px 0 0; line-height: 1.75; font-size: 0.94rem; }
+.kq-lock { letter-spacing: 0.2em; color: #8ea0c8; font-weight: bold; }
+.kq-more { display: flex; justify-content: center; margin-top: 10px; }
+.kq-genre-mini { font-size: 0.75rem; color: #b9c8ee; }
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="kq-topbar">
+    <div class="kq-title-group">
+      <h2 class="kq-title">漢字・ことわざ・四字熟語クイズ</h2>
+      <span class="kq-badge">全300問</span>
+    </div>
+    <div class="kq-controls">
+      <button type="button" class="kq-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+      <button type="button" class="kq-btn gold" id="btnBook" aria-pressed="false" aria-controls="bookPanel">📖 ことば図鑑</button>
+    </div>
+  </div>
+
+  <p class="kq-lead">難読漢字の読み、ことわざ・慣用句、四字熟語の3ジャンルから、全300問の日本語クイズに挑戦できます。答えるたびに意味や使い方の解説が表示され、正解したことばは「ことば図鑑」に集まっていきます。</p>
+
+  <div class="kq-stats" aria-label="これまでの記録">
+    <div class="kq-stat"><span>正解済み</span><b id="statMastered">0 / 300</b></div>
+    <div class="kq-stat"><span>苦手な問題</span><b id="statWeak">0</b></div>
+    <div class="kq-stat"><span>10問のベスト</span><b id="statBest">-</b></div>
+    <div class="kq-stat"><span>最高連続正解</span><b id="statStreak">0</b></div>
+  </div>
+
+  <section class="kq-panel" id="setupPanel" aria-labelledby="setupTitle">
+    <h3 id="setupTitle" class="kq-hidden">クイズの設定</h3>
+    <div class="kq-setup">
+      <div>
+        <span class="kq-label" id="lblGenre">ジャンル</span>
+        <div class="kq-seg" role="group" aria-labelledby="lblGenre">
+          <button type="button" class="kq-btn" data-genre="mix" aria-pressed="true">全ジャンルミックス</button>
+          <button type="button" class="kq-btn" data-genre="kanji" aria-pressed="false">難読漢字</button>
+          <button type="button" class="kq-btn" data-genre="kotowaza" aria-pressed="false">ことわざ・慣用句</button>
+          <button type="button" class="kq-btn" data-genre="yoji" aria-pressed="false">四字熟語</button>
+        </div>
+      </div>
+      <div>
+        <span class="kq-label" id="lblFormat">出題形式</span>
+        <div class="kq-seg" role="group" aria-labelledby="lblFormat">
+          <button type="button" class="kq-btn" data-format="ten" aria-pressed="true">10問チャレンジ</button>
+          <button type="button" class="kq-btn" data-format="endless" aria-pressed="false">エンドレス練習</button>
+          <button type="button" class="kq-btn" data-format="weak" aria-pressed="false" id="btnWeakFormat">苦手復習モード（0）</button>
+        </div>
+        <p class="kq-note" id="formatNote">10問チャレンジ：10問の正解数でスコアとランク（S・A・B・C）が決まります。</p>
+      </div>
+    </div>
+    <div class="kq-start-row">
+      <button type="button" class="kq-btn primary" id="btnStart">▶ クイズを始める</button>
+    </div>
+    <p class="kq-note" id="setupMsg" role="status"></p>
+  </section>
+
+  <section class="kq-panel kq-hidden" id="playPanel" aria-label="クイズ">
+    <div class="kq-play-head">
+      <span id="playInfo">第1問</span>
+      <span id="playScore">正解 0</span>
+      <span id="playStreak">連続正解 0</span>
+    </div>
+    <div class="kq-progress" aria-hidden="true"><div id="playBar"></div></div>
+    <div class="kq-qcard">
+      <div class="kq-qmeta" id="qMeta"></div>
+      <p class="kq-qlabel" id="qLabel">この漢字の読みは？</p>
+      <p class="kq-prompt" id="qPrompt">欠伸</p>
+    </div>
+    <div class="kq-choices" id="choices" role="group" aria-label="選択肢"></div>
+    <p class="kq-keyhint">パソコンでは 1〜4 キーで回答、Enter または Space キーで次の問題へ進めます。</p>
+
+    <div class="kq-feedback kq-hidden" id="feedback" role="status" aria-live="polite">
+      <p class="kq-judge" id="fbJudge">正解！</p>
+      <p class="kq-answerline" id="fbAnswer"></p>
+      <p class="kq-reading" id="fbReading"></p>
+      <p class="kq-expl" id="fbExpl"></p>
+      <p class="kq-example" id="fbExample"></p>
+      <div class="kq-next-row">
+        <button type="button" class="kq-btn primary" id="btnNext">次の問題へ →</button>
+        <button type="button" class="kq-btn" id="btnQuit">やめる</button>
+      </div>
+    </div>
+    <div class="kq-next-row" id="quitRow">
+      <button type="button" class="kq-btn" id="btnQuitEarly">設定に戻る</button>
+    </div>
+  </section>
+
+  <section class="kq-result kq-hidden" id="resultPanel" aria-labelledby="resultTitle" tabindex="-1">
+    <h3 id="resultTitle">10問チャレンジ 結果</h3>
+    <div class="kq-rank" id="resultRank">S</div>
+    <p id="resultScore"></p>
+    <p id="resultRate"></p>
+    <p id="resultBest"></p>
+    <p id="resultComment"></p>
+    <ul class="kq-review-list" id="resultList"></ul>
+    <div class="kq-next-row">
+      <button type="button" class="kq-btn primary" id="btnAgain">🔄 もう一度挑戦</button>
+      <button type="button" class="kq-btn" id="btnBackSetup">設定に戻る</button>
+    </div>
+  </section>
+
+  <section class="kq-panel kq-hidden" id="bookPanel" aria-labelledby="bookTitle">
+    <div class="kq-book-head">
+      <h3 id="bookTitle">📖 ことば図鑑</h3>
+      <button type="button" class="kq-btn" id="btnBookClose">閉じる</button>
+    </div>
+    <p class="kq-book-progress" id="bookProgress">正解済み 0 / 300</p>
+    <div class="kq-book-bar" aria-hidden="true"><div id="bookBar"></div></div>
+    <p class="kq-note">クイズで正解したことばは、読みと解説が見られるようになります。まだ正解していないことばは「？？？」で表示されます。</p>
+    <div class="kq-book-tools">
+      <div>
+        <span class="kq-label" id="lblBookGenre">ジャンルで絞り込み</span>
+        <div class="kq-seg" role="group" aria-labelledby="lblBookGenre">
+          <button type="button" class="kq-btn" data-book-genre="all" aria-pressed="true">すべて</button>
+          <button type="button" class="kq-btn" data-book-genre="kanji" aria-pressed="false">難読漢字</button>
+          <button type="button" class="kq-btn" data-book-genre="kotowaza" aria-pressed="false">ことわざ・慣用句</button>
+          <button type="button" class="kq-btn" data-book-genre="yoji" aria-pressed="false">四字熟語</button>
+        </div>
+      </div>
+      <div>
+        <span class="kq-label" id="lblBookState">表示する項目</span>
+        <div class="kq-seg" role="group" aria-labelledby="lblBookState">
+          <button type="button" class="kq-btn" data-book-state="all" aria-pressed="true">すべて</button>
+          <button type="button" class="kq-btn" data-book-state="done" aria-pressed="false">正解済みのみ</button>
+          <button type="button" class="kq-btn" data-book-state="todo" aria-pressed="false">未正解のみ</button>
+        </div>
+      </div>
+      <div>
+        <label class="kq-label" for="bookSearch">キーワード検索（正解済みのことばの表記・読み・解説から探します）</label>
+        <input class="kq-search" id="bookSearch" type="search" placeholder="例：あじさい、一期一会、感謝" autocomplete="off">
+      </div>
+    </div>
+    <p class="kq-book-count" id="bookCount"></p>
+    <div class="kq-book-list" id="bookList"></div>
+    <div class="kq-more"><button type="button" class="kq-btn" id="btnBookMore">さらに表示</button></div>
+  </section>
+
+<section class="ed-guide" aria-labelledby="kqGuideTitle">
+<h2 class="ed-title" id="kqGuideTitle">漢字・ことわざ・四字熟語クイズの楽しみ方と語彙力を伸ばすコツ</h2>
+<p class="ed-intro">日本語には、見た目からは読み方がわからない漢字や、短い言葉に深い意味を込めたことわざ、四つの漢字で情景を表す四字熟語がたくさんあります。このクイズでは、そうしたことばを全300問、四択形式で楽しく確かめられます。ここでは、3つのジャンルの内容、遊び方、語彙力を伸ばすコツ、間違いやすい表現の豆知識、よくある質問をまとめました。</p>
+
+<section class="ed-sec">
+<h3>3つのジャンルと出題内容</h3>
+<p><b>難読漢字の読み（100問）</b>は、「欠伸（あくび）」「紫陽花（あじさい）」「躊躇（ちゅうちょ）」のように、漢字の組み合わせから読みを当てる問題です。初級では身近な動植物や食べ物、中級では暮らしの道具や生き物、上級では「蘊蓄」「杜撰」などの少し難しい言葉や、「五月雨」「東雲」のような季節や時刻を表す言葉が出ます。答えのあとに表示される解説で、意味や字の由来も確認できます。</p>
+<p><b>ことわざ・慣用句（100問）</b>は、「急がば（　）」の空欄を埋める問題と、意味の説明に合うことわざや慣用句を選ぶ問題があります。「猫の手も借りたい」「気が置けない」など、会話でよく使う表現も含まれています。</p>
+<p><b>四字熟語（100問）</b>は、「一石（　）鳥」「温故（　）新」のように一文字を補う問題と、意味から四字熟語を選ぶ問題があります。解説には「いっせきにちょう」のように、ひらがなの読みも表示されます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>遊び方と3つの出題形式</h3>
+<p>ジャンルと出題形式を選んで「クイズを始める」を押すと、問題と4つの選択肢が表示されます。選択肢をクリックまたはタップすると、すぐに正解か不正解かが色でわかり、正解、読み、解説が表示されます。</p>
+<ul>
+<li><b>10問チャレンジ</b>：10問を解き終えると、正解数、正答率、ランクが表示されます。10問正解でS、8〜9問でA、6〜7問でB、5問以下でCです。結果画面では、その回に出た問題を振り返ることもできます。</li>
+<li><b>エンドレス練習</b>：問題数を決めずに、好きなだけ続けられます。「やめる」を押すと設定に戻ります。</li>
+<li><b>苦手復習モード</b>：過去に間違えた問題を優先して出します。ボタンには、いま苦手として残っている問題の件数が表示されます。復習で正解すると、その問題は苦手リストから外れます。</li>
+</ul>
+<p>パソコンでは、キーボードの1〜4キーで回答し、EnterキーまたはSpaceキーで次の問題へ進めます。スマートフォンやタブレットでは、画面のボタンをタップして操作します。</p>
+</section>
+
+<section class="ed-sec">
+<h3>語彙力を楽しく伸ばすコツ</h3>
+<p>ことばは、一度見て終わりにするより、意味と一緒に思い出す練習を繰り返すほうが定着しやすくなります。間違えた問題は自動的に苦手として記録されるので、ときどき苦手復習モードを開くと、あいまいなまま残っていることばを効率よく確認できます。</p>
+<p>「ことば図鑑」では、全300問をジャンルや「正解済みのみ」「未正解のみ」で絞り込めます。正解したことばは読みと解説が表示されるので、クイズのあとにもう一度読み返すと、意味の理解が深まります。キーワード検索は、正解済みのことばの表記、読み、解説を対象にしています。まだ正解していないことばは答えが見えないように「？？？」のままなので、図鑑を眺めるだけで答えがわかってしまうことはありません。</p>
+<p>解説に出てくる使い方の例文を声に出して読んだり、自分でも短い文を作ってみたりすると、覚えたことばを実際の会話や文章で使いやすくなります。1日に10問だけ挑戦する、といった小さな習慣も続けやすい方法です。</p>
+</section>
+
+<section class="ed-sec">
+<h3>間違いやすい慣用句・四字熟語の豆知識</h3>
+<ul>
+<li><b>情けは人のためならず</b>：「人に親切にしても、その人のためにならない」という意味ではありません。人に親切にしておけば、めぐりめぐって自分にもよい報いがある、という意味です。</li>
+<li><b>気が置けない</b>：「気を許せない」「油断できない」と誤解されがちですが、本来は「遠慮がいらず、気楽に付き合える」という意味です。</li>
+<li><b>役不足</b>：「能力に対して役割が軽すぎる」という意味で使われることがありますが、本来は「その人の力量では役が重すぎる」という意味です。</li>
+<li><b>他人事（ひとごと）</b>：「たにんごと」と読まれることもありますが、慣用的な読みは「ひとごと」です。</li>
+<li><b>一朝一夕</b>：「一朝一夕にはできない」のように、あとに打ち消しの言葉を伴って使うのが一般的です。</li>
+<li><b>五里霧中</b>：「ごりむちゅう」と読みます。深い霧の中にいるように、どうすればよいか見当がつかない状態を表します。</li>
+</ul>
+<p>意味が似ている表現でも、使う場面やニュアンスが違うことがあります。クイズの解説を読み比べると、そうした違いにも気づきやすくなります。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>記録はどこに保存されますか？</dt>
+<dd>正解したことば、苦手な問題、ジャンルごとの成績、10問チャレンジのベストスコア、最高連続正解、効果音の設定は、お使いのブラウザ内に保存されます。ページを再読み込みしても記録は残ります。ただし、ブラウザのデータを消去した場合や、別のブラウザ・別の端末で開いた場合は引き継がれません。</dd>
+<dt>苦手な問題がないときは、苦手復習モードを使えますか？</dt>
+<dd>間違えた問題がまだないときは、ボタンに「苦手復習モード（0）」と表示されます。その状態で始めようとすると、先にほかの形式で挑戦するよう案内が表示されます。問題を間違えると、その問題が苦手リストに加わります。</dd>
+<dt>効果音が鳴らないときはどうすればよいですか？</dt>
+<dd>画面上部の「音」ボタンがONになっているか確認してください。音は、ボタンを押すなどの操作のあとに鳴るようになっています。端末が消音設定になっている場合は、音量も確認してください。</dd>
+<dt>同じ問題が続けて出ることはありますか？</dt>
+<dd>10問チャレンジでは、同じ回の中で同じ問題が重ならないように出題します。エンドレス練習でも、ひととおり出るまでは同じ問題が繰り返されないようにしています。</dd>
+<dt>子どもでも遊べますか？</dt>
+<dd>難読漢字には初級から上級までの段階があり、ことわざや四字熟語にも身近なものが含まれています。まずは全ジャンルミックスの10問チャレンジから試し、解説を読みながら進めると取り組みやすいです。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>関連ゲーム</h3>
+<ul class="ed-links">
+<li><a href="genre-quiz.html">いろいろジャンルクイズ</a></li>
+<li><a href="memory-game.html">記憶ゲーム</a></li>
+<li><a href="calc-game.html">四則計算トレーニング</a></li>
+<li><a href="puzzle.html">ジグソーパズル</a></li>
+<li><a href="nazo-button.html">謎ボタン</a></li>
+<li><a href="game.html">ゲームコーナー一覧</a></li>
+</ul>
+</section>
+</section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-kanji-quiz-v1";
+  var QUESTIONS = [{"id":"k001","genre":"kanji","level":"初級","type":"read","word":"欠伸","prompt":"欠伸","choices":["あくび","けんしん","あくびん","けっしん"],"answer":0,"reading":"あくび","explanation":"退屈や眠気、疲れなどで、思わず口が大きく開いて出る息のことです。","example":""},{"id":"k002","genre":"kanji","level":"初級","type":"read","word":"団栗","prompt":"団栗","choices":["どんり","だんりつ","どんぐり","だんぐり"],"answer":2,"reading":"どんぐり","explanation":"ブナ科の木になる実の総称で、秋になると地面にたくさん落ちています。","example":""},{"id":"k003","genre":"kanji","level":"初級","type":"read","word":"紫陽花","prompt":"紫陽花","choices":["あじはな","しゆうか","あじさい","しようか"],"answer":2,"reading":"あじさい","explanation":"梅雨の時期に青や紫、ピンクなどの花を咲かせる植物です。土の性質で花の色が変わることでも知られます。","example":""},{"id":"k004","genre":"kanji","level":"初級","type":"read","word":"河豚","prompt":"河豚","choices":["かわぶた","かとん","ふぐ","ふく"],"answer":2,"reading":"ふぐ","explanation":"毒を持つことで知られる魚で、調理には専門の免許が必要です。","example":""},{"id":"k005","genre":"kanji","level":"初級","type":"read","word":"海老","prompt":"海老","choices":["うみえび","えぼ","かいろう","えび"],"answer":3,"reading":"えび","explanation":"長いひげと曲がった胴を持つ甲殻類です。腰が曲がるまで長生きすることから、縁起物とされます。","example":""},{"id":"k006","genre":"kanji","level":"初級","type":"read","word":"烏賊","prompt":"烏賊","choices":["いか","うぞく","からすいか","いが"],"answer":0,"reading":"いか","explanation":"10本の足を持つ軟体動物で、墨を吐いて敵から逃げる習性があります。","example":""},{"id":"k007","genre":"kanji","level":"初級","type":"read","word":"海月","prompt":"海月","choices":["かいづき","かいげつ","うみつき","くらげ"],"answer":3,"reading":"くらげ","explanation":"透明でふわふわと海を漂う生き物です。「海の月」のような見た目からこの字が当てられました。","example":""},{"id":"k008","genre":"kanji","level":"初級","type":"read","word":"向日葵","prompt":"向日葵","choices":["ひなたあおい","こうじつき","むこうひまわり","ひまわり"],"answer":3,"reading":"ひまわり","explanation":"夏に大きな黄色い花を咲かせる植物で、太陽のほうを向くように見えることからこの名があります。","example":""},{"id":"k009","genre":"kanji","level":"初級","type":"read","word":"蒲公英","prompt":"蒲公英","choices":["ほこうえい","たんぽぽ","がまえい","たんぽ"],"answer":1,"reading":"たんぽぽ","explanation":"春に黄色い花を咲かせ、綿毛の種を風に乗せて飛ばす植物です。","example":""},{"id":"k010","genre":"kanji","level":"初級","type":"read","word":"薔薇","prompt":"薔薇","choices":["しょうび","ばら","そうび","ばらい"],"answer":1,"reading":"ばら","explanation":"とげのある茎に美しい花を咲かせる植物で、「愛」や「美」の象徴とされます。","example":""},{"id":"k011","genre":"kanji","level":"初級","type":"read","word":"無花果","prompt":"無花果","choices":["いちじゅく","いちじく","むかか","むはなか"],"answer":1,"reading":"いちじく","explanation":"花が咲かないように見えることから「無花果」と書かれる果物です。実際には実の内側に小さな花が咲いています。","example":""},{"id":"k012","genre":"kanji","level":"初級","type":"read","word":"石榴","prompt":"石榴","choices":["ざくろ","いしば","せきりゅう","じゃくろ"],"answer":0,"reading":"ざくろ","explanation":"赤くて硬い皮の中に、宝石のような赤い粒がたくさん詰まった果物です。","example":""},{"id":"k013","genre":"kanji","level":"初級","type":"read","word":"西瓜","prompt":"西瓜","choices":["すいか","にしうり","せいが","すいが"],"answer":0,"reading":"すいか","explanation":"夏の代表的な果物で、緑色の皮の内側に赤い果肉と黒い種があります。","example":""},{"id":"k014","genre":"kanji","level":"初級","type":"read","word":"南瓜","prompt":"南瓜","choices":["なんきん","なんか","かぼちゃ","なんが"],"answer":2,"reading":"かぼちゃ","explanation":"緑や黄色の皮を持つ夏野菜で、煮物やスープによく使われます。","example":""},{"id":"k015","genre":"kanji","level":"初級","type":"read","word":"玉蜀黍","prompt":"玉蜀黍","choices":["とうもろこし","たまきび","とうきび","ぎょくしょくきび"],"answer":0,"reading":"とうもろこし","explanation":"黄色い粒がびっしり並んだ穀物で、焼いたり茹でたりして食べます。","example":""},{"id":"k016","genre":"kanji","level":"初級","type":"read","word":"牛蒡","prompt":"牛蒡","choices":["ごぼう","うしぼう","ぎゅうぼう","ごぼ"],"answer":0,"reading":"ごぼう","explanation":"細長い茶色い根を食べる野菜で、きんぴらごぼうなどの料理に使われます。","example":""},{"id":"k017","genre":"kanji","level":"初級","type":"read","word":"独活","prompt":"独活","choices":["うと","ひとりかつ","うど","どくかつ"],"answer":2,"reading":"うど","explanation":"独特の香りがある山菜で、和え物や天ぷらにして食べます。","example":""},{"id":"k018","genre":"kanji","level":"初級","type":"read","word":"茗荷","prompt":"茗荷","choices":["なのり","みょうが","めいか","みょうか"],"answer":1,"reading":"みょうが","explanation":"独特の香りと辛みがある野菜で、薬味としてよく使われます。","example":""},{"id":"k019","genre":"kanji","level":"初級","type":"read","word":"山葵","prompt":"山葵","choices":["わさび","さんき","わさみ","やまあおい"],"answer":0,"reading":"わさび","explanation":"強い辛みがある植物で、すりおろして刺身やそばの薬味にします。","example":""},{"id":"k020","genre":"kanji","level":"初級","type":"read","word":"大蒜","prompt":"大蒜","choices":["たいさん","にんく","にんにく","おおひる"],"answer":2,"reading":"にんにく","explanation":"強いにおいがある野菜で、料理の風味づけやスタミナ食材として使われます。","example":""},{"id":"k021","genre":"kanji","level":"初級","type":"read","word":"胡瓜","prompt":"胡瓜","choices":["こか","えびすうり","きゅうり","きうり"],"answer":2,"reading":"きゅうり","explanation":"細長い緑色の夏野菜で、サラダや漬物によく使われます。","example":""},{"id":"k022","genre":"kanji","level":"初級","type":"read","word":"茄子","prompt":"茄子","choices":["かじ","なす","なすの","なし"],"answer":1,"reading":"なす","explanation":"紫色の皮を持つ夏野菜で、焼きなすや煮びたしなどにして食べます。","example":""},{"id":"k023","genre":"kanji","level":"初級","type":"read","word":"木耳","prompt":"木耳","choices":["きのみみ","きくらげ","きくら","もくじ"],"answer":1,"reading":"きくらげ","explanation":"木に生えるきのこで、コリコリとした食感があり、中華料理などによく使われます。","example":""},{"id":"k024","genre":"kanji","level":"初級","type":"read","word":"饂飩","prompt":"饂飩","choices":["うとん","うどん","うんどん","うんとん"],"answer":1,"reading":"うどん","explanation":"小麦粉で作る太めの麺で、日本の代表的な麺料理のひとつです。","example":""},{"id":"k025","genre":"kanji","level":"初級","type":"read","word":"素麺","prompt":"素麺","choices":["そめん","すめん","そうめん","そうべん"],"answer":2,"reading":"そうめん","explanation":"小麦粉で作る細い麺で、夏に冷たくして食べることが多い料理です。","example":""},{"id":"k026","genre":"kanji","level":"初級","type":"read","word":"蕎麦","prompt":"蕎麦","choices":["きょうば","きょうばく","そま","そば"],"answer":3,"reading":"そば","explanation":"そばの実を粉にして作る麺で、ざるそばやかけそばとして親しまれています。","example":""},{"id":"k027","genre":"kanji","level":"初級","type":"read","word":"天麩羅","prompt":"天麩羅","choices":["あまふら","てんふら","てんぷら","てんぷらや"],"answer":2,"reading":"てんぷら","explanation":"魚介や野菜に衣をつけて油で揚げた料理です。「麩羅」は当て字です。","example":""},{"id":"k028","genre":"kanji","level":"初級","type":"read","word":"羊羹","prompt":"羊羹","choices":["ひつじかん","ようかん","ようこう","ようげん"],"answer":1,"reading":"ようかん","explanation":"小豆のあんと寒天などで作る和菓子で、細長い形に切り分けて食べます。","example":""},{"id":"k029","genre":"kanji","level":"初級","type":"read","word":"金平糖","prompt":"金平糖","choices":["きんぺいとう","こんぺいとう","こんひらとう","きんひらとう"],"answer":1,"reading":"こんぺいとう","explanation":"表面に小さな突起がある、星のような形の砂糖菓子です。","example":""},{"id":"k030","genre":"kanji","level":"初級","type":"read","word":"足袋","prompt":"足袋","choices":["たっび","あしぶくろ","たび","そくたい"],"answer":2,"reading":"たび","explanation":"親指とほかの指が分かれた、和服用の靴下のような履き物です。","example":""},{"id":"k031","genre":"kanji","level":"初級","type":"read","word":"雪駄","prompt":"雪駄","choices":["せった","せったん","ゆきだ","せつだ"],"answer":0,"reading":"せった","explanation":"竹の皮で編んだ表に革を張った、かかとの低い履き物です。","example":""},{"id":"k032","genre":"kanji","level":"初級","type":"read","word":"襷","prompt":"襷","choices":["はん","たすきがけ","たすき","たずき"],"answer":2,"reading":"たすき","explanation":"着物の袖をたくし上げるために、肩から斜めにかけるひもです。","example":""},{"id":"k033","genre":"kanji","level":"初級","type":"read","word":"暖簾","prompt":"暖簾","choices":["のうれん","だんれん","なんれん","のれん"],"answer":3,"reading":"のれん","explanation":"店の入り口などにかける布で、「店の信用や評判」という意味でも使われます。","example":""},{"id":"k034","genre":"kanji","level":"初級","type":"read","word":"土筆","prompt":"土筆","choices":["つくし","つちふで","つくす","どひつ"],"answer":0,"reading":"つくし","explanation":"春に土から顔を出す、すぎなの胞子茎です。筆のような形からこの字が当てられました。","example":""},{"id":"k035","genre":"kanji","level":"中級","type":"read","word":"行灯","prompt":"行灯","choices":["あんとう","こうとう","ゆきあかり","あんどん"],"answer":3,"reading":"あんどん","explanation":"木の枠に紙を張った、昔の室内用の明かりです。","example":""},{"id":"k036","genre":"kanji","level":"中級","type":"read","word":"団扇","prompt":"団扇","choices":["うちは","だんせん","まるおうぎ","うちわ"],"answer":3,"reading":"うちわ","explanation":"あおいで風を起こす道具で、夏祭りや応援のときにも使われます。","example":""},{"id":"k037","genre":"kanji","level":"中級","type":"read","word":"蚊帳","prompt":"蚊帳","choices":["かや","ぶんちょう","かかや","かちょう"],"answer":0,"reading":"かや","explanation":"蚊を防ぐために、寝床の周りにつるす網のことです。","example":""},{"id":"k038","genre":"kanji","level":"中級","type":"read","word":"炬燵","prompt":"炬燵","choices":["こたん","こたっ","こたつ","きょとう"],"answer":2,"reading":"こたつ","explanation":"熱源の上にやぐらを置き、布団をかけて暖をとる道具です。","example":""},{"id":"k039","genre":"kanji","level":"中級","type":"read","word":"杜若","prompt":"杜若","choices":["かきつば","かきつばた","もりわか","とじゃく"],"answer":1,"reading":"かきつばた","explanation":"水辺に咲く紫色の花で、尾形光琳の「燕子花図屏風」でも知られます。","example":""},{"id":"k040","genre":"kanji","level":"中級","type":"read","word":"躑躅","prompt":"躑躅","choices":["つつみ","てきちょく","つづじ","つつじ"],"answer":3,"reading":"つつじ","explanation":"春に赤やピンク、白などの花を咲かせる低木です。","example":""},{"id":"k041","genre":"kanji","level":"中級","type":"read","word":"公孫樹","prompt":"公孫樹","choices":["いちょう","おおやこぎ","こうそんじゅ","いっちょう"],"answer":0,"reading":"いちょう","explanation":"秋に葉が黄色くなる木で、ギンナンと呼ばれる実がなります。「公孫樹」は成長が遅く、孫の代になって実がなるという言い伝えから来ています。","example":""},{"id":"k042","genre":"kanji","level":"中級","type":"read","word":"胡桃","prompt":"胡桃","choices":["えびすもも","くるび","ことう","くるみ"],"answer":3,"reading":"くるみ","explanation":"硬い殻の中に、しわのある実が入っている木の実です。","example":""},{"id":"k043","genre":"kanji","level":"中級","type":"read","word":"蛤","prompt":"蛤","choices":["はまぐり","こう","はまくり","はまぐろ"],"answer":0,"reading":"はまぐり","explanation":"ひな祭りに食べる潮汁の具として知られる二枚貝です。","example":""},{"id":"k044","genre":"kanji","level":"中級","type":"read","word":"蜆","prompt":"蜆","choices":["しじみ","しみじ","しじみがい","けん"],"answer":0,"reading":"しじみ","explanation":"川や湖にすむ小さな二枚貝で、しじみ汁などにして食べます。","example":""},{"id":"k045","genre":"kanji","level":"中級","type":"read","word":"浅蜊","prompt":"浅蜊","choices":["あさり","あさる","あさりがい","せんり"],"answer":0,"reading":"あさり","explanation":"浅い海の砂地にすむ二枚貝で、味噌汁やあさりの酒蒸しなどによく使われます。","example":""},{"id":"k046","genre":"kanji","level":"中級","type":"read","word":"鮑","prompt":"鮑","choices":["あわび","あおび","あわひ","ほう"],"answer":0,"reading":"あわび","explanation":"岩に張りつく大きな貝で、高級食材として知られます。","example":""},{"id":"k047","genre":"kanji","level":"中級","type":"read","word":"栄螺","prompt":"栄螺","choices":["えいら","さざい","さざえ","さざなみ"],"answer":2,"reading":"さざえ","explanation":"とげのある巻き貝で、つぼ焼きなどにして食べます。","example":""},{"id":"k048","genre":"kanji","level":"中級","type":"read","word":"海鼠","prompt":"海鼠","choices":["うみねずみ","なまご","かいそ","なまこ"],"answer":3,"reading":"なまこ","explanation":"海底をはう細長い生き物で、酢の物などにして食べます。","example":""},{"id":"k049","genre":"kanji","level":"中級","type":"read","word":"雲丹","prompt":"雲丹","choices":["うに","くもに","うんたん","うにい"],"answer":0,"reading":"うに","explanation":"とげのある丸い殻を持つ海の生き物で、中の黄色い部分を食べます。","example":""},{"id":"k050","genre":"kanji","level":"中級","type":"read","word":"鮟鱇","prompt":"鮟鱇","choices":["あんこうぎょ","あんごう","あんこう","あんこ"],"answer":2,"reading":"あんこう","explanation":"大きな口を持つ深海の魚で、鍋料理の「あんこう鍋」で知られます。","example":""},{"id":"k051","genre":"kanji","level":"中級","type":"read","word":"秋刀魚","prompt":"秋刀魚","choices":["しゅうとうぎょ","あきがたなうお","さんま","さんば"],"answer":2,"reading":"さんま","explanation":"秋においしくなる細長い魚で、塩焼きにして食べることが多いです。","example":""},{"id":"k052","genre":"kanji","level":"中級","type":"read","word":"鰈","prompt":"鰈","choices":["がれい","ちょう","かれひ","かれい"],"answer":3,"reading":"かれい","explanation":"平たい体の海底の魚で、「左ヒラメに右カレイ」と覚えられることがあります。","example":""},{"id":"k053","genre":"kanji","level":"中級","type":"read","word":"鮃","prompt":"鮃","choices":["ひらべ","ひらめ","ひらめき","へい"],"answer":1,"reading":"ひらめ","explanation":"平たい体の魚で、目が体の左側に寄っているのが特徴です。","example":""},{"id":"k054","genre":"kanji","level":"中級","type":"read","word":"鯱","prompt":"鯱","choices":["しゃちほ","こ","しゃち","しゃちほこ"],"answer":2,"reading":"しゃち","explanation":"白と黒の模様を持つ大型の海の哺乳類で、シャチのことです。","example":""},{"id":"k055","genre":"kanji","level":"中級","type":"read","word":"膃肭臍","prompt":"膃肭臍","choices":["おっとせいふ","おつなせい","おどせい","おっとせい"],"answer":3,"reading":"おっとせい","explanation":"北の海にすむアザラシの仲間で、毛皮が珍重されてきました。","example":""},{"id":"k056","genre":"kanji","level":"中級","type":"read","word":"鼯鼠","prompt":"鼯鼠","choices":["ごそ","むささびねずみ","むささび","むさざび"],"answer":2,"reading":"むささび","explanation":"手足の間の膜を広げて、木から木へ滑空するリスの仲間です。","example":""},{"id":"k057","genre":"kanji","level":"中級","type":"read","word":"土竜","prompt":"土竜","choices":["もぐら","もぐり","つちりゅう","どりゅう"],"answer":0,"reading":"もぐら","explanation":"土の中にトンネルを掘って暮らす小さな動物です。","example":""},{"id":"k058","genre":"kanji","level":"中級","type":"read","word":"蛞蝓","prompt":"蛞蝓","choices":["かつゆ","なめくじら","なめくじり","なめくじ"],"answer":3,"reading":"なめくじ","explanation":"殻を持たないカタツムリの仲間で、湿った場所をはって移動します。","example":""},{"id":"k059","genre":"kanji","level":"中級","type":"read","word":"蚯蚓","prompt":"蚯蚓","choices":["きゅういん","みみつ","みみずく","みみず"],"answer":3,"reading":"みみず","explanation":"土の中にすむ細長い生き物で、土を耕す働きをします。","example":""},{"id":"k060","genre":"kanji","level":"中級","type":"read","word":"蟷螂","prompt":"蟷螂","choices":["かまきり","かまぎ","かまきりむし","とうろう"],"answer":0,"reading":"かまきり","explanation":"かまのような前足で獲物をつかまえる昆虫です。","example":""},{"id":"k061","genre":"kanji","level":"中級","type":"read","word":"蟋蟀","prompt":"蟋蟀","choices":["こおろぎ","こおろき","ころぎ","しっしゅつ"],"answer":0,"reading":"こおろぎ","explanation":"秋の夜に「コロコロ」と鳴く昆虫です。","example":""},{"id":"k062","genre":"kanji","level":"中級","type":"read","word":"蚰蜒","prompt":"蚰蜒","choices":["げじ","げじげじ","ゆうえん","げじげじむし"],"answer":1,"reading":"げじげじ","explanation":"たくさんの長い足を持つ虫で、ムカデの仲間です。","example":""},{"id":"k063","genre":"kanji","level":"中級","type":"read","word":"守宮","prompt":"守宮","choices":["やもり","しゅきゅう","やもりかげ","まもりみや"],"answer":0,"reading":"やもり","explanation":"家の壁などにはりついて虫を食べる、トカゲの仲間です。家を守るという意味からこの字が当てられました。","example":""},{"id":"k064","genre":"kanji","level":"中級","type":"read","word":"蠑螈","prompt":"蠑螈","choices":["いもりむし","いもりがえる","えいげん","いもり"],"answer":3,"reading":"いもり","explanation":"水辺にすむ、しっぽのある両生類で、イモリのことです。","example":""},{"id":"k065","genre":"kanji","level":"中級","type":"read","word":"啄木鳥","prompt":"啄木鳥","choices":["きつつき","きつつきどり","つつくとり","たくぼくちょう"],"answer":0,"reading":"きつつき","explanation":"くちばしで木をつついて虫を食べる鳥です。","example":""},{"id":"k066","genre":"kanji","level":"中級","type":"read","word":"鴛鴦","prompt":"鴛鴦","choices":["えんのう","おしどり","おしとり","えんおう"],"answer":1,"reading":"おしどり","explanation":"雄と雌がいつも一緒にいるとされる鳥で、「仲の良い夫婦」のたとえにも使われます。","example":""},{"id":"k067","genre":"kanji","level":"上級","type":"read","word":"不如帰","prompt":"不如帰","choices":["ほとときす","ほととぎす","ふじょき","ほととぎ"],"answer":1,"reading":"ほととぎす","explanation":"初夏に鳴く鳥で、「鳴いて血を吐くほととぎす」という句でも知られます。","example":""},{"id":"k068","genre":"kanji","level":"上級","type":"read","word":"鷦鷯","prompt":"鷦鷯","choices":["みさざい","みそさざい","しょうりょう","みそさざえ"],"answer":1,"reading":"みそさざい","explanation":"日本で最も小さい部類の鳥で、小さな体で大きな声で鳴きます。","example":""},{"id":"k069","genre":"kanji","level":"上級","type":"read","word":"躊躇","prompt":"躊躇","choices":["ちゅうちゅう","ちゅじょ","ちゅうちょ","ちゅうしょ"],"answer":2,"reading":"ちゅうちょ","explanation":"決心がつかずに、ためらったり迷ったりすることです。","example":""},{"id":"k070","genre":"kanji","level":"上級","type":"read","word":"齟齬","prompt":"齟齬","choices":["しょご","そこ","そご","そぎょ"],"answer":2,"reading":"そご","explanation":"物事がうまくかみ合わないことや、食い違いのことです。","example":""},{"id":"k071","genre":"kanji","level":"上級","type":"read","word":"杜撰","prompt":"杜撰","choices":["ずざん","とせん","ずさん","とさん"],"answer":2,"reading":"ずさん","explanation":"いい加減で、手落ちや誤りが多いことです。","example":""},{"id":"k072","genre":"kanji","level":"上級","type":"read","word":"蘊蓄","prompt":"蘊蓄","choices":["おんちく","うんじく","うんちく","うんちくう"],"answer":2,"reading":"うんちく","explanation":"深くたくわえられた知識のことです。「蘊蓄を傾ける」のように使います。","example":""},{"id":"k073","genre":"kanji","level":"上級","type":"read","word":"贔屓","prompt":"贔屓","choices":["ひいきめ","ひき","ひいき","ひいん"],"answer":2,"reading":"ひいき","explanation":"特定の人やものを特にかわいがったり、応援したりすることです。","example":""},{"id":"k074","genre":"kanji","level":"上級","type":"read","word":"流石","prompt":"流石","choices":["りゅうせき","りゅうじゃく","さずが","さすが"],"answer":3,"reading":"さすが","explanation":"予想どおりだと感心するときや、やはりそうだと認めるときに使う言葉です。","example":""},{"id":"k075","genre":"kanji","level":"上級","type":"read","word":"兎に角","prompt":"兎に角","choices":["とにっかく","とかかく","とにかく","うさぎにかく"],"answer":2,"reading":"とにかく","explanation":"ほかのことはさておき、まず何よりも、という意味の言葉です。","example":""},{"id":"k076","genre":"kanji","level":"上級","type":"read","word":"所謂","prompt":"所謂","choices":["しょい","しょいう","いわゆる","いうところ"],"answer":2,"reading":"いわゆる","explanation":"世間で一般に言われている、という意味の言葉です。","example":""},{"id":"k077","genre":"kanji","level":"上級","type":"read","word":"凡ゆる","prompt":"凡ゆる","choices":["あらゆう","ぼんゆる","あらゆる","およそゆる"],"answer":2,"reading":"あらゆる","explanation":"すべて、残らず、という意味の言葉です。","example":""},{"id":"k078","genre":"kanji","level":"上級","type":"read","word":"予め","prompt":"予め","choices":["あらかじめ","よめ","あらかんじめ","あらがじめ"],"answer":0,"reading":"あらかじめ","explanation":"何かが起こる前に、前もって、という意味の言葉です。","example":""},{"id":"k079","genre":"kanji","level":"上級","type":"read","word":"強ち","prompt":"強ち","choices":["つよがち","きょうち","あなかち","あながち"],"answer":3,"reading":"あながち","explanation":"あとに打ち消しの言葉を伴って、「必ずしも〜ではない」という意味で使われます。","example":""},{"id":"k080","genre":"kanji","level":"上級","type":"read","word":"蓋し","prompt":"蓋し","choices":["けたし","けだし","ふたし","がいし"],"answer":1,"reading":"けだし","explanation":"思うに、おそらく、という意味の言葉です。","example":""},{"id":"k081","genre":"kanji","level":"上級","type":"read","word":"而して","prompt":"而して","choices":["しかして","しかし","じして","しかうして"],"answer":0,"reading":"しかして","explanation":"そうして、そして、という意味の文語的な言葉です。","example":""},{"id":"k082","genre":"kanji","level":"上級","type":"read","word":"然しながら","prompt":"然しながら","choices":["しかしながらも","しかしながら","さりながら","ぜんしながら"],"answer":1,"reading":"しかしながら","explanation":"そうではあるが、しかし、という意味の言葉です。","example":""},{"id":"k083","genre":"kanji","level":"上級","type":"read","word":"挨拶","prompt":"挨拶","choices":["あいそつ","あいさつ","あいさつう","あいさず"],"answer":1,"reading":"あいさつ","explanation":"人と会ったときや別れるときに交わす言葉や動作のことです。もともとは禅宗で、問答によって相手の力量を確かめることを指しました。","example":""},{"id":"k084","genre":"kanji","level":"上級","type":"read","word":"曖昧","prompt":"曖昧","choices":["あいみ","あいま","あいばい","あいまい"],"answer":3,"reading":"あいまい","explanation":"はっきりせず、どちらとも取れる様子のことです。","example":""},{"id":"k085","genre":"kanji","level":"上級","type":"read","word":"凸凹","prompt":"凸凹","choices":["とつおう","でこぼこ","でこぼ","とつとつ"],"answer":1,"reading":"でこぼこ","explanation":"表面に高いところと低いところがあり、平らでない様子のことです。","example":""},{"id":"k086","genre":"kanji","level":"上級","type":"read","word":"従兄弟","prompt":"従兄弟","choices":["じゅうけいてい","いどこ","いとこど","いとこ"],"answer":3,"reading":"いとこ","explanation":"おじやおばの子どもにあたる、親の兄弟姉妹の子どものことです。","example":""},{"id":"k087","genre":"kanji","level":"上級","type":"read","word":"五月蝿い","prompt":"五月蝿い","choices":["ごがつはえ","うるさい","うるさ","さつきばえ"],"answer":1,"reading":"うるさい","explanation":"音などがやかましいことや、わずらわしいことを表します。五月ごろの蝿がうるさいことからこの字が当てられました。","example":""},{"id":"k088","genre":"kanji","level":"上級","type":"read","word":"五月雨","prompt":"五月雨","choices":["さつきあめ","さみだれ","さみだる","ごがつう"],"answer":1,"reading":"さみだれ","explanation":"梅雨のころに降り続く長雨のことです。","example":""},{"id":"k089","genre":"kanji","level":"上級","type":"read","word":"時雨","prompt":"時雨","choices":["ときあめ","しくれ","じう","しぐれ"],"answer":3,"reading":"しぐれ","explanation":"晩秋から初冬にかけて、降ったりやんだりする通り雨のことです。","example":""},{"id":"k090","genre":"kanji","level":"上級","type":"read","word":"東雲","prompt":"東雲","choices":["しののめあけ","あずまぐも","とううん","しののめ"],"answer":3,"reading":"しののめ","explanation":"夜が明けようとするころ、東の空が少しずつ明るくなる時のことです。","example":""},{"id":"k091","genre":"kanji","level":"上級","type":"read","word":"七夕","prompt":"七夕","choices":["ななゆう","しちせき","たなばたけ","たなばた"],"answer":3,"reading":"たなばた","explanation":"7月7日に、織姫と彦星が年に一度会うという伝説にちなんだ行事です。","example":""},{"id":"k092","genre":"kanji","level":"上級","type":"read","word":"弥生","prompt":"弥生","choices":["いやおい","やよい","やよいづき","みせい"],"answer":1,"reading":"やよい","explanation":"旧暦の3月のことです。草木がいよいよ生い茂るという意味から来ています。","example":""},{"id":"k093","genre":"kanji","level":"上級","type":"read","word":"如月","prompt":"如月","choices":["きさらき","きさらぎ","じょげつ","にょげつ"],"answer":1,"reading":"きさらぎ","explanation":"旧暦の2月のことです。寒さのために衣をさらに着る「衣更着」から来たという説があります。","example":""},{"id":"k094","genre":"kanji","level":"上級","type":"read","word":"睦月","prompt":"睦月","choices":["むつき","ぼくげつ","むずき","むつみづき"],"answer":0,"reading":"むつき","explanation":"旧暦の1月のことです。人々が親しみ合う月という意味から来たといわれます。","example":""},{"id":"k095","genre":"kanji","level":"上級","type":"read","word":"注連縄","prompt":"注連縄","choices":["ちゅうなわ","ちゅうれんじょう","しめなわ","しめなわばり"],"answer":2,"reading":"しめなわ","explanation":"神域や神聖な場所を示すために張る、紙垂をつけた縄のことです。","example":""},{"id":"k096","genre":"kanji","level":"上級","type":"read","word":"祝詞","prompt":"祝詞","choices":["のりと","のりのと","しゅくし","いわいことば"],"answer":0,"reading":"のりと","explanation":"神に祈るときに読み上げる言葉のことです。","example":""},{"id":"k097","genre":"kanji","level":"上級","type":"read","word":"狛犬","prompt":"狛犬","choices":["こまいぬし","はくけん","こまいぬ","こまけん"],"answer":2,"reading":"こまいぬ","explanation":"神社の入り口などに置かれる、ライオンのような姿の一対の像です。","example":""},{"id":"k098","genre":"kanji","level":"上級","type":"read","word":"匕首","prompt":"匕首","choices":["あいくち","さしぐち","あいぐち","ひしゅ"],"answer":0,"reading":"あいくち","explanation":"つばのない短い刀のことです。","example":""},{"id":"k099","genre":"kanji","level":"上級","type":"read","word":"為替","prompt":"為替","choices":["かわせ","かわせがえ","かわし","かたい"],"answer":0,"reading":"かわせ","explanation":"現金を送らずに、証書などでお金の受け渡しをする仕組みのことです。","example":""},{"id":"k100","genre":"kanji","level":"上級","type":"read","word":"相撲","prompt":"相撲","choices":["すも","そうぼく","すもう","あいずもう"],"answer":2,"reading":"すもう","explanation":"土俵の上で二人の力士が取り組み、相手を倒したり外に出したりして勝敗を決める競技です。","example":""},{"id":"p001","genre":"kotowaza","level":"","type":"blank","word":"急がば回れ","prompt":"急がば（　）","choices":["回れ","急げ","走れ","止まれ"],"answer":0,"reading":"","explanation":"急いでいるときほど、危険な近道をせず、安全で確実な方法を選んだほうが結局は早い、という意味です。","example":"「急がば回れと言うし、遠回りでも安全な道を行こう。」"},{"id":"p002","genre":"kotowaza","level":"","type":"blank","word":"猿も木から落ちる","prompt":"猿も（　）から落ちる","choices":["枝","岩","屋根","木"],"answer":3,"reading":"","explanation":"その道の名人でも、ときには失敗することがある、という意味です。","example":"「ベテランの彼がミスをするなんて、猿も木から落ちるだね。」"},{"id":"p003","genre":"kotowaza","level":"","type":"blank","word":"石の上にも三年","prompt":"石の上にも（　）","choices":["一年","百年","十年","三年"],"answer":3,"reading":"","explanation":"冷たい石の上でも三年座り続ければ暖まるように、つらいことでも辛抱強く続ければ成功する、という意味です。","example":"「石の上にも三年。あきらめずに練習を続けよう。」"},{"id":"p004","genre":"kotowaza","level":"","type":"blank","word":"塵も積もれば山となる","prompt":"塵も積もれば（　）となる","choices":["山","丘","海","川"],"answer":0,"reading":"","explanation":"小さなものでも積み重なれば、やがて大きなものになる、という意味です。","example":"「毎日の貯金も、塵も積もれば山となるだよ。」"},{"id":"p005","genre":"kotowaza","level":"","type":"blank","word":"二兎を追う者は一兎をも得ず","prompt":"二兎を追う者は（　）をも得ず","choices":["兎","三兎","一兎","獲物"],"answer":2,"reading":"","explanation":"同時に二つのことをしようとすると、どちらも手に入らない、という意味です。","example":"「二兎を追う者は一兎をも得ずだから、まず一つに集中しよう。」"},{"id":"p006","genre":"kotowaza","level":"","type":"blank","word":"花より団子","prompt":"花より（　）","choices":["お菓子","饅頭","ご飯","団子"],"answer":3,"reading":"","explanation":"見た目の美しさよりも、実利や食べることのほうを重んじる、という意味です。","example":"「花見に来たのに、彼は花より団子で屋台ばかり見ている。」"},{"id":"p007","genre":"kotowaza","level":"","type":"blank","word":"猫に小判","prompt":"猫に（　）","choices":["銭","小判","大判","魚"],"answer":1,"reading":"","explanation":"どんなに価値のあるものでも、その価値がわからない人に与えても役に立たない、という意味です。","example":"「音楽に興味のない人に高級な楽器をあげても、猫に小判だよ。」"},{"id":"p008","genre":"kotowaza","level":"","type":"blank","word":"馬の耳に念仏","prompt":"馬の耳に（　）","choices":["歌声","念仏","お経","説教"],"answer":1,"reading":"","explanation":"いくら意見や忠告をしても、相手がまったく聞き入れないことのたとえです。","example":"「何度注意しても馬の耳に念仏で、ちっとも直らない。」"},{"id":"p009","genre":"kotowaza","level":"","type":"blank","word":"鬼に金棒","prompt":"鬼に（　）","choices":["鎧","刀","槍","金棒"],"answer":3,"reading":"","explanation":"強いものが、さらに強さを増すことのたとえです。","example":"「足の速い彼が新しいスパイクを手に入れて、鬼に金棒だ。」"},{"id":"p010","genre":"kotowaza","level":"","type":"blank","word":"泣きっ面に蜂","prompt":"泣きっ面に（　）","choices":["雷","雨","風","蜂"],"answer":3,"reading":"","explanation":"悪いことが起きているうえに、さらに悪いことが重なる、という意味です。","example":"「財布を落としたうえに電車も遅れて、泣きっ面に蜂だった。」"},{"id":"p011","genre":"kotowaza","level":"","type":"blank","word":"棚からぼたもち","prompt":"棚から（　）","choices":["だんご","みかん","おにぎり","ぼたもち"],"answer":3,"reading":"","explanation":"思いがけない幸運が舞い込んでくることのたとえです。","example":"「抽選で旅行が当たるなんて、棚からぼたもちだね。」"},{"id":"p012","genre":"kotowaza","level":"","type":"blank","word":"仏の顔も三度","prompt":"仏の顔も（　）","choices":["三度","二度","十度","五度"],"answer":0,"reading":"","explanation":"どんなにおとなしい人でも、何度も無礼なことをされれば、ついには怒り出してしまう、という意味です。","example":"「仏の顔も三度と言うから、同じ失敗はもうしないでね。」"},{"id":"p013","genre":"kotowaza","level":"","type":"blank","word":"弘法にも筆の誤り","prompt":"弘法にも（　）の誤り","choices":["筆","墨","紙","字"],"answer":0,"reading":"","explanation":"書道の名人である弘法大師でも書き損じることがあるように、名人でもときには失敗する、という意味です。","example":"「弘法にも筆の誤りだから、先生でも間違えることはあるよ。」"},{"id":"p014","genre":"kotowaza","level":"","type":"blank","word":"河童の川流れ","prompt":"河童の（　）流れ","choices":["池","川","滝","海"],"answer":1,"reading":"","explanation":"泳ぎの得意な河童でも流されることがあるように、その道の名人でもときには失敗する、という意味です。","example":"「プロでもミスをする。河童の川流れというやつだ。」"},{"id":"p015","genre":"kotowaza","level":"","type":"blank","word":"犬も歩けば棒に当たる","prompt":"犬も歩けば（　）に当たる","choices":["棒","石","壁","人"],"answer":0,"reading":"","explanation":"出歩けば思わぬ災難にあうこともあるが、何かをすれば思わぬ幸運に出会うこともある、という意味です。","example":"「散歩中に昔の友だちに会えた。犬も歩けば棒に当たるだね。」"},{"id":"p016","genre":"kotowaza","level":"","type":"blank","word":"井の中の蛙大海を知らず","prompt":"井の中の蛙（　）を知らず","choices":["大河","大海","湖","世界"],"answer":1,"reading":"","explanation":"狭い世界に閉じこもっていると、広い世界があることを知らないままでいる、という意味です。","example":"「井の中の蛙大海を知らず。もっと外の世界を見てみよう。」"},{"id":"p017","genre":"kotowaza","level":"","type":"blank","word":"三つ子の魂百まで","prompt":"三つ子の魂（　）まで","choices":["八十","五十","百","千"],"answer":2,"reading":"","explanation":"幼いころの性質は、年をとってもなかなか変わらない、という意味です。","example":"「子どものころから負けず嫌いだった。三つ子の魂百までだね。」"},{"id":"p018","genre":"kotowaza","level":"","type":"blank","word":"能ある鷹は爪を隠す","prompt":"能ある鷹は（　）を隠す","choices":["翼","くちばし","爪","顔"],"answer":2,"reading":"","explanation":"本当に実力のある人は、むやみにそれを見せびらかさない、という意味です。","example":"「優勝候補なのに控えめな彼は、能ある鷹は爪を隠すを地でいく人だ。」"},{"id":"p019","genre":"kotowaza","level":"","type":"blank","word":"出る杭は打たれる","prompt":"出る杭は（　）","choices":["打たれる","折れる","抜かれる","目立つ"],"answer":0,"reading":"","explanation":"才能や行動が目立っていると、人からねたまれたり、じゃまをされたりしやすい、という意味です。","example":"「出る杭は打たれると言うけれど、自信を持って挑戦してほしい。」"},{"id":"p020","genre":"kotowaza","level":"","type":"blank","word":"良薬は口に苦し","prompt":"良薬は口に（　）","choices":["渋し","辛し","苦し","甘し"],"answer":2,"reading":"","explanation":"よく効く薬は苦いように、ためになる忠告は聞きづらいものだ、という意味です。","example":"「厳しい指摘だけど、良薬は口に苦しと思って受け止めよう。」"},{"id":"p021","genre":"kotowaza","level":"","type":"blank","word":"転ばぬ先の杖","prompt":"転ばぬ先の（　）","choices":["準備","靴","杖","用心"],"answer":2,"reading":"","explanation":"失敗しないように、前もって準備や用心をしておくことのたとえです。","example":"「転ばぬ先の杖だから、旅行の前に保険を確認しておこう。」"},{"id":"p022","genre":"kotowaza","level":"","type":"blank","word":"備えあれば憂いなし","prompt":"備えあれば（　）なし","choices":["心配","災い","後悔","憂い"],"answer":3,"reading":"","explanation":"日ごろから準備をしておけば、いざというときにも心配することがない、という意味です。","example":"「備えあれば憂いなし。防災グッズをそろえておこう。」"},{"id":"p023","genre":"kotowaza","level":"","type":"blank","word":"郷に入っては郷に従え","prompt":"郷に入っては（　）に従え","choices":["村","郷","都","里"],"answer":1,"reading":"","explanation":"その土地に行ったら、その土地の風習ややり方に従うのがよい、という意味です。","example":"「郷に入っては郷に従えだから、現地の習慣を尊重しよう。」"},{"id":"p024","genre":"kotowaza","level":"","type":"blank","word":"朱に交われば赤くなる","prompt":"朱に交われば（　）くなる","choices":["白","赤","青","黒"],"answer":1,"reading":"","explanation":"人は付き合う友だちによって、良くも悪くも影響を受ける、という意味です。","example":"「朱に交われば赤くなると言うから、よい友だちを大切にしよう。」"},{"id":"p025","genre":"kotowaza","level":"","type":"blank","word":"類は友を呼ぶ","prompt":"類は（　）を呼ぶ","choices":["友","仲間","敵","人"],"answer":0,"reading":"","explanation":"似た者どうしは自然に集まりやすい、という意味です。","example":"「本好きの二人が仲良くなった。類は友を呼ぶだね。」"},{"id":"p026","genre":"kotowaza","level":"","type":"blank","word":"割れ鍋に綴じ蓋","prompt":"割れ鍋に（　）","choices":["綴じ蓋","木の蓋","鉄の蓋","合う蓋"],"answer":0,"reading":"","explanation":"どんな人にも、釣り合いのとれた相手がいるものだ、という意味です。","example":"「あの二人は割れ鍋に綴じ蓋で、とても仲がいい。」"},{"id":"p027","genre":"kotowaza","level":"","type":"blank","word":"目は口ほどにものを言う","prompt":"目は口ほどに（　）を言う","choices":["本音","もの","気持ち","言葉"],"answer":1,"reading":"","explanation":"言葉に出さなくても、目の表情で気持ちが伝わることがある、という意味です。","example":"「何も言わなかったけれど、目は口ほどにものを言うで、うれしさが伝わった。」"},{"id":"p028","genre":"kotowaza","level":"","type":"blank","word":"口は災いのもと","prompt":"口は（　）のもと","choices":["失敗","けんか","後悔","災い"],"answer":3,"reading":"","explanation":"うっかり口にした言葉が、思いがけない災いを招くことがある、という意味です。","example":"「口は災いのもとだから、言う前によく考えよう。」"},{"id":"p029","genre":"kotowaza","level":"","type":"blank","word":"言わぬが花","prompt":"言わぬが（　）","choices":["勝ち","美","得","花"],"answer":3,"reading":"","explanation":"はっきり言わないほうが、かえって味わいや美しさが保たれる、という意味です。","example":"「結末は言わぬが花だから、映画を見るまで秘密にしておくね。」"},{"id":"p030","genre":"kotowaza","level":"","type":"blank","word":"嘘から出た実","prompt":"嘘から出た（　）","choices":["芽","花","実","種"],"answer":2,"reading":"","explanation":"冗談や嘘で言ったことが、偶然本当になってしまうことです。","example":"「冗談で言ったことが本当になるなんて、嘘から出た実だね。」"},{"id":"p031","genre":"kotowaza","level":"","type":"blank","word":"正直の頭に神宿る","prompt":"正直の頭に（　）宿る","choices":["仏","福","神","運"],"answer":2,"reading":"","explanation":"正直に生きている人には、神の助けや幸運がある、という意味です。","example":"「正直の頭に神宿る。うそをつかずにがんばろう。」"},{"id":"p032","genre":"kotowaza","level":"","type":"blank","word":"情けは人のためならず","prompt":"情けは人のため（　）","choices":["なり","ならず","となる","である"],"answer":1,"reading":"","explanation":"人に親切にしておけば、めぐりめぐって自分にもよい報いがある、という意味です。「人のためにならない」という意味ではありません。","example":"「困っている人を助けたら、あとで自分が助けられた。情けは人のためならずだね。」"},{"id":"p033","genre":"kotowaza","level":"","type":"blank","word":"飼い犬に手を噛まれる","prompt":"飼い犬に手を（　）","choices":["なめられる","握られる","噛まれる","引かれる"],"answer":2,"reading":"","explanation":"かわいがっていた者や、信頼していた身近な人から裏切られることのたとえです。","example":"「育てた部下に裏切られるとは、飼い犬に手を噛まれるとはこのことだ。」"},{"id":"p034","genre":"kotowaza","level":"","type":"blank","word":"背に腹はかえられぬ","prompt":"背に腹は（　）","choices":["勝てぬ","及ばぬ","かえられぬ","かえられる"],"answer":2,"reading":"","explanation":"大切なことのためには、ほかのものを犠牲にするのも仕方がない、という意味です。","example":"「背に腹はかえられぬので、予定を変えてでも締め切りを優先した。」"},{"id":"p035","genre":"kotowaza","level":"","type":"blank","word":"喉もと過ぎれば熱さを忘れる","prompt":"喉もと過ぎれば（　）を忘れる","choices":["熱さ","苦しさ","冷たさ","痛み"],"answer":0,"reading":"","explanation":"苦しいことが過ぎると、そのときのつらさをすぐに忘れてしまう、という意味です。","example":"「病気が治ったらすぐ無理をするなんて、喉もと過ぎれば熱さを忘れるだね。」"},{"id":"p036","genre":"kotowaza","level":"","type":"blank","word":"後悔先に立たず","prompt":"後悔先に（　）","choices":["立たず","なし","戻らず","立たない"],"answer":0,"reading":"","explanation":"事が終わってから後悔しても、もう取り返しがつかない、という意味です。","example":"「後悔先に立たずだから、やる前にしっかり確認しよう。」"},{"id":"p037","genre":"kotowaza","level":"","type":"blank","word":"光陰矢の如し","prompt":"光陰（　）の如し","choices":["風","夢","矢","水"],"answer":2,"reading":"","explanation":"月日が経つのは矢のように速い、という意味です。","example":"「卒業してからもう十年。光陰矢の如しだね。」"},{"id":"p038","genre":"kotowaza","level":"","type":"blank","word":"一寸先は闇","prompt":"一寸先は（　）","choices":["闇","光","霧","夜"],"answer":0,"reading":"","explanation":"この先どうなるかは、少し先のことでもわからない、という意味です。","example":"「一寸先は闇だから、今できることを大切にしよう。」"},{"id":"p039","genre":"kotowaza","level":"","type":"blank","word":"案ずるより産むが易し","prompt":"案ずるより産むが（　）","choices":["難し","楽し","易し","早し"],"answer":2,"reading":"","explanation":"心配していたことでも、実際にやってみると案外たやすくできる、という意味です。","example":"「発表は緊張したけれど、案ずるより産むが易しだった。」"},{"id":"p040","genre":"kotowaza","level":"","type":"blank","word":"聞くは一時の恥聞かぬは一生の恥","prompt":"聞くは一時の恥、聞かぬは（　）の恥","choices":["百年","毎日","一生","将来"],"answer":2,"reading":"","explanation":"知らないことを聞くのはその場では恥ずかしいが、聞かずに知らないままでいるほうが一生の恥になる、という意味です。","example":"「聞くは一時の恥、聞かぬは一生の恥。わからないことは質問しよう。」"},{"id":"p041","genre":"kotowaza","level":"","type":"blank","word":"習うより慣れろ","prompt":"習うより（　）","choices":["真似ろ","覚えろ","慣れろ","続けろ"],"answer":2,"reading":"","explanation":"人から教わるよりも、実際に繰り返しやって慣れるほうが上手になる、という意味です。","example":"「習うより慣れろと言うから、まずは実際にやってみよう。」"},{"id":"p042","genre":"kotowaza","level":"","type":"blank","word":"百聞は一見に如かず","prompt":"百聞は一見に（　）","choices":["劣らず","如かず","及ばず","勝らず"],"answer":1,"reading":"","explanation":"何度も人から聞くよりも、一度自分の目で見るほうがよくわかる、という意味です。","example":"「百聞は一見に如かず。写真より実際に行ってみよう。」"},{"id":"p043","genre":"kotowaza","level":"","type":"blank","word":"灯台下暗し","prompt":"灯台（　）暗し","choices":["下","際","元","上"],"answer":0,"reading":"","explanation":"灯台のすぐ下が暗いように、身近なことはかえって気づきにくい、という意味です。","example":"「探していた鍵が机の上にあった。灯台下暗しだね。」"},{"id":"p044","genre":"kotowaza","level":"","type":"blank","word":"住めば都","prompt":"住めば（　）","choices":["故郷","我が家","楽園","都"],"answer":3,"reading":"","explanation":"どんな土地でも、住み慣れれば愛着がわいてよいところに思える、という意味です。","example":"「引っ越したばかりのころは寂しかったけれど、住めば都だね。」"},{"id":"p045","genre":"kotowaza","level":"","type":"blank","word":"立つ鳥跡を濁さず","prompt":"立つ鳥（　）を濁さず","choices":["道","跡","巣","水"],"answer":1,"reading":"","explanation":"立ち去る者は、あとに迷惑が残らないようにきれいにしていくべきだ、という意味です。","example":"「立つ鳥跡を濁さず。引っ越す前に部屋をきれいに掃除した。」"},{"id":"p046","genre":"kotowaza","level":"","type":"blank","word":"飛んで火に入る夏の虫","prompt":"飛んで火に入る（　）の虫","choices":["秋","春","夏","夜"],"answer":2,"reading":"","explanation":"自分から危険なところへ飛び込んで、災いを招くことのたとえです。","example":"「危ないとわかっているのに行くなんて、飛んで火に入る夏の虫だよ。」"},{"id":"p047","genre":"kotowaza","level":"","type":"blank","word":"虎の威を借る狐","prompt":"虎の威を借る（　）","choices":["狸","猫","犬","狐"],"answer":3,"reading":"","explanation":"強い者の力を背景にして、いばったり威張ったりする人のたとえです。","example":"「上司の名前を出して威張るなんて、虎の威を借る狐だ。」"},{"id":"p048","genre":"kotowaza","level":"","type":"blank","word":"虎穴に入らずんば虎子を得ず","prompt":"虎穴に入らずんば（　）を得ず","choices":["勝利","宝","獲物","虎子"],"answer":3,"reading":"","explanation":"危険を冒さなければ、大きな成果は得られない、という意味です。","example":"「虎穴に入らずんば虎子を得ず。勇気を出して挑戦しよう。」"},{"id":"p049","genre":"kotowaza","level":"","type":"blank","word":"雨降って地固まる","prompt":"雨降って地（　）","choices":["沈む","緩む","潤う","固まる"],"answer":3,"reading":"","explanation":"もめごとがあったあとのほうが、かえって関係がしっかり固まる、という意味です。","example":"「けんかのあとに仲直りして、雨降って地固まるで前より仲がよくなった。」"},{"id":"p050","genre":"kotowaza","level":"","type":"blank","word":"勝って兜の緒を締めよ","prompt":"勝って兜の（　）を締めよ","choices":["紐","緒","帯","先"],"answer":1,"reading":"","explanation":"成功したときこそ、気をゆるめずに用心せよ、という意味です。","example":"「勝って兜の緒を締めよ。優勝しても練習は続けよう。」"},{"id":"p051","genre":"kotowaza","level":"","type":"meaning","word":"馬が合う","prompt":"気が合って、一緒にいて心地よい、という意味の慣用句はどれ？","choices":["馬が合う","生き馬の目を抜く","馬の耳に念仏","馬脚を現す"],"answer":0,"reading":"","explanation":"「馬が合う」は、相手と気が合うことです。乗り手と馬の相性がよいことから来ています。","example":"「新しい同僚とは不思議と馬が合う。」"},{"id":"p052","genre":"kotowaza","level":"","type":"meaning","word":"猫の手も借りたい","prompt":"とても忙しくて、誰でもいいから手伝ってほしい、という意味の慣用句はどれ？","choices":["猫に小判","猫をかぶる","猫の手も借りたい","猫の額"],"answer":2,"reading":"","explanation":"「猫の手も借りたい」は、非常に忙しい様子を表します。役に立たないとされる猫の手でも借りたい、という言い方です。","example":"「引っ越し前で、猫の手も借りたいほど忙しい。」"},{"id":"p053","genre":"kotowaza","level":"","type":"meaning","word":"猫をかぶる","prompt":"本性を隠して、おとなしそうにふるまう、という意味の慣用句はどれ？","choices":["猫をかぶる","猫の額","猫ばばをきめる","猫の手も借りたい"],"answer":0,"reading":"","explanation":"「猫をかぶる」は、本当の性格を隠して、おとなしく見せかけることです。","example":"「初めて会ったときは猫をかぶっていたけれど、本当は明るい人だった。」"},{"id":"p054","genre":"kotowaza","level":"","type":"meaning","word":"雀の涙","prompt":"ほんのわずかで、とても少ないことのたとえとなる慣用句はどれ？","choices":["鶴の一声","犬猿の仲","雀の涙","猫の額"],"answer":2,"reading":"","explanation":"「雀の涙」は、量がとても少ないことのたとえです。","example":"「お小遣いは雀の涙ほどしか残っていない。」"},{"id":"p055","genre":"kotowaza","level":"","type":"meaning","word":"鶴の一声","prompt":"多くの意見があっても、権力のある人の一言で物事が決まってしまうこと、という意味の慣用句はどれ？","choices":["立つ鳥跡を濁さず","鳶が鷹を生む","雀の涙","鶴の一声"],"answer":3,"reading":"","explanation":"「鶴の一声」は、権威のある人の一言で物事が決まることです。","example":"「部長の鶴の一声で、新しい企画が決まった。」"},{"id":"p056","genre":"kotowaza","level":"","type":"meaning","word":"犬猿の仲","prompt":"非常に仲が悪く、いつも争っている関係、という意味の慣用句はどれ？","choices":["犬猿の仲","割れ鍋に綴じ蓋","似た者夫婦","馬が合う"],"answer":0,"reading":"","explanation":"「犬猿の仲」は、犬と猿のように仲が悪い関係のことです。","example":"「あの二人は犬猿の仲だけれど、仕事では協力している。」"},{"id":"p057","genre":"kotowaza","level":"","type":"meaning","word":"二階から目薬","prompt":"思うようにいかず、もどかしいことや、効果がないことのたとえとなる慣用句はどれ？","choices":["糠に釘","二階から目薬","焼け石に水","棚からぼたもち"],"answer":1,"reading":"","explanation":"「二階から目薬」は、二階から目薬をさそうとしても届かないように、思うようにならず、もどかしいことです。","example":"「遠くから指示を出すだけでは、二階から目薬でもどかしい。」"},{"id":"p058","genre":"kotowaza","level":"","type":"meaning","word":"帯に短し襷に長し","prompt":"どちらに使おうとしても中途半端で、役に立たないこと、という意味のことわざはどれ？","choices":["帯に短し襷に長し","どんぐりの背比べ","虻蜂取らず","五十歩百歩"],"answer":0,"reading":"","explanation":"「帯に短し襷に長し」は、帯にするには短く、たすきにするには長いように、中途半端で使いにくいことです。","example":"「この道具は帯に短し襷に長しで、どちらにも使いにくい。」"},{"id":"p059","genre":"kotowaza","level":"","type":"meaning","word":"虻蜂取らず","prompt":"二つのものを同時に得ようとして、どちらも得られないこと、という意味のことわざはどれ？","choices":["二兎を追う者は一兎をも得ず","虻蜂取らず","一石二鳥","棚からぼたもち"],"answer":1,"reading":"","explanation":"「虻蜂取らず」は、虻も蜂も取ろうとして、どちらも取り逃がすことです。欲張ると両方失うという意味です。","example":"「両方やろうとして虻蜂取らずになってしまった。」"},{"id":"p060","genre":"kotowaza","level":"","type":"meaning","word":"五十歩百歩","prompt":"少しの違いはあっても、本質的には同じようなものだ、という意味のことわざはどれ？","choices":["目くそ鼻くそを笑う","似た者夫婦","どんぐりの背比べ","五十歩百歩"],"answer":3,"reading":"","explanation":"「五十歩百歩」は、戦場で五十歩逃げた者と百歩逃げた者の違いのようなもので、大差はないという意味です。","example":"「どちらも遅刻したのだから、五十歩百歩だよ。」"},{"id":"p061","genre":"kotowaza","level":"","type":"meaning","word":"どんぐりの背比べ","prompt":"どれも平凡で、抜きん出たものがないこと、という意味のことわざはどれ？","choices":["五十歩百歩","どんぐりの背比べ","能ある鷹は爪を隠す","井の中の蛙大海を知らず"],"answer":1,"reading":"","explanation":"「どんぐりの背比べ」は、どんぐりの大きさを比べても大差がないように、どれも平凡で大差がないことです。","example":"「参加者はどんぐりの背比べで、誰が勝つかわからない。」"},{"id":"p062","genre":"kotowaza","level":"","type":"meaning","word":"釈迦に説法","prompt":"その道の専門家に、知ったかぶりをして教えようとすること、という意味のことわざはどれ？","choices":["釈迦に説法","河童の川流れ","弘法にも筆の誤り","門前の小僧習わぬ経を読む"],"answer":0,"reading":"","explanation":"「釈迦に説法」は、仏教の開祖である釈迦に仏の教えを説くようなもので、専門家に余計な説明をすることです。","example":"「プロの料理人に作り方を教えるなんて、釈迦に説法だよ。」"},{"id":"p063","genre":"kotowaza","level":"","type":"meaning","word":"紺屋の白袴","prompt":"他人のためにばかり働いて、自分のことはおろそかになること、という意味のことわざはどれ？","choices":["医者の不養生","灯台下暗し","紺屋の白袴","坊主憎けりゃ袈裟まで憎い"],"answer":2,"reading":"","explanation":"「紺屋の白袴」は、染め物屋が他人の布は染めても、自分のはかまは白いままだということです。","example":"「美容師なのに自分の髪は整えていない。紺屋の白袴だね。」"},{"id":"p064","genre":"kotowaza","level":"","type":"meaning","word":"医者の不養生","prompt":"人に注意を与える立場の人が、自分のことには注意が足りないこと、という意味のことわざはどれ？","choices":["医者の不養生","良薬は口に苦し","紺屋の白袴","病は気から"],"answer":0,"reading":"","explanation":"「医者の不養生」は、医者でありながら自分の健康に気をつけないことです。","example":"「健康の先生が夜更かししているなんて、医者の不養生だね。」"},{"id":"p065","genre":"kotowaza","level":"","type":"meaning","word":"坊主憎けりゃ袈裟まで憎い","prompt":"ある人を憎むあまり、その人に関係するものまで憎らしく思えること、という意味のことわざはどれ？","choices":["可愛さ余って憎さ百倍","坊主憎けりゃ袈裟まで憎い","類は友を呼ぶ","朱に交われば赤くなる"],"answer":1,"reading":"","explanation":"「坊主憎けりゃ袈裟まで憎い」は、僧を憎むと、その人が着ている袈裟まで憎くなるということです。","example":"「苦手な人の持ち物まで嫌になるなんて、坊主憎けりゃ袈裟まで憎いだ。」"},{"id":"p066","genre":"kotowaza","level":"","type":"meaning","word":"好きこそものの上手なれ","prompt":"好きなことには熱心に取り組むので、上達しやすい、という意味のことわざはどれ？","choices":["下手の横好き","習うより慣れろ","石の上にも三年","好きこそものの上手なれ"],"answer":3,"reading":"","explanation":"「好きこそものの上手なれ」は、好きなことは夢中になって続けるので、上手になりやすいという意味です。","example":"「好きこそものの上手なれで、絵が好きな彼はどんどん上手になった。」"},{"id":"p067","genre":"kotowaza","level":"","type":"meaning","word":"下手の横好き","prompt":"上手ではないのに、そのことをひどく好んでいること、という意味のことわざはどれ？","choices":["下手の横好き","井の中の蛙大海を知らず","好きこそものの上手なれ","能ある鷹は爪を隠す"],"answer":0,"reading":"","explanation":"「下手の横好き」は、上手ではないのに好きで続けていることです。少しからかいを込めて使われることもあります。","example":"「下手の横好きだけれど、歌うのは楽しい。」"},{"id":"p068","genre":"kotowaza","level":"","type":"meaning","word":"門前の小僧習わぬ経を読む","prompt":"ふだん見聞きしているうちに、習わなくても自然に覚えてしまう、という意味のことわざはどれ？","choices":["氏より育ち","習うより慣れろ","三つ子の魂百まで","門前の小僧習わぬ経を読む"],"answer":3,"reading":"","explanation":"「門前の小僧習わぬ経を読む」は、寺の門前にいる小僧が、教わらなくてもお経を覚えてしまうことです。","example":"「親が料理人なので、子どもも料理が得意。門前の小僧習わぬ経を読むだね。」"},{"id":"p069","genre":"kotowaza","level":"","type":"meaning","word":"旅は道連れ世は情け","prompt":"旅では道連れがいると心強く、世の中では人の情けが大切だ、という意味のことわざはどれ？","choices":["住めば都","遠くの親戚より近くの他人","立つ鳥跡を濁さず","旅は道連れ世は情け"],"answer":3,"reading":"","explanation":"「旅は道連れ世は情け」は、旅では一緒に行く人がいると心強く、世の中を生きるには互いの思いやりが大切だという意味です。","example":"「困ったときに助けてもらった。旅は道連れ世は情けだね。」"},{"id":"p070","genre":"kotowaza","level":"","type":"meaning","word":"頭隠して尻隠さず","prompt":"一部分だけ隠して、全体を隠しきれていないこと、という意味のことわざはどれ？","choices":["目くそ鼻くそを笑う","知らぬが仏","頭隠して尻隠さず","臭いものに蓋"],"answer":2,"reading":"","explanation":"「頭隠して尻隠さず」は、頭を隠しても尻が出ているように、欠点の一部だけを隠して、ほかが隠れていないことです。","example":"「言い訳が逆にばれてしまうなんて、頭隠して尻隠さずだね。」"},{"id":"p071","genre":"kotowaza","level":"","type":"meaning","word":"臭いものに蓋","prompt":"都合の悪いことを、一時的に隠してごまかそうとすること、という意味のことわざはどれ？","choices":["臭いものに蓋","知らぬが仏","言わぬが花","頭隠して尻隠さず"],"answer":0,"reading":"","explanation":"「臭いものに蓋」は、臭いものにふたをして見えなくするように、不都合なことを隠すことです。","example":"「問題を臭いものに蓋で済ませず、きちんと解決しよう。」"},{"id":"p072","genre":"kotowaza","level":"","type":"meaning","word":"知らぬが仏","prompt":"知らないでいるほうが、かえって心が安らかでいられる、という意味のことわざはどれ？","choices":["聞くは一時の恥聞かぬは一生の恥","言わぬが花","知らぬが仏","百聞は一見に如かず"],"answer":2,"reading":"","explanation":"「知らぬが仏」は、知らないままでいれば、仏のように穏やかな気持ちでいられるという意味です。","example":"「あとで知って驚いたけれど、知らぬが仏だったかもしれない。」"},{"id":"p073","genre":"kotowaza","level":"","type":"meaning","word":"目から鱗が落ちる","prompt":"何かがきっかけで、急に物事がよくわかるようになること、という意味の慣用句はどれ？","choices":["目から鱗が落ちる","目の上のたんこぶ","目に入れても痛くない","目を皿にする"],"answer":0,"reading":"","explanation":"「目から鱗が落ちる」は、目をおおっていた鱗が落ちるように、急に物事の理解が開けることです。","example":"「先生の説明を聞いて、目から鱗が落ちる思いだった。」"},{"id":"p074","genre":"kotowaza","level":"","type":"meaning","word":"顔から火が出る","prompt":"とても恥ずかしくて、顔が真っ赤になること、という意味の慣用句はどれ？","choices":["顔に泥を塗る","顔を立てる","顔から火が出る","顔が広い"],"answer":2,"reading":"","explanation":"「顔から火が出る」は、恥ずかしさで顔がほてる様子を表します。","example":"「大勢の前で名前を間違えて、顔から火が出る思いだった。」"},{"id":"p075","genre":"kotowaza","level":"","type":"meaning","word":"鼻が高い","prompt":"自慢に思うことや、誇らしく感じること、という意味の慣用句はどれ？","choices":["鼻持ちならない","鼻を明かす","鼻にかける","鼻が高い"],"answer":3,"reading":"","explanation":"「鼻が高い」は、誇らしく思うことです。「鼻にかける」は自慢して見せびらかすことで、意味が違います。","example":"「子どもが賞をもらって、親として鼻が高い。」"},{"id":"p076","genre":"kotowaza","level":"","type":"meaning","word":"耳が痛い","prompt":"自分の弱点や欠点を指摘されて、聞くのがつらいこと、という意味の慣用句はどれ？","choices":["耳が痛い","耳にたこができる","耳寄りな話","耳を疑う"],"answer":0,"reading":"","explanation":"「耳が痛い」は、自分にとって都合の悪いことを言われて、聞くのがつらいことです。","example":"「もっと計画的にと言われると、耳が痛い。」"},{"id":"p077","genre":"kotowaza","level":"","type":"meaning","word":"首を長くする","prompt":"今か今かと、心待ちにすること、という意味の慣用句はどれ？","choices":["首を突っ込む","首をひねる","首を長くする","首が回らない"],"answer":2,"reading":"","explanation":"「首を長くする」は、待ち遠しくて、首を長くして待つ様子から来ています。","example":"「返事が来るのを首を長くして待っている。」"},{"id":"p078","genre":"kotowaza","level":"","type":"meaning","word":"肩の荷が下りる","prompt":"責任や負担がなくなって、ほっとすること、という意味の慣用句はどれ？","choices":["肩を並べる","肩身が狭い","肩を持つ","肩の荷が下りる"],"answer":3,"reading":"","explanation":"「肩の荷が下りる」は、肩にかついでいた荷物が下りるように、責任から解放されて楽になることです。","example":"「大きな仕事が終わって、肩の荷が下りた。」"},{"id":"p079","genre":"kotowaza","level":"","type":"meaning","word":"手を焼く","prompt":"扱いに困ることや、もてあますこと、という意味の慣用句はどれ？","choices":["手に汗を握る","手を焼く","手のひらを返す","手塩にかける"],"answer":1,"reading":"","explanation":"「手を焼く」は、うまく扱えずに困ることです。","example":"「いたずら好きの子犬に手を焼いている。」"},{"id":"p080","genre":"kotowaza","level":"","type":"meaning","word":"足を引っ張る","prompt":"他人の成功や進歩をじゃますること、という意味の慣用句はどれ？","choices":["足元を見る","足を洗う","足が出る","足を引っ張る"],"answer":3,"reading":"","explanation":"「足を引っ張る」は、人のじゃまをして、うまくいかないようにすることです。","example":"「チームの足を引っ張らないように、自分の役割を果たそう。」"},{"id":"p081","genre":"kotowaza","level":"","type":"meaning","word":"腹を割る","prompt":"隠しごとをせず、本心を打ち明けて話すこと、という意味の慣用句はどれ？","choices":["腹を決める","腹を抱える","腹を割る","腹黒い"],"answer":2,"reading":"","explanation":"「腹を割る」は、心の中を見せるように、本音で話すことです。","example":"「腹を割って話し合えば、きっとわかり合える。」"},{"id":"p082","genre":"kotowaza","level":"","type":"meaning","word":"肝に銘じる","prompt":"心に深く刻みつけて、忘れないようにすること、という意味の慣用句はどれ？","choices":["肝を冷やす","肝に銘じる","肝が据わる","胸をなでおろす"],"answer":1,"reading":"","explanation":"「肝に銘じる」は、教訓などを心に深く刻むことです。","example":"「失敗の教訓を肝に銘じて、次に生かそう。」"},{"id":"p083","genre":"kotowaza","level":"","type":"meaning","word":"胸をなでおろす","prompt":"心配していたことが解決して、ほっと安心すること、という意味の慣用句はどれ？","choices":["胸を張る","胸騒ぎがする","胸が躍る","胸をなでおろす"],"answer":3,"reading":"","explanation":"「胸をなでおろす」は、不安がなくなって安心する様子を表します。","example":"「無事に着いたと聞いて、胸をなでおろした。」"},{"id":"p084","genre":"kotowaza","level":"","type":"meaning","word":"気が置けない","prompt":"遠慮がいらず、気楽に付き合えること、という意味の慣用句はどれ？","choices":["気が散る","気が重い","気が利く","気が置けない"],"answer":3,"reading":"","explanation":"「気が置けない」は、気をつかう必要がなく、安心して付き合えるという意味です。「油断できない」という意味ではないので注意が必要です。","example":"「彼とは気が置けない仲で、何でも話せる。」"},{"id":"p085","genre":"kotowaza","level":"","type":"meaning","word":"油を売る","prompt":"仕事や用事の途中で、むだ話などをして時間をつぶすこと、という意味の慣用句はどれ？","choices":["油を売る","釘を刺す","火に油を注ぐ","水を差す"],"answer":0,"reading":"","explanation":"「油を売る」は、昔、油売りが客と話しながら油を量ったことから、むだ話で時間をつぶす意味になりました。","example":"「買い物の途中で油を売っていたら、遅くなってしまった。」"},{"id":"p086","genre":"kotowaza","level":"","type":"meaning","word":"水を差す","prompt":"うまくいっていることのじゃまをして、仲や勢いを悪くすること、という意味の慣用句はどれ？","choices":["水を差す","油を売る","水の泡","水に流す"],"answer":0,"reading":"","explanation":"「水を差す」は、順調な物事に水を差すように、じゃまをすることです。","example":"「せっかく盛り上がっているのに、水を差すようなことは言わないでね。」"},{"id":"p087","genre":"kotowaza","level":"","type":"meaning","word":"骨を折る","prompt":"苦労して努力することや、人のために力を尽くすこと、という意味の慣用句はどれ？","choices":["身を粉にする","骨抜きにする","骨身を惜しまない","骨を折る"],"answer":3,"reading":"","explanation":"「骨を折る」は、苦労することです。「骨を折ってくれてありがとう」のように、人の尽力に感謝するときにも使います。","example":"「準備に骨を折ってくれて、ありがとう。」"},{"id":"p088","genre":"kotowaza","level":"","type":"meaning","word":"身から出た錆","prompt":"自分の悪い行いや不注意が原因で、自分が苦しみを受けること、という意味のことわざはどれ？","choices":["自業自得","身の程を知る","身から出た錆","因果応報"],"answer":2,"reading":"","explanation":"「身から出た錆」は、刀の錆が刀自身から出るように、災いが自分の行いから生じるという意味です。","example":"「準備をさぼった結果だから、身から出た錆だね。」"},{"id":"p089","genre":"kotowaza","level":"","type":"meaning","word":"血も涙もない","prompt":"思いやりがなく、冷たいこと、という意味の慣用句はどれ？","choices":["血眼になる","血道を上げる","血も涙もない","血の気が引く"],"answer":2,"reading":"","explanation":"「血も涙もない」は、人情や思いやりがまったくない様子を表します。","example":"「困っている人を放っておくなんて、血も涙もない。」"},{"id":"p090","genre":"kotowaza","level":"","type":"meaning","word":"口が堅い","prompt":"秘密を守って、他人にしゃべらないこと、という意味の慣用句はどれ？","choices":["口が軽い","口を揃える","口が堅い","口車に乗る"],"answer":2,"reading":"","explanation":"「口が堅い」は、聞いた秘密をほかの人に漏らさないことです。反対の意味は「口が軽い」です。","example":"「彼は口が堅いから、安心して相談できる。」"},{"id":"p091","genre":"kotowaza","level":"","type":"meaning","word":"口車に乗る","prompt":"うまい言葉にだまされてしまうこと、という意味の慣用句はどれ？","choices":["口車に乗る","口を挟む","口が滑る","口火を切る"],"answer":0,"reading":"","explanation":"「口車に乗る」は、巧みな話術に乗せられて、だまされることです。","example":"「うまい話だと口車に乗らないように気をつけよう。」"},{"id":"p092","genre":"kotowaza","level":"","type":"meaning","word":"舌を巻く","prompt":"あまりの見事さに、ひどく感心すること、という意味の慣用句はどれ？","choices":["舌を巻く","舌鼓を打つ","二枚舌を使う","舌先三寸"],"answer":0,"reading":"","explanation":"「舌を巻く」は、驚き感心することです。","example":"「小学生とは思えない演奏に、審査員も舌を巻いた。」"},{"id":"p093","genre":"kotowaza","level":"","type":"meaning","word":"歯が立たない","prompt":"相手が強すぎて、まったくかなわないこと、という意味の慣用句はどれ？","choices":["歯を食いしばる","歯が立たない","奥歯に物が挟まる","歯に衣着せぬ"],"answer":1,"reading":"","explanation":"「歯が立たない」は、硬くて噛めないことから、相手に太刀打ちできないことです。","example":"「上級者には、まだ歯が立たなかった。」"},{"id":"p094","genre":"kotowaza","level":"","type":"meaning","word":"歯に衣着せぬ","prompt":"遠慮せずに、思ったことをずばりと言うこと、という意味の慣用句はどれ？","choices":["奥歯に物が挟まる","歯に衣着せぬ","口が堅い","歯が立たない"],"answer":1,"reading":"","explanation":"「歯に衣着せぬ」は、歯に衣を着せないように、言葉を飾らずにはっきり言うことです。","example":"「彼は歯に衣着せぬ言い方をするが、悪意はない。」"},{"id":"p095","genre":"kotowaza","level":"","type":"meaning","word":"奥歯に物が挟まる","prompt":"言いたいことをはっきり言わず、歯切れが悪いこと、という意味の慣用句はどれ？","choices":["口が軽い","歯が立たない","歯に衣着せぬ","奥歯に物が挟まる"],"answer":3,"reading":"","explanation":"「奥歯に物が挟まる」は、奥歯に何か挟まっているように、話し方がはっきりしないことです。","example":"「奥歯に物が挟まったような言い方をしないで、率直に話してほしい。」"},{"id":"p096","genre":"kotowaza","level":"","type":"meaning","word":"目に入れても痛くない","prompt":"子どもなどを、とてもかわいく思うこと、という意味の慣用句はどれ？","choices":["目に入れても痛くない","目から鱗が落ちる","目くじらを立てる","目の上のたんこぶ"],"answer":0,"reading":"","explanation":"「目に入れても痛くない」は、目に入れても痛くないほど、大切にかわいく思うことです。","example":"「生まれたばかりの孫が、目に入れても痛くないほどかわいい。」"},{"id":"p097","genre":"kotowaza","level":"","type":"meaning","word":"目の上のたんこぶ","prompt":"自分より力や地位があり、じゃまに感じられる人のこと、という意味の慣用句はどれ？","choices":["目の上のたんこぶ","目星をつける","目鼻がつく","目に入れても痛くない"],"answer":0,"reading":"","explanation":"「目の上のたんこぶ」は、目の上にできたこぶのように、気になってじゃまな存在のことです。","example":"「ライバルは目の上のたんこぶだけれど、いい刺激にもなる。」"},{"id":"p098","genre":"kotowaza","level":"","type":"meaning","word":"顔が広い","prompt":"知り合いが多く、交際の範囲が広いこと、という意味の慣用句はどれ？","choices":["顔が広い","顔に泥を塗る","顔を立てる","顔が売れる"],"answer":0,"reading":"","explanation":"「顔が広い」は、いろいろな方面に知り合いが多いことです。","example":"「顔が広い彼に相談したら、すぐに専門家を紹介してくれた。」"},{"id":"p099","genre":"kotowaza","level":"","type":"meaning","word":"顔に泥を塗る","prompt":"その人の名誉を傷つけること、という意味の慣用句はどれ？","choices":["顔が広い","顔から火が出る","顔を立てる","顔に泥を塗る"],"answer":3,"reading":"","explanation":"「顔に泥を塗る」は、関係する人の体面や名誉を汚すことです。","example":"「チームの顔に泥を塗らないように、最後までがんばろう。」"},{"id":"p100","genre":"kotowaza","level":"","type":"meaning","word":"肩身が狭い","prompt":"引け目を感じて、周囲に対して居心地が悪いこと、という意味の慣用句はどれ？","choices":["肩で風を切る","肩身が狭い","肩を持つ","肩の荷が下りる"],"answer":1,"reading":"","explanation":"「肩身が狭い」は、面目がなく、肩身が狭く感じられることです。","example":"「自分だけ準備ができていなくて、肩身が狭かった。」"},{"id":"y001","genre":"yoji","level":"","type":"blank","word":"一石二鳥","prompt":"一石（　）鳥","choices":["三","双","二","両"],"answer":2,"reading":"いっせきにちょう","explanation":"一つのことをして、二つの利益を得ることです。","example":""},{"id":"y002","genre":"yoji","level":"","type":"blank","word":"温故知新","prompt":"温故（　）新","choices":["学","求","習","知"],"answer":3,"reading":"おんこちしん","explanation":"昔のことをよく学び、そこから新しい知識や考えを得ることです。","example":""},{"id":"y003","genre":"yoji","level":"","type":"blank","word":"一期一会","prompt":"一期（　）会","choices":["万","一","再","千"],"answer":1,"reading":"いちごいちえ","explanation":"一生に一度しかない出会いを大切にすることです。茶道の心得から広まった言葉です。","example":""},{"id":"y004","genre":"yoji","level":"","type":"blank","word":"一朝一夕","prompt":"一朝（　）夕","choices":["一","半","朝","旦"],"answer":0,"reading":"いっちょういっせき","explanation":"わずかな時間のことです。「一朝一夕にはできない」のように、打ち消しを伴って使うことが多い言葉です。","example":""},{"id":"y005","genre":"yoji","level":"","type":"blank","word":"一心不乱","prompt":"一心（　）乱","choices":["無","不","非","未"],"answer":1,"reading":"いっしんふらん","explanation":"一つのことに心を集中して、ほかのことに気を散らさないことです。","example":""},{"id":"y006","genre":"yoji","level":"","type":"blank","word":"一進一退","prompt":"一進（　）退","choices":["一","不","半","再"],"answer":0,"reading":"いっしんいったい","explanation":"進んだり退いたりして、なかなか物事がはかどらないことです。","example":""},{"id":"y007","genre":"yoji","level":"","type":"blank","word":"一挙両得","prompt":"一挙（　）得","choices":["多","両","二","双"],"answer":1,"reading":"いっきょりょうとく","explanation":"一つの行動で、二つの利益を得ることです。","example":""},{"id":"y008","genre":"yoji","level":"","type":"blank","word":"一網打尽","prompt":"一網（　）尽","choices":["捕","一","打","掃"],"answer":2,"reading":"いちもうだじん","explanation":"網を一度打つだけで魚をすべて捕るように、悪者などを一度にまとめて捕らえることです。","example":""},{"id":"y009","genre":"yoji","level":"","type":"blank","word":"一騎当千","prompt":"一騎（　）千","choices":["敵","対","当","勝"],"answer":2,"reading":"いっきとうせん","explanation":"一人で千人の相手に立ち向かえるほど、非常に強いことです。","example":""},{"id":"y010","genre":"yoji","level":"","type":"blank","word":"一触即発","prompt":"一触（　）発","choices":["直","爆","即","速"],"answer":2,"reading":"いっしょくそくはつ","explanation":"ちょっと触れただけでも爆発しそうな、非常に緊張した状態のことです。","example":""},{"id":"y011","genre":"yoji","level":"","type":"blank","word":"一長一短","prompt":"一長（　）短","choices":["一","無","両","有"],"answer":0,"reading":"いっちょういったん","explanation":"よいところもあれば、悪いところもあることです。","example":""},{"id":"y012","genre":"yoji","level":"","type":"blank","word":"一喜一憂","prompt":"一喜（　）憂","choices":["再","半","多","一"],"answer":3,"reading":"いっきいちゆう","explanation":"状況が変わるたびに、喜んだり心配したりすることです。","example":""},{"id":"y013","genre":"yoji","level":"","type":"blank","word":"一意専心","prompt":"一意（　）心","choices":["集","熱","一","専"],"answer":3,"reading":"いちいせんしん","explanation":"一つのことに心を集中して取り組むことです。","example":""},{"id":"y014","genre":"yoji","level":"","type":"blank","word":"一刀両断","prompt":"一刀（　）断","choices":["両","一","二","即"],"answer":0,"reading":"いっとうりょうだん","explanation":"ひとつの刀で真っ二つに切るように、思い切りよく物事を決めることです。","example":""},{"id":"y015","genre":"yoji","level":"","type":"blank","word":"一蓮托生","prompt":"一蓮（　）生","choices":["同","一","共","托"],"answer":3,"reading":"いちれんたくしょう","explanation":"結果がどうなっても、行動や運命をともにすることです。もともとは仏教で、死後に同じ蓮の上に生まれるという意味です。","example":""},{"id":"y016","genre":"yoji","level":"","type":"blank","word":"十人十色","prompt":"十人（　）色","choices":["百","十","万","千"],"answer":1,"reading":"じゅうにんといろ","explanation":"人の好みや考え方は、人それぞれ違うということです。","example":""},{"id":"y017","genre":"yoji","level":"","type":"blank","word":"十中八九","prompt":"十中（　）九","choices":["七","六","九","八"],"answer":3,"reading":"じっちゅうはっく","explanation":"十のうち八か九まで、つまりほとんど、という意味です。","example":""},{"id":"y018","genre":"yoji","level":"","type":"blank","word":"千差万別","prompt":"千差（　）別","choices":["多","万","百","千"],"answer":1,"reading":"せんさばんべつ","explanation":"種類や様子がさまざまで、一つひとつ違っていることです。","example":""},{"id":"y019","genre":"yoji","level":"","type":"blank","word":"千載一遇","prompt":"千載（　）遇","choices":["一","難","奇","再"],"answer":0,"reading":"せんざいいちぐう","explanation":"千年に一度しか出会えないような、非常に珍しい機会のことです。","example":""},{"id":"y020","genre":"yoji","level":"","type":"blank","word":"千変万化","prompt":"千変（　）化","choices":["万","多","千","百"],"answer":0,"reading":"せんぺんばんか","explanation":"状況や形が、さまざまに変化することです。","example":""},{"id":"y021","genre":"yoji","level":"","type":"blank","word":"千客万来","prompt":"千客（　）来","choices":["千","万","多","百"],"answer":1,"reading":"せんきゃくばんらい","explanation":"たくさんの客が次々にやって来ることです。","example":""},{"id":"y022","genre":"yoji","level":"","type":"blank","word":"千軍万馬","prompt":"千軍（　）馬","choices":["千","万","多","百"],"answer":1,"reading":"せんぐんばんば","explanation":"多くの戦いに出てきた経験があることです。経験を積んだ人を「千軍万馬の古強者」などと言います。","example":""},{"id":"y023","genre":"yoji","level":"","type":"blank","word":"千辛万苦","prompt":"千辛（　）苦","choices":["万","多","千","百"],"answer":0,"reading":"せんしんばんく","explanation":"非常に多くの苦労を重ねることです。","example":""},{"id":"y024","genre":"yoji","level":"","type":"blank","word":"四面楚歌","prompt":"四面（　）歌","choices":["楚","哀","悲","敵"],"answer":0,"reading":"しめんそか","explanation":"周りがすべて敵や反対者で、助けがない状態のことです。楚の項羽が四方から楚の歌を聞いて孤立を知った故事から来ています。","example":""},{"id":"y025","genre":"yoji","level":"","type":"blank","word":"四苦八苦","prompt":"四苦（　）苦","choices":["十","六","八","百"],"answer":2,"reading":"しくはっく","explanation":"非常に苦しみ悩むことです。仏教の四苦と八苦から来ています。","example":""},{"id":"y026","genre":"yoji","level":"","type":"blank","word":"五里霧中","prompt":"五里（　）中","choices":["迷","雲","霧","闇"],"answer":2,"reading":"ごりむちゅう","explanation":"深い霧の中にいるように、どうすればよいか見当がつかないことです。","example":""},{"id":"y027","genre":"yoji","level":"","type":"blank","word":"五臓六腑","prompt":"五臓（　）腑","choices":["五","六","十","八"],"answer":1,"reading":"ごぞうろっぷ","explanation":"体の内臓全体のことです。「五臓六腑にしみわたる」のように使います。","example":""},{"id":"y028","genre":"yoji","level":"","type":"blank","word":"七転八倒","prompt":"七転（　）倒","choices":["十","七","六","八"],"answer":3,"reading":"しちてんばっとう","explanation":"激しい痛みや苦しみで、転げ回ることです。","example":""},{"id":"y029","genre":"yoji","level":"","type":"blank","word":"八方美人","prompt":"八方（　）人","choices":["好","善","美","友"],"answer":2,"reading":"はっぽうびじん","explanation":"誰に対しても如才なくふるまい、よく思われようとする人のことです。少し批判的に使われることもあります。","example":""},{"id":"y030","genre":"yoji","level":"","type":"blank","word":"九死一生","prompt":"九死（　）生","choices":["十","再","一","半"],"answer":2,"reading":"きゅうしいっしょう","explanation":"ほとんど死にそうな危険な状態から、やっとのことで助かることです。","example":""},{"id":"y031","genre":"yoji","level":"","type":"blank","word":"百発百中","prompt":"百発（　）中","choices":["百","万","千","十"],"answer":0,"reading":"ひゃっぱつひゃくちゅう","explanation":"狙ったものがすべて当たることや、予想がすべて的中することです。","example":""},{"id":"y032","genre":"yoji","level":"","type":"blank","word":"百戦錬磨","prompt":"百戦（　）磨","choices":["戦","錬","練","鍛"],"answer":1,"reading":"ひゃくせんれんま","explanation":"多くの戦いを経験して、十分に鍛えられていることです。","example":""},{"id":"y033","genre":"yoji","level":"","type":"blank","word":"百花繚乱","prompt":"百花（　）乱","choices":["咲","繚","満","絢"],"answer":1,"reading":"ひゃっかりょうらん","explanation":"多くの花がいっせいに咲き乱れることです。優れた人や作品がたくさん現れることのたとえにも使います。","example":""},{"id":"y034","genre":"yoji","level":"","type":"blank","word":"半信半疑","prompt":"半信（　）疑","choices":["不","半","一","多"],"answer":1,"reading":"はんしんはんぎ","explanation":"半分は信じ、半分は疑っている状態のことです。","example":""},{"id":"y035","genre":"yoji","level":"","type":"blank","word":"前代未聞","prompt":"前代（　）聞","choices":["未","不","無","初"],"answer":0,"reading":"ぜんだいみもん","explanation":"これまで一度も聞いたことがないほど、珍しいことです。","example":""},{"id":"y036","genre":"yoji","level":"","type":"blank","word":"後生大事","prompt":"後生（　）事","choices":["大","宝","一","万"],"answer":0,"reading":"ごしょうだいじ","explanation":"物をとても大切にすることです。もともとは仏教で、来世の安楽を願って修行することを指しました。","example":""},{"id":"y037","genre":"yoji","level":"","type":"blank","word":"空前絶後","prompt":"空前（　）後","choices":["未","絶","無","不"],"answer":1,"reading":"くうぜんぜつご","explanation":"以前にも以後にも例がないほど、珍しいことです。","example":""},{"id":"y038","genre":"yoji","level":"","type":"blank","word":"絶体絶命","prompt":"絶体（　）命","choices":["絶","救","危","一"],"answer":0,"reading":"ぜったいぜつめい","explanation":"どうすることもできない、追いつめられた状態のことです。","example":""},{"id":"y039","genre":"yoji","level":"","type":"blank","word":"危機一髪","prompt":"危機（　）髪","choices":["瞬","寸","間","一"],"answer":3,"reading":"ききいっぱつ","explanation":"危険が髪の毛一本ほどのところまで迫っている、非常に危ない状態のことです。","example":""},{"id":"y040","genre":"yoji","level":"","type":"blank","word":"起死回生","prompt":"起死（　）生","choices":["再","回","更","復"],"answer":1,"reading":"きしかいせい","explanation":"死にかけた人を生き返らせるように、絶望的な状態を立ち直らせることです。","example":""},{"id":"y041","genre":"yoji","level":"","type":"blank","word":"弱肉強食","prompt":"弱肉（　）食","choices":["猛","強","肉","大"],"answer":1,"reading":"じゃくにくきょうしょく","explanation":"弱い者が強い者のえじきになることです。力の強い者が勝つ厳しい世の中のたとえです。","example":""},{"id":"y042","genre":"yoji","level":"","type":"blank","word":"適材適所","prompt":"適材（　）所","choices":["適","随","在","得"],"answer":0,"reading":"てきざいてきしょ","explanation":"その人の能力に合った地位や仕事につけることです。","example":""},{"id":"y043","genre":"yoji","level":"","type":"blank","word":"臨機応変","prompt":"臨機（　）変","choices":["応","適","随","即"],"answer":0,"reading":"りんきおうへん","explanation":"その場の状況に応じて、適切に対応を変えることです。","example":""},{"id":"y044","genre":"yoji","level":"","type":"blank","word":"当意即妙","prompt":"当意（　）妙","choices":["応","適","巧","即"],"answer":3,"reading":"とういそくみょう","explanation":"その場に応じて、とっさに気の利いた対応をすることです。","example":""},{"id":"y045","genre":"yoji","level":"","type":"blank","word":"縦横無尽","prompt":"縦横（　）尽","choices":["自","万","無","奔"],"answer":2,"reading":"じゅうおうむじん","explanation":"思うままに、自由自在にふるまうことです。","example":""},{"id":"y046","genre":"yoji","level":"","type":"blank","word":"自由自在","prompt":"自由（　）在","choices":["意","無","自","如"],"answer":2,"reading":"じゆうじざい","explanation":"思いのままに、何の制限もなくできることです。","example":""},{"id":"y047","genre":"yoji","level":"","type":"blank","word":"神出鬼没","prompt":"神出（　）没","choices":["出","魔","霊","鬼"],"answer":3,"reading":"しんしゅつきぼつ","explanation":"神や鬼のように、どこに現れるか予想がつかないことです。","example":""},{"id":"y048","genre":"yoji","level":"","type":"blank","word":"電光石火","prompt":"電光（　）火","choices":["一","雷","石","閃"],"answer":2,"reading":"でんこうせっか","explanation":"稲妻や石を打ったときの火花のように、動きが非常に速いことです。","example":""},{"id":"y049","genre":"yoji","level":"","type":"blank","word":"一日千秋","prompt":"一日（　）秋","choices":["千","十","百","万"],"answer":0,"reading":"いちじつせんしゅう","explanation":"待ち遠しくて、一日が千年のように長く感じられることです。","example":""},{"id":"y050","genre":"yoji","level":"","type":"blank","word":"用意周到","prompt":"用意（　）到","choices":["周","綿","万","十"],"answer":0,"reading":"よういしゅうとう","explanation":"準備が十分で、細かいところまで行き届いていることです。","example":""},{"id":"y051","genre":"yoji","level":"","type":"meaning","word":"以心伝心","prompt":"言葉を使わなくても、心と心で気持ちが通じ合うこと","choices":["以心伝心","一心同体","不言実行","異口同音"],"answer":0,"reading":"いしんでんしん","explanation":"「以心伝心」は、言葉にしなくても互いの心が通じることです。","example":""},{"id":"y052","genre":"yoji","level":"","type":"meaning","word":"不言実行","prompt":"あれこれ言わずに、黙って実行すること","choices":["有言実行","不言実行","以心伝心","言行一致"],"answer":1,"reading":"ふげんじっこう","explanation":"「不言実行」は、口で言わずに実行することです。","example":""},{"id":"y053","genre":"yoji","level":"","type":"meaning","word":"言行一致","prompt":"言うことと行うことが一致していること","choices":["言行一致","有言実行","表裏一体","不言実行"],"answer":0,"reading":"げんこういっち","explanation":"「言行一致」は、言葉と行動がそろっていることです。","example":""},{"id":"y054","genre":"yoji","level":"","type":"meaning","word":"表裏一体","prompt":"二つのものが密接に結びついていて、切り離せないこと","choices":["表裏一体","一心同体","一蓮托生","首尾一貫"],"answer":0,"reading":"ひょうりいったい","explanation":"「表裏一体」は、表と裏のように、二つのものが切り離せない関係にあることです。","example":""},{"id":"y055","genre":"yoji","level":"","type":"meaning","word":"一心同体","prompt":"二人以上の人が心を一つにして、固く結ばれていること","choices":["一蓮托生","以心伝心","一心同体","三位一体"],"answer":2,"reading":"いっしんどうたい","explanation":"「一心同体」は、心が一つになって、まるで一つの体のように結ばれていることです。","example":""},{"id":"y056","genre":"yoji","level":"","type":"meaning","word":"異口同音","prompt":"多くの人が口をそろえて、同じことを言うこと","choices":["満場一致","大同小異","異口同音","十人十色"],"answer":2,"reading":"いくどうおん","explanation":"「異口同音」は、違う口から同じ音が出るように、多くの人が同じ意見を言うことです。","example":""},{"id":"y057","genre":"yoji","level":"","type":"meaning","word":"大同小異","prompt":"細かい違いはあるが、全体としてはほとんど同じであること","choices":["十人十色","千差万別","玉石混交","大同小異"],"answer":3,"reading":"だいどうしょうい","explanation":"「大同小異」は、大きなところは同じで、小さな違いしかないことです。","example":""},{"id":"y058","genre":"yoji","level":"","type":"meaning","word":"自業自得","prompt":"自分のした悪い行いの報いを、自分自身が受けること","choices":["弱肉強食","自業自得","自暴自棄","因果応報"],"answer":1,"reading":"じごうじとく","explanation":"「自業自得」は、自分の行いの結果を自分が受けることです。多くは悪い結果について使います。","example":""},{"id":"y059","genre":"yoji","level":"","type":"meaning","word":"因果応報","prompt":"よい行いにはよい報いが、悪い行いには悪い報いがあること","choices":["自業自得","因果応報","勧善懲悪","弱肉強食"],"answer":1,"reading":"いんがおうほう","explanation":"「因果応報」は、行いの善悪に応じて報いがあるという考え方です。","example":""},{"id":"y060","genre":"yoji","level":"","type":"meaning","word":"自暴自棄","prompt":"やけになって、自分を粗末に扱うこと","choices":["支離滅裂","自業自得","自暴自棄","半信半疑"],"answer":2,"reading":"じぼうじき","explanation":"「自暴自棄」は、絶望してやけになり、自分を大切にしなくなることです。","example":""},{"id":"y061","genre":"yoji","level":"","type":"meaning","word":"支離滅裂","prompt":"ばらばらで、筋道が通っていないこと","choices":["意味深長","自暴自棄","支離滅裂","四分五裂"],"answer":2,"reading":"しりめつれつ","explanation":"「支離滅裂」は、話や考えがまとまらず、めちゃくちゃなことです。","example":""},{"id":"y062","genre":"yoji","level":"","type":"meaning","word":"試行錯誤","prompt":"失敗を重ねながら、解決の方法を探していくこと","choices":["紆余曲折","創意工夫","試行錯誤","暗中模索"],"answer":2,"reading":"しこうさくご","explanation":"「試行錯誤」は、試しと失敗を繰り返しながら、よりよい方法を見つけることです。","example":""},{"id":"y063","genre":"yoji","level":"","type":"meaning","word":"紆余曲折","prompt":"事情が複雑に入り組んでいて、簡単には進まないこと","choices":["波乱万丈","紆余曲折","試行錯誤","一進一退"],"answer":1,"reading":"うよきょくせつ","explanation":"「紆余曲折」は、道が曲がりくねるように、物事が複雑に変化することです。","example":""},{"id":"y064","genre":"yoji","level":"","type":"meaning","word":"波乱万丈","prompt":"変化や事件が多く、起伏が激しいこと","choices":["紆余曲折","平穏無事","千変万化","波乱万丈"],"answer":3,"reading":"はらんばんじょう","explanation":"「波乱万丈」は、人生などに大きな変化が多く、波乱に富んでいることです。","example":""},{"id":"y065","genre":"yoji","level":"","type":"meaning","word":"暗中模索","prompt":"手がかりがないまま、手探りで方法を探すこと","choices":["暗中模索","試行錯誤","右往左往","五里霧中"],"answer":0,"reading":"あんちゅうもさく","explanation":"「暗中模索」は、暗闇の中で手探りするように、手がかりのない中で探し求めることです。","example":""},{"id":"y066","genre":"yoji","level":"","type":"meaning","word":"優柔不断","prompt":"ぐずぐずして、なかなか決心がつかないこと","choices":["優柔不断","意志薄弱","臨機応変","一刀両断"],"answer":0,"reading":"ゆうじゅうふだん","explanation":"「優柔不断」は、迷ってばかりで、物事をはっきり決められないことです。","example":""},{"id":"y067","genre":"yoji","level":"","type":"meaning","word":"単刀直入","prompt":"前置きをせずに、いきなり本題に入ること","choices":["一刀両断","当意即妙","率直明快","単刀直入"],"answer":3,"reading":"たんとうちょくにゅう","explanation":"「単刀直入」は、一本の刀で切り込むように、いきなり要点に入ることです。","example":""},{"id":"y068","genre":"yoji","level":"","type":"meaning","word":"傍若無人","prompt":"周りの人を気にせず、勝手気ままにふるまうこと","choices":["傍若無人","自由奔放","横柄無礼","唯我独尊"],"answer":0,"reading":"ぼうじゃくぶじん","explanation":"「傍若無人」は、そばに人がいないかのように、勝手にふるまうことです。","example":""},{"id":"y069","genre":"yoji","level":"","type":"meaning","word":"唯我独尊","prompt":"自分だけが偉いと思い込み、他人を見下すこと","choices":["傍若無人","唯我独尊","自信満々","天上天下"],"answer":1,"reading":"ゆいがどくそん","explanation":"「唯我独尊」は、自分だけが尊いと考えることです。もともとは釈迦の言葉ですが、今は自分勝手な人を批判する意味で使われることが多いです。","example":""},{"id":"y070","genre":"yoji","level":"","type":"meaning","word":"我田引水","prompt":"自分に都合のよいように、物事を進めたり解釈したりすること","choices":["独断専行","我田引水","手前味噌","独善主義"],"answer":1,"reading":"がでんいんすい","explanation":"「我田引水」は、自分の田に水を引くように、自分に都合よくすることです。","example":""},{"id":"y071","genre":"yoji","level":"","type":"meaning","word":"本末転倒","prompt":"大切なことと、そうでないことを取り違えること","choices":["主客転倒","前後不覚","因果応報","本末転倒"],"answer":3,"reading":"ほんまつてんとう","explanation":"「本末転倒」は、根本と末端を逆にしてしまうことです。","example":""},{"id":"y072","genre":"yoji","level":"","type":"meaning","word":"主客転倒","prompt":"本来の立場や主従の関係が、逆になってしまうこと","choices":["前後不覚","主客転倒","攻守逆転","本末転倒"],"answer":1,"reading":"しゅかくてんとう","explanation":"「主客転倒」は、主人と客の立場が逆になるように、立場が入れ替わることです。","example":""},{"id":"y073","genre":"yoji","level":"","type":"meaning","word":"前後不覚","prompt":"正体を失うほど、意識がはっきりしないこと","choices":["前後左右","支離滅裂","前後不覚","人事不省"],"answer":2,"reading":"ぜんごふかく","explanation":"「前後不覚」は、前後のこともわからないほど、意識を失っている状態です。","example":""},{"id":"y074","genre":"yoji","level":"","type":"meaning","word":"言語道断","prompt":"言葉で言い表せないほど、ひどいこと","choices":["前代未聞","言語不明","絶体絶命","言語道断"],"answer":3,"reading":"ごんごどうだん","explanation":"「言語道断」は、言葉で言うこともできないほど、けしからんことです。","example":""},{"id":"y075","genre":"yoji","level":"","type":"meaning","word":"竜頭蛇尾","prompt":"初めは勢いがよいが、終わりは振るわないこと","choices":["終始一貫","竜頭蛇尾","首尾一貫","大器晩成"],"answer":1,"reading":"りゅうとうだび","explanation":"「竜頭蛇尾」は、頭は竜のように立派でも、尾は蛇のように細いことから、初めは盛んで終わりが振るわないことです。","example":""},{"id":"y076","genre":"yoji","level":"","type":"meaning","word":"終始一貫","prompt":"初めから終わりまで、態度や方針が変わらないこと","choices":["竜頭蛇尾","朝令暮改","終始一貫","首尾一貫"],"answer":2,"reading":"しゅうしいっかん","explanation":"「終始一貫」は、最初から最後まで同じ態度を貫くことです。","example":""},{"id":"y077","genre":"yoji","level":"","type":"meaning","word":"完全無欠","prompt":"欠けたところがなく、申し分なく完全であること","choices":["無傷","十全十美","完全無欠","完全燃焼"],"answer":2,"reading":"かんぜんむけつ","explanation":"「完全無欠」は、すべてがそろっていて欠点がないことです。","example":""},{"id":"y078","genre":"yoji","level":"","type":"meaning","word":"用意万端","prompt":"準備がすべて整っていること","choices":["準備万端","万事休す","用意万端","用意周到"],"answer":2,"reading":"よういばんたん","explanation":"「用意万端」は、必要な準備がすべて整っていることです。","example":""},{"id":"y079","genre":"yoji","level":"","type":"meaning","word":"順風満帆","prompt":"物事が順調に進むこと","choices":["一進一退","波乱万丈","前途多難","順風満帆"],"answer":3,"reading":"じゅんぷうまんぱん","explanation":"「順風満帆」は、追い風を受けて帆をいっぱいに張った船のように、物事が順調に進むことです。","example":""},{"id":"y080","genre":"yoji","level":"","type":"meaning","word":"前途多難","prompt":"これから先に、多くの困難が予想されること","choices":["順風満帆","前途多難","多事多難","前途洋々"],"answer":1,"reading":"ぜんとたなん","explanation":"「前途多難」は、将来に多くの困難がありそうなことです。","example":""},{"id":"y081","genre":"yoji","level":"","type":"meaning","word":"前途洋々","prompt":"将来に希望があり、明るい見通しであること","choices":["前途遼遠","順風満帆","前途洋々","前途多難"],"answer":2,"reading":"ぜんとようよう","explanation":"「前途洋々」は、これからの道が大きく開けていて、希望に満ちていることです。","example":""},{"id":"y082","genre":"yoji","level":"","type":"meaning","word":"馬耳東風","prompt":"人の意見や批評を聞き流して、少しも気にしないこと","choices":["馬耳東風","馬の耳に念仏","柳に風","対岸の火事"],"answer":0,"reading":"ばじとうふう","explanation":"「馬耳東風」は、馬の耳に東風が吹いても何も感じないように、人の意見を聞き流すことです。","example":""},{"id":"y083","genre":"yoji","level":"","type":"meaning","word":"画竜点睛","prompt":"物事を完成させるための、最後の大切な仕上げ","choices":["点睛を欠く","蛇足","竜頭蛇尾","画竜点睛"],"answer":3,"reading":"がりょうてんせい","explanation":"「画竜点睛」は、竜の絵に最後にひとみを描き入れることで、全体を完成させる大切な仕上げのことです。","example":""},{"id":"y084","genre":"yoji","level":"","type":"meaning","word":"呉越同舟","prompt":"仲の悪い者どうしが、同じ場所に居合わせること","choices":["一心同体","犬猿の仲","呉越同舟","同床異夢"],"answer":2,"reading":"ごえつどうしゅう","explanation":"「呉越同舟」は、仲の悪い呉と越の人が同じ舟に乗ることから、敵対する者どうしが同じ場にいることです。","example":""},{"id":"y085","genre":"yoji","level":"","type":"meaning","word":"漁夫之利","prompt":"二者が争っているすきに、第三者が利益を得ること","choices":["鷸蚌之争","漁夫之利","棚からぼたもち","一石二鳥"],"answer":1,"reading":"ぎょふのり","explanation":"「漁夫の利」とも書き、シギとハマグリが争う間に漁師が両方を捕らえた故事から来ています。","example":""},{"id":"y086","genre":"yoji","level":"","type":"meaning","word":"切磋琢磨","prompt":"仲間どうしで励まし合い、競い合って向上すること","choices":["努力精進","相互扶助","優勝劣敗","切磋琢磨"],"answer":3,"reading":"せっさたくま","explanation":"「切磋琢磨」は、骨や石を切り磨きするように、学問や技を磨き合うことです。","example":""},{"id":"y087","genre":"yoji","level":"","type":"meaning","word":"粉骨砕身","prompt":"力の限り、一生懸命に努力すること","choices":["全身全霊","切磋琢磨","臥薪嘗胆","粉骨砕身"],"answer":3,"reading":"ふんこつさいしん","explanation":"「粉骨砕身」は、骨を粉にし身を砕くほど、力を尽くすことです。","example":""},{"id":"y088","genre":"yoji","level":"","type":"meaning","word":"一所懸命","prompt":"一つのことに命がけで取り組むこと","choices":["一心不乱","粉骨砕身","一所懸命","一意専心"],"answer":2,"reading":"いっしょけんめい","explanation":"「一所懸命」は、一つの場所を命がけで守ることから、一つのことに全力を尽くすことです。「一生懸命」も広く使われます。","example":""},{"id":"y089","genre":"yoji","level":"","type":"meaning","word":"質実剛健","prompt":"飾り気がなく、まじめで心身ともに強いこと","choices":["剛健質朴","質実剛健","質素倹約","質朴剛健"],"answer":1,"reading":"しつじつごうけん","explanation":"「質実剛健」は、実質を重んじ、強くたくましいことです。","example":""},{"id":"y090","genre":"yoji","level":"","type":"meaning","word":"質素倹約","prompt":"ぜいたくをせず、費用を控えめにすること","choices":["簡素倹約","質素倹約","質実剛健","質朴剛健"],"answer":1,"reading":"しっそけんやく","explanation":"「質素倹約」は、生活を質素にして、むだな出費を抑えることです。","example":""},{"id":"y091","genre":"yoji","level":"","type":"meaning","word":"温厚篤実","prompt":"穏やかで、人情に厚く誠実なこと","choices":["篤実温厚","温厚篤実","温厚誠実","誠実温厚"],"answer":1,"reading":"おんこうとくじつ","explanation":"「温厚篤実」は、性格が穏やかで、真心があり誠実なことです。","example":""},{"id":"y092","genre":"yoji","level":"","type":"meaning","word":"公明正大","prompt":"公平で、隠しごとがなく正しいこと","choices":["正々堂々","公明正大","公平無私","明朗快活"],"answer":1,"reading":"こうめいせいだい","explanation":"「公明正大」は、私心がなく、正しく堂々としていることです。","example":""},{"id":"y093","genre":"yoji","level":"","type":"meaning","word":"正々堂々","prompt":"態度ややり方が公正で、立派であること","choices":["正々堂々","公正無私","堂々巡り","公明正大"],"answer":0,"reading":"せいせいどうどう","explanation":"「正々堂々」は、後ろ暗いところがなく、正面から堂々と行うことです。","example":""},{"id":"y094","genre":"yoji","level":"","type":"meaning","word":"明朗快活","prompt":"明るく朗らかで、元気がよいこと","choices":["明朗快活","快活明朗","陽気活発","公明正大"],"answer":0,"reading":"めいろうかいかつ","explanation":"「明朗快活」は、性格が明るく、はきはきしていることです。","example":""},{"id":"y095","genre":"yoji","level":"","type":"meaning","word":"悠々自適","prompt":"世間の苦労から離れ、自分の思うままにのんびり暮らすこと","choices":["隠居生活","悠然自適","悠々自適","自由気まま"],"answer":2,"reading":"ゆうゆうじてき","explanation":"「悠々自適」は、ゆったりと、自分の好きなように暮らすことです。","example":""},{"id":"y096","genre":"yoji","level":"","type":"meaning","word":"天真爛漫","prompt":"子どもなどのように、飾り気がなく無邪気なこと","choices":["無邪気","天真爛漫","明朗快活","純真無垢"],"answer":1,"reading":"てんしんらんまん","explanation":"「天真爛漫」は、生まれつきのままに、ありのままで無邪気な様子です。","example":""},{"id":"y097","genre":"yoji","level":"","type":"meaning","word":"品行方正","prompt":"行いが正しく、きちんとしていること","choices":["品行不良","行儀作法","公明正大","品行方正"],"answer":3,"reading":"ひんこうほうせい","explanation":"「品行方正」は、普段の行いが正しく、乱れがないことです。","example":""},{"id":"y098","genre":"yoji","level":"","type":"meaning","word":"興味津々","prompt":"興味が次々とわいて、とても面白いこと","choices":["興味津々","津々浦々","興味深長","好奇心旺盛"],"answer":0,"reading":"きょうみしんしん","explanation":"「興味津々」は、興味が尽きないほど強いことです。","example":""},{"id":"y099","genre":"yoji","level":"","type":"meaning","word":"一刻千金","prompt":"わずかな時間でも、非常に価値があること","choices":["時間厳守","一日千秋","千載一遇","一刻千金"],"answer":3,"reading":"いっこくせんきん","explanation":"「一刻千金」は、わずかな時間にも千金の価値があるということです。","example":""},{"id":"y100","genre":"yoji","level":"","type":"meaning","word":"大器晩成","prompt":"大人物は、遅れて大成すること","choices":["竜頭蛇尾","大器晩成","晩成大器","早熟早老"],"answer":1,"reading":"たいきばんせい","explanation":"「大器晩成」は、大きな器は完成するまでに時間がかかるように、大人物は遅れて頭角を現すことです。","example":""}];
+  var GENRES = ["mix", "kanji", "kotowaza", "yoji"];
+  var FORMATS = ["ten", "endless", "weak"];
+  var GENRE_NAMES = { mix: "全ジャンルミックス", kanji: "難読漢字", kotowaza: "ことわざ・慣用句", yoji: "四字熟語" };
+  var FORMAT_NOTES = {
+    ten: "10問チャレンジ：10問の正解数でスコアとランク（S・A・B・C）が決まります。",
+    endless: "エンドレス練習：問題数を決めずに、好きなだけ続けられます。",
+    weak: "苦手復習モード：過去に間違えた問題を優先して出題します。正解すると苦手リストから外れます。"
+  };
+  var BY_ID = {};
+  QUESTIONS.forEach(function (q) { BY_ID[q.id] = q; });
+
+  function $(id) { return document.getElementById(id); }
+
+  function defaultSave() {
+    return {
+      sound: true,
+      genre: "mix",
+      format: "ten",
+      mastered: [],
+      weak: [],
+      stats: { kanji: { answered: 0, correct: 0 }, kotowaza: { answered: 0, correct: 0 }, yoji: { answered: 0, correct: 0 } },
+      bestTen: null,
+      maxStreak: 0
+    };
+  }
+  function idList(v) {
+    if (!Array.isArray(v)) return [];
+    var seen = {}, out = [];
+    v.forEach(function (id) {
+      if (typeof id === "string" && BY_ID[id] && !seen[id]) { seen[id] = true; out.push(id); }
+    });
+    return out;
+  }
+  function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : 0; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (GENRES.indexOf(o.genre) >= 0) d.genre = o.genre;
+      if (FORMATS.indexOf(o.format) >= 0) d.format = o.format;
+      d.mastered = idList(o.mastered);
+      d.weak = idList(o.weak);
+      ["kanji", "kotowaza", "yoji"].forEach(function (g) {
+        if (o.stats && o.stats[g]) {
+          d.stats[g].answered = num(o.stats[g].answered);
+          d.stats[g].correct = num(o.stats[g].correct);
+        }
+      });
+      if (typeof o.bestTen === "number" && o.bestTen >= 0 && o.bestTen <= 10) d.bestTen = Math.floor(o.bestTen);
+      d.maxStreak = num(o.maxStreak);
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    click: function () { tone(520, 0.06, "triangle", 0.08); },
+    correct: function () { tone(784, 0.12, "sine", 0.16); tone(1175, 0.18, "sine", 0.14, 0.09); },
+    wrong: function () { tone(196, 0.22, "sawtooth", 0.08, 0, 140); tone(150, 0.2, "square", 0.05, 0.08, 110); },
+    streak: function () { tone(1319, 0.08, "sine", 0.1); tone(1568, 0.08, "sine", 0.1, 0.07); tone(2093, 0.16, "sine", 0.09, 0.14); },
+    finish: function () { tone(523, 0.14, "triangle", 0.14); tone(659, 0.14, "triangle", 0.14, 0.12); tone(784, 0.14, "triangle", 0.14, 0.24); tone(1047, 0.32, "triangle", 0.16, 0.36); }
+  };
+
+  /* ===== 状態 ===== */
+  var genre = save.genre;
+  var format = save.format;
+  var session = null;
+  var bookGenre = "all";
+  var bookState = "all";
+  var bookShown = 40;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function inGenre(q, g) { return g === "mix" || q.genre === g; }
+  function weakIdsFor(g) {
+    return save.weak.filter(function (id) { return BY_ID[id] && inGenre(BY_ID[id], g); });
+  }
+  function poolFor(g) {
+    return QUESTIONS.filter(function (q) { return inGenre(q, g); });
+  }
+
+  function refreshSetup() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-genre]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.genre === genre ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-format]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.format === format ? "true" : "false");
+    });
+    var wc = weakIdsFor(genre).length;
+    $("btnWeakFormat").textContent = "苦手復習モード（" + wc + "）";
+    $("formatNote").textContent = FORMAT_NOTES[format];
+    $("btnSound").textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    $("btnSound").setAttribute("aria-pressed", save.sound ? "true" : "false");
+  }
+  function renderStats() {
+    $("statMastered").textContent = save.mastered.length + " / 300";
+    $("statWeak").textContent = String(save.weak.length);
+    $("statBest").textContent = save.bestTen === null ? "-" : save.bestTen + " / 10";
+    $("statStreak").textContent = String(save.maxStreak);
+    refreshSetup();
+    if (!$("bookPanel").classList.contains("kq-hidden")) renderBook();
+  }
+
+  function show(id, on) { $(id).classList.toggle("kq-hidden", !on); }
+
+  function startSession() {
+    var weak = weakIdsFor(genre);
+    if (format === "weak" && weak.length === 0) {
+      $("setupMsg").textContent = "このジャンルには、まだ苦手な問題がありません（0件）。先に10問チャレンジやエンドレス練習で挑戦してみましょう。";
+      return;
+    }
+    $("setupMsg").textContent = "";
+    var queue = [];
+    if (format === "ten") {
+      queue = shuffle(poolFor(genre).map(function (q) { return q.id; })).slice(0, 10);
+    } else if (format === "weak") {
+      var weakSet = {};
+      weak.forEach(function (id) { weakSet[id] = true; });
+      var rest = shuffle(poolFor(genre).filter(function (q) { return !weakSet[q.id]; }).map(function (q) { return q.id; }));
+      queue = shuffle(weak).concat(rest);
+    } else {
+      queue = shuffle(poolFor(genre).map(function (q) { return q.id; }));
+    }
+    session = {
+      format: format,
+      genre: genre,
+      queue: queue,
+      index: 0,
+      answered: 0,
+      correct: 0,
+      streak: 0,
+      locked: false,
+      log: [],
+      limit: format === "ten" ? 10 : 0
+    };
+    show("setupPanel", false);
+    show("resultPanel", false);
+    show("playPanel", true);
+    showQuestion();
+    $("playPanel").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function currentQuestion() {
+    if (!session) return null;
+    if (session.index >= session.queue.length) {
+      session.queue = session.queue.concat(shuffle(poolFor(session.genre).map(function (q) { return q.id; })));
+    }
+    return BY_ID[session.queue[session.index]];
+  }
+
+  function showQuestion() {
+    var q = currentQuestion();
+    if (!q) return;
+    session.locked = false;
+    session.current = q;
+    var n = session.answered + 1;
+    if (session.format === "ten") $("playInfo").textContent = "第" + n + "問 / 10問　" + GENRE_NAMES[session.genre];
+    else if (session.format === "weak") $("playInfo").textContent = "苦手復習　第" + n + "問　" + GENRE_NAMES[session.genre];
+    else $("playInfo").textContent = "エンドレス練習　第" + n + "問　" + GENRE_NAMES[session.genre];
+    $("playScore").textContent = "正解 " + session.correct;
+    $("playStreak").textContent = "連続正解 " + session.streak;
+    var pct = session.format === "ten" ? (session.answered / 10) * 100 : 0;
+    $("playBar").style.width = pct + "%";
+    $("playBar").parentNode.style.visibility = session.format === "ten" ? "visible" : "hidden";
+
+    var meta = $("qMeta");
+    meta.innerHTML = "";
+    function chip(text, cls) {
+      var s = document.createElement("span");
+      s.className = "kq-chip" + (cls ? " " + cls : "");
+      s.textContent = text;
+      meta.appendChild(s);
+    }
+    chip(GENRE_NAMES[q.genre]);
+    if (q.level) chip(q.level);
+    if (q.type === "blank") chip("空欄補充");
+    if (q.type === "meaning") chip("意味から選ぶ");
+    if (q.type === "read") chip("読みを選ぶ");
+    if (save.weak.indexOf(q.id) >= 0) chip("苦手", "weak");
+
+    var label = $("qLabel");
+    var prompt = $("qPrompt");
+    prompt.classList.remove("small");
+    if (q.genre === "kanji") {
+      label.textContent = "この漢字の読みは？";
+      prompt.textContent = q.prompt;
+    } else if (q.type === "blank") {
+      label.textContent = q.genre === "yoji" ? "（　）に入る漢字は？" : "（　）に入ることばは？";
+      prompt.textContent = q.prompt;
+    } else {
+      label.textContent = q.genre === "yoji" ? "次の意味に合う四字熟語は？" : "次の意味に合うことわざ・慣用句は？";
+      prompt.textContent = q.prompt;
+      prompt.classList.add("small");
+    }
+
+    var box = $("choices");
+    box.innerHTML = "";
+    q.choices.forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kq-choice";
+      b.dataset.index = String(i);
+      var num = document.createElement("span");
+      num.className = "kq-num";
+      num.textContent = String(i + 1);
+      var tx = document.createElement("span");
+      tx.className = "kq-choice-text";
+      tx.textContent = text;
+      b.appendChild(num);
+      b.appendChild(tx);
+      b.addEventListener("click", function () { answer(i); });
+      box.appendChild(b);
+    });
+    show("feedback", false);
+    show("quitRow", session.format !== "ten");
+  }
+
+  function addUnique(list, id) { if (list.indexOf(id) < 0) list.push(id); }
+  function removeId(list, id) {
+    var i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1);
+  }
+
+  function answer(i) {
+    if (!session || session.locked) return;
+    var q = session.current;
+    if (!q || i < 0 || i > 3) return;
+    session.locked = true;
+    var ok = i === q.answer;
+    session.answered += 1;
+    var st = save.stats[q.genre];
+    st.answered += 1;
+    if (ok) {
+      session.correct += 1;
+      session.streak += 1;
+      st.correct += 1;
+      addUnique(save.mastered, q.id);
+      removeId(save.weak, q.id);
+      if (session.streak > save.maxStreak) save.maxStreak = session.streak;
+    } else {
+      session.streak = 0;
+      addUnique(save.weak, q.id);
+    }
+    persist();
+    session.log.push({ id: q.id, ok: ok, picked: i });
+
+    var buttons = $("choices").querySelectorAll(".kq-choice");
+    Array.prototype.forEach.call(buttons, function (b, idx) {
+      b.disabled = true;
+      if (idx === q.answer) b.classList.add("correct");
+      else if (idx === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+
+    var fb = $("feedback");
+    fb.classList.toggle("ok", ok);
+    fb.classList.toggle("ng", !ok);
+    $("fbJudge").textContent = ok ? "正解！" : "不正解…";
+    var correctText = q.choices[q.answer];
+    if (q.type === "blank") {
+      $("fbAnswer").innerHTML = "";
+      $("fbAnswer").appendChild(document.createTextNode("正解は "));
+      var b1 = document.createElement("b");
+      b1.textContent = correctText;
+      $("fbAnswer").appendChild(b1);
+      $("fbAnswer").appendChild(document.createTextNode("　→　" + q.word));
+    } else if (q.genre === "kanji") {
+      $("fbAnswer").textContent = "";
+      $("fbAnswer").appendChild(document.createTextNode(q.word + " の読みは "));
+      var b2 = document.createElement("b");
+      b2.textContent = q.reading;
+      $("fbAnswer").appendChild(b2);
+    } else {
+      $("fbAnswer").textContent = "";
+      $("fbAnswer").appendChild(document.createTextNode("正解は "));
+      var b3 = document.createElement("b");
+      b3.textContent = q.word;
+      $("fbAnswer").appendChild(b3);
+    }
+    if (!ok) {
+      $("fbAnswer").appendChild(document.createTextNode("（あなたの答え：" + q.choices[i] + "）"));
+    }
+    if (q.genre === "yoji" && q.reading) {
+      $("fbReading").textContent = "読み：" + q.reading;
+      $("fbReading").classList.remove("kq-hidden");
+    } else if (q.genre === "kanji") {
+      $("fbReading").textContent = "読み：" + q.reading;
+      $("fbReading").classList.remove("kq-hidden");
+    } else {
+      $("fbReading").textContent = "";
+      $("fbReading").classList.add("kq-hidden");
+    }
+    $("fbExpl").textContent = q.explanation;
+    if (q.example) {
+      $("fbExample").textContent = "例：" + q.example;
+      $("fbExample").classList.remove("kq-hidden");
+    } else {
+      $("fbExample").textContent = "";
+      $("fbExample").classList.add("kq-hidden");
+    }
+    var lastTen = session.format === "ten" && session.answered >= 10;
+    $("btnNext").textContent = lastTen ? "結果を見る →" : "次の問題へ →";
+    show("feedback", true);
+    show("quitRow", false);
+    $("playScore").textContent = "正解 " + session.correct;
+    $("playStreak").textContent = "連続正解 " + session.streak;
+    if (session.format === "ten") $("playBar").style.width = (session.answered / 10) * 100 + "%";
+
+    if (ok) {
+      sfx.correct();
+      if (session.streak >= 3 && session.streak % 3 === 0) setTimeout(function () { sfx.streak(); }, 220);
+    } else {
+      sfx.wrong();
+    }
+    renderStats();
+    fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function nextQuestion() {
+    if (!session || !session.locked) return;
+    if (session.format === "ten" && session.answered >= 10) {
+      finishTen();
+      return;
+    }
+    if (session.format === "weak" && weakIdsFor(session.genre).length === 0) {
+      finishWeak();
+      return;
+    }
+    session.index += 1;
+    showQuestion();
+  }
+
+  function rankOf(score) {
+    if (score >= 10) return "S";
+    if (score >= 8) return "A";
+    if (score >= 6) return "B";
+    return "C";
+  }
+  function rankComment(rank) {
+    if (rank === "S") return "全問正解です。すばらしい語彙力です！";
+    if (rank === "A") return "あと少しで全問正解です。解説を読み返して、さらに伸ばしましょう。";
+    if (rank === "B") return "半分以上正解できました。間違えた問題は苦手復習モードで確認できます。";
+    return "解説を読みながら、少しずつ覚えていきましょう。苦手復習モードが役立ちます。";
+  }
+
+  function fillReview(listEl) {
+    listEl.innerHTML = "";
+    session.log.forEach(function (row, idx) {
+      var q = BY_ID[row.id];
+      var li = document.createElement("li");
+      li.className = row.ok ? "ok" : "ng";
+      var ans = q.choices[q.answer];
+      var line = (idx + 1) + ". " + (row.ok ? "○ " : "× ") + q.word;
+      if (q.reading) line += "（" + q.reading + "）";
+      if (q.type === "blank") line += "　正解：" + ans;
+      if (!row.ok) line += "　あなたの答え：" + q.choices[row.picked];
+      li.textContent = line;
+      listEl.appendChild(li);
+    });
+  }
+
+  function finishTen() {
+    var score = session.correct;
+    var rank = rankOf(score);
+    var isBest = save.bestTen === null || score > save.bestTen;
+    if (isBest) save.bestTen = score;
+    persist();
+    show("playPanel", false);
+    show("resultPanel", true);
+    $("resultTitle").textContent = "10問チャレンジ 結果";
+    $("resultRank").textContent = rank;
+    $("resultScore").textContent = "スコア " + score + " / 10";
+    $("resultRate").textContent = "正答率 " + Math.round(score / 10 * 100) + "%";
+    $("resultBest").textContent = "10問チャレンジのベスト " + save.bestTen + " / 10" + (isBest ? "（更新！）" : "");
+    $("resultComment").textContent = rankComment(rank);
+    fillReview($("resultList"));
+    sfx.finish();
+    renderStats();
+    $("resultPanel").focus();
+  }
+
+  function finishWeak() {
+    show("playPanel", false);
+    show("resultPanel", true);
+    $("resultTitle").textContent = "苦手復習 結果";
+    var rate = session.answered ? Math.round(session.correct / session.answered * 100) : 0;
+    $("resultRank").textContent = session.correct + " / " + session.answered;
+    $("resultScore").textContent = "この復習での正解 " + session.correct + " 問";
+    $("resultRate").textContent = "正答率 " + rate + "%";
+    $("resultBest").textContent = "残っている苦手な問題 " + save.weak.length + " 件";
+    $("resultComment").textContent = "このジャンルの苦手な問題をひととおり復習しました。";
+    fillReview($("resultList"));
+    sfx.finish();
+    renderStats();
+  }
+
+  function quitSession() {
+    session = null;
+    show("playPanel", false);
+    show("resultPanel", false);
+    show("setupPanel", true);
+    renderStats();
+  }
+
+  /* ===== ことば図鑑 ===== */
+  function masteredSet() {
+    var s = {};
+    save.mastered.forEach(function (id) { s[id] = true; });
+    return s;
+  }
+  function renderBook() {
+    var done = masteredSet();
+    $("bookProgress").textContent = "正解済み " + save.mastered.length + " / 300";
+    $("bookBar").style.width = (save.mastered.length / 300 * 100) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-book-genre]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.bookGenre === bookGenre ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-book-state]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.bookState === bookState ? "true" : "false");
+    });
+    var kw = $("bookSearch").value.trim();
+    var list = QUESTIONS.filter(function (q) {
+      if (bookGenre !== "all" && q.genre !== bookGenre) return false;
+      var isDone = !!done[q.id];
+      if (bookState === "done" && !isDone) return false;
+      if (bookState === "todo" && isDone) return false;
+      if (kw) {
+        if (!isDone) return false;
+        var hay = q.word + " " + (q.reading || "") + " " + q.explanation + " " + (q.example || "");
+        if (hay.indexOf(kw) < 0) return false;
+      }
+      return true;
+    });
+    $("bookCount").textContent = "表示 " + Math.min(bookShown, list.length) + " / " + list.length + " 件";
+    var box = $("bookList");
+    box.innerHTML = "";
+    list.slice(0, bookShown).forEach(function (q) {
+      var el = document.createElement("article");
+      var isDone = !!done[q.id];
+      el.className = "kq-entry" + (isDone ? "" : " locked");
+      el.dataset.id = q.id;
+      var top = document.createElement("div");
+      top.className = "kq-entry-top";
+      var g = document.createElement("span");
+      g.className = "kq-genre-mini";
+      g.textContent = GENRE_NAMES[q.genre] + (q.level ? "・" + q.level : "");
+      top.appendChild(g);
+      el.appendChild(top);
+      if (isDone) {
+        var w = document.createElement("div");
+        w.className = "kq-entry-word";
+        w.textContent = q.word;
+        el.appendChild(w);
+        if (q.reading) {
+          var rd = document.createElement("div");
+          rd.className = "kq-entry-read";
+          rd.textContent = q.reading;
+          el.appendChild(rd);
+        }
+        var ex = document.createElement("p");
+        ex.textContent = q.explanation;
+        el.appendChild(ex);
+        if (q.example) {
+          var eg = document.createElement("p");
+          eg.textContent = "例：" + q.example;
+          el.appendChild(eg);
+        }
+      } else {
+        var lock = document.createElement("div");
+        lock.className = "kq-lock";
+        lock.textContent = "🔒 ？？？";
+        el.appendChild(lock);
+        var hint = document.createElement("p");
+        hint.textContent = "正解すると、ことばと解説が表示されます。";
+        el.appendChild(hint);
+      }
+      box.appendChild(el);
+    });
+    show("btnBookMore", list.length > bookShown);
+  }
+  function openBook(on) {
+    show("bookPanel", on);
+    $("btnBook").setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) {
+      renderBook();
+      $("bookPanel").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  /* ===== 操作 ===== */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-genre]"), function (b) {
+    b.addEventListener("click", function () {
+      genre = b.dataset.genre; save.genre = genre; persist(); refreshSetup(); sfx.click();
+      $("setupMsg").textContent = "";
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-format]"), function (b) {
+    b.addEventListener("click", function () {
+      format = b.dataset.format; save.format = format; persist(); refreshSetup(); sfx.click();
+      $("setupMsg").textContent = "";
+    });
+  });
+  $("btnStart").addEventListener("click", function () { sfx.click(); startSession(); });
+  $("btnNext").addEventListener("click", function () { nextQuestion(); });
+  $("btnQuit").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnQuitEarly").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnAgain").addEventListener("click", function () { sfx.click(); startSession(); });
+  $("btnBackSetup").addEventListener("click", function () { sfx.click(); quitSession(); });
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSetup();
+    if (save.sound) sfx.click();
+  });
+  $("btnBook").addEventListener("click", function () {
+    sfx.click();
+    openBook($("bookPanel").classList.contains("kq-hidden"));
+  });
+  $("btnBookClose").addEventListener("click", function () { sfx.click(); openBook(false); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-book-genre]"), function (b) {
+    b.addEventListener("click", function () { bookGenre = b.dataset.bookGenre; bookShown = 40; renderBook(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-book-state]"), function (b) {
+    b.addEventListener("click", function () { bookState = b.dataset.bookState; bookShown = 40; renderBook(); });
+  });
+  $("bookSearch").addEventListener("input", function () { bookShown = 40; renderBook(); });
+  $("btnBookMore").addEventListener("click", function () { bookShown += 40; renderBook(); });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (!session || $("playPanel").classList.contains("kq-hidden")) return;
+    if (e.key >= "1" && e.key <= "4") {
+      if (!session.locked) { e.preventDefault(); answer(Number(e.key) - 1); }
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (session.locked) { e.preventDefault(); nextQuestion(); }
+    }
+  });
+
+  window.__kanjiQuizDebug = function () {
+    return {
+      save: JSON.parse(JSON.stringify(save)),
+      session: session ? { format: session.format, genre: session.genre, answered: session.answered, correct: session.correct, locked: session.locked, current: session.current ? { id: session.current.id, genre: session.current.genre, answer: session.current.answer, word: session.current.word, choices: session.current.choices } : null } : null,
+      count: QUESTIONS.length
+    };
+  };
+
+  renderStats();
+})();
+</script>
+<script src="favorites.js" defer></script>
+</body>
+</html>

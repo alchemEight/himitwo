@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>タイピング＆フリック文字入力練習 | ひみつの空間</title>
+<meta name="description" content="日本語・ことわざ・英語・数字や記号の4コースで、タイピングとフリック入力の速さと正確さを練習できる無料ゲームです。60秒タイムアタックと10問スプリント、ひらがな入力とローマ字入力に対応。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<style>
+/* ===== ひみつの空間 共通スタイル ===== */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #0c1428;
+  color: #f5f7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+h1, h2, h3 { font-weight: bold; }
+a:link, a:visited { color: #f5f7ff; text-decoration: none; }
+a:hover { color: #b9c8ee; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+.header { padding: 18px 16px; border-bottom: #2a3a66 solid 1px; background: #101833; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-groupTitle { margin: 0; font-size: 1.75em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.menu li { flex: 1 1 auto; }
+.menu a {
+  display: block; text-align: center; padding: 9px 12px;
+  border: 1px solid #3d4d73; border-radius: 8px; background: #18243f; white-space: nowrap;
+}
+.menu a.active { border-color: #f5f7ff; color: #b9c8ee; background: #22325a; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.backlink { margin: 22px 0 0; }
+.footer {
+  margin-top: 32px; padding: 18px 16px;
+  border-top: #2a3a66 solid 1px; background: #101833;
+  text-align: center; color: #d5def0;
+}
+.footer-links { margin: 0 0 10px; font-size: 0.9rem; }
+.footer-links a { color: #b9c8ee; }
+.footer-links span { margin: 0 10px; color: #6b7aa3; }
+
+/* ===== タイピング UI ===== */
+.ty-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 16px 0 10px;
+  padding: 12px 14px; border: 1px solid #2a3a66; border-radius: 12px; background: #141f3a;
+}
+.ty-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ty-title { margin: 0; font-size: 1.25rem; }
+.ty-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: #22325a; border: 1px solid #4c6396; color: #dbe6ff; font-size: 0.85rem; font-weight: bold;
+}
+.ty-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.ty-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 4px 14px;
+  border: 1px solid #3d4d73; border-radius: 9px;
+  background: #18243f; color: #f5f7ff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ty-btn:hover { border-color: #b9c8ee; background: #22325a; }
+.ty-btn:active { transform: translateY(1px); }
+.ty-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.ty-btn.primary { background: linear-gradient(180deg, #3f6fd8, #2d55b0); border-color: #6f95ea; font-weight: bold; }
+.ty-btn.primary:hover { background: linear-gradient(180deg, #4c7ce4, #3560bf); }
+.ty-btn.gold { border-color: #b8963a; background: #2a2a3e; }
+.ty-btn.gold:hover { border-color: #ffd76a; background: #34344c; }
+.ty-btn.big { min-height: 50px; padding: 6px 28px; font-size: 1.1rem; }
+.ty-lead { margin: 0 0 12px; color: #d5def0; font-size: 0.95rem; }
+
+.ty-panel {
+  padding: 12px 14px; margin: 0 0 12px;
+  border: 1px solid #2a3a66; border-radius: 12px; background: rgba(20,31,58,0.92);
+}
+.ty-setup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .ty-setup { grid-template-columns: 1fr 1fr; } }
+.ty-field { min-width: 0; }
+.ty-field.wide { grid-column: 1 / -1; }
+.ty-label { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.85rem; font-weight: bold; }
+.ty-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.ty-seg .ty-btn { flex: 1 1 auto; padding: 4px 10px; }
+.ty-seg .ty-btn[aria-pressed="true"] {
+  background: #2c4478; border-color: #8fb0f0; color: #ffffff; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #8fb0f0;
+}
+.ty-seg .ty-btn[aria-pressed="false"] { color: #c3cdea; }
+.ty-note { margin: 6px 0 0; color: #aebbe0; font-size: 0.85rem; min-height: 1.4em; }
+.ty-hidden { display: none !important; }
+.ty-startrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.ty-bestline { color: #d5def0; font-size: 0.9rem; }
+.ty-bestline b { color: #ffd76a; }
+
+/* HUD */
+.ty-hud {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+  margin: 0 0 10px;
+}
+.ty-hud-item {
+  min-width: 0; padding: 6px 8px; text-align: center;
+  border: 1px solid #2a3a66; border-radius: 10px; background: #141f3a;
+}
+.ty-hud-label { display: block; color: #b9c8ee; font-size: 0.74rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ty-hud-value { display: block; font-size: 1.25rem; font-weight: bold; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.ty-hud-sub { display: block; color: #aebbe0; font-size: 0.72rem; line-height: 1.3; }
+.ty-hud-item.time .ty-hud-value { color: #ffd76a; }
+.ty-hud-item.time.low .ty-hud-value { color: #ff8a8a; }
+.ty-hud-item.combo .ty-hud-value { color: #8fe3a8; }
+@media (max-width: 640px) {
+  .ty-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ty-hud-value { font-size: 1.12rem; }
+}
+.ty-timebar { height: 6px; margin: -4px 0 10px; border-radius: 999px; background: #0b1224; border: 1px solid #2a3a66; overflow: hidden; }
+.ty-timebar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #3f6fd8, #8fb0f0); transition: width 0.2s linear; }
+
+/* ステージ */
+.ty-stage {
+  position: relative; margin: 0 0 12px; padding: 16px 14px 14px;
+  border: 1px solid #3d4d73; border-radius: 14px; background: #101833;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  text-align: center;
+}
+.ty-stage-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: #b9c8ee; font-size: 0.82rem; text-align: left; }
+.ty-prompt-area { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 8px 0 4px; }
+.ty-prompt {
+  margin: 0; font-size: 2rem; font-weight: bold; line-height: 1.45;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.ty-prompt.mono { font-family: Consolas, "Courier New", "Liberation Mono", monospace; letter-spacing: 0.04em; }
+.ty-prompt .sp { display: inline-block; min-width: 0.5em; border-bottom: 2px solid rgba(143,176,240,0.55); margin: 0 1px; }
+.ty-prompt .sp.done { border-bottom-color: #6fe39a; }
+.ty-prompt .sp.cur { border-bottom-color: #ffd23f; }
+.ty-reading { margin: 6px 0 0; font-size: 1.25rem; line-height: 1.6; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.ty-reading .lbl { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 6px; background: #22325a; color: #b9c8ee; font-size: 0.72rem; letter-spacing: 0; vertical-align: middle; }
+.ty-roma {
+  margin: 8px auto 0; max-width: 100%; font-size: 1.35rem; line-height: 1.6;
+  font-family: Consolas, "Courier New", "Liberation Mono", monospace; letter-spacing: 0.06em;
+  overflow-wrap: anywhere; word-break: break-all;
+}
+.ty-roma .lbl { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 6px; background: #22325a; color: #b9c8ee; font-size: 0.72rem; letter-spacing: 0; vertical-align: middle; font-family: "メイリオ", Meiryo, sans-serif; }
+.ch { color: #c9d3ee; }
+.ch.done { color: #6fe39a; }
+.ch.cur { color: #ffffff; background: rgba(255,210,63,0.28); border-radius: 3px; box-shadow: inset 0 -2px 0 #ffd23f; }
+.ch.bad { color: #ffffff; background: #c0392b; border-radius: 3px; }
+.ty-direct .ch { color: #dbe3f7; }
+.ty-direct .ch.done { color: #6fe39a; }
+.ty-direct .ch.cur { color: #ffffff; }
+.ty-direct .ch.bad { color: #ffffff; }
+.ty-status { min-height: 1.6em; margin: 8px 0 0; color: #d5def0; font-size: 0.92rem; }
+.ty-status.ok { color: #8fe3a8; font-weight: bold; }
+.ty-status.ng { color: #ff9b9b; font-weight: bold; }
+.ty-status.wait { color: #ffd76a; }
+
+.ty-inputrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 8px; }
+.ty-input {
+  flex: 1 1 220px; min-width: 0; min-height: 52px; padding: 8px 14px;
+  border: 2px solid #4c6396; border-radius: 10px;
+  background: #0b1224; color: #ffffff; font-size: 1.3rem; font-family: inherit;
+  letter-spacing: 0.04em;
+}
+.ty-input.mono { font-family: Consolas, "Courier New", "Liberation Mono", monospace; }
+.ty-input:focus { border-color: #8fb0f0; }
+.ty-input:disabled { opacity: 0.55; }
+.ty-input.miss { border-color: #e05a4f; animation: tyShake 0.25s; }
+@keyframes tyShake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+.ty-inputrow .ty-btn { min-height: 52px; }
+.ty-hint { margin: 8px 0 0; color: #aebbe0; font-size: 0.84rem; }
+
+.ty-overlay {
+  position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+  padding: 14px; border-radius: 14px; background: rgba(8,13,28,0.82);
+}
+.ty-overlay-card { max-width: 520px; }
+.ty-overlay-card h3 { margin: 0 0 8px; font-size: 1.3rem; }
+.ty-overlay-card p { margin: 0 0 12px; color: #d5def0; }
+.ty-count { font-size: 3.2rem; font-weight: bold; color: #ffd76a; line-height: 1.1; }
+
+/* 結果 */
+.ty-result {
+  margin: 0 0 12px; padding: 16px 14px;
+  border: 1px solid #b8963a; border-radius: 14px; background: linear-gradient(180deg, #1a2444, #121a33);
+}
+.ty-result h3 { margin: 0 0 10px; font-size: 1.2rem; text-align: center; }
+.ty-result-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-bottom: 12px; }
+.ty-rank {
+  width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; font-weight: bold; color: #0c1428;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd23f 55%, #d9a520);
+  box-shadow: 0 0 0 4px rgba(255,210,63,0.25), 0 6px 18px rgba(0,0,0,0.4);
+}
+.ty-rank.rA { background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8ea 55%, #97a4bf); }
+.ty-rank.rB { background: radial-gradient(circle at 35% 30%, #f3d2a8, #d39a5c 55%, #a56c34); }
+.ty-rank.rC { background: radial-gradient(circle at 35% 30%, #d9f5e2, #8fd3a6 55%, #4f9a6c); }
+.ty-rank.rD { background: radial-gradient(circle at 35% 30%, #e3e8f5, #a9b4cf 55%, #6f7c9c); }
+.ty-score-box { text-align: center; }
+.ty-score-label { display: block; color: #b9c8ee; font-size: 0.85rem; }
+.ty-score { display: block; font-size: 2.2rem; font-weight: bold; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ty-newrec {
+  display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 999px;
+  background: #c0392b; color: #fff; font-weight: bold; font-size: 0.9rem;
+  animation: tyPop 0.5s ease;
+}
+@keyframes tyPop { 0% { transform: scale(0.4); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.ty-rank-note { margin: 4px 0 0; color: #d5def0; font-size: 0.9rem; text-align: center; }
+.ty-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+@media (max-width: 520px) { .ty-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ty-res-item { padding: 8px; text-align: center; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(20,31,58,0.9); }
+.ty-res-item span { display: block; color: #b9c8ee; font-size: 0.78rem; }
+.ty-res-item b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ty-res-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+
+/* 記録 */
+.ty-records h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.ty-total { margin: 8px 0 0; color: #d5def0; font-size: 0.9rem; }
+
+@media (max-width: 480px) {
+  .ty-prompt { font-size: 1.5rem; }
+  .ty-reading { font-size: 1.1rem; }
+  .ty-roma { font-size: 1.15rem; }
+  .ty-stage { padding: 12px 10px; }
+  .ty-prompt-area { min-height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ty-input.miss, .ty-newrec { animation: none; }
+}
+</style>
+</style>
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+</head>
+</head>
+
+<body>
+<div id="pageRoot">
+
+<div class="header">
+  <div class="header-inner">
+    <h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+    <nav aria-label="メニュー">
+      <ul class="menu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="game.html" class="active">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+        <li><a href="tool.html">便利ツール</a></li>
+        <li><a href="guide.html">お役立ちガイド</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="ty-topbar">
+    <div class="ty-title-group">
+      <h2 class="ty-title">タイピング＆フリック文字入力練習</h2>
+      <span class="ty-badge">4コース・185問</span>
+    </div>
+    <div class="ty-controls">
+      <button type="button" class="ty-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
+    </div>
+  </div>
+
+  <p class="ty-lead">表示された言葉や文章を入力して、文字入力の速さと正確さを練習するゲームです。パソコンのキーボードはもちろん、スマートフォンやタブレットのフリック入力・画面キーボードでも遊べます。</p>
+
+  <div class="ty-panel" id="setupPanel">
+    <div class="ty-setup">
+      <div class="ty-field wide">
+        <span class="ty-label" id="lblCourse">コース</span>
+        <div class="ty-seg" role="group" aria-labelledby="lblCourse">
+          <button type="button" class="ty-btn" data-course="daily" aria-pressed="true">① 日常の日本語</button>
+          <button type="button" class="ty-btn" data-course="kotowaza" aria-pressed="false">② ことわざ・名言</button>
+          <button type="button" class="ty-btn" data-course="english" aria-pressed="false">③ 英単語・短いフレーズ</button>
+          <button type="button" class="ty-btn" data-course="symbols" aria-pressed="false">④ 数字・記号・URL</button>
+        </div>
+        <p class="ty-note" id="courseNote"></p>
+      </div>
+      <div class="ty-field">
+        <span class="ty-label" id="lblFormat">プレイ形式</span>
+        <div class="ty-seg" role="group" aria-labelledby="lblFormat">
+          <button type="button" class="ty-btn" data-format="time" aria-pressed="true">⏱ 60秒タイムアタック</button>
+          <button type="button" class="ty-btn" data-format="sprint" aria-pressed="false">🏁 10問スプリント</button>
+        </div>
+      </div>
+      <div class="ty-field" id="styleField">
+        <span class="ty-label" id="lblStyle">日本語の入力方式</span>
+        <div class="ty-seg" role="group" aria-labelledby="lblStyle">
+          <button type="button" class="ty-btn" data-style="kana" aria-pressed="true">ひらがな入力（フリック・かな）</button>
+          <button type="button" class="ty-btn" data-style="roma" aria-pressed="false">ローマ字入力（PC向け）</button>
+        </div>
+        <p class="ty-note" id="styleNote"></p>
+      </div>
+    </div>
+    <div class="ty-startrow">
+      <button type="button" class="ty-btn primary big" id="btnStart">▶ スタート</button>
+      <span class="ty-bestline" id="bestLine"></span>
+    </div>
+  </div>
+
+  <div class="ty-hud" aria-live="off">
+    <div class="ty-hud-item time" id="hudTimeBox">
+      <span class="ty-hud-label" id="hudTimeLabel">残り時間</span>
+      <span class="ty-hud-value" id="hudTime">60.0</span>
+    </div>
+    <div class="ty-hud-item">
+      <span class="ty-hud-label">クリア</span>
+      <span class="ty-hud-value" id="hudCleared">0</span>
+    </div>
+    <div class="ty-hud-item">
+      <span class="ty-hud-label">速度 CPM</span>
+      <span class="ty-hud-value" id="hudCpm">0</span>
+      <span class="ty-hud-sub">文字/分</span>
+    </div>
+    <div class="ty-hud-item">
+      <span class="ty-hud-label">速度 WPM</span>
+      <span class="ty-hud-value" id="hudWpm">0</span>
+      <span class="ty-hud-sub">語/分</span>
+    </div>
+    <div class="ty-hud-item">
+      <span class="ty-hud-label">正確率</span>
+      <span class="ty-hud-value" id="hudAcc">100%</span>
+    </div>
+    <div class="ty-hud-item combo">
+      <span class="ty-hud-label">コンボ</span>
+      <span class="ty-hud-value" id="hudCombo">0</span>
+    </div>
+  </div>
+  <div class="ty-timebar" aria-hidden="true"><i id="timeFill"></i></div>
+
+  <div class="ty-stage" id="stage">
+    <div class="ty-stage-head">
+      <span id="stageCourse">① 日常の日本語</span>
+      <span id="stageMode">60秒タイムアタック</span>
+    </div>
+    <div class="ty-prompt-area">
+      <p class="ty-prompt" id="promptText">スタートを押すと問題が出ます</p>
+      <p class="ty-reading" id="readingLine"></p>
+      <p class="ty-roma" id="romaLine"></p>
+    </div>
+    <p class="ty-status" id="statusText" role="status">コースと形式を選んで「スタート」を押してください。</p>
+    <div class="ty-inputrow">
+      <input type="text" class="ty-input" id="typeInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="入力欄" placeholder="ここに入力します" disabled>
+      <button type="button" class="ty-btn" id="btnSkip" disabled>スキップ ⏭</button>
+      <button type="button" class="ty-btn" id="btnQuit" disabled>やめる</button>
+    </div>
+    <p class="ty-hint" id="inputHint">入力欄をタップ（クリック）するとキーボードが使えます。</p>
+
+    <div class="ty-overlay" id="startOverlay">
+      <div class="ty-overlay-card">
+        <h3 id="overlayTitle">準備はいいですか？</h3>
+        <p id="overlayText">「スタート」を押すと入力欄にカーソルが入ります。最初の1文字を入力した時点からタイマーが動き始めます。</p>
+      </div>
+    </div>
+    <div class="ty-overlay ty-hidden" id="countOverlay" aria-hidden="true">
+      <div class="ty-overlay-card"><div class="ty-count" id="countNum">3</div></div>
+    </div>
+  </div>
+
+  <div class="ty-result ty-hidden" id="resultPanel" tabindex="-1">
+    <h3 id="resultTitle">結果発表</h3>
+    <div class="ty-result-main">
+      <div class="ty-rank" id="resultRank">A</div>
+      <div class="ty-score-box">
+        <span class="ty-score-label">スコア</span>
+        <span class="ty-score" id="resultScore">0</span>
+        <span class="ty-newrec ty-hidden" id="resultNew">★ 自己ベスト更新！</span>
+      </div>
+    </div>
+    <p class="ty-rank-note" id="resultRankNote"></p>
+    <div class="ty-res-grid">
+      <div class="ty-res-item"><span>速度（文字/分）</span><b id="resCpm">0</b></div>
+      <div class="ty-res-item"><span>速度（WPM）</span><b id="resWpm">0</b></div>
+      <div class="ty-res-item"><span>正確率</span><b id="resAcc">0%</b></div>
+      <div class="ty-res-item"><span>クリアした問題</span><b id="resCleared">0</b></div>
+      <div class="ty-res-item"><span>最大コンボ</span><b id="resCombo">0</b></div>
+      <div class="ty-res-item"><span id="resTimeLabel">入力した文字数</span><b id="resTime">0</b></div>
+    </div>
+    <div class="ty-res-actions">
+      <button type="button" class="ty-btn primary" id="btnRetry">↻ もう一度挑戦</button>
+      <button type="button" class="ty-btn" id="btnChange">コース・形式を変える</button>
+    </div>
+  </div>
+
+  <div class="ty-panel ty-records">
+    <h3>📊 これまでの記録</h3>
+    <div class="ed-table-wrap">
+      <table class="ed-table" id="recordTable">
+        <thead><tr><th>コース</th><th>ベスト CPM</th><th>ベスト WPM</th><th>10問スプリント最速</th><th>ベスト正確率</th><th>プレイ回数</th></tr></thead>
+        <tbody id="recordBody"></tbody>
+      </table>
+    </div>
+    <p class="ty-total" id="totalLine"></p>
+  </div>
+
+  <section class="ed-guide" id="guideSection">
+    <h2 class="ed-title">タイピング＆フリック入力練習の遊び方と上達のコツ</h2>
+    <p class="ed-intro">「タイピング＆フリック文字入力練習」は、画面に表示された言葉や文章を入力して、文字入力のスピードと正確さを楽しく鍛えられる無料の練習ゲームです。パソコンのキーボードでのタイピングはもちろん、スマートフォンやタブレットのフリック入力や画面キーボードでも、そのまま練習できます。日本語・ことわざ・英語・数字や記号の4つのコースがあり、短い時間で集中して取り組める「60秒タイムアタック」と、10問をできるだけ速く打ち切る「10問スプリント」の2つの形式を選べます。結果は1分あたりの入力文字数（CPM）やWPM、正確率、最大コンボ、S〜Dのランクで表示されるので、自分の成長を確かめながら続けられます。</p>
+
+    <div class="ed-sec">
+      <h3>4つのコースの特徴と、入力方式の選び方</h3>
+      <ul>
+        <li><b>① 日常の日本語（50問）</b>：あいさつや毎日の生活でよく使う言葉・短い文が出題されます。上に漢字かな交じりの文、その下に入力するひらがなが表示されます。</li>
+        <li><b>② ことわざ・名言（45問）</b>：「七転び八起き」のようなことわざや、前向きになれる短い言葉が出題されます。少し長めの文が多いので、リズムよく打ち続ける練習に向いています。</li>
+        <li><b>③ 英単語・短いフレーズ（50問）</b>：日常で役立つ英単語や短い英文です。大文字・小文字やスペース、ピリオドなども区別して判定します。</li>
+        <li><b>④ 数字・記号・URL（40問）</b>：日付、電話番号のような数字の並び、メールアドレス、URL、計算式などが出題されます。仕事や調べものでよく使う記号入力の練習にぴったりです。</li>
+      </ul>
+      <h4>日本語コースの2つの入力方式</h4>
+      <p><b>ひらがな入力</b>は最初に選ばれている方式です。入力欄にひらがなをそのまま入力します。スマートフォンやタブレットのフリック入力、かな入力のキーボードに向いています。表示されたひらがなとすべて一致すると、Enterキーや確定操作をしなくても自動的に次の問題へ進みます。途中まで正しく入力できている部分は緑色で表示されるので、どこまで打てたかが一目でわかります。パソコンで日本語入力（かな漢字変換）を使っている場合も、変換せずにひらがなのまま入力すれば判定されます。</p>
+      <p><b>ローマ字入力</b>は、パソコンのキーボードでローマ字を打つ方向けの方式です。ひらがなの下にローマ字のガイドが表示され、正しく打った文字がリアルタイムで緑色になります。間違ったキーを押すと赤く光って知らせます。「し」は shi でも si でも、「ち」は chi でも ti でも、「つ」は tsu でも tu でも打てるなど、よく使われる別の打ち方も受け付けます。「ん」は nn や n' のほか、後ろが母音や「な行」「や行」でない場合は n だけでも入力できます。</p>
+      <p>英語と数字・記号のコースでは、入力方式の選択はなく、1文字ずつ直接判定します。正しく入力した文字は緑、間違えた文字は赤で表示されます。</p>
+    </div>
+
+    <div class="ed-sec">
+      <h3>入力を速く、正確にするコツ</h3>
+      <h4>パソコンのタッチタイピング</h4>
+      <ul>
+        <li><b>ホームポジションを覚える</b>：左手の人差し指を「F」、右手の人差し指を「J」に置きます。多くのキーボードではこの2つのキーに小さな突起があり、見なくても指の位置を確認できます。</li>
+        <li><b>指ごとに担当するキーを決める</b>：それぞれの指が受け持つキーを決めておくと、手を大きく動かさずに打てるようになります。</li>
+        <li><b>キーボードを見ない練習をする</b>：最初は遅くても、画面を見ながら打つ習慣をつけると、少しずつ指が位置を覚えていきます。</li>
+        <li><b>速さより正確さを優先する</b>：ミスをすると直す時間でかえって遅くなります。正確率が安定してから、少しずつスピードを上げましょう。</li>
+        <li><b>姿勢を整える</b>：背筋を伸ばし、ひじを軽く曲げて、手首に力を入れすぎないようにすると疲れにくくなります。</li>
+      </ul>
+      <h4>スマートフォン・タブレットのフリック入力</h4>
+      <ul>
+        <li><b>上下左右の方向を覚える</b>：たとえば「あ」のキーなら、左へフリックすると「い」、上で「う」、右で「え」、下で「お」になります。方向と文字の関係を覚えるほど速くなります。</li>
+        <li><b>フリックは短く、はじくように</b>：大きく動かすより、軽く素早くはじくほうが速く、誤入力も減ります。</li>
+        <li><b>濁点・半濁点・小文字のキーに慣れる</b>：「が」や「ぱ」、「っ」「ゃ」などは専用のキーや同じキーの連続タップで入力します。位置を覚えておきましょう。</li>
+        <li><b>予測変換に頼りすぎない</b>：練習では、表示されたひらがなを1文字ずつ正確に入力することを意識すると、基礎的な入力の力が身につきます。</li>
+        <li><b>持ち方を工夫する</b>：片手で持って親指で打つ方法と、置いて両手の指で打つ方法があります。自分が疲れにくい持ち方を見つけてください。</li>
+      </ul>
+    </div>
+
+    <div class="ed-sec">
+      <h3>CPM（1分あたりの文字数）とWPMの目安・ランク基準</h3>
+      <p><b>CPM</b>は「Characters Per Minute」の略で、1分間に正しく入力できた文字数を表します。このゲームでは、日本語コースは入力するひらがな（かな）の文字数、英語と数字・記号のコースは入力した文字数で数えます。<b>WPM</b>は「Words Per Minute」の略で、英語圏のタイピングでよく使われる単位です。一般に5文字を1語として数えるため、このゲームでは CPM を5で割った値をWPMとして表示しています。</p>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead><tr><th>ランク</th><th>CPM（文字/分）の目安</th><th>WPMの目安</th><th>レベルの目安</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>250以上</td><td>50以上</td><td>とても速い上級者レベル</td></tr>
+            <tr><td>A</td><td>180〜249</td><td>36〜49</td><td>スムーズに入力できる上級レベル</td></tr>
+            <tr><td>B</td><td>120〜179</td><td>24〜35</td><td>日常的な入力が快適な中級レベル</td></tr>
+            <tr><td>C</td><td>60〜119</td><td>12〜23</td><td>少しずつ慣れてきた初級レベル</td></tr>
+            <tr><td>D</td><td>60未満</td><td>12未満</td><td>これから練習を始めるレベル</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>正確率が90%未満のときはランクが1段階下がり、80%未満のときは2段階下がります。速さだけでなく、正確さも大切にする仕組みです。スコアは「CPM × 正確率 × 10 ＋ クリア数 × 50 ＋ 最大コンボ × 5」で計算します。目安はあくまで参考なので、前回の自分の記録と比べて伸びているかを楽しんでください。入力方法や端末によっても速さは変わるため、同じ条件で比べると上達がわかりやすくなります。</p>
+    </div>
+
+    <div class="ed-sec">
+      <h3>よくある質問</h3>
+      <dl class="ed-qa">
+        <dt>スマートフォンやタブレットでも遊べますか？</dt>
+        <dd>はい。スタートを押すと入力欄に自動でカーソルが入り、画面キーボードが表示されます。日本語コースで「ひらがな入力」を選ぶと、フリック入力やかな入力でそのまま遊べます。英語や数字・記号のコースでは、画面キーボードを英字や数字に切り替えて入力してください。</dd>
+        <dt>ひらがなを入力したのに次の問題へ進みません。</dt>
+        <dd>入力欄の文字が、表示されているひらがなと完全に同じになっているか確認してください。漢字に変換されている場合は、変換を取り消してひらがなに戻すと判定されます。カタカナで入力した場合も、ひらがなとして判定されます。</dd>
+        <dt>タイマーはいつから始まりますか？</dt>
+        <dd>スタートを押したあと、最初の1文字を入力した時点から始まります。キーボードを準備する時間をあわてずに取れます。</dd>
+        <dt>難しい問題が出たらどうすればいいですか？</dt>
+        <dd>「スキップ」ボタンを押すと、次の問題に進めます。スキップするとコンボは0に戻りますが、ミスとしては数えません。10問スプリントでは、クリアした問題だけが数えられます。</dd>
+        <dt>記録は保存されますか？</dt>
+        <dd>コースごとのベストCPM・ベストWPM、10問スプリントの最速タイム、ベスト正確率、プレイ回数などは、お使いのブラウザの中に自動で保存されます。ページを再読み込みしても記録は残りますが、ブラウザのデータを消去すると記録も消えます。</dd>
+        <dt>効果音を消すことはできますか？</dt>
+        <dd>画面上部の「音 ON」ボタンを押すと、効果音をオフにできます。設定は次回も引き継がれます。</dd>
+      </dl>
+    </div>
+
+    <div class="ed-sec">
+      <h3>ほかのゲームも楽しむ</h3>
+      <p>ゲームコーナーには、ほかにもいろいろなゲームや練習メニューがあります。気分転換に、いろいろなゲームを試してみてください。</p>
+      <ul class="ed-links">
+        <li><a href="game.html">ゲームコーナーへ戻る</a></li>
+        <li><a href="index.html">ホームへ戻る</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="backlink"><a href="game.html">← ゲームコーナーへ戻る</a></p>
+</main>
+
+<div class="footer">
+  <nav class="footer-links" aria-label="サイト情報">
+    <a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a>
+  </nav>
+  <div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+</div><!-- /#pageRoot -->
+
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "himitu-typing-v1";
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 問題データ ===== */
+  var DAILY = [
+    ["おはようございます", "おはようございます"], ["こんにちは", "こんにちは"], ["こんばんは", "こんばんは"],
+    ["ありがとうございます", "ありがとうございます"], ["おやすみなさい", "おやすみなさい"], ["いってきます", "いってきます"],
+    ["ただいま帰りました", "ただいまかえりました"], ["おかえりなさい", "おかえりなさい"], ["いただきます", "いただきます"],
+    ["ごちそうさまでした", "ごちそうさまでした"], ["すみません", "すみません"], ["ごめんなさい", "ごめんなさい"],
+    ["よろしくお願いします", "よろしくおねがいします"], ["どういたしまして", "どういたしまして"], ["また明日会いましょう", "またあしたあいましょう"],
+    ["お元気ですか", "おげんきですか"], ["今日はいい天気ですね", "きょうはいいてんきですね"], ["お茶を飲みます", "おちゃをのみます"],
+    ["駅まで歩きます", "えきまであるきます"], ["電車に乗ります", "でんしゃにのります"], ["図書館で本を借ります", "としょかんでほんをかります"],
+    ["週末は買い物に行きます", "しゅうまつはかいものにいきます"], ["朝ごはんを食べました", "あさごはんをたべました"], ["友達と映画を見ます", "ともだちとえいがをみます"],
+    ["窓を開けてください", "まどをあけてください"], ["少し休憩しましょう", "すこしきゅうけいしましょう"], ["雨が降っています", "あめがふっています"],
+    ["傘を持っていきます", "かさをもっていきます"], ["花に水をあげます", "はなにみずをあげます"], ["猫がソファで寝ています", "ねこがそふぁでねています"],
+    ["犬と公園を散歩します", "いぬとこうえんをさんぽします"], ["手紙をポストに入れます", "てがみをぽすとにいれます"], ["写真を撮りましょう", "しゃしんをとりましょう"],
+    ["音楽を聴きながら勉強します", "おんがくをききながらべんきょうします"], ["温かいスープがおいしいです", "あたたかいすーぷがおいしいです"], ["新しい靴を買いました", "あたらしいくつをかいました"],
+    ["部屋をきれいに掃除します", "へやをきれいにそうじします"], ["明日の予定を確認します", "あしたのよていをかくにんします"], ["電話番号を教えてください", "でんわばんごうをおしえてください"],
+    ["切符を忘れないでください", "きっぷをわすれないでください"], ["ゆっくり休んでください", "ゆっくりやすんでください"], ["気をつけて帰ってね", "きをつけてかえってね"],
+    ["また今度遊びましょう", "またこんどあそびましょう"], ["お誕生日おめでとうございます", "おたんじょうびおめでとうございます"], ["春になると桜が咲きます", "はるになるとさくらがさきます"],
+    ["夏の夜は花火がきれいです", "なつのよるははなびがきれいです"], ["秋は紅葉が楽しめます", "あきはこうようがたのしめます"], ["冬は雪が降ることがあります", "ふゆはゆきがふることがあります"],
+    ["好きな本を読み返します", "すきなほんをよみかえします"], ["今日も一日おつかれさまです", "きょうもいちにちおつかれさまです"]
+  ];
+  var KOTOWAZA = [
+    ["七転び八起き", "ななころびやおき"], ["石の上にも三年", "いしのうえにもさんねん"], ["猿も木から落ちる", "さるもきからおちる"],
+    ["花より団子", "はなよりだんご"], ["猫に小判", "ねこにこばん"], ["井の中の蛙大海を知らず", "いのなかのかわずたいかいをしらず"],
+    ["継続は力なり", "けいぞくはちからなり"], ["急がば回れ", "いそがばまわれ"], ["塵も積もれば山となる", "ちりもつもればやまとなる"],
+    ["二兎を追う者は一兎をも得ず", "にとをおうものはいっとをもえず"], ["笑う門には福来る", "わらうかどにはふくきたる"], ["早起きは三文の徳", "はやおきはさんもんのとく"],
+    ["失敗は成功のもと", "しっぱいはせいこうのもと"], ["百聞は一見に如かず", "ひゃくぶんはいっけんにしかず"], ["情けは人のためならず", "なさけはひとのためならず"],
+    ["蓼食う虫も好き好き", "たでくうむしもすきずき"], ["馬の耳に念仏", "うまのみみにねんぶつ"], ["棚からぼた餅", "たなからぼたもち"],
+    ["虎穴に入らずんば虎子を得ず", "こけつにいらずんばこしをえず"], ["初心忘るべからず", "しょしんわするべからず"], ["雨降って地固まる", "あめふってじかたまる"],
+    ["三人寄れば文殊の知恵", "さんにんよればもんじゅのちえ"], ["灯台下暗し", "とうだいもとくらし"], ["能ある鷹は爪を隠す", "のうあるたかはつめをかくす"],
+    ["好きこそものの上手なれ", "すきこそもののじょうずなれ"], ["時は金なり", "ときはかねなり"], ["善は急げ", "ぜんはいそげ"],
+    ["案ずるより産むが易し", "あんずるよりうむがやすし"], ["一期一会", "いちごいちえ"], ["温故知新", "おんこちしん"],
+    ["十人十色", "じゅうにんといろ"], ["以心伝心", "いしんでんしん"], ["自業自得", "じごうじとく"],
+    ["臨機応変", "りんきおうへん"], ["試行錯誤", "しこうさくご"], ["明日は明日の風が吹く", "あしたはあしたのかぜがふく"],
+    ["千里の道も一歩から", "せんりのみちもいっぽから"], ["ローマは一日にして成らず", "ろーまはいちにちにしてならず"], ["知識は力なり", "ちしきはちからなり"],
+    ["為せば成る", "なせばなる"], ["思い立ったが吉日", "おもいたったがきちじつ"], ["果報は寝て待て", "かほうはねてまて"],
+    ["転ばぬ先の杖", "ころばぬさきのつえ"], ["終わり良ければすべて良し", "おわりよければすべてよし"], ["聞くは一時の恥、聞かぬは一生の恥", "きくはいっときのはじ、きかぬはいっしょうのはじ"]
+  ];
+  var ENGLISH = [
+    "Good morning", "Thank you very much", "See you tomorrow", "Have a nice day", "How are you today?",
+    "Nice to meet you", "Please sit down", "I like music", "The sky is blue", "Coffee or tea?",
+    "Open the window", "Close the door", "Happy birthday", "Good night", "Welcome home",
+    "Take care", "See you later", "I am ready", "Let's go outside", "What time is it?",
+    "Where is the station?", "I love reading books", "The cat is sleeping", "It is raining today", "Spring is coming",
+    "Have a good weekend", "Please call me later", "I will try again", "Keep up the good work", "Practice makes perfect",
+    "Time flies", "Better late than never", "A cup of tea", "Fresh bread smells good", "The train is late",
+    "My favorite color is blue", "We walked in the park", "She plays the piano", "He writes a letter", "Birds sing in the morning",
+    "The moon is bright tonight", "I bought a new notebook", "Please wait a moment", "Enjoy your meal", "Happy New Year",
+    "Do your best", "Never give up", "Small steps every day", "Thank you for your help", "Have a wonderful day"
+  ];
+  var SYMBOLS = [
+    "2026-12-27", "03-1234-5678", "090-8765-4321", "100-0001", "12:34:56",
+    "3.14159", "1,234,567", "50% off", "#2026", "user@example.com",
+    "https://example.com", "www.example.jp", "index.html", "game.html", "A1-B2-C3",
+    "(123) 456-7890", "2026/01/01", "9:05 AM", "$19.99", "1,280 yen",
+    "2 + 3 = 5", "10 * 4 = 40", "100 / 4 = 25", "x = y + 1", "<div>",
+    "{key: value}", "[item-01]", "file_name.txt", "ver.2.0.1", "ID: 48291",
+    "PIN 7391", "080-2468-1357", "192.168.0.1", "https://example.com/game.html", "Q&A",
+    "1st, 2nd, 3rd", "#include", "a_b_c", "2026-12-31 23:59", "Ctrl+S"
+  ];
+
+  var COURSES = {
+    daily: { name: "① 日常の日本語", jp: true, list: DAILY, note: "あいさつや毎日の生活でよく使う言葉・短い文が50問。漢字かな交じりの文と、入力するひらがなが表示されます。" },
+    kotowaza: { name: "② ことわざ・名言", jp: true, list: KOTOWAZA, note: "有名なことわざや前向きになれる短い言葉が45問。少し長めの文で、リズムよく打つ練習ができます。" },
+    english: { name: "③ 英単語・短いフレーズ", jp: false, list: ENGLISH, note: "日常で役立つ英単語と短い英文が50問。大文字・小文字、スペース、記号も区別して判定します。" },
+    symbols: { name: "④ 数字・記号・URL", jp: false, list: SYMBOLS, note: "日付、電話番号のような数字、メールアドレス、URL、計算式など40問。実用的な記号入力の練習にぴったりです。" }
+  };
+  var COURSE_IDS = ["daily", "kotowaza", "english", "symbols"];
+  var FORMAT_NAMES = { time: "60秒タイムアタック", sprint: "10問スプリント" };
+  var TIME_LIMIT = 60;
+  var SPRINT_GOAL = 10;
+
+  /* ===== 保存 ===== */
+  function defaultSave() {
+    var c = {};
+    COURSE_IDS.forEach(function (k) { c[k] = { bestCpm: 0, bestWpm: 0, bestSprint: 0, bestAcc: 0, plays: 0 }; });
+    return { sound: true, style: "kana", course: "daily", format: "time", courses: c, totalPlays: 0, totalChars: 0 };
+  }
+  function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 ? v : null; }
+  function loadSave() {
+    var d = defaultSave();
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return d;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return d;
+      if (typeof o.sound === "boolean") d.sound = o.sound;
+      if (o.style === "kana" || o.style === "roma") d.style = o.style;
+      if (COURSE_IDS.indexOf(o.course) >= 0) d.course = o.course;
+      if (o.format === "time" || o.format === "sprint") d.format = o.format;
+      if (o.courses && typeof o.courses === "object") {
+        COURSE_IDS.forEach(function (k) {
+          var s = o.courses[k];
+          if (!s || typeof s !== "object") return;
+          ["bestCpm", "bestWpm", "bestSprint", "bestAcc", "plays"].forEach(function (f) {
+            var v = num(s[f]); if (v !== null) d.courses[k][f] = v;
+          });
+        });
+      }
+      var tp = num(o.totalPlays); if (tp !== null) d.totalPlays = Math.floor(tp);
+      var tc = num(o.totalChars); if (tc !== null) d.totalChars = Math.floor(tc);
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ===== 音 ===== */
+  var actx = null;
+  /* ===== iPad / iPhone Safari 音声自動復帰対策（interrupted 対応＋フリーズ時の作り直し） ===== */
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener("statechange", function () {
+        if (c.state === "interrupted") audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null;
+    if (old && old.state !== "closed") { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== "running") { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === "running" || c.state === "closed") return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== "running";
+      try { if (!stuck && c.state === "running" && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioMakeFresh(); return; }
+    if (c.state === "interrupted") { audioMakeFresh(); return; }
+    if (c.state !== "running") {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === "running") audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === "closed") { audioNeedsRecover = true; return; }
+    if (c.state !== "running") { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ["touchstart", "pointerdown", "mousedown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener("pagehide", audioOnBackground, true);
+    window.addEventListener("blur", audioOnBackground, true);
+    window.addEventListener("pageshow", audioOnForeground, true);
+    window.addEventListener("focus", audioOnForeground, true);
+  })();
+
+  function audio() {
+    if (actx && actx.state === "closed") actx = null;
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } audioWatch(actx); }
+    if (actx.state !== "running") {
+      if (audioGestureActive && (actx.state === "interrupted" || audioNeedsRecover)) audioMakeFresh();
+      else { audioResumeSafe(actx); if (audioNeedsRecover) audioCheckLater(actx); }
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, endFreq) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var noiseBuf = null, noiseCtx = null;
+  function noise(dur, freq, vol, delay, q) {
+    if (!save.sound) return;
+    var c = audio(); if (!c) return;
+    try {
+      if (!noiseBuf || noiseCtx !== c) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.2), c.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        noiseCtx = c;
+      }
+      var t = c.currentTime + (delay || 0);
+      var s = c.createBufferSource(); s.buffer = noiseBuf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(freq, t); f.Q.value = q || 1.2;
+      var g = c.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+      s.onended = function () { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  var sfx = {
+    // 軽いメカニカルキーボードの「カチッ」
+    tick: function () {
+      noise(0.025, 3200 + Math.random() * 600, 0.16, 0, 2.2);
+      tone(1900, 0.025, "square", 0.025, 0, 1200);
+      tone(420, 0.035, "triangle", 0.07, 0, 260);
+    },
+    // ミスのときの低い「コッ」
+    miss: function () { tone(150, 0.13, "sine", 0.22, 0, 80); noise(0.05, 300, 0.12); },
+    // 1問クリアの明るいチャイム
+    clear: function () { tone(1318.5, 0.14, "sine", 0.12); tone(1760, 0.22, "sine", 0.11, 0.08); tone(2637, 0.18, "triangle", 0.04, 0.08); },
+    skip: function () { tone(520, 0.1, "triangle", 0.09, 0, 380); },
+    start: function () { tone(660, 0.08, "sine", 0.09); tone(880, 0.12, "sine", 0.09, 0.08); },
+    // 終了ファンファーレ
+    finish: function () {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.18, "triangle", 0.15, i * 0.11); });
+      tone(1318.5, 0.55, "triangle", 0.16, 0.44);
+      tone(1046.5, 0.55, "sine", 0.08, 0.44);
+      tone(1568, 0.5, "sine", 0.06, 0.5);
+    },
+    record: function () { [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { tone(f, 0.2, "sine", 0.09, 0.9 + i * 0.09); }); },
+    click: function () { tone(660, 0.06, "sine", 0.08); }
+  };
+
+  /* ===== ローマ字変換 ===== */
+  var BASE = {
+    "あ": ["a"], "い": ["i", "yi"], "う": ["u", "wu", "whu"], "え": ["e"], "お": ["o"],
+    "か": ["ka", "ca"], "き": ["ki"], "く": ["ku", "cu", "qu"], "け": ["ke"], "こ": ["ko", "co"],
+    "さ": ["sa"], "し": ["shi", "si", "ci"], "す": ["su"], "せ": ["se", "ce"], "そ": ["so"],
+    "た": ["ta"], "ち": ["chi", "ti"], "つ": ["tsu", "tu"], "て": ["te"], "と": ["to"],
+    "な": ["na"], "に": ["ni"], "ぬ": ["nu"], "ね": ["ne"], "の": ["no"],
+    "は": ["ha"], "ひ": ["hi"], "ふ": ["fu", "hu"], "へ": ["he"], "ほ": ["ho"],
+    "ま": ["ma"], "み": ["mi"], "む": ["mu"], "め": ["me"], "も": ["mo"],
+    "や": ["ya"], "ゆ": ["yu"], "よ": ["yo"],
+    "ら": ["ra"], "り": ["ri"], "る": ["ru"], "れ": ["re"], "ろ": ["ro"],
+    "わ": ["wa"], "ゐ": ["wyi"], "ゑ": ["wye"], "を": ["wo"], "ん": ["n"],
+    "が": ["ga"], "ぎ": ["gi"], "ぐ": ["gu"], "げ": ["ge"], "ご": ["go"],
+    "ざ": ["za"], "じ": ["ji", "zi"], "ず": ["zu"], "ぜ": ["ze"], "ぞ": ["zo"],
+    "だ": ["da"], "ぢ": ["di", "ji", "zi"], "づ": ["du", "zu"], "で": ["de"], "ど": ["do"],
+    "ば": ["ba"], "び": ["bi"], "ぶ": ["bu"], "べ": ["be"], "ぼ": ["bo"],
+    "ぱ": ["pa"], "ぴ": ["pi"], "ぷ": ["pu"], "ぺ": ["pe"], "ぽ": ["po"],
+    "ゔ": ["vu"],
+    "ぁ": ["la", "xa"], "ぃ": ["li", "xi", "lyi", "xyi"], "ぅ": ["lu", "xu"], "ぇ": ["le", "xe", "lye", "xye"], "ぉ": ["lo", "xo"],
+    "ゃ": ["lya", "xya"], "ゅ": ["lyu", "xyu"], "ょ": ["lyo", "xyo"], "ゎ": ["lwa", "xwa"],
+    "ー": ["-"], "、": [","], "。": ["."], "・": ["/"], "「": ["["], "」": ["]"],
+    "？": ["?"], "！": ["!"], "　": [" "], " ": [" "]
+  };
+  var COMBO = {
+    "きゃ": ["kya"], "きぃ": ["kyi"], "きゅ": ["kyu"], "きぇ": ["kye"], "きょ": ["kyo"],
+    "しゃ": ["sha", "sya"], "しぃ": ["syi"], "しゅ": ["shu", "syu"], "しぇ": ["she", "sye"], "しょ": ["sho", "syo"],
+    "ちゃ": ["cha", "tya", "cya"], "ちぃ": ["tyi", "cyi"], "ちゅ": ["chu", "tyu", "cyu"], "ちぇ": ["che", "tye", "cye"], "ちょ": ["cho", "tyo", "cyo"],
+    "てゃ": ["tha"], "てぃ": ["thi"], "てゅ": ["thu"], "てぇ": ["the"], "てょ": ["tho"],
+    "にゃ": ["nya"], "にぃ": ["nyi"], "にゅ": ["nyu"], "にぇ": ["nye"], "にょ": ["nyo"],
+    "ひゃ": ["hya"], "ひぃ": ["hyi"], "ひゅ": ["hyu"], "ひぇ": ["hye"], "ひょ": ["hyo"],
+    "みゃ": ["mya"], "みぃ": ["myi"], "みゅ": ["myu"], "みぇ": ["mye"], "みょ": ["myo"],
+    "りゃ": ["rya"], "りぃ": ["ryi"], "りゅ": ["ryu"], "りぇ": ["rye"], "りょ": ["ryo"],
+    "ぎゃ": ["gya"], "ぎぃ": ["gyi"], "ぎゅ": ["gyu"], "ぎぇ": ["gye"], "ぎょ": ["gyo"],
+    "じゃ": ["ja", "jya", "zya"], "じぃ": ["jyi", "zyi"], "じゅ": ["ju", "jyu", "zyu"], "じぇ": ["je", "jye", "zye"], "じょ": ["jo", "jyo", "zyo"],
+    "ぢゃ": ["dya"], "ぢゅ": ["dyu"], "ぢょ": ["dyo"],
+    "びゃ": ["bya"], "びぃ": ["byi"], "びゅ": ["byu"], "びぇ": ["bye"], "びょ": ["byo"],
+    "ぴゃ": ["pya"], "ぴぃ": ["pyi"], "ぴゅ": ["pyu"], "ぴぇ": ["pye"], "ぴょ": ["pyo"],
+    "ふぁ": ["fa", "fwa", "hwa"], "ふぃ": ["fi", "fwi", "hwi"], "ふぇ": ["fe", "fwe", "hwe"], "ふぉ": ["fo", "fwo", "hwo"], "ふゅ": ["fyu", "hwyu"],
+    "ゔぁ": ["va"], "ゔぃ": ["vi", "vyi"], "ゔぇ": ["ve", "vye"], "ゔぉ": ["vo"], "ゔゅ": ["vyu"],
+    "うぁ": ["wha"], "うぃ": ["wi", "whi"], "うぇ": ["we", "whe"], "うぉ": ["who"],
+    "くぁ": ["qa", "kwa", "qwa"], "くぃ": ["qi", "qwi", "qyi"], "くぇ": ["qe", "qwe", "qye"], "くぉ": ["qo", "qwo"],
+    "ぐぁ": ["gwa"],
+    "つぁ": ["tsa"], "つぃ": ["tsi"], "つぇ": ["tse"], "つぉ": ["tso"],
+    "とぁ": ["twa"], "とぃ": ["twi"], "とぅ": ["twu"], "とぇ": ["twe"], "とぉ": ["two"],
+    "どぁ": ["dwa"], "どぃ": ["dwi"], "どぅ": ["dwu"], "どぇ": ["dwe"], "どぉ": ["dwo"],
+    "でゃ": ["dha"], "でぃ": ["dhi"], "でゅ": ["dhu"], "でぇ": ["dhe"], "でょ": ["dho"],
+    "すぁ": ["swa"], "すぃ": ["swi"], "すぅ": ["swu"], "すぇ": ["swe"], "すぉ": ["swo"],
+    "いぇ": ["ye"]
+  };
+  var SMALLS = "ぁぃぅぇぉゃゅょゎ";
+  var VOWELS = "aiueo";
+
+  function buildUnits(kana) {
+    var units = [];
+    var i = 0;
+    while (i < kana.length) {
+      var c = kana.charAt(i);
+      var nx = kana.charAt(i + 1);
+      if (c === "っ") { units.push({ kana: "っ", type: "sokuon", opts: [] }); i++; continue; }
+      if (c === "ん") { units.push({ kana: "ん", type: "n", opts: [] }); i++; continue; }
+      if (nx && SMALLS.indexOf(nx) >= 0 && COMBO[c + nx]) {
+        units.push({ kana: c + nx, type: "normal", opts: COMBO[c + nx].slice() });
+        i += 2; continue;
+      }
+      var o = BASE[c] ? BASE[c].slice() : [c];
+      units.push({ kana: c, type: "normal", opts: o });
+      i++;
+    }
+    for (var u = 0; u < units.length; u++) {
+      var un = units[u];
+      var next = units[u + 1] || null;
+      if (un.type === "sokuon") {
+        var dbl = [];
+        if (next) {
+          nextOpts(next).forEach(function (s) {
+            var f = s.charAt(0);
+            if (VOWELS.indexOf(f) < 0 && "aiueon".indexOf(f) < 0 && dbl.indexOf(f) < 0) dbl.push(f);
+          });
+          // 「っち」などは t / c の両方
+        }
+        un.doubles = dbl;
+        un.opts = dbl.concat(["xtu", "ltu", "xtsu", "ltsu"]);
+        un.canon = dbl.length ? dbl[0] : "xtu";
+      } else if (un.type === "n") {
+        un.opts = ["nn", "n'", "xn"];
+        un.singleOk = allowsSingleN(next);
+        un.canon = un.singleOk ? "n" : "nn";
+      } else {
+        un.canon = un.opts[0];
+      }
+    }
+    return units;
+  }
+  function nextOpts(unit) {
+    if (unit.type === "n") return ["n"];
+    if (unit.type === "sokuon") return unit.doubles && unit.doubles.length ? unit.doubles : ["x"];
+    return unit.opts;
+  }
+  function allowsSingleN(next) {
+    if (!next) return true;
+    if (next.type === "n") return false;
+    var os = nextOpts(next);
+    for (var k = 0; k < os.length; k++) {
+      var f = os[k].charAt(0);
+      if (VOWELS.indexOf(f) >= 0 || f === "y") return false;
+    }
+    return true;
+  }
+
+  // ローマ字入力の状態機械
+  function RomaState(kana) {
+    this.units = buildUnits(kana);
+    this.kana = kana;
+    this.ui = 0;
+    this.buf = "";
+    this.chosen = [];
+    this.done = false;
+  }
+  RomaState.prototype.kanaDone = function () {
+    var n = 0;
+    for (var i = 0; i < this.ui && i < this.units.length; i++) n += this.units[i].kana.length;
+    return n;
+  };
+  RomaState.prototype.cur = function () { return this.units[this.ui]; };
+  RomaState.prototype.complete = function (spelling) {
+    this.chosen[this.ui] = spelling;
+    this.ui++;
+    this.buf = "";
+    if (this.ui >= this.units.length) this.done = true;
+  };
+  // 戻り値: true=受理, false=ミス
+  RomaState.prototype.feed = function (ch, depth) {
+    if (this.done) return false;
+    depth = depth || 0;
+    if (depth > 4) return false;
+    var u = this.cur();
+    var b = this.buf + ch;
+    if (u.type === "sokuon") {
+      if (u.doubles.indexOf(ch) >= 0 && this.buf === "") { this.complete(ch); return true; }
+      var so = ["xtu", "ltu", "xtsu", "ltsu"];
+      if (so.some(function (o) { return o.indexOf(b) === 0; })) {
+        this.buf = b;
+        if (so.indexOf(b) >= 0 && !so.some(function (o) { return o.length > b.length && o.indexOf(b) === 0; })) this.complete(b);
+        return true;
+      }
+      return false;
+    }
+    if (u.type === "n") {
+      var last = this.ui === this.units.length - 1;
+      if (this.buf === "") {
+        if (ch === "n" || ch === "x") {
+          this.buf = ch;
+          // 最後の「ん」は n 1つで確定（nn と打ちたい場合も1つ目で完了扱い）
+          if (ch === "n" && last) this.complete("n");
+          return true;
+        }
+        return false;
+      }
+      if (this.buf === "x") {
+        if (ch === "n") { this.complete("xn"); return true; }
+        return false;
+      }
+      // buf === "n"
+      if (ch === "n") {
+        var next = this.units[this.ui + 1];
+        if (next && nextOpts(next).some(function (s) { return s.charAt(0) === "n"; })) {
+          // 次が「な行」など：2つ目の n は次の単位の先頭として扱う
+          this.complete("n");
+          return this.feed(ch, depth + 1);
+        }
+        this.complete("nn");
+        return true;
+      }
+      if (ch === "'") { this.complete("n'"); return true; }
+      if (u.singleOk && !last) {
+        this.complete("n");
+        return this.feed(ch, depth + 1);
+      }
+      return false;
+    }
+    var opts = u.opts;
+    var match = opts.filter(function (o) { return o.indexOf(b) === 0; });
+    if (!match.length) return false;
+    this.buf = b;
+    var exactLonger = match.some(function (o) { return o.length > b.length; });
+    if (match.indexOf(b) >= 0 && !exactLonger) this.complete(b);
+    return true;
+  };
+  // 表示用：各単位の表示文字列と、確定済み文字数
+  RomaState.prototype.display = function () {
+    var parts = [];
+    for (var i = 0; i < this.units.length; i++) {
+      var u = this.units[i];
+      if (i < this.ui) { parts.push({ text: this.chosen[i] || u.canon, done: (this.chosen[i] || u.canon).length, state: "done" }); continue; }
+      if (i > this.ui) { parts.push({ text: u.canon, done: 0, state: "todo" }); continue; }
+      var text = u.canon;
+      if (this.buf) {
+        if (u.type === "n") {
+          if (this.buf === "x") text = "xn";
+          else text = u.canon;
+        } else {
+          var cands = (u.type === "sokuon" ? ["xtu", "ltu", "xtsu", "ltsu"] : u.opts).filter(function (o) { return o.indexOf(this.buf) === 0; }, this);
+          if (cands.length) {
+            if (cands.indexOf(u.canon) < 0) {
+              cands.sort(function (a, b) { return a.length - b.length; });
+              text = cands[0];
+            }
+          }
+        }
+      }
+      parts.push({ text: text, done: this.buf.length, state: "cur" });
+    }
+    return parts;
+  };
+
+  /* ===== 文字の正規化 ===== */
+  function normalizeKana(s) {
+    s = String(s || "");
+    s = s.replace(/[\u30a1-\u30f6]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); });
+    s = s.replace(/[\uff01-\uff5e]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xfee0); });
+    s = s.replace(/\u3000/g, " ");
+    s = s.replace(/[\u200b-\u200d\ufeff]/g, "");
+    return s;
+  }
+  function normalizeAscii(s) {
+    s = String(s || "");
+    s = s.replace(/[\uff01-\uff5e]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xfee0); });
+    s = s.replace(/\u3000/g, " ");
+    s = s.replace(/[\u200b-\u200d\ufeff]/g, "");
+    return s;
+  }
+
+  /* ===== ゲーム状態 ===== */
+  var course = save.course;
+  var format = save.format;
+  var style = save.style;
+  var phase = "idle"; // idle | ready | playing | finished
+  var input = $("typeInput");
+
+  var queue = [];
+  var lastPromptKey = "";
+  var prompt = null; // { display, target, key }
+  var roma = null;
+  var composing = false;
+  var directPos = 0;
+  var kanaMax = 0;
+  var kanaMissLatch = false;
+  var keyHandledAt = 0;
+  var settingValue = false;
+
+  var startedAt = 0;
+  var endedAt = 0;
+  var timerId = 0;
+  var cleared = 0;
+  var skipped = 0;
+  var correctKeys = 0;
+  var missKeys = 0;
+  var combo = 0;
+  var maxCombo = 0;
+  var creditedChars = 0; // CPM用（かな・文字数）
+  var partialChars = 0;
+
+  function isJP() { return COURSES[course].jp; }
+  function inputMode() {
+    if (!isJP()) return "direct";
+    return style === "roma" ? "roma" : "kana";
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function nextPrompt() {
+    if (!queue.length) {
+      var list = COURSES[course].list.map(function (p, idx) { return { p: p, idx: idx }; });
+      shuffle(list);
+      if (list.length > 1 && promptKey(list[0].p) === lastPromptKey) { var t = list[0]; list[0] = list[1]; list[1] = t; }
+      queue = list;
+    }
+    var item = queue.shift();
+    var p = item.p;
+    if (isJP()) prompt = { display: p[0], target: p[1], key: p[1] };
+    else prompt = { display: p, target: p, key: p };
+    lastPromptKey = prompt.key;
+    directPos = 0;
+    kanaMax = 0;
+    kanaMissLatch = false;
+    partialChars = 0;
+    roma = inputMode() === "roma" ? new RomaState(prompt.target) : null;
+    setInputValue("");
+    renderPrompt();
+  }
+  function promptKey(p) { return Array.isArray(p) ? p[1] : p; }
+
+  function setInputValue(v) {
+    settingValue = true;
+    input.value = v;
+    settingValue = false;
+  }
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function spansFor(text, done, badIndex, showCur) {
+    var h = "";
+    var chars = Array.from(text);
+    for (var i = 0; i < chars.length; i++) {
+      var c = chars[i];
+      var cls = "ch";
+      if (i < done) cls += " done";
+      else if (i === badIndex) cls += " bad";
+      else if (i === done && showCur) cls += " cur";
+      var disp = c === " " ? "\u00a0" : c;
+      h += '<span class="' + cls + (c === " " ? " sp" : "") + '">' + esc(disp) + "</span>";
+    }
+    return h;
+  }
+
+  var badFlashIndex = -1;
+  var badFlashTimer = 0;
+  function flashBad(idx) {
+    badFlashIndex = idx;
+    clearTimeout(badFlashTimer);
+    renderPrompt();
+    badFlashTimer = setTimeout(function () { badFlashIndex = -1; renderPrompt(); }, 350);
+    input.classList.remove("miss");
+    void input.offsetWidth;
+    input.classList.add("miss");
+    setTimeout(function () { input.classList.remove("miss"); }, 260);
+  }
+
+  function renderPrompt() {
+    var pt = $("promptText");
+    var rl = $("readingLine");
+    var ro = $("romaLine");
+    if (!prompt) {
+      pt.textContent = "スタートを押すと問題が出ます";
+      pt.className = "ty-prompt";
+      rl.innerHTML = "";
+      ro.innerHTML = "";
+      return;
+    }
+    var mode = inputMode();
+    var active = phase === "ready" || phase === "playing";
+    if (mode === "direct") {
+      pt.className = "ty-prompt mono ty-direct";
+      pt.innerHTML = spansFor(prompt.target, directPos, badFlashIndex, active);
+      rl.innerHTML = "";
+      ro.innerHTML = "";
+    } else {
+      pt.className = "ty-prompt";
+      pt.textContent = prompt.display;
+      if (mode === "kana") {
+        var val = normalizeKana(input.value);
+        var cp = commonPrefix(val, prompt.target);
+        var bad = (val.length > cp && cp < prompt.target.length && val.slice(0, cp) === prompt.target.slice(0, cp) && !composing) ? cp : -1;
+        if (composing && val.length > cp) bad = -1;
+        rl.innerHTML = '<span class="lbl">ひらがな</span>' + spansFor(prompt.target, cp, bad, active);
+        ro.innerHTML = "";
+      } else {
+        rl.innerHTML = '<span class="lbl">ひらがな</span>' + spansFor(prompt.target, roma ? roma.kanaDone() : 0, -1, false);
+        var parts = roma ? roma.display() : [];
+        var h = '<span class="lbl">ローマ字</span>';
+        var seenCur = false;
+        parts.forEach(function (p) {
+          var chars = Array.from(p.text);
+          for (var i = 0; i < chars.length; i++) {
+            var cls = "ch";
+            if (p.state === "done" || i < p.done) cls += " done";
+            else if (p.state === "cur" && i === p.done && !seenCur) {
+              cls += badFlashIndex !== -1 ? " bad" : (active ? " cur" : "");
+              seenCur = true;
+            }
+            h += '<span class="' + cls + '">' + esc(chars[i]) + "</span>";
+          }
+        });
+        ro.innerHTML = h;
+      }
+    }
+  }
+  function commonPrefix(a, b) {
+    var i = 0;
+    var aa = Array.from(a), bb = Array.from(b);
+    while (i < aa.length && i < bb.length && aa[i] === bb[i]) i++;
+    return i;
+  }
+
+  /* ===== 計測 ===== */
+  function now() { return performance.now(); }
+  function elapsedSec() {
+    if (!startedAt) return 0;
+    var end = endedAt || now();
+    var s = (end - startedAt) / 1000;
+    if (format === "time") s = Math.min(s, TIME_LIMIT);
+    return Math.max(0, s);
+  }
+  function currentCpm() {
+    var s = elapsedSec();
+    if (s <= 0) return 0;
+    return (creditedChars + partialChars) / s * 60;
+  }
+  function accuracy() {
+    var tot = correctKeys + missKeys;
+    if (!tot) return 100;
+    return correctKeys / tot * 100;
+  }
+  function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+  function updateHud() {
+    var tEl = $("hudTime");
+    if (format === "time") {
+      $("hudTimeLabel").textContent = "残り時間";
+      var rem = startedAt ? Math.max(0, TIME_LIMIT - elapsedSec()) : TIME_LIMIT;
+      if (phase === "finished") rem = 0;
+      tEl.textContent = fmt1(rem);
+      $("hudTimeBox").classList.toggle("low", rem <= 10 && phase === "playing");
+      $("timeFill").style.width = (rem / TIME_LIMIT * 100) + "%";
+    } else {
+      $("hudTimeLabel").textContent = "経過時間";
+      tEl.textContent = fmt1(elapsedSec());
+      $("hudTimeBox").classList.remove("low");
+      $("timeFill").style.width = (Math.min(cleared, SPRINT_GOAL) / SPRINT_GOAL * 100) + "%";
+    }
+    $("hudCleared").textContent = format === "sprint" ? cleared + " / " + SPRINT_GOAL : String(cleared);
+    var cpm = currentCpm();
+    $("hudCpm").textContent = String(Math.round(cpm));
+    $("hudWpm").textContent = String(Math.round(cpm / 5));
+    $("hudAcc").textContent = fmt1(accuracy()).replace(/\.0$/, "") + "%";
+    $("hudCombo").textContent = String(combo);
+  }
+
+  function setStatus(text, cls) {
+    var s = $("statusText");
+    s.textContent = text;
+    s.className = "ty-status" + (cls ? " " + cls : "");
+  }
+
+  function beginTiming() {
+    if (startedAt || phase !== "ready") return;
+    startedAt = now();
+    phase = "playing";
+    setStatus("入力中… 落ち着いて正確に！", "");
+    clearInterval(timerId);
+    timerId = setInterval(function () {
+      if (phase !== "playing") return;
+      if (format === "time" && elapsedSec() >= TIME_LIMIT) { finishGame("time"); return; }
+      updateHud();
+    }, 100);
+  }
+
+  function addCorrectKey(n) {
+    correctKeys += n || 1;
+    combo += n || 1;
+    if (combo > maxCombo) maxCombo = combo;
+  }
+  function addMiss() {
+    missKeys++;
+    combo = 0;
+    sfx.miss();
+  }
+
+  function completePrompt() {
+    cleared++;
+    creditedChars += Array.from(prompt.target).length;
+    partialChars = 0;
+    sfx.clear();
+    setStatus("クリア！ 次の問題です", "ok");
+    if (format === "sprint" && cleared >= SPRINT_GOAL) { finishGame("sprint"); return; }
+    nextPrompt();
+    updateHud();
+  }
+
+  /* ===== 入力処理：ひらがな ===== */
+  function checkKana() {
+    if (phase !== "ready" && phase !== "playing") return;
+    var raw = input.value;
+    var val = normalizeKana(raw);
+    var target = prompt.target;
+    if (val === target || raw === prompt.display || val === normalizeKana(prompt.display)) {
+      if (!startedAt) beginTiming();
+      var len = Array.from(target).length;
+      if (len > kanaMax) { addCorrectKey(len - kanaMax); kanaMax = len; }
+      completePrompt();
+      return;
+    }
+    if (!val) { partialChars = 0; renderPrompt(); return; }
+    if (!startedAt) beginTiming();
+    var cp = commonPrefix(val, target);
+    if (cp > kanaMax) { addCorrectKey(cp - kanaMax); kanaMax = cp; }
+    partialChars = kanaMax;
+    var isPrefix = val.length === cp;
+    if (!isPrefix) {
+      if (!composing && !kanaMissLatch) { kanaMissLatch = true; addMiss(); }
+    } else {
+      kanaMissLatch = false;
+    }
+    if (phase === "playing") setStatus("入力中… 落ち着いて正確に！", "");
+    renderPrompt();
+    updateHud();
+  }
+
+  /* ===== 入力処理：ローマ字 ===== */
+  function feedRoma(ch) {
+    if (phase !== "ready" && phase !== "playing") return;
+    if (!roma || roma.done) return;
+    ch = ch.toLowerCase();
+    if (!startedAt) beginTiming();
+    var before = roma.kanaDone();
+    var ok = roma.feed(ch);
+    if (ok) {
+      addCorrectKey(1);
+      var after = roma.kanaDone();
+      if (roma.done) { sfx.tick(); completePrompt(); return; }
+      partialChars = after;
+      sfx.tick();
+      if (phase === "playing") setStatus("入力中… 落ち着いて正確に！", "");
+      renderPrompt();
+    } else {
+      addMiss();
+      flashBad(-2);
+    }
+    updateHud();
+  }
+
+  /* ===== 入力処理：英語・数字記号 ===== */
+  function feedDirect(ch) {
+    if (phase !== "ready" && phase !== "playing") return;
+    var target = Array.from(prompt.target);
+    if (directPos >= target.length) return;
+    if (!startedAt) beginTiming();
+    if (ch === target[directPos]) {
+      directPos++;
+      addCorrectKey(1);
+      partialChars = directPos;
+      if (directPos >= target.length) { sfx.tick(); completePrompt(); return; }
+      sfx.tick();
+      if (phase === "playing") setStatus("入力中… 落ち着いて正確に！", "");
+      renderPrompt();
+    } else {
+      addMiss();
+      flashBad(directPos);
+    }
+    updateHud();
+  }
+
+  function processChars(str, mode) {
+    var chars = Array.from(normalizeAscii(str));
+    for (var i = 0; i < chars.length; i++) {
+      if (phase !== "ready" && phase !== "playing") return;
+      if (mode === "roma") feedRoma(chars[i]);
+      else feedDirect(chars[i]);
+    }
+  }
+
+  /* ===== 入力イベント ===== */
+  input.addEventListener("compositionstart", function () { composing = true; });
+  input.addEventListener("compositionupdate", function () {
+    if (inputMode() === "kana") { composing = true; setTimeout(checkKana, 0); }
+  });
+  input.addEventListener("compositionend", function () {
+    composing = false;
+    var mode = inputMode();
+    setTimeout(function () {
+      if (mode === "kana") checkKana();
+      else if (mode === "roma" || mode === "direct") {
+        // 日本語IMEで確定された文字はローマ字・直接入力では判定できないので欄を空にする
+        var v = input.value;
+        setInputValue("");
+        if (/^[ -~]*$/.test(v)) processChars(v, mode);
+        else if (v) setStatus("ローマ字・英数字は、日本語入力をオフにして半角英数で入力してください。", "wait");
+      }
+    }, 0);
+  });
+  input.addEventListener("input", function (e) {
+    if (settingValue) return;
+    var mode = inputMode();
+    if (mode === "kana") {
+      if (e && e.isComposing) composing = true;
+      checkKana();
+      return;
+    }
+    if (composing || (e && e.isComposing)) return;
+    if (Date.now() - keyHandledAt < 60) { setInputValue(""); return; }
+    var v = input.value;
+    setInputValue("");
+    if (phase !== "ready" && phase !== "playing") return;
+    if (!/^[ -~！-～　]*$/.test(v)) {
+      if (v) setStatus("ローマ字・英数字は、日本語入力をオフにして半角英数で入力してください。", "wait");
+      return;
+    }
+    processChars(v, mode);
+  });
+  input.addEventListener("keydown", function (e) {
+    var mode = inputMode();
+    if (mode === "kana") return;
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key && e.key.length === 1) {
+      e.preventDefault();
+      keyHandledAt = Date.now();
+      setInputValue("");
+      processChars(e.key, mode);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+    }
+  });
+  input.addEventListener("paste", function (e) { e.preventDefault(); });
+  input.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  function focusInput() {
+    try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+  }
+
+  /* ===== ゲーム進行 ===== */
+  function applyInputAttrs() {
+    var mode = inputMode();
+    if (mode === "kana") {
+      input.setAttribute("lang", "ja");
+      input.removeAttribute("inputmode");
+      input.classList.remove("mono");
+      input.placeholder = "ひらがなで入力（自動で次へ進みます）";
+      $("inputHint").textContent = "フリック入力・かな入力で、表示されたひらがなを入力してください。すべて一致すると自動で次の問題へ進みます。";
+    } else if (mode === "roma") {
+      input.setAttribute("lang", "en");
+      input.setAttribute("inputmode", "latin");
+      input.classList.add("mono");
+      input.placeholder = "ローマ字で入力";
+      $("inputHint").textContent = "ローマ字ガイドのとおりに入力してください。日本語入力はオフ（半角英数）にします。";
+    } else {
+      input.setAttribute("lang", "en");
+      input.setAttribute("inputmode", course === "symbols" ? "text" : "latin");
+      input.classList.add("mono");
+      input.placeholder = course === "symbols" ? "表示のとおりに入力" : "英語で入力";
+      $("inputHint").textContent = course === "symbols" ? "表示された数字・記号をそのまま入力してください。スペースも区別します。" : "表示された英文をそのまま入力してください。大文字・小文字とスペースも区別します。";
+    }
+  }
+
+  function resetCounters() {
+    startedAt = 0; endedAt = 0;
+    cleared = 0; skipped = 0;
+    correctKeys = 0; missKeys = 0;
+    combo = 0; maxCombo = 0;
+    creditedChars = 0; partialChars = 0;
+  }
+
+  function startGame() {
+    clearInterval(timerId);
+    resetCounters();
+    queue = [];
+    phase = "ready";
+    $("resultPanel").classList.add("ty-hidden");
+    $("startOverlay").classList.add("ty-hidden");
+    input.disabled = false;
+    $("btnSkip").disabled = false;
+    $("btnQuit").disabled = false;
+    setSetupDisabled(true);
+    applyInputAttrs();
+    updateStageHead();
+    nextPrompt();
+    setStatus("最初の1文字を入力するとタイマーが始まります。", "wait");
+    updateHud();
+    sfx.start();
+    focusInput();
+    setTimeout(focusInput, 50);
+  }
+
+  function setSetupDisabled(dis) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course],[data-format],[data-style]"), function (b) { b.disabled = dis; });
+    $("btnStart").disabled = dis;
+  }
+
+  function skipPrompt() {
+    if (phase !== "ready" && phase !== "playing") return;
+    skipped++;
+    combo = 0;
+    sfx.skip();
+    nextPrompt();
+    setStatus("スキップしました。次の問題です。", "");
+    updateHud();
+    focusInput();
+  }
+
+  function quitGame() {
+    if (phase !== "ready" && phase !== "playing") return;
+    clearInterval(timerId);
+    if (startedAt && (cleared > 0 || correctKeys > 0)) { finishGame("quit"); return; }
+    phase = "idle";
+    toIdle();
+  }
+
+  function toIdle() {
+    phase = "idle";
+    prompt = null;
+    roma = null;
+    input.disabled = true;
+    setInputValue("");
+    $("btnSkip").disabled = true;
+    $("btnQuit").disabled = true;
+    setSetupDisabled(false);
+    $("startOverlay").classList.remove("ty-hidden");
+    setStatus("コースと形式を選んで「スタート」を押してください。", "");
+    renderPrompt();
+    updateStageHead();
+    updateHud();
+  }
+
+  var RANK_NOTES = {
+    S: "すばらしい！ とても速い入力です。",
+    A: "お見事！ スムーズに入力できています。",
+    B: "いい調子です。このまま練習を続けましょう。",
+    C: "少しずつ慣れてきました。正確さを意識してみましょう。",
+    D: "ここからスタート！ まずは正確に打つことを目標にしましょう。"
+  };
+  function rankOf(cpm, acc) {
+    var ranks = ["S", "A", "B", "C", "D"];
+    var idx = cpm >= 250 ? 0 : cpm >= 180 ? 1 : cpm >= 120 ? 2 : cpm >= 60 ? 3 : 4;
+    if (acc < 80) idx += 2; else if (acc < 90) idx += 1;
+    return ranks[Math.min(4, idx)];
+  }
+
+  function finishGame(reason) {
+    if (phase !== "playing" && phase !== "ready") return;
+    if (!endedAt) endedAt = now();
+    clearInterval(timerId);
+    var wasPlaying = !!startedAt;
+    phase = "finished";
+    input.disabled = true;
+    $("btnSkip").disabled = true;
+    $("btnQuit").disabled = true;
+    setSetupDisabled(false);
+
+    var secs = elapsedSec();
+    var chars = creditedChars + partialChars;
+    var cpm = secs > 0 ? chars / secs * 60 : 0;
+    var wpm = cpm / 5;
+    var acc = accuracy();
+    var score = Math.round(cpm * (acc / 100) * 10 + cleared * 50 + maxCombo * 5);
+    var rank = rankOf(cpm, acc);
+
+    var rec = save.courses[course];
+    var newRec = false;
+    if (wasPlaying && chars > 0) {
+      if (cpm > rec.bestCpm) { rec.bestCpm = Math.round(cpm * 10) / 10; newRec = true; }
+      if (wpm > rec.bestWpm) rec.bestWpm = Math.round(wpm * 10) / 10;
+      if (format === "sprint" && reason === "sprint" && cleared >= SPRINT_GOAL) {
+        if (!rec.bestSprint || secs < rec.bestSprint) { rec.bestSprint = Math.round(secs * 10) / 10; newRec = true; }
+      }
+      if (correctKeys + missKeys >= 10 && acc > rec.bestAcc) rec.bestAcc = Math.round(acc * 10) / 10;
+      rec.plays++;
+      save.totalPlays++;
+      save.totalChars += Math.round(chars);
+      persist();
+    }
+
+    $("resultTitle").textContent = (reason === "time" ? "タイムアップ！" : reason === "sprint" ? "10問クリア！" : "ここで終了") + "　" + COURSES[course].name + "・" + FORMAT_NAMES[format];
+    var rk = $("resultRank");
+    rk.textContent = rank;
+    rk.className = "ty-rank r" + rank;
+    $("resultScore").textContent = String(score);
+    $("resultNew").classList.toggle("ty-hidden", !newRec);
+    $("resultRankNote").textContent = RANK_NOTES[rank] + (acc < 90 ? "（正確率が90%未満のため、ランクが調整されています）" : "");
+    $("resCpm").textContent = fmt1(cpm);
+    $("resWpm").textContent = fmt1(wpm);
+    $("resAcc").textContent = fmt1(acc) + "%";
+    $("resCleared").textContent = String(cleared) + (skipped ? "（スキップ " + skipped + "）" : "");
+    $("resCombo").textContent = String(maxCombo);
+    $("resTimeLabel").textContent = format === "sprint" ? "かかった時間" : "入力した文字数";
+    $("resTime").textContent = format === "sprint" ? fmt1(secs) + "秒" : String(chars) + "文字";
+    $("resultPanel").classList.remove("ty-hidden");
+    setStatus("おつかれさまでした！ 結果を確認しましょう。", "");
+    updateHud();
+    renderRecords();
+    refreshBestLine();
+    sfx.finish();
+    if (newRec) sfx.record();
+    try { $("resultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+    lastResult = { score: score, rank: rank, cpm: cpm, wpm: wpm, acc: acc, cleared: cleared, maxCombo: maxCombo, secs: secs, newRec: newRec, reason: reason };
+  }
+  var lastResult = null;
+
+  /* ===== 表示更新 ===== */
+  function updateStageHead() {
+    $("stageCourse").textContent = COURSES[course].name + (isJP() ? "（" + (style === "roma" ? "ローマ字入力" : "ひらがな入力") + "）" : "");
+    $("stageMode").textContent = FORMAT_NAMES[format];
+  }
+  function refreshSettingsUI() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course]"), function (b) { b.setAttribute("aria-pressed", b.dataset.course === course ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-format]"), function (b) { b.setAttribute("aria-pressed", b.dataset.format === format ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-style]"), function (b) { b.setAttribute("aria-pressed", b.dataset.style === style ? "true" : "false"); });
+    $("styleField").classList.toggle("ty-hidden", !isJP());
+    $("courseNote").textContent = COURSES[course].note;
+    $("styleNote").textContent = style === "roma"
+      ? "ローマ字入力：ローマ字ガイドを見ながら入力します。パソコンのキーボード向けです。"
+      : "ひらがな入力：ひらがなをそのまま入力します。フリック入力・かな入力に対応しています。";
+    var sb = $("btnSound");
+    sb.setAttribute("aria-pressed", save.sound ? "true" : "false");
+    sb.textContent = save.sound ? "🔊 音 ON" : "🔇 音 OFF";
+    updateStageHead();
+    refreshBestLine();
+  }
+  function refreshBestLine() {
+    var r = save.courses[course];
+    var parts = [];
+    parts.push("ベスト CPM <b>" + (r.bestCpm ? fmt1(r.bestCpm) : "－") + "</b>");
+    parts.push("10問最速 <b>" + (r.bestSprint ? fmt1(r.bestSprint) + "秒" : "－") + "</b>");
+    $("bestLine").innerHTML = COURSES[course].name + "：" + parts.join(" ／ ");
+  }
+  function renderRecords() {
+    var h = "";
+    COURSE_IDS.forEach(function (k) {
+      var r = save.courses[k];
+      h += "<tr><td>" + esc(COURSES[k].name) + "</td><td>" + (r.bestCpm ? fmt1(r.bestCpm) : "－") + "</td><td>" + (r.bestWpm ? fmt1(r.bestWpm) : "－") +
+        "</td><td>" + (r.bestSprint ? fmt1(r.bestSprint) + "秒" : "－") + "</td><td>" + (r.bestAcc ? fmt1(r.bestAcc) + "%" : "－") + "</td><td>" + r.plays + "</td></tr>";
+    });
+    $("recordBody").innerHTML = h;
+    $("totalLine").textContent = "合計プレイ回数：" + save.totalPlays + "回 ／ 合計入力文字数：" + save.totalChars + "文字";
+  }
+
+  /* ===== 操作 ===== */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-course]"), function (b) {
+    b.addEventListener("click", function () {
+      if (phase === "ready" || phase === "playing") return;
+      course = b.dataset.course; save.course = course; persist();
+      sfx.click(); refreshSettingsUI(); applyInputAttrs();
+      if (phase === "finished") { $("resultPanel").classList.add("ty-hidden"); toIdle(); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-format]"), function (b) {
+    b.addEventListener("click", function () {
+      if (phase === "ready" || phase === "playing") return;
+      format = b.dataset.format; save.format = format; persist();
+      sfx.click(); refreshSettingsUI(); updateHud();
+      if (phase === "finished") { $("resultPanel").classList.add("ty-hidden"); toIdle(); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-style]"), function (b) {
+    b.addEventListener("click", function () {
+      if (phase === "ready" || phase === "playing") return;
+      style = b.dataset.style; save.style = style; persist();
+      sfx.click(); refreshSettingsUI(); applyInputAttrs();
+      if (phase === "finished") { $("resultPanel").classList.add("ty-hidden"); toIdle(); }
+    });
+  });
+  $("btnSound").addEventListener("click", function () {
+    save.sound = !save.sound; persist(); refreshSettingsUI();
+    if (save.sound) sfx.click();
+  });
+  $("btnStart").addEventListener("click", startGame);
+  $("btnRetry").addEventListener("click", startGame);
+  $("btnChange").addEventListener("click", function () {
+    sfx.click();
+    $("resultPanel").classList.add("ty-hidden");
+    toIdle();
+    try { $("setupPanel").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  });
+  $("btnQuit").addEventListener("click", quitGame);
+  // スキップ・やめるボタンで入力欄からフォーカスが外れないようにする
+  ["btnSkip", "btnQuit"].forEach(function (id) {
+    $(id).addEventListener("pointerdown", function (e) { if (phase === "ready" || phase === "playing") e.preventDefault(); });
+    $(id).addEventListener("mousedown", function (e) { if (phase === "ready" || phase === "playing") e.preventDefault(); });
+  });
+  $("btnSkip").addEventListener("click", skipPrompt);
+  $("stage").addEventListener("click", function (e) {
+    if ((phase === "ready" || phase === "playing") && e.target !== input && !/BUTTON/.test(e.target.tagName)) focusInput();
+  });
+
+  // 動作確認用（外部からは読み取りのみ）
+  window.__typingDebug = function () {
+    return {
+      phase: phase, course: course, format: format, style: style, mode: inputMode(),
+      prompt: prompt ? { display: prompt.display, target: prompt.target } : null,
+      romaBuf: roma ? roma.buf : null, romaUi: roma ? roma.ui : null,
+      cleared: cleared, skipped: skipped, combo: combo, maxCombo: maxCombo,
+      correctKeys: correctKeys, missKeys: missKeys, creditedChars: creditedChars, partialChars: partialChars,
+      started: !!startedAt, elapsed: elapsedSec(), directPos: directPos,
+      result: lastResult, save: JSON.parse(JSON.stringify(save)),
+      counts: { daily: DAILY.length, kotowaza: KOTOWAZA.length, english: ENGLISH.length, symbols: SYMBOLS.length },
+      audioState: actx ? actx.state : "none"
+    };
+  };
+  window.__typingRoma = function (kana) {
+    var r = new RomaState(kana);
+    return r.display().map(function (p) { return p.text; }).join("");
+  };
+
+  refreshSettingsUI();
+  applyInputAttrs();
+  renderRecords();
+  toIdle();
+  resetCounters();
+  updateHud();
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>

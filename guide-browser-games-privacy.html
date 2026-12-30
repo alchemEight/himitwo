@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>インストール不要のブラウザゲーム・Webツールの仕組み：端末内処理とローカル保存の安全性 | ひみつの空間</title>
+<meta name="description" content="ブラウザの画像・動画ツールがファイルを端末の中だけで処理する仕組み、localStorageやIndexedDBにゲームの記録が保存される仕組み、ブラウザのデータを消したときや端末を変えたときに記録がどうなるか、快適に使うコツを紹介します。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 解説セクション（AdSense対策：本文の充実） */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+.about-profile { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.about-profile div { display: flex; gap: 10px; }
+.about-profile dt { color: #b9c8ee; white-space: nowrap; }
+.about-profile dd { margin: 0; color: #f5f7ff; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+}
+</style>
+<style>
+.guide-meta { margin: 10px 0 0; color: #b9c8ee; font-size: 0.92rem; }
+.guide-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(24,36,63,0.92); }
+.guide-toc h3 { margin: 0 0 6px; font-size: 1.05rem; color: #f5f7ff; }
+.guide-toc ol { margin: 0; padding-left: 1.5em; line-height: 1.9; }
+.guide-toc a { color: #b9c8ee; text-decoration: underline; }
+.ed-sec h3[id] { scroll-margin-top: 16px; }
+.guide-nav-bottom { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+<li><a href="guide.html" class="active">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">インストール不要のブラウザゲーム・Webツールの仕組み：端末内処理とローカル保存の安全性</h2>
+<p class="lead">ブラウザで開くだけで使えるゲームや画像・動画ツールは、どのような仕組みで動いているのでしょうか。ファイルが端末の中だけで処理される仕組み、スコアが保存される場所、データを消したときや端末を変えたときにどうなるかを説明します。</p>
+<p class="guide-meta">カテゴリ：Webの仕組み・安全性 ｜ <a href="guide.html">お役立ちガイド一覧</a></p>
+
+<nav class="guide-toc" aria-label="この記事の目次">
+<h3>目次</h3>
+<ol>
+<li><a href="#browser">ブラウザゲーム・Webツールとは</a></li>
+<li><a href="#local">画像・動画を端末の中だけで処理する仕組み</a></li>
+<li><a href="#storage">localStorageとIndexedDB：記録はどこに保存されるのか</a></li>
+<li><a href="#clear">ブラウザのデータを消したとき・端末を変えたとき</a></li>
+<li><a href="#tips">パソコン・スマートフォン・タブレットで快適に使うコツ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<div class="ed-guide">
+<section class="ed-sec">
+<h3 id="browser">ブラウザゲーム・Webツールとは</h3>
+<p>ブラウザゲームやWebツールとは、専用のアプリをインストールしなくても、Chrome、Safari、Edgeなどのブラウザでページを開くだけで使えるゲームやツールのことです。ページが読み込まれると、ブラウザの中でプログラムが動き、ゲームの操作や画像の加工などを行います。</p>
+<p>アプリを入れる必要がないので、端末の空き容量を気にせずに試せます。パソコンでもスマートフォンでもタブレットでも、ブラウザがあれば同じページを開けます。思い立ったときにすぐ始められるのも魅力です。</p>
+<p>ただし、処理のしかたはサービスによって違います。入力した内容をサーバーへ送って処理し、結果を受け取るものもあれば、読み込んだプログラムが利用者の端末の中だけで処理を行うものもあります。どちらなのかは、サービスの説明やプライバシーポリシーに書かれていることがあります。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="local">画像・動画を端末の中だけで処理する仕組み</h3>
+<p>画像の形式を変えたり、動画を切り抜いたりするツールには、選んだファイルを外部のサーバーへ送らず、ブラウザの中だけで処理するものがあります。「ひみつの空間」の便利ツールも、この方式で動いています。</p>
+<h4>ファイルを選ぶと、ブラウザが読み込む</h4>
+<p>ツールで画像や動画を選ぶと、ブラウザはそのファイルをお使いの端末の中で読み込みます。このとき、ファイルの中身がどこかのサーバーへアップロードされるわけではありません。</p>
+<h4>ブラウザの機能で加工する</h4>
+<p>画像の変換や切り出しでは、ブラウザに備わっている描画の機能（Canvasなど）を使って画像を描き直し、PNGやJPEGなどの形式で書き出します。動画の編集では、ブラウザの動画再生や録画の機能を使って、カットやテロップ、BGMの合成などを行い、新しい動画ファイルとして書き出します。こうした処理は、すべてお使いの端末の中で行われます。</p>
+<h4>できあがったファイルを保存する</h4>
+<p>処理が終わると、できあがったファイルをダウンロードして保存できます。保存先は、端末のダウンロードフォルダなどです。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>段階</th><th>端末の中で行われること</th></tr></thead>
+<tbody>
+<tr><td>ファイルを選ぶ</td><td>ブラウザが端末内のファイルを読み込む（サーバーへは送らない）</td></tr>
+<tr><td>加工する</td><td>ブラウザの機能で、変換・カット・合成などを行う</td></tr>
+<tr><td>保存する</td><td>できあがったファイルを端末にダウンロードする</td></tr>
+</tbody>
+</table>
+</div>
+<p>ファイルが外部のサーバーへ送られないため、個人的な写真や動画を扱うときも、ファイルがどこかに保存されたり、ほかの人に見られたりする心配を減らせます。ただし、処理の速さは端末の性能やファイルの大きさによって変わるため、長い動画や大きな画像では時間がかかることがあります。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="storage">localStorageとIndexedDB：記録はどこに保存されるのか</h3>
+<p>ブラウザゲームでは、ハイスコアや学習の進みぐあい、途中の盤面などが、ページを閉じても残っていることがあります。これは、ブラウザに備わっている「データを保存する仕組み」を使っているためです。代表的なものに「localStorage」と「IndexedDB」があります。</p>
+<p><b>localStorage</b>は、文字のデータを「名前」と「中身」の組み合わせで保存する仕組みです。容量はそれほど大きくありませんが、スコアや設定のような小さなデータの保存に向いています。</p>
+<p><b>IndexedDB</b>は、ブラウザの中にある簡易的なデータベースです。localStorageよりも大きなデータや、たくさんの項目を整理して保存するのに向いています。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th></th><th>localStorage</th><th>IndexedDB</th></tr></thead>
+<tbody>
+<tr><td>得意なこと</td><td>スコア、設定、進みぐあいなど小さな文字データ</td><td>大きなデータや、たくさんの項目の保存</td></tr>
+<tr><td>保存の単位</td><td>名前と中身の組み合わせ</td><td>データベースの中に、項目ごとに保存</td></tr>
+<tr><td>保存される場所</td><td>お使いの端末のブラウザの中</td><td>お使いの端末のブラウザの中</td></tr>
+</tbody>
+</table>
+</div>
+<p>これらの保存場所は、サイトごと、そしてブラウザごとに分かれています。あるサイトで保存したデータは、そのサイトのページからだけ読み出せます。同じ端末でも、別のブラウザで開くと別の保存場所になるため、記録は引き継がれません。</p>
+<p>Cookieも、ブラウザに保存される小さなデータです。Cookieは、ページを表示するときにサーバーへ送られることがあり、ログイン状態の保持や広告の配信などに使われます。一方、localStorageやIndexedDBのデータは、基本的にブラウザの中にとどまり、ページを表示するたびに自動でサーバーへ送られるものではありません。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="clear">ブラウザのデータを消したとき・端末を変えたとき</h3>
+<p>記録がブラウザの中に保存されているということは、ブラウザのデータと一緒に記録も扱われるということです。</p>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<thead><tr><th>場面</th><th>記録はどうなるか</th></tr></thead>
+<tbody>
+<tr><td>ページを再読み込みする</td><td>残ります</td></tr>
+<tr><td>ブラウザや端末を閉じる</td><td>残ります</td></tr>
+<tr><td>ブラウザの履歴やサイトデータを削除する</td><td>消えることがあります</td></tr>
+<tr><td>同じ端末で別のブラウザを使う</td><td>引き継がれません</td></tr>
+<tr><td>別の端末で開く</td><td>引き継がれません</td></tr>
+<tr><td>プライベートブラウズ（シークレットモード）で使う</td><td>ウィンドウを閉じると消えることがあります</td></tr>
+</tbody>
+</table>
+</div>
+<p>閲覧履歴やサイトデータを削除することがあります。このとき、ゲームの記録や設定も一緒に消えることがあります。記録を残しておきたい場合は、削除する項目にサイトのデータが含まれていないかを確かめてから操作しましょう。</p>
+<p>記録は端末のブラウザの中に保存されているため、端末を買い替えても、新しい端末に自動で移ることはありません。大切な記録は、メモやスクリーンショットで残しておくと安心です。また、ブラウザの設定でサイトのデータ保存を制限している場合は、記録が保存されないことがあります。記録が残らないときは、この設定を確認してみてください。</p>
+</section>
+
+<section class="ed-sec">
+<h3 id="tips">パソコン・スマートフォン・タブレットで快適に使うコツ</h3>
+<ul>
+<li><b>ブラウザを最新の状態にする</b>：うまく動かないときは、ブラウザを更新してから開き直してみましょう。</li>
+<li><b>空き容量を確保しておく</b>：動画の編集や変換では、端末の空き容量が少ないと失敗することがあります。大きなファイルを扱うときは、空き容量に余裕があるか確かめましょう。</li>
+<li><b>大きなファイルは時間に余裕をもって</b>：処理中はページを閉じたり、ほかのアプリに切り替えたりせず、終わるまで待つと安心です。</li>
+<li><b>保存したファイルの場所を覚えておく</b>：ダウンロードしたファイルが見つからないときは、端末のダウンロードフォルダや、ファイルを管理するアプリを確認しましょう。</li>
+<li><b>画面の向きや幅を変えてみる</b>：操作しにくいときは、端末を横向きにしたり、表示を拡大・縮小したりすると見やすくなることがあります。</li>
+<li><b>音が出ないときは設定を確認する</b>：端末の音量や消音モード、ゲーム内の音の設定を確認しましょう。画面を一度操作するまで音が鳴らないこともあります。</li>
+</ul>
+<p>「ひみつの空間」の<a href="image-tool.html">画像変換・動画からGIF変換</a>や<a href="video-frame.html">動画から画像切り出し</a>は、選んだ画像や動画をお使いの端末（ブラウザ）の中だけで処理し、ファイルがサーバーに送られることはありません。ゲームのスコアや途中の盤面は、お使いの端末のブラウザの中に保存されます。たとえば<a href="sudoku.html">ナンプレ（数独）</a>では途中の盤面が自動で保存され、<a href="piano-midi.html">MIDIピアノ演奏＆譜読み</a>では読み込んだ曲の保存にIndexedDBが使われています。詳しくは<a href="privacy.html">プライバシーポリシー</a>もご覧ください。</p>
+<ul class="ed-links">
+<li><a href="image-tool.html">画像変換・動画からGIF変換</a></li>
+<li><a href="video-frame.html">動画から画像切り出し</a></li>
+<li><a href="tool.html">便利ツール</a></li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3 id="faq">よくある質問</h3>
+<dl class="ed-qa">
+<dt>ブラウザのツールに入れた画像や動画は、どこかに送られますか？</dt>
+<dd>「ひみつの空間」の便利ツールでは、選んだファイルはお使いの端末のブラウザの中だけで処理され、サーバーには送られません。ほかのサービスの場合は、そのサービスの説明をご確認ください。</dd>
+<dt>ゲームの記録は、運営者に見られますか？</dt>
+<dd>当サイトのゲームの記録は、お使いの端末のブラウザの中に保存され、運営者や外部のサーバーに送信されることはありません。</dd>
+<dt>ページを閉じたら、記録は消えますか？</dt>
+<dd>ページを閉じたり、再読み込みしたりしても、記録は残ります。ただし、ブラウザのサイトデータを削除した場合や、プライベートブラウズで使った場合は、消えることがあります。</dd>
+<dt>スマートフォンで保存した記録を、パソコンでも見られますか？</dt>
+<dd>記録は端末ごと、ブラウザごとに保存されるため、別の端末には引き継がれません。</dd>
+<dt>localStorageとIndexedDBは、どちらが安全ですか？</dt>
+<dd>どちらもお使いの端末のブラウザの中にデータを保存する仕組みです。違いは主に、保存できるデータの大きさや扱い方にあります。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>ほかのガイド</h3>
+<ul class="ed-links">
+<li><a href="guide-image-video-formats.html">画像・動画形式の使い分け</a></li>
+<li><a href="guide-board-puzzles.html">論理パズルの上達ガイド</a></li>
+<li><a href="guide-ear-training.html">音感トレーニング入門</a></li>
+<li><a href="guide-typing-speed.html">タイピング・フリック入力の練習法</a></li>
+<li><a href="guide-brain-training.html">すき間時間の脳トレ</a></li>
+<li><a href="guide-piano-sightreading.html">ピアノの譜読みのコツ</a></li>
+<li><a href="guide-english-writing.html">英作文の勉強法</a></li>
+</ul>
+<p class="guide-nav-bottom"><a href="guide.html">← お役立ちガイド一覧へ戻る</a></p>
+</section>
+</div>
+
+<p class="backlink"><a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<section class="ed-sec">
+<h3>ほかのガイド</h3>
+<ul class="ed-links">
+<li><a href="guide-piano-sightreading.html">ピアノの譜読みのコツ</a></li>
+<li><a href="guide-english-writing.html">英作文の勉強法</a></li>
+<li><a href="guide-image-video-formats.html">画像・動画形式の使い分け</a></li>
+</ul>
+<p class="guide-nav-bottom"><a href="guide.html">← お役立ちガイド一覧へ戻る</a></p>
+</section>
+</div>
+
+<p class="backlink"><a href="index.html">← ホームへ戻る</a></p>
+</div>
+
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div><script src="favorites.js" defer></script>
+</body>
+</html>

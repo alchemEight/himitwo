@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1358888258296564">
+<title>オンラインメトロノーム＆基準音チューナー | ひみつの空間</title>
+<meta name="description" content="BPM30〜240のメトロノームと、A4=440Hz・442Hzなどの基準音を鳴らせる音叉代わりのチューナーを1ページにまとめた無料ツールです。タップテンポ、拍子、音色を選べて、音はブラウザの中だけで鳴ります。">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+.safe-box { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #3f7d5a; border-left: 5px solid #6fd39a; border-radius: 10px; background: rgba(20,52,40,0.85); color: #e6f7ee; line-height: 1.8; }
+.safe-box strong { color: #9ff0bd; }
+.safe-box p { margin: 0; }
+.panel { margin: 20px 0 0; padding: 18px 16px; border: 1px solid #3d4d73; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.step-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: bold; color: #f5f7ff; font-size: 1.05rem; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 22px 0 0; }
+.tab-btn { min-width: 0; min-height: 60px; padding: 10px 8px; border: 1px solid #3d4d73; border-radius: 12px; background: #18243f; color: #d5def0; font: inherit; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+.tab-btn[aria-selected="true"] { background: #22325a; border-color: #b9c8ee; color: #ffffff; box-shadow: inset 0 -4px 0 #6fd39a; }
+input[type="number"], select { max-width: 100%; padding: 10px 12px; border: 1px solid #3d4d73; border-radius: 8px; background: #0b1122; color: #f5f7ff; font: inherit; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid #b9c8ee; outline-offset: 1px; }
+.btn { min-height: 46px; padding: 10px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; color: #f5f7ff; font: inherit; cursor: pointer; }
+.btn:hover { border-color: #b9c8ee; }
+.btn-main { background: #2c4a86; border-color: #8fa6dd; font-weight: bold; }
+.btn[aria-pressed="true"] { background: #2f5a45; border-color: #6fd39a; color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 0; }
+.bpm-display { text-align: center; margin: 4px 0 8px; }
+.bpm-display .num { font-size: 3.4rem; font-weight: bold; line-height: 1.1; color: #fff; }
+.bpm-display .unit { font-size: 1.1rem; color: #b9c8ee; margin-left: 6px; }
+.bpm-display .mark { display: block; margin-top: 2px; color: #9ff0bd; font-size: 1.05rem; }
+input[type="range"] { width: 100%; height: 44px; accent-color: #8fa6dd; }
+.bpm-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 8px 0 0; }
+.bpm-controls .btn { min-width: 60px; font-weight: bold; }
+.bpm-controls input[type="number"] { width: 110px; text-align: center; font-size: 1.1rem; }
+.beats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0 4px; min-height: 34px; }
+.beat-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #3d4d73; background: #0b1122; transition: background 0.05s, transform 0.05s; }
+.beat-dot.accent { border-color: #e6c35c; }
+.beat-dot.on { background: #8fa6dd; transform: scale(1.15); }
+.beat-dot.accent.on { background: #f2c14e; box-shadow: 0 0 14px #f2c14e; }
+.start-btn { min-width: 180px; min-height: 58px; font-size: 1.25rem; }
+.tap-btn { min-width: 180px; min-height: 58px; font-size: 1.1rem; font-weight: bold; touch-action: manipulation; }
+.opts { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0 0; }
+@media (min-width: 560px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt { min-width: 0; padding: 12px; border: 1px solid #2a3a66; border-radius: 10px; background: rgba(16,24,51,0.7); }
+.opt label, .opt .opt-title { display: block; margin: 0 0 6px; color: #b9c8ee; font-size: 0.95rem; }
+.opt select { width: 100%; }
+.sub-note { margin: 8px 0 0; color: #b9c8ee; font-size: 0.9rem; line-height: 1.7; }
+.status { min-height: 1.6em; margin: 10px 0 0; color: #9ff0bd; text-align: center; line-height: 1.6; }
+.pitch-readout { text-align: center; margin: 6px 0 12px; font-size: 1.8rem; font-weight: bold; color: #fff; }
+.pitch-readout small { font-size: 1rem; color: #b9c8ee; font-weight: normal; }
+.keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+.key-btn { min-width: 0; min-height: 76px; padding: 6px 2px; border: 1px solid #9aa6c4; border-radius: 8px; background: #f5f7ff; color: #0c1428; font: inherit; font-weight: bold; cursor: pointer; touch-action: manipulation; }
+.key-btn small { display: block; font-weight: normal; font-size: 0.72rem; color: #3a4666; }
+.key-btn.black { background: #1a1f2e; color: #f5f7ff; border-color: #3d4d73; }
+.key-btn.black small { color: #b9c8ee; }
+.key-btn.on { background: #f2c14e; color: #0c1428; border-color: #f2c14e; }
+.key-btn.extra { border-style: dashed; }
+.extra-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+.extra-keys .key-btn { min-height: 56px; }
+@media (max-width: 480px) { .keys { gap: 4px; } .key-btn { min-height: 64px; font-size: 0.9rem; } .key-btn small { font-size: 0.62rem; } }
+/* 解説 */
+.ed-guide { margin: 40px 0 8px; color: #d5def0; }
+.ed-guide .ed-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dotted #3d4d73; font-size: 1.35rem; color: #f5f7ff; }
+.ed-guide .ed-intro { margin: 0 0 16px; line-height: 1.9; }
+.ed-sec { margin: 0 0 16px; padding: 20px 20px 16px; border: 1px solid #2a3a66; border-radius: 12px; background: rgba(24,36,63,0.92); }
+.ed-sec h3 { margin: 0 0 10px; font-size: 1.12rem; color: #f5f7ff; }
+.ed-sec h4 { margin: 16px 0 4px; font-size: 1rem; color: #b9c8ee; }
+.ed-sec p { margin: 0 0 0.7em; line-height: 1.9; }
+.ed-sec ul, .ed-sec ol { margin: 4px 0 10px; padding-left: 1.4em; line-height: 1.9; }
+.ed-sec li { margin: 3px 0; }
+.ed-sec b, .ed-sec strong { color: #f5f7ff; }
+.ed-guide a { color: #b9c8ee; text-decoration: underline; }
+.ed-qa { margin: 0; }
+.ed-qa dt { margin: 14px 0 4px; font-weight: bold; color: #f5f7ff; line-height: 1.7; }
+.ed-qa dt::before { content: "Q. "; color: #b9c8ee; }
+.ed-qa dd { margin: 0 0 6px; padding: 0 0 8px 1.6em; border-bottom: 1px dotted #2a3a66; line-height: 1.9; }
+.ed-qa dd::before { content: "A. "; margin-left: -1.6em; color: #b9c8ee; font-weight: bold; }
+.ed-qa dd:last-child { border-bottom: 0; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.ed-links li { margin: 0; }
+.ed-links a { display: inline-block; padding: 8px 14px; border: 1px solid #3d4d73; border-radius: 10px; background: #18243f; text-decoration: none; color: #f5f7ff; line-height: 1.5; }
+.ed-links a:hover { border-color: #b9c8ee; color: #b9c8ee; }
+.ed-table-wrap { overflow-x: auto; margin: 6px 0 10px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ed-table th, .ed-table td { padding: 8px 10px; border: 1px solid #2a3a66; text-align: left; vertical-align: top; line-height: 1.7; }
+.ed-table th { background: #18243f; color: #f5f7ff; white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-sec { padding: 16px 14px 12px; }
+  .ed-guide .ed-title { font-size: 1.2rem; }
+  .ed-table th, .ed-table td { padding: 6px 8px; }
+  .panel { padding: 14px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-inner">
+<h1 class="header-groupTitle"><a href="index.html">ひみつの空間</a></h1>
+<nav aria-label="メニュー"><ul class="menu">
+<li><a href="index.html">ホーム</a></li>
+<li><a href="game.html">ゲームコーナー</a></li>
+<li><a href="study.html">学習コーナー</a></li>
+<li><a href="tool.html" class="active">便利ツール</a></li>
+<li><a href="guide.html">お役立ちガイド</a></li>
+</ul></nav>
+</div>
+</div>
+
+<div class="wrap">
+<h2 class="section-title">オンラインメトロノーム＆基準音チューナー</h2>
+<p class="lead">一定のテンポを刻むメトロノームと、音叉のように基準の音を鳴らすチューナーを、1つのページで使えるツールです。楽器の練習や、音感・譜読みの練習にお使いください。</p>
+
+<div class="safe-box">
+<p>🔒 <strong>安心してお使いください。</strong><br>音はお使いの端末（ブラウザ）の中だけで作られて鳴ります。マイクを使うことはなく、音声や設定がサーバーに送られることもありません。設定は、この端末のブラウザの中にだけ保存されます。</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="モード">
+<button type="button" class="tab-btn" id="tab-metro" role="tab" aria-selected="true" aria-controls="panel-metro">🥁 メトロノーム</button>
+<button type="button" class="tab-btn" id="tab-tuner" role="tab" aria-selected="false" aria-controls="panel-tuner">🎵 基準音チューナー（音叉）</button>
+</div>
+
+<section class="panel" id="panel-metro" role="tabpanel" aria-labelledby="tab-metro">
+  <div class="bpm-display" aria-live="off">
+    <span class="num" id="bpm-num">120</span><span class="unit">BPM</span>
+    <span class="mark" id="bpm-mark">Allegro（アレグロ・快速に）</span>
+  </div>
+  <label for="bpm-slider" class="sub-note" style="display:block;text-align:center">テンポ（BPM 30〜240）</label>
+  <input type="range" id="bpm-slider" min="30" max="240" step="1" value="120" aria-label="テンポ（BPM）">
+  <div class="bpm-controls">
+    <button type="button" class="btn" data-bpm="-5" aria-label="BPMを5下げる">−5</button>
+    <button type="button" class="btn" data-bpm="-1" aria-label="BPMを1下げる">−1</button>
+    <input type="number" id="bpm-input" min="30" max="240" step="1" value="120" inputmode="numeric" aria-label="BPMを直接入力">
+    <button type="button" class="btn" data-bpm="1" aria-label="BPMを1上げる">＋1</button>
+    <button type="button" class="btn" data-bpm="5" aria-label="BPMを5上げる">＋5</button>
+  </div>
+
+  <div class="beats" id="beats" aria-hidden="true"></div>
+
+  <div class="btn-row">
+    <button type="button" class="btn btn-main start-btn" id="metro-toggle" aria-pressed="false">▶ スタート</button>
+    <button type="button" class="btn tap-btn" id="tap-btn">👆 タップテンポ</button>
+  </div>
+  <p class="sub-note" style="text-align:center">タップテンポは、ボタンを曲のリズムに合わせて数回押すと、そのテンポをBPMで表示します。パソコンではスペースキーまたはTキーでも刻めます（2秒以上あけると数え直します）。</p>
+  <p class="status" id="metro-status" role="status" aria-live="polite"></p>
+
+  <div class="opts">
+    <div class="opt">
+      <label for="meter">拍子</label>
+      <select id="meter">
+        <option value="2">2/4拍子（1拍目をアクセント）</option>
+        <option value="3">3/4拍子（1拍目をアクセント）</option>
+        <option value="4" selected>4/4拍子（1拍目をアクセント）</option>
+        <option value="6">6/8拍子（1拍目と4拍目をアクセント）</option>
+        <option value="0">アクセントなし</option>
+      </select>
+    </div>
+    <div class="opt">
+      <label for="sound">音色</label>
+      <select id="sound">
+        <option value="click" selected>クリック音</option>
+        <option value="wood">ウッドブロック風</option>
+        <option value="beep">電子ビープ</option>
+      </select>
+    </div>
+    <div class="opt">
+      <label for="metro-vol">メトロノームの音量：<span id="metro-vol-val">70%</span></label>
+      <input type="range" id="metro-vol" min="0" max="100" step="1" value="70">
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-tuner" role="tabpanel" aria-labelledby="tab-tuner" hidden>
+  <div class="opts" style="margin-top:0">
+    <div class="opt">
+      <label for="ref-pitch">基準ピッチ（A4の高さ）</label>
+      <select id="ref-pitch">
+        <option value="440" selected>A4 = 440Hz（標準）</option>
+        <option value="442">A4 = 442Hz（オーケストラなどで多い）</option>
+        <option value="441">A4 = 441Hz</option>
+        <option value="432">A4 = 432Hz</option>
+      </select>
+    </div>
+    <div class="opt">
+      <label for="tone-wave">音色</label>
+      <select id="tone-wave">
+        <option value="sine" selected>サイン波（澄んだ音）</option>
+        <option value="piano">ピアノ風</option>
+      </select>
+    </div>
+    <div class="opt">
+      <label for="tone-mode">鳴らし方</label>
+      <select id="tone-mode">
+        <option value="hold" selected>連続再生（もう一度押すと止まる）</option>
+        <option value="2s">2秒間鳴らす</option>
+      </select>
+    </div>
+    <div class="opt">
+      <label for="tone-vol">基準音の音量：<span id="tone-vol-val">60%</span></label>
+      <input type="range" id="tone-vol" min="0" max="100" step="1" value="60">
+    </div>
+  </div>
+
+  <div class="pitch-readout" id="pitch-readout">A4 = 440.0 Hz</div>
+  <p class="sub-note" style="text-align:center;margin-top:0">鍵盤を押すと、その音が鳴ります。周波数は小数点第1位まで表示します。</p>
+  <div class="keys" id="keys" role="group" aria-label="C4からB4までの鍵盤"></div>
+  <div class="extra-keys" id="extra-keys" role="group" aria-label="A3とC5"></div>
+  <div class="btn-row"><button type="button" class="btn" id="tone-stop">■ 音を止める</button></div>
+  <p class="status" id="tuner-status" role="status" aria-live="polite"></p>
+
+  <div class="ed-table-wrap" style="margin-top:14px">
+    <table class="ed-table" id="freq-table">
+      <tr><th>音名</th><th>周波数</th></tr>
+    </table>
+  </div>
+</section>
+
+<div class="ed-guide">
+<h2 class="ed-title">メトロノームと基準音の使い方：テンポ練習のコツと440Hz・442Hzの違い</h2>
+<p class="ed-intro">メトロノームは、曲のテンポを一定に保つための道具です。基準音は、楽器の音程を合わせたり、音の高さを覚えたりするための基準になります。このページでは、メトロノームと基準音チューナーの使い方、ゆっくりからテンポを上げる練習法、440Hzと442Hzの違い、楽器練習や音感・譜読み練習との組み合わせ方をまとめました。</p>
+
+<section class="ed-sec">
+<h3>メトロノームの使い方</h3>
+<ol>
+<li>スライダー、±1・±5ボタン、または数字の入力で、テンポ（BPM）を決めます。BPMは「1分間に刻む拍の数」です。</li>
+<li>拍子を選びます。2/4、3/4、4/4では1拍目、6/8では1拍目と4拍目にアクセント（高い音）が付きます。</li>
+<li>「スタート」を押すと音が鳴り始め、拍に合わせて丸い印が光ります。1拍目は色を変えて強調します。</li>
+<li>曲のテンポを知りたいときは、「タップテンポ」をリズムに合わせて数回押してください。</li>
+</ol>
+<div class="ed-table-wrap">
+<table class="ed-table">
+<tr><th>音楽記号</th><th>意味</th><th>BPMの目安</th></tr>
+<tr><td>Largo（ラルゴ）</td><td>幅広く、とても遅く</td><td>40〜60</td></tr>
+<tr><td>Larghetto（ラルゲット）</td><td>ゆるやかに</td><td>60〜66</td></tr>
+<tr><td>Adagio（アダージョ）</td><td>遅く、ゆるやかに</td><td>66〜76</td></tr>
+<tr><td>Andante（アンダンテ）</td><td>歩くような速さで</td><td>76〜108</td></tr>
+<tr><td>Moderato（モデラート）</td><td>中くらいの速さで</td><td>108〜120</td></tr>
+<tr><td>Allegro（アレグロ）</td><td>快速に、快活に</td><td>120〜168</td></tr>
+<tr><td>Presto（プレスト）</td><td>急速に</td><td>168〜200</td></tr>
+<tr><td>Prestissimo（プレスティッシモ）</td><td>できるだけ急速に</td><td>200以上</td></tr>
+</table>
+</div>
+<p>音楽記号とBPMの対応は教本によって少し違うため、表示は目安です。</p>
+</section>
+
+<section class="ed-sec">
+<h3>ゆっくりから上げるテンポ練習のコツ</h3>
+<p>速く弾けるようになりたいとき、最初から速いテンポで練習すると、指の動きがあいまいになり、くせが付いてしまうことがあります。次のように、ゆっくりしたテンポから少しずつ上げていくと、正確さを保ったまま速さを伸ばしやすくなります。</p>
+<ol>
+<li>楽譜どおりに、止まらずに最後まで弾けるテンポを探します。目標のテンポよりかなり遅くてもかまいません。</li>
+<li>そのテンポで、ミスなく2〜3回続けて弾けたら、BPMを2〜5ほど上げます。</li>
+<li>ミスが増えたら、1段階前のテンポに戻して、もう一度落ち着いて弾きます。</li>
+<li>苦手な部分だけを取り出して、短い範囲でくり返すと効率よく練習できます。</li>
+</ol>
+<p>速い曲では、2拍や1小節を1つのまとまりとして感じると、メトロノームの音に振り回されにくくなります。</p>
+</section>
+
+<section class="ed-sec">
+<h3>拍子とアクセント</h3>
+<p>拍子は、拍のまとまり方を表します。3/4拍子なら「強・弱・弱」、4/4拍子なら「強・弱・中強・弱」のように、小節の最初の拍が強くなります。メトロノームのアクセントを使うと、小節の区切りがわかりやすくなり、曲の流れをつかみやすくなります。6/8拍子は、8分音符6つで1小節になり、3つずつ2つのまとまりに分かれるため、1拍目と4拍目にアクセントを付けています。リズムの練習に集中したいときは、「アクセントなし」を選ぶこともできます。</p>
+</section>
+
+<section class="ed-sec">
+<h3>基準音チューナー（音叉）の使い方</h3>
+<p>「基準音チューナー」タブでは、C4（中央のド）からB4（シ）までの12音と、A3・C5を鳴らせます。基準ピッチを選ぶと、すべての音の周波数が計算し直され、小数点第1位まで表示されます。音の高さは、1オクターブ上がると周波数が2倍、半音上がると約1.0595倍になります。</p>
+<ul>
+<li><strong>連続再生</strong>：鍵盤を押している間ではなく、押すと鳴り続け、同じ鍵盤をもう一度押すか「音を止める」で止まります。楽器をチューニングするときに便利です。</li>
+<li><strong>2秒間鳴らす</strong>：押すたびに2秒間だけ鳴ります。音を聴き比べたいときに向いています。</li>
+<li><strong>サイン波</strong>：倍音の少ない澄んだ音で、音叉に近い響きです。</li>
+<li><strong>ピアノ風</strong>：いくつかの倍音を重ね、だんだん小さくなる音です。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>440Hzと442Hzの違い</h3>
+<p>A4（ラ）の音を何Hzにするかは、時代や地域、楽器によって少しずつ違ってきました。現在、国際的な標準として広く使われているのは<strong>440Hz</strong>です。一方、オーケストラや吹奏楽では、明るく華やかな響きを求めて<strong>442Hz</strong>を基準にすることが多くあります。441Hzはその中間、432Hzは少し低めの基準として使われることがあります。</p>
+<p>440Hzと442Hzの差は約2Hzとわずかですが、合奏では全員が同じ基準にそろっていないと音が濁って聞こえます。一緒に演奏する相手や楽器の基準に合わせて選んでください。</p>
+</section>
+
+<section class="ed-sec">
+<h3>楽器練習・音感・譜読み練習との組み合わせ</h3>
+<p>メトロノームは楽器や歌のリズム練習に、基準音は歌い出しの確認やチューニングに役立ちます。</p>
+<ul>
+<li><a href="piano.html">ピアノ譜読み練習</a>：譜面の音符を読んで鍵盤を押す練習です。メトロノームをゆっくりしたテンポで鳴らしておくと、一定のリズムで読む練習ができます。</li>
+<li><a href="piano-midi.html">MIDIピアノ演奏＆譜読み</a>：クラシック曲の演奏や、MIDIファイルを使った譜読みができます。曲を練習する前に、メトロノームでテンポを確かめておくとよいでしょう。</li>
+<li><a href="ear-training.html">音感トレーニング</a>：音程や和音を聴き分ける練習です。基準音で「ド」や「ラ」の高さを確かめてから始めると、音程を感じ取りやすくなります。</li>
+<li><a href="guide-ear-training.html">大人からの音感トレーニング入門</a>：相対音感の考え方や、毎日の練習の流れを解説しています。</li>
+</ul>
+</section>
+
+<section class="ed-sec">
+<h3>音が鳴らないとき・設定の保存</h3>
+<p>端末がスリープしたり、ほかのアプリに切り替えたりしたあとに音が鳴らなくなった場合は、もう一度スタートや鍵盤を押してください。このツールは、そうしたときに音の仕組みを自動で立て直します。それでも鳴らない場合は、端末の音量やマナーモードを確認してください。</p>
+<p>BPM、拍子、音色、音量、基準ピッチなどの設定は、この端末のブラウザの中（localStorage）に保存され、次に開いたときも同じ設定で使えます。設定や音がサーバーに送られることはありません。</p>
+</section>
+
+<section class="ed-sec">
+<h3>よくある質問</h3>
+<dl class="ed-qa">
+<dt>タップテンポは何回押せばいいですか？</dt>
+<dd>3〜4回以上押すと安定します。押す間隔の平均からBPMを計算しているので、一定のリズムで押すほど正確になります。</dd>
+<dt>6/8拍子のBPMは何を表しますか？</dt>
+<dd>このツールでは、8分音符1つを1拍として刻みます。6回刻むごとに1小節になり、1拍目と4拍目にアクセントが付きます。</dd>
+<dt>メトロノームの音がずれることはありますか？</dt>
+<dd>音を鳴らす時刻を、ブラウザの音声機能の正確な時計に合わせて前もって予約しているため、画面の処理が重くなってもリズムがずれにくくなっています。</dd>
+<dt>イヤホンでも使えますか？</dt>
+<dd>はい。イヤホンやヘッドホンを使うと、まわりを気にせず練習できます。大きな音量で長時間聴き続けないよう、音量は控えめにしてください。</dd>
+<dt>料金はかかりますか？</dt>
+<dd>無料で、会員登録も必要ありません。パソコン・スマートフォン・タブレットのブラウザで使えます。</dd>
+</dl>
+</section>
+
+<section class="ed-sec">
+<h3>ほかの便利ツール</h3>
+<ul class="ed-links">
+<li><a href="tool.html">便利ツール一覧</a></li>
+<li><a href="qr-tool.html">QRコード作成ツール</a></li>
+<li><a href="text-counter.html">文字数・原稿用紙カウンター</a></li>
+<li><a href="piano.html">ピアノ譜読み練習</a></li>
+<li><a href="ear-training.html">音感トレーニング</a></li>
+</ul>
+</section>
+</div>
+
+<p class="backlink"><a href="tool.html">← 便利ツール一覧へ戻る</a></p>
+</div>
+<div class="footer">
+<nav class="footer-links" aria-label="サイト情報"><a href="about.html">運営者情報</a><span aria-hidden="true">｜</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="contact.html">お問い合わせ</a></nav>
+<div class="footer-copyright">Copyright &copy; 2026 himitsu.</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'himitu-metronome-v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ===== 音（iPadOS / iOS Safari の interrupted・suspended からの自動復帰） ===== */
+  var actx = null;
+  var master = null, masterCtx = null;
+  var audioNeedsRecover = false;
+  var audioGestureActive = false;
+  var audioRecoverTimer = 0;
+  var onContextRebuilt = [];
+  function audioWatch(c) {
+    if (!c || c.__safariWatch) return;
+    try {
+      c.__safariWatch = true;
+      c.addEventListener('statechange', function () {
+        if (c.state === 'interrupted') audioNeedsRecover = true;
+      });
+    } catch (e) {}
+  }
+  function audioDrop() {
+    var old = actx;
+    actx = null; master = null; masterCtx = null;
+    if (old && old.state !== 'closed') { try { var p = old.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function audioUnlockSilent(c) {
+    try {
+      var b = c.createBuffer(1, 1, 22050);
+      var s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+  function audioMakeFresh() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audioDrop();
+    var n = null;
+    try { n = new C(); } catch (e) { n = null; }
+    actx = n;
+    if (n) {
+      audioWatch(n);
+      audioUnlockSilent(n);
+      if (n.state !== 'running') { try { var p = n.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    audioNeedsRecover = false;
+    onContextRebuilt.forEach(function (f) { try { f(); } catch (e) {} });
+    return n;
+  }
+  function audioResumeSafe(c) {
+    if (!c || c.state === 'running' || c.state === 'closed') return;
+    try { var p = c.resume(); if (p && p.catch) p.catch(function () { audioNeedsRecover = true; }); }
+    catch (e) { audioNeedsRecover = true; }
+  }
+  function audioCheckLater(c) {
+    if (!c) return;
+    var t0;
+    try { t0 = c.currentTime; } catch (e) { t0 = -1; }
+    setTimeout(function () {
+      if (actx !== c) return;
+      var stuck = c.state !== 'running';
+      try { if (!stuck && c.state === 'running' && c.currentTime === t0 && t0 >= 0) stuck = true; } catch (e) {}
+      if (!stuck) return;
+      if (audioGestureActive) audioMakeFresh();
+      else audioNeedsRecover = true;
+    }, 300);
+  }
+  function audioRecoverInGesture() {
+    audioGestureActive = true;
+    clearTimeout(audioRecoverTimer);
+    audioRecoverTimer = setTimeout(function () { audioGestureActive = false; }, 1200);
+    var c = actx;
+    if (!c) return;
+    if (c.state === 'closed' || c.state === 'interrupted') { audioMakeFresh(); return; }
+    if (c.state !== 'running') {
+      if (audioNeedsRecover) { audioMakeFresh(); return; }
+      audioResumeSafe(c);
+      audioCheckLater(c);
+      return;
+    }
+    if (audioNeedsRecover) {
+      audioCheckLater(c);
+      setTimeout(function () { if (actx === c && c.state === 'running') audioNeedsRecover = false; }, 400);
+    }
+  }
+  function audioOnBackground() { if (actx) audioNeedsRecover = true; }
+  function audioOnForeground() {
+    var c = actx;
+    if (!c) return;
+    if (c.state === 'closed') { audioNeedsRecover = true; return; }
+    if (c.state !== 'running') { audioNeedsRecover = true; audioResumeSafe(c); audioCheckLater(c); }
+    else if (audioNeedsRecover) { audioCheckLater(c); }
+  }
+  (function audioInstallRecovery() {
+    var gestureOpts = { capture: true, passive: true };
+    ['touchstart', 'pointerdown', 'mousedown', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, audioRecoverInGesture, gestureOpts);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') audioOnBackground();
+      else audioOnForeground();
+    }, true);
+    window.addEventListener('pageshow', audioOnForeground);
+    window.addEventListener('focus', audioOnForeground);
+  })();
+  function ensureAudio() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!actx || actx.state === 'closed') audioMakeFresh();
+    else if (actx.state === 'interrupted') audioMakeFresh();
+    else if (actx.state !== 'running') audioResumeSafe(actx);
+    if (actx && (!master || masterCtx !== actx)) {
+      master = actx.createGain();
+      master.gain.value = 1;
+      master.connect(actx.destination);
+      masterCtx = actx;
+    }
+    return actx;
+  }
+
+  /* ===== 設定 ===== */
+  var settings = { bpm: 120, meter: '4', sound: 'click', metroVol: 70, ref: 440, wave: 'sine', toneMode: 'hold', toneVol: 60, tab: 'metro' };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); for (var k in settings) if (o && o[k] !== undefined) settings[k] = o[k]; }
+  } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) {} }
+  function clampBpm(v) { v = Math.round(Number(v)); if (!isFinite(v)) v = 120; return Math.min(240, Math.max(30, v)); }
+  settings.bpm = clampBpm(settings.bpm);
+
+  /* ===== タブ ===== */
+  function showTab(name) {
+    var metro = name !== 'tuner';
+    $('tab-metro').setAttribute('aria-selected', metro ? 'true' : 'false');
+    $('tab-tuner').setAttribute('aria-selected', metro ? 'false' : 'true');
+    $('panel-metro').hidden = !metro;
+    $('panel-tuner').hidden = metro;
+    settings.tab = metro ? 'metro' : 'tuner';
+    persist();
+    if (!metro) stopMetro(); else stopTone();
+  }
+  $('tab-metro').addEventListener('click', function () { showTab('metro'); });
+  $('tab-tuner').addEventListener('click', function () { showTab('tuner'); });
+
+  /* ===== メトロノーム ===== */
+  var MARKS = [
+    [40, 'Grave（グラーヴェ・重々しく）'], [60, 'Largo（ラルゴ・とても遅く）'], [66, 'Larghetto（ラルゲット・ゆるやかに）'],
+    [76, 'Adagio（アダージョ・遅く）'], [108, 'Andante（アンダンテ・歩くような速さで）'], [120, 'Moderato（モデラート・中くらいの速さで）'],
+    [168, 'Allegro（アレグロ・快速に）'], [200, 'Presto（プレスト・急速に）'], [1000, 'Prestissimo（プレスティッシモ・きわめて急速に）']
+  ];
+  function markFor(b) { for (var i = 0; i < MARKS.length; i++) if (b < MARKS[i][0] || (i === 0 && b < 40)) return MARKS[i][1]; return MARKS[MARKS.length - 1][1]; }
+
+  function setBpm(v, fromInput) {
+    settings.bpm = clampBpm(v);
+    $('bpm-num').textContent = settings.bpm;
+    $('bpm-slider').value = settings.bpm;
+    if (!fromInput) $('bpm-input').value = settings.bpm;
+    $('bpm-mark').textContent = markFor(settings.bpm);
+    persist();
+  }
+  $('bpm-slider').addEventListener('input', function () { setBpm(this.value); });
+  $('bpm-input').addEventListener('change', function () { setBpm(this.value); });
+  $('bpm-input').addEventListener('input', function () { if (this.value !== '' && Number(this.value) >= 30 && Number(this.value) <= 240) setBpm(this.value, true); });
+  document.querySelectorAll('[data-bpm]').forEach(function (b) {
+    b.addEventListener('click', function () { setBpm(settings.bpm + Number(b.getAttribute('data-bpm'))); });
+  });
+
+  function meterBeats() { var m = parseInt(settings.meter, 10); return m === 0 ? 0 : m; }
+  function isAccent(beat) {
+    var m = meterBeats();
+    if (m === 0) return false;
+    if (m === 6) return beat === 0 || beat === 3;
+    return beat === 0;
+  }
+  function renderBeats() {
+    var box = $('beats');
+    box.innerHTML = '';
+    var m = meterBeats();
+    var n = m === 0 ? 4 : m;
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('span');
+      d.className = 'beat-dot' + (isAccent(i) ? ' accent' : '');
+      box.appendChild(d);
+    }
+  }
+  $('meter').addEventListener('change', function () { settings.meter = this.value; beatIndex = 0; renderBeats(); persist(); });
+  $('sound').addEventListener('change', function () { settings.sound = this.value; persist(); });
+  $('metro-vol').addEventListener('input', function () { settings.metroVol = Number(this.value); $('metro-vol-val').textContent = settings.metroVol + '%'; persist(); });
+
+  var running = false;
+  var schedulerTimer = 0;
+  var nextNoteTime = 0;
+  var beatIndex = 0;
+  var queue = [];
+  var drawTimer = 0;
+  var LOOKAHEAD = 0.12;
+  var scheduledLog = [];
+
+  function clickSound(time, accent) {
+    var c = actx;
+    if (!c || !master || masterCtx !== c) return;
+    var vol = settings.metroVol / 100;
+    var g = c.createGain();
+    g.connect(master);
+    var kind = settings.sound;
+    if (kind === 'beep') {
+      var o = c.createOscillator();
+      o.type = 'square';
+      o.frequency.setValueAtTime(accent ? 1760 : 1175, time);
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.25 * vol), time + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + 0.07);
+      o.connect(g); o.start(time); o.stop(time + 0.08);
+    } else if (kind === 'wood') {
+      var o2 = c.createOscillator();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(accent ? 1250 : 820, time);
+      o2.frequency.exponentialRampToValueAtTime(accent ? 900 : 600, time + 0.05);
+      var f = c.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = accent ? 1400 : 900; f.Q.value = 2.5;
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.9 * vol), time + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + 0.09);
+      o2.connect(f); f.connect(g); o2.start(time); o2.stop(time + 0.1);
+      // 短いノイズで木の当たる感じを足す
+      var len = Math.floor(c.sampleRate * 0.02);
+      var buf = c.createBuffer(1, len, c.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      var ns = c.createBufferSource(); ns.buffer = buf;
+      var ng = c.createGain(); ng.gain.setValueAtTime(0.35 * vol, time); ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.02);
+      ns.connect(ng); ng.connect(master); ns.start(time); ns.stop(time + 0.025);
+    } else {
+      var o3 = c.createOscillator();
+      o3.type = 'sine';
+      o3.frequency.setValueAtTime(accent ? 1500 : 1000, time);
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.8 * vol), time + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + 0.045);
+      o3.connect(g); o3.start(time); o3.stop(time + 0.05);
+    }
+  }
+
+  function scheduleBeat(beat, time) {
+    var accent = isAccent(beat);
+    clickSound(time, accent);
+    queue.push({ beat: beat, time: time, accent: accent });
+    scheduledLog.push(time);
+    if (scheduledLog.length > 64) scheduledLog.shift();
+  }
+  function nextBeat() {
+    nextNoteTime += 60.0 / settings.bpm;
+    var m = meterBeats();
+    beatIndex = m === 0 ? (beatIndex + 1) % 4 : (beatIndex + 1) % m;
+  }
+  function scheduler() {
+    var c = actx;
+    if (!running || !c) return;
+    if (c.state !== 'running') {
+      // 止まっている間は先へ進めず、復帰したら現在時刻から再開
+      nextNoteTime = c.currentTime + 0.05;
+      return;
+    }
+    if (nextNoteTime < c.currentTime - 0.2) nextNoteTime = c.currentTime + 0.02;
+    while (nextNoteTime < c.currentTime + LOOKAHEAD) {
+      scheduleBeat(beatIndex, nextNoteTime);
+      nextBeat();
+    }
+  }
+  function draw() {
+    var c = actx;
+    if (!c) return;
+    var dots = $('beats').children;
+    while (queue.length && queue[0].time <= c.currentTime) {
+      var q = queue.shift();
+      for (var i = 0; i < dots.length; i++) dots[i].classList.remove('on');
+      if (dots[q.beat]) dots[q.beat].classList.add('on');
+    }
+  }
+  function startMetro() {
+    var c = ensureAudio();
+    if (!c) { $('metro-status').textContent = 'このブラウザでは音を鳴らせません。'; return; }
+    stopTone();
+    running = true;
+    beatIndex = 0;
+    queue = [];
+    scheduledLog = [];
+    nextNoteTime = c.currentTime + 0.06;
+    clearInterval(schedulerTimer);
+    schedulerTimer = setInterval(scheduler, 25);
+    clearInterval(drawTimer);
+    drawTimer = setInterval(draw, 25);
+    scheduler();
+    $('metro-toggle').textContent = '■ ストップ';
+    $('metro-toggle').setAttribute('aria-pressed', 'true');
+    $('metro-status').textContent = 'メトロノームを鳴らしています。';
+  }
+  function stopMetro() {
+    if (!running) return;
+    running = false;
+    clearInterval(schedulerTimer);
+    clearInterval(drawTimer);
+    queue = [];
+    var dots = $('beats').children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.remove('on');
+    $('metro-toggle').textContent = '▶ スタート';
+    $('metro-toggle').setAttribute('aria-pressed', 'false');
+    $('metro-status').textContent = '停止しました。';
+  }
+  $('metro-toggle').addEventListener('click', function () { if (running) stopMetro(); else startMetro(); });
+  onContextRebuilt.push(function () {
+    if (running && actx) { nextNoteTime = actx.currentTime + 0.06; queue = []; beatIndex = 0; }
+    toneNodes = null; currentKey = null; updateKeyUI();
+  });
+
+  /* タップテンポ */
+  var taps = [];
+  function tap() {
+    var now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+    taps.push(now);
+    if (taps.length > 8) taps.shift();
+    var c = ensureAudio();
+    if (c && !running) { try { clickSound(c.currentTime + 0.001, false); } catch (e) {} }
+    if (taps.length < 2) { $('metro-status').textContent = '続けてリズムを刻んでください。'; return; }
+    var avg = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
+    var bpm = Math.round(60000 / avg);
+    if (bpm < 30 || bpm > 240) {
+      $('metro-status').textContent = '測定したテンポは約' + bpm + ' BPMで、設定できる範囲（30〜240）の外です。';
+      setBpm(bpm);
+      return;
+    }
+    setBpm(bpm);
+    $('metro-status').textContent = 'タップテンポ：' + settings.bpm + ' BPM（' + taps.length + '回のタップから計算）';
+  }
+  $('tap-btn').addEventListener('pointerdown', function (e) { e.preventDefault(); tap(); });
+  $('tap-btn').addEventListener('click', function (e) { if (e.detail === 0) tap(); });
+  window.addEventListener('keydown', function (e) {
+    if ($('panel-metro').hidden) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (e.code === 'Space' || e.key === ' ' || e.key === 't' || e.key === 'T') {
+      if (e.repeat) return;
+      e.preventDefault();
+      tap();
+    }
+  });
+
+  /* ===== 基準音チューナー ===== */
+  var NOTE_NAMES = [
+    { n: 'C4', ja: 'ド', s: -9, black: false }, { n: 'C♯4', ja: 'ド♯', s: -8, black: true }, { n: 'D4', ja: 'レ', s: -7, black: false },
+    { n: 'D♯4', ja: 'レ♯', s: -6, black: true }, { n: 'E4', ja: 'ミ', s: -5, black: false }, { n: 'F4', ja: 'ファ', s: -4, black: false },
+    { n: 'F♯4', ja: 'ファ♯', s: -3, black: true }, { n: 'G4', ja: 'ソ', s: -2, black: false }, { n: 'G♯4', ja: 'ソ♯', s: -1, black: true },
+    { n: 'A4', ja: 'ラ', s: 0, black: false }, { n: 'A♯4', ja: 'ラ♯', s: 1, black: true }, { n: 'B4', ja: 'シ', s: 2, black: false }
+  ];
+  var EXTRA = [{ n: 'A3', ja: 'ラ（1オクターブ下）', s: -12, black: false }, { n: 'C5', ja: 'ド（1オクターブ上）', s: 3, black: false }];
+  function freqOf(semi) { return Number(settings.ref) * Math.pow(2, semi / 12); }
+  var currentKey = null;
+  var toneNodes = null;
+  var toneTimer = 0;
+  var shownNote = NOTE_NAMES[9];
+
+  function makeKey(info, extra) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'key-btn' + (info.black ? ' black' : '') + (extra ? ' extra' : '');
+    b.setAttribute('data-note', info.n);
+    b.innerHTML = info.n + '<small>' + info.ja + '</small>';
+    b.setAttribute('aria-label', info.n + ' ' + info.ja);
+    b.addEventListener('click', function () { playNote(info); });
+    return b;
+  }
+  NOTE_NAMES.forEach(function (k) { $('keys').appendChild(makeKey(k, false)); });
+  EXTRA.forEach(function (k) { $('extra-keys').appendChild(makeKey(k, true)); });
+
+  function updateKeyUI() {
+    document.querySelectorAll('.key-btn').forEach(function (b) { b.classList.toggle('on', !!currentKey && b.getAttribute('data-note') === currentKey.n); });
+  }
+  function showFreq(info) {
+    shownNote = info;
+    $('pitch-readout').textContent = info.n + ' = ' + freqOf(info.s).toFixed(1) + ' Hz';
+  }
+  function renderFreqTable() {
+    var t = $('freq-table');
+    var rows = '<tr><th>音名</th><th>周波数</th></tr>';
+    EXTRA.slice(0, 1).concat(NOTE_NAMES, EXTRA.slice(1)).forEach(function (k) {
+      rows += '<tr><td>' + k.n + '（' + k.ja + '）</td><td>' + freqOf(k.s).toFixed(1) + ' Hz</td></tr>';
+    });
+    t.innerHTML = rows;
+  }
+  function stopTone() {
+    clearTimeout(toneTimer);
+    if (toneNodes && actx) {
+      var c = actx, nodes = toneNodes;
+      try {
+        nodes.gain.gain.cancelScheduledValues(c.currentTime);
+        nodes.gain.gain.setTargetAtTime(0.0001, c.currentTime, 0.03);
+        nodes.oscs.forEach(function (o) { o.stop(c.currentTime + 0.15); });
+      } catch (e) {}
+    }
+    toneNodes = null;
+    currentKey = null;
+    updateKeyUI();
+  }
+  function playNote(info) {
+    var c = ensureAudio();
+    if (!c) { $('tuner-status').textContent = 'このブラウザでは音を鳴らせません。'; return; }
+    showFreq(info);
+    if (settings.toneMode === 'hold' && currentKey && currentKey.n === info.n) {
+      stopTone();
+      $('tuner-status').textContent = '音を止めました。';
+      return;
+    }
+    stopTone();
+    if (!master || masterCtx !== c) { master = c.createGain(); master.connect(c.destination); masterCtx = c; }
+    var f = freqOf(info.s);
+    var vol = settings.toneVol / 100;
+    var g = c.createGain();
+    g.connect(master);
+    var t = c.currentTime + 0.01;
+    var oscs = [];
+    if (settings.wave === 'piano') {
+      var partials = [[1, 1], [2, 0.45], [3, 0.22], [4, 0.1], [5, 0.05]];
+      partials.forEach(function (p) {
+        var o = c.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f * p[0];
+        var pg = c.createGain();
+        pg.gain.value = p[1];
+        o.connect(pg); pg.connect(g);
+        o.start(t);
+        oscs.push(o);
+      });
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.5 * vol), t + 0.008);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.18 * vol), t + 0.6);
+      if (settings.toneMode === 'hold') g.gain.setTargetAtTime(Math.max(0.0002, 0.08 * vol), t + 0.6, 1.2);
+    } else {
+      var o = c.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f;
+      o.connect(g);
+      o.start(t);
+      oscs.push(o);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.6 * vol), t + 0.03);
+    }
+    toneNodes = { gain: g, oscs: oscs, freq: f };
+    if (settings.toneMode === '2s') {
+      g.gain.setTargetAtTime(0.0001, t + 1.9, 0.03);
+      oscs.forEach(function (o) { try { o.stop(t + 2.1); } catch (e) {} });
+      currentKey = info;
+      updateKeyUI();
+      toneTimer = setTimeout(function () { toneNodes = null; currentKey = null; updateKeyUI(); }, 2100);
+      $('tuner-status').textContent = info.n + ' を2秒間鳴らします。';
+    } else {
+      currentKey = info;
+      updateKeyUI();
+      $('tuner-status').textContent = info.n + ' を鳴らしています。もう一度押すと止まります。';
+    }
+  }
+  $('tone-stop').addEventListener('click', function () { stopTone(); $('tuner-status').textContent = '音を止めました。'; });
+  $('ref-pitch').addEventListener('change', function () {
+    settings.ref = Number(this.value); persist();
+    var was = currentKey;
+    if (was) { stopTone(); playNote(was); } else showFreq(shownNote);
+    renderFreqTable();
+  });
+  $('tone-wave').addEventListener('change', function () { settings.wave = this.value; persist(); var was = currentKey; if (was && settings.toneMode === 'hold') { stopTone(); playNote(was); } });
+  $('tone-mode').addEventListener('change', function () { settings.toneMode = this.value; persist(); stopTone(); });
+  $('tone-vol').addEventListener('input', function () {
+    settings.toneVol = Number(this.value); $('tone-vol-val').textContent = settings.toneVol + '%'; persist();
+    if (toneNodes && actx) { try { toneNodes.gain.gain.setTargetAtTime(Math.max(0.0002, 0.6 * settings.toneVol / 100), actx.currentTime, 0.05); } catch (e) {} }
+  });
+
+  /* ===== 初期化 ===== */
+  $('meter').value = ['2', '3', '4', '6', '0'].indexOf(String(settings.meter)) >= 0 ? String(settings.meter) : '4';
+  settings.meter = $('meter').value;
+  $('sound').value = ['click', 'wood', 'beep'].indexOf(settings.sound) >= 0 ? settings.sound : 'click';
+  settings.sound = $('sound').value;
+  settings.metroVol = Math.min(100, Math.max(0, Number(settings.metroVol) || 0));
+  $('metro-vol').value = settings.metroVol; $('metro-vol-val').textContent = settings.metroVol + '%';
+  $('ref-pitch').value = [440, 442, 441, 432].indexOf(Number(settings.ref)) >= 0 ? String(settings.ref) : '440';
+  settings.ref = Number($('ref-pitch').value);
+  $('tone-wave').value = settings.wave === 'piano' ? 'piano' : 'sine';
+  settings.wave = $('tone-wave').value;
+  $('tone-mode').value = settings.toneMode === '2s' ? '2s' : 'hold';
+  settings.toneMode = $('tone-mode').value;
+  settings.toneVol = Math.min(100, Math.max(0, Number(settings.toneVol) || 0));
+  $('tone-vol').value = settings.toneVol; $('tone-vol-val').textContent = settings.toneVol + '%';
+  setBpm(settings.bpm);
+  renderBeats();
+  showFreq(NOTE_NAMES[9]);
+  renderFreqTable();
+  showTab(settings.tab === 'tuner' ? 'tuner' : 'metro');
+
+  window.__metro = {
+    scheduled: function () { return scheduledLog.slice(); },
+    running: function () { return running; },
+    ctxState: function () { return actx ? actx.state : 'none'; },
+    freqOf: freqOf,
+    toneFreq: function () { return toneNodes ? toneNodes.freq : null; },
+    forceRecoverFlag: function () { audioNeedsRecover = true; }
+  };
+})();
+</script><script src="favorites.js" defer></script>
+</body>
+</html>
