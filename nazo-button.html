@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-1358888258296564">
 <title>謎ボタン | ひみつの空間</title>
-<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全120種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
+<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全130種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="icon" href="data:,">
 <style>
@@ -2419,6 +2419,106 @@ a:hover { color: #b9c8ee; }
 @keyframes d31Flow { to{stroke-dashoffset:-24} }
 @keyframes d31Ripple { from{transform:scale(.25);opacity:.9} to{transform:scale(1.6);opacity:0} }
 
+
+/* ===== 20270101 追加10現象（No.121〜130） ===== */
+.d0101-scene { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; overflow:hidden; background:rgba(5,8,25,.28); animation:d0101Fade .25s ease both; pointer-events:none; }
+.d0101-scene.d0101-big { background:radial-gradient(ellipse at 50% 40%, #253c78 0%, #101b46 48%, #080b24 100%); }
+.d0101-scene.d0101-tree-scene { background:radial-gradient(ellipse at 50% 35%, #285b65 0%, #173a4b 45%, #0b1d0101 100%); }
+.d0101-panel { width:min(460px,100%); max-height:100%; padding:12px; border:2px solid #b6c4f5; border-radius:22px; background:linear-gradient(160deg,#fffaf0,#f1eaff); color:#26304e; box-shadow:0 16px 50px rgba(0,0,0,.45); text-align:center; animation:d0101Pop .4s cubic-bezier(.2,.9,.3,1.2) both; overflow:hidden; }
+.d0101-big .d0101-panel { width:min(760px,100%); background:linear-gradient(160deg,rgba(20,32,78,.92),rgba(14,20,52,.94)); color:#fff; border-color:#ffe08a; box-shadow:0 0 45px rgba(255,220,130,.3),0 16px 50px rgba(0,0,0,.5); }
+.d0101-head { position:relative; display:flex; align-items:center; justify-content:center; min-height:36px; padding:0 34px; margin-bottom:8px; gap:6px; flex-wrap:wrap; }
+.d0101-title { font-size:1rem; line-height:1.35; font-weight:800; margin:0; overflow-wrap:anywhere; }
+.d0101-big h3.d0101-title { color:#ffe58f; font-size:1.3rem; }
+.d0101-rarity { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 7px; border-radius:20px; background:#dce5ff; color:#24315c; vertical-align:2px; margin-right:5px; }
+.d0101-close { position:absolute; right:0; top:0; width:32px; height:32px; border:1px solid #aab3d0; border-radius:50%; background:#fff; color:#26304e; font-size:18px; line-height:1; padding:0; cursor:pointer; pointer-events:auto; }
+.d0101-art { width:100%; display:flex; justify-content:center; overflow:hidden; border-radius:15px; }
+.d0101-art > svg { display:block; width:100%; height:auto; max-height:58vh; max-height:58dvh; border-radius:15px; }
+.d0101-caption { min-height:3.1em; margin:9px 2px 1px; font-size:.95rem; line-height:1.5; font-weight:700; overflow-wrap:anywhere; }
+.d0101-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:5px; }
+.d0101-actions:empty { display:none; }
+.d0101-action { pointer-events:auto; border:1px solid #8e83bd; border-radius:999px; background:#fff; color:#332b64; padding:7px 12px; min-height:38px; font:700 .86rem/1.3 inherit; font-family:inherit; cursor:pointer; touch-action:manipulation; }
+.d0101-action:disabled { opacity:.55; cursor:default; }
+.d0101-action:focus-visible,.d0101-close:focus-visible { outline:3px solid #ffbd36; outline-offset:2px; }
+.d0101-scene svg text { font-family:inherit; font-weight:800; }
+.d0101-scene [data-a] { transform-box:view-box; }
+.d0101-hide { opacity:0; transition:opacity .35s ease; }
+.d0101-show { opacity:1; transition:opacity .35s ease; }
+.d0101-move { transition:transform .7s cubic-bezier(.25,.8,.3,1.15),opacity .4s ease; }
+.d0101-bob { animation:d0101Bob 1.6s ease-in-out infinite alternate; }
+.d0101-sway { animation:d0101Sway 1.8s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 90%; }
+.d0101-twinkle { animation:d0101Twinkle 1.3s ease-in-out infinite alternate; }
+.d0101-inhale { animation:d0101Inhale 1.3s ease-in both; transform-origin:150px 210px; }
+.d0101-achoo { animation:d0101Achoo .65s ease-out both; transform-origin:150px 210px; }
+.d0101-puff { animation:d0101Puff 1.1s ease-out both; transform-box:fill-box; transform-origin:center; }
+.d0101-drop { animation:d0101Drop .65s cubic-bezier(.4,0,.6,1.3) both; }
+.d0101-rise { animation:d0101Rise .7s cubic-bezier(.2,.9,.3,1.25) both; }
+.d0101-jump { animation:d0101Jump .85s ease-in-out both; }
+.d0101-grow { animation:d0101Grow 1.3s cubic-bezier(.2,.8,.3,1) both; transform-box:fill-box; transform-origin:50% 100%; }
+.d0101-bloom { animation:d0101Bloom .8s cubic-bezier(.2,.9,.3,1.3) both; transform-box:fill-box; transform-origin:center; }
+.d0101-whale { animation:d0101Whale 7.6s ease-in-out both; }
+.d0101-tail { animation:d0101Tail 1.1s ease-in-out infinite alternate; transform-origin:-105px 0; }
+.d0101-flap { animation:d0101Flap .7s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:90% 20%; }
+.d0101-drift { animation:d0101Drift 4s ease-in-out infinite alternate; }
+.d0101-spout { animation:d0101Spout 1.5s ease-in-out infinite; }
+.d0101-door-l,.d0101-door-r { transition:transform .55s ease-in-out; }
+.d0101-open .d0101-door-l { transform:translateX(-88px); }
+.d0101-open .d0101-door-r { transform:translateX(88px); }
+.d0101-big .d0101-sky { position:absolute; inset:0; pointer-events:none; }
+@keyframes d0101Fade { from{opacity:0} to{opacity:1} }
+@keyframes d0101Pop { from{opacity:0;transform:translateY(14px) scale(.94)} to{opacity:1;transform:none} }
+@keyframes d0101Bob { from{transform:translateY(0)} to{transform:translateY(-7px)} }
+@keyframes d0101Sway { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+@keyframes d0101Twinkle { from{opacity:.25} to{opacity:1} }
+@keyframes d0101Inhale { 0%{transform:rotate(0) scale(1)} 60%{transform:rotate(-12deg) scale(1.04,1.1)} 100%{transform:rotate(-18deg) scale(1.08,1.16)} }
+@keyframes d0101Achoo { 0%{transform:rotate(-18deg) scale(1.08,1.16)} 25%{transform:translateX(16px) rotate(15deg) scale(1.15,.82)} 60%{transform:translateX(-4px) rotate(-4deg)} 100%{transform:none} }
+@keyframes d0101Puff { 0%{opacity:0;transform:translate(0,0) scale(.3)} 18%{opacity:1} 100%{opacity:0;transform:translate(var(--x,90px),var(--y,-20px)) scale(1.5)} }
+@keyframes d0101Drop { 0%{opacity:0;transform:translateY(-100px)} 15%{opacity:1} 75%{opacity:1;transform:translateY(4px)} 100%{opacity:1;transform:none} }
+@keyframes d0101Rise { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+@keyframes d0101Jump { 0%,100%{transform:translateY(0)} 45%{transform:translateY(-85px) rotate(-12deg)} 65%{transform:translateY(-60px) rotate(8deg)} }
+@keyframes d0101Grow { from{opacity:0;transform:scale(.15,.02)} to{opacity:1;transform:scale(1,1)} }
+@keyframes d0101Bloom { from{opacity:0;transform:scale(.1)} to{opacity:1;transform:scale(1)} }
+@keyframes d0101Whale { 0%{transform:translate(-170px,30px) rotate(-6deg);opacity:0} 15%{opacity:1} 35%{transform:translate(0,-4px) rotate(2deg)} 65%{transform:translate(14px,5px) rotate(-2deg)} 88%{transform:translate(4px,-5px) rotate(1deg)} 100%{transform:translate(70px,-12px);opacity:.9} }
+@keyframes d0101Tail { from{transform:rotate(-12deg)} to{transform:rotate(13deg)} }
+@keyframes d0101Flap { from{transform:rotate(-12deg)} to{transform:rotate(25deg)} }
+@keyframes d0101Drift { from{transform:translate(-12px,3px)} to{transform:translate(12px,-8px)} }
+@keyframes d0101Spout { 0%{opacity:0} 25%{opacity:1} 75%{opacity:.9} 100%{opacity:0} }
+.d0101-sky-dot { position:absolute; width:5px; height:5px; border-radius:50%; background:#fff5c4; box-shadow:0 0 9px #fff0a8; animation:d0101Twinkle 1.5s ease-in-out infinite alternate; }
+@media (max-height:500px) { .d0101-panel{padding:7px}.d0101-head{min-height:28px;margin-bottom:4px}.d0101-art>svg{max-height:52vh}.d0101-caption{min-height:0;margin-top:4px} }
+@media (prefers-reduced-motion:reduce) {
+ .d0101-scene,.d0101-scene * {animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;}
+ .d0101-scene .d0101-puff {opacity:0;}
+}
+
+.d0101-scene.d0101-dream-scene { background:radial-gradient(ellipse at 50% 35%,#55366f 0%,#29204f 48%,#100d2b 100%); }
+.d0101-spin { animation:d0101Spin 16s linear infinite; transform-origin:180px 108px; }
+.d0101-counter { animation:d0101Counter 16s linear infinite; }
+.d0101-slow { transition:transform 1.5s ease-in-out,opacity .7s ease !important; }
+.d0101-snips { animation:d0101Snips .45s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.d0101-brush { animation:d0101Brush .4s ease-in-out infinite alternate; }
+.d0101-shiver { animation:d0101Shiver .16s ease-in-out infinite alternate; }
+.d0101-flow { stroke-dasharray:5 7; animation:d0101Flow .65s linear infinite; }
+.d0101-ripple { animation:d0101Ripple 1.8s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes d0101Spin { to{transform:rotate(360deg)} }
+@keyframes d0101Counter { to{transform:rotate(-360deg)} }
+@keyframes d0101Snips { from{transform:rotate(-18deg)} to{transform:rotate(18deg)} }
+@keyframes d0101Brush { from{transform:translateX(-12px)} to{transform:translateX(12px)} }
+@keyframes d0101Shiver { from{transform:translateX(-2px)} to{transform:translateX(2px)} }
+@keyframes d0101Flow { to{stroke-dashoffset:-24} }
+@keyframes d0101Ripple { from{transform:scale(.25);opacity:.9} to{transform:scale(1.6);opacity:0} }
+
+.d0101-walk { animation:d0101Walk .32s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
+.d0101-wing { animation:d0101Wing .75s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.d0101-flap-l { animation:d0101FlapL .95s ease-in-out infinite alternate; transform-box:view-box; transform-origin:180px 112px; }
+.d0101-flap-r { animation:d0101FlapR .95s ease-in-out infinite alternate; transform-box:view-box; transform-origin:180px 112px; }
+.d0101-very-slow { transition:transform 1.1s ease-in-out,opacity .6s ease !important; }
+.d0101-spin-slow { animation:d0101Spin 30s linear infinite; transform-box:view-box; transform-origin:180px 112px; }
+@keyframes d0101Walk { from{transform:rotate(-5deg) translateY(0)} to{transform:rotate(5deg) translateY(-4px)} }
+@keyframes d0101Wing { from{transform:scaleX(1)} to{transform:scaleX(.55)} }
+@keyframes d0101FlapL { from{transform:scaleX(1)} to{transform:scaleX(.72)} }
+@keyframes d0101FlapR { from{transform:scaleX(1)} to{transform:scaleX(.72)} }
+
+.d0101-art > svg { max-width:calc(58vh * 1.5); max-width:calc(58dvh * 1.5); overflow:hidden; }
+
 </style>
 <style>
 /* 解説セクション（AdSense対策：本文の充実） */
@@ -2485,7 +2585,7 @@ a:hover { color: #b9c8ee; }
     </div>
     <div class="nz-stats">
       <span>押した回数 <b id="statCount">0</b></span>
-      <span>発見した現象 <b id="statFound">0</b> / 120</span>
+      <span>発見した現象 <b id="statFound">0</b> / 130</span>
     </div>
     <div class="nz-controls">
       <button type="button" class="nz-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
@@ -2507,12 +2607,12 @@ a:hover { color: #b9c8ee; }
     <span class="nz-r-text" id="resultText">まだ何も起きていません。さあ、押してみましょう！</span>
   </div>
 
-  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 120種類すべて発見しました。おめでとうございます！ 🎉</div>
+  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 130種類すべて発見しました。おめでとうございます！ 🎉</div>
 
   <section class="nz-book" aria-label="発見図鑑">
     <div class="nz-book-head">
       <h3>📖 発見図鑑</h3>
-      <span class="nz-book-count" id="bookCount">発見 0 / 120</span>
+      <span class="nz-book-count" id="bookCount">発見 0 / 130</span>
     </div>
     <div class="nz5-rates" id="ratesBox" aria-label="出現確率"></div>
     <ul class="nz-grid" id="bookGrid"></ul>
@@ -2522,7 +2622,7 @@ a:hover { color: #b9c8ee; }
     <h3>遊び方</h3>
     <ul>
       <li>「謎ボタン」を押す（クリック・タップする）と、ランダムで不思議な現象が起こります。パソコンではスペースキーやEnterキーでも押せます。</li>
-      <li>起こった現象は「発見図鑑」に記録されます。全120種類あり、とても珍しい★SSRの現象が15種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
+      <li>起こった現象は「発見図鑑」に記録されます。全130種類あり、とても珍しい★SSRの現象が17種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
       <li>ボタンが逃げたり、画面が傾いたりしても大丈夫です。数秒で自動的に元に戻ります。「元の状態に戻す」ボタンですぐに戻すこともできます。</li>
       <li>スロットやクイズ、アンケート、充電、じゃんけんなど、その場で参加して遊べる現象もあります。途中でやめるときは、表示された画面の✕ボタンを押してください。</li>
       <li>押した回数と見つけた現象は、お使いのブラウザに自動で保存されます。</li>
@@ -2541,21 +2641,21 @@ a:hover { color: #b9c8ee; }
 
 <section class="ed-sec">
 <h3>6段階のレアリティと図鑑コレクションの仕組み</h3>
-<p>謎ボタンには全部で120種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
+<p>謎ボタンには全部で130種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
 <div class="ed-table-wrap">
 <table class="ed-table">
 <thead><tr><th>レアリティ</th><th>出現確率</th><th>現象の数</th></tr></thead>
 <tbody>
-<tr><td>N</td><td>54.95%</td><td>34種類</td></tr>
-<tr><td>R</td><td>27%</td><td>41種類</td></tr>
-<tr><td>SR</td><td>14%</td><td>24種類</td></tr>
-<tr><td>★SSR</td><td>3%</td><td>15種類</td></tr>
+<tr><td>N</td><td>54.95%</td><td>37種類</td></tr>
+<tr><td>R</td><td>27%</td><td>44種類</td></tr>
+<tr><td>SR</td><td>14%</td><td>26種類</td></tr>
+<tr><td>★SSR</td><td>3%</td><td>17種類</td></tr>
 <tr><td>★UR</td><td>1%</td><td>4種類（キラキラのシールがもらえます）</td></tr>
 <tr><td>★LR</td><td>0.05%</td><td>2種類（伝説の現象）</td></tr>
 </tbody>
 </table>
 </div>
-<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。120種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
+<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。130種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
 </section>
 
 <section class="ed-sec">
@@ -2609,7 +2709,7 @@ a:hover { color: #b9c8ee; }
   "use strict";
   var SAVE_KEY = "himitu-nazo-btn-v1";
 
-  /* ===== 現象リスト（全120種類） ===== */
+  /* ===== 現象リスト（全130種類） ===== */
   var EVENTS = [
     { id: "runaway",   cat: "btn",   r: "R",  t: "ボタンが逃げる！",           m: "つかまえられるかな？追いかけて押してみよう。" },
     { id: "split",     cat: "btn",   r: "R",  t: "ボタンが3つに分裂！",       m: "本物はどれ？どれを押しても元に戻るよ。" },
@@ -2730,7 +2830,17 @@ a:hover { color: #b9c8ee; }
     { id: "d31_hourglass", cat: "scr", r: "SR", t: "砂時計から生まれる町", m: "砂時計からあふれ出した砂が集まり、時計台のある小さな町ができました。" },
     { id: "d31_bottle", cat: "scr", r: "SR", t: "小びんから出航する大帆船", m: "コルクが抜けた小びんから小さな帆船が出て、大海原を進む大きな船になりました。" },
     { id: "d31_ssr_loom", cat: "ssr", r: "SSR", t: "★星座を織る天の織機", m: "夜空の金色の織機が星の光を織り、星座のタペストリーを作り上げました！" },
-    { id: "d31_ssr_wheel", cat: "ssr", r: "SSR", t: "★惑星めぐりの天空観覧車", m: "微笑む惑星たちがゴンドラになった観覧車が、夕暮れの空でゆっくり回りました！" }
+    { id: "d31_ssr_wheel", cat: "ssr", r: "SSR", t: "★惑星めぐりの天空観覧車", m: "微笑む惑星たちがゴンドラになった観覧車が、夕暮れの空でゆっくり回りました！" },
+    { id: "d0101_postcard", cat: "scr", r: "N", t: "ひとり歩きの年賀状", m: "自分の足で歩き出した年賀状のもとへ、心やさしい郵便ポストが迎えに来てくれました。" },
+    { id: "d0101_eraser", cat: "scr", r: "N", t: "かくれんぼするらくがき", m: "消しゴムから逃げ回っていたらくがきでしたが、消しゴムは優しい枕になってくれました。" },
+    { id: "d0101_pancake", cat: "scr", r: "N", t: "あたまにのったホットケーキ", m: "自分でひっくり返ろうとしたホットケーキが、クマのコックさんの帽子になりました。" },
+    { id: "d0101_chest", cat: "scr", r: "R", t: "くすぐったがり屋の宝箱", m: "鍵で開けようとした宝箱は、くすぐったさに笑い出して、自分から開いてしまいました。" },
+    { id: "d0101_map", cat: "scr", r: "R", t: "たたむと近道になる地図", m: "ネズミが地図をたたむと、遠くにあった果物の木がすぐ目の前にやって来ました。" },
+    { id: "d0101_vacuum", cat: "scr", r: "R", t: "ほこりに追いかけられる掃除機", m: "ほこりたちに追いかけられたお掃除ロボット。じつは、一緒に遊びたかったのでした。" },
+    { id: "d0101_brush", cat: "scr", r: "SR", t: "書き初めの筆が描く初春の景色", m: "大きな書き初めの筆が、真っ白な紙に富士山や梅のある新年の景色を描きました。" },
+    { id: "d0101_barn", cat: "scr", r: "SR", t: "引き出しから広がる小さな牧場", m: "タンスの引き出しから牛と羊が出てきて、部屋いっぱいの牧場が広がりました。" },
+    { id: "d0101_ssr_butterfly", cat: "ssr", r: "SSR", t: "★光をまとう虹色の大蝶", m: "金色のさなぎから現れた大きな蝶が、ステンドグラスの羽で夜の谷を照らしました！" },
+    { id: "d0101_ssr_dreams", cat: "ssr", r: "SSR", t: "★夢を売る夜空のマーケット", m: "夜空に開いた小さな市場で、フクロウの店主が小びんに入った夢を分けてくれました！" }
   ];
   var BY_ID = {};
   EVENTS.forEach(function (e, i) { e.no = i + 1; BY_ID[e.id] = e; });
@@ -3102,6 +3212,7 @@ a:hover { color: #b9c8ee; }
     u29StopAll();
     d30StopAll();
     d31StopAll();
+    d0101StopAll();
   }
   function setLabel(t) {
     label.textContent = t;
@@ -7704,6 +7815,663 @@ a:hover { color: #b9c8ee; }
     });
   };
   Object.assign(RUN,D31_RUN);
+
+  /* ===== 20270101 追加10現象（No.121〜130） ===== */
+  var d0101Root = null, d0101Gen = 0;
+  function d0101StopAll() {
+    d0101Gen++;
+    if (d0101Root) {
+      var hadFocus = d0101Root.contains(document.activeElement);
+      d0101Root.remove();
+      d0101Root = null;
+      if (hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  function d0101Sound(seq, type) {
+    if (!state.sound) return;
+    try {
+      ac();
+      seq.forEach(function (f, i) {
+        if (f) mtone(f, i * 0.13, 0.28, type || "triangle", 0.065);
+      });
+    } catch (e) {}
+  }
+  function d0101Noise(dur, vol, freq) {
+    if (!state.sound) return;
+    try { ac(); mnoise(0, dur, vol, freq || 1200, "bandpass", 0.8); } catch (e) {}
+  }
+  function d0101Star(x, y, r, fill, cls) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.44 : r;
+      pts.push((x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1));
+    }
+    return '<polygon points="' + pts.join(" ") + '" fill="' + fill + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+  }
+  function d0101Stars(n, color) {
+    var s = "";
+    for (var i = 0; i < n; i++) {
+      var x = (i * 73 + 19) % 350 + 5, y = (i * 47 + 13) % 220 + 5;
+      s += i % 3 === 0 ? d0101Star(x, y, 3.5, color, "d0101-twinkle") :
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 2 ? 1.2 : 1.8) + '" fill="' + color + '" class="d0101-twinkle" style="animation-delay:-' + (i % 5 * .27) + 's"/>';
+    }
+    return s;
+  }
+  function d0101Face(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><circle cx="-7" cy="0" r="2.6" fill="#3b3046"/><circle cx="7" cy="0" r="2.6" fill="#3b3046"/><path d="M-4 6 Q0 11 4 6" fill="none" stroke="#3b3046" stroke-width="2" stroke-linecap="round"/><ellipse cx="-13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/><ellipse cx="13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/></g>';
+  }
+  function d0101Scene(id, art, caption, duration, bg) {
+    d0101StopAll();
+    var gen = d0101Gen, ev = BY_ID[id], big = ev.r === "SSR";
+    var root = mk("d0101-scene" + (big ? " d0101-big" : "") + (id === "d0101_ssr_dreams" ? " d0101-dream-scene" : ""));
+    d0101Root = root;
+    root.setAttribute("data-d0101", id);
+    root.setAttribute("data-phase", "0");
+    root.innerHTML = '<div class="d0101-panel"><div class="d0101-head"><h3 class="d0101-title"><span class="d0101-rarity">' + esc(rarLabel(ev.r)) + '</span>' + esc(ev.t) + '</h3>' +
+      '<button type="button" class="d0101-close" aria-label="演出を閉じて元に戻す">×</button></div>' +
+      '<div class="d0101-art"><svg viewBox="0 0 360 240" role="img" aria-label="' + esc(ev.t) + '" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="' + bg + '"/>' + art + '</svg></div>' +
+      '<div class="d0101-caption" aria-live="polite"></div><div class="d0101-actions"></div></div>';
+    
+    var svg=root.querySelector(".d0101-art > svg"), ns="http://www.w3.org/2000/svg";
+    var defs=document.createElementNS(ns,"defs"), clip=document.createElementNS(ns,"clipPath"), clipRect=document.createElementNS(ns,"rect"), clipped=document.createElementNS(ns,"g");
+    clip.setAttribute("id","d0101CanvasClip");clipRect.setAttribute("width","360");clipRect.setAttribute("height","240");
+    clip.appendChild(clipRect);defs.appendChild(clip);
+    while(svg.firstChild)clipped.appendChild(svg.firstChild);
+    clipped.setAttribute("clip-path","url(#d0101CanvasClip)");
+    svg.appendChild(defs);svg.appendChild(clipped);
+    root.querySelector(".d0101-caption").textContent = caption;
+    root.querySelector(".d0101-close").addEventListener("click", function (e) {
+      e.stopPropagation();
+      $("btnRestore").click();
+    });
+    if (big) {
+      var sky = document.createElement("div");
+      sky.className = "d0101-sky"; sky.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 30; i++) {
+        var dot = document.createElement("i");
+        dot.className = "d0101-sky-dot";
+        dot.style.left = ((i * 37 + 3) % 99) + "%";
+        dot.style.top = ((i * 23 + 7) % 98) + "%";
+        dot.style.animationDelay = -(i % 7) * .21 + "s";
+        sky.appendChild(dot);
+      }
+      root.insertBefore(sky, root.firstChild);
+    }
+    var v = {
+      root: root,
+      q: function (name) { return root.querySelector('[data-a="' + name + '"]'); },
+      at: function (ms, fn) { later(function () { if (gen === d0101Gen && d0101Root === root) fn(); }, ms); },
+      say: function (phase, text) { root.setAttribute("data-phase", String(phase)); root.querySelector(".d0101-caption").textContent = text; },
+      show: function (name, cls) { var el = this.q(name); el.setAttribute("opacity", "1"); el.classList.remove("d0101-hide"); if (cls) el.classList.add(cls); return el; },
+      hide: function (name) { var el = this.q(name); el.setAttribute("opacity", "0"); return el; },
+      action: function (text, fn) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "d0101-action"; b.textContent = text;
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (gen === d0101Gen && d0101Root === root && !b.disabled) fn(b);
+        });
+        root.querySelector(".d0101-actions").appendChild(b);
+        return b;
+      }
+    };
+    v.at(duration || 6200, d0101StopAll);
+    return v;
+  }
+
+
+  function d0101G(name, content, hidden, initial) {
+    return '<g data-a="' + name + '" class="d0101-move"' + (hidden ? ' opacity="0"' : '') +
+      (initial ? ' style="transition:none;transform:' + initial + '"' : '') + '>' + content + '</g>';
+  }
+  function d0101Move(v, name, transform) {
+    var el=v.q(name);
+    el.style.transition="";
+    el.getBoundingClientRect();
+    el.style.transform=transform || "translate(0px,0px)";
+    return el;
+  }
+  function d0101Text(x,y,text,size,fill) {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#3b3046')+'">'+text+'</text>';
+  }
+  function d0101Spark(x,y,r) {
+    return '<path transform="translate('+x+' '+y+') scale('+(r||1)+')" d="M0 -10 Q2 -2 10 0 Q2 2 0 10 Q-2 2 -10 0 Q-2 -2 0 -10Z" fill="#fff8bd" stroke="#f4cb56" stroke-width="1"/>';
+  }
+  var D0101_RUN={};
+
+  function d0101At(x,y,content,s,rot){return '<g transform="translate('+x+' '+y+')'+(rot?' rotate('+rot+')':'')+' scale('+(s||1)+')">'+content+'</g>';}
+  function d0101Tr(x,y){return 'translate('+x+'px,'+y+'px)';}
+  function d0101Scale(cx,cy,sx,sy){return 'translate('+cx+'px,'+cy+'px) scale('+sx+','+(sy===undefined?sx:sy)+') translate('+(-cx)+'px,'+(-cy)+'px)';}
+  function d0101Rot(cx,cy,a){return 'translate('+cx+'px,'+cy+'px) rotate('+a+'deg) translate('+(-cx)+'px,'+(-cy)+'px)';}
+  function d0101Cloud(x,y,s,fill){return d0101At(x,y,'<path d="M-32 10 Q-43 -5 -24 -9 Q-20 -27 -3 -22 Q12 -36 23 -15 Q43 -13 39 10Z" fill="'+(fill||'#fff')+'"/>',s);}
+  function d0101Flower(x,y,s,color){
+    var p='';
+    for(var i=0;i<5;i++)p+='<ellipse cx="0" cy="-6" rx="4" ry="6" fill="'+(color||'#ffc1d2')+'" transform="rotate('+i*72+')"/>';
+    return d0101At(x,y,p+'<circle r="3.5" fill="#fff2a8"/>',s);
+  }
+  var nG=d0101G, nM=d0101Move, nT=d0101Text, nA=d0101At, nF=d0101Face;
+
+
+  D0101_RUN.d0101_postcard = function () {
+    var art=d0101Cloud(65,43,.8)+d0101Cloud(292,34,.65,'#fff5ed');
+    art+='<path d="M0 151 L72 83 L111 110 L194 48 L235 77 L255 67 L272 43 L310 90 L360 70 V240 H0Z" fill="#d5e4df" opacity=".65"/>';
+    art+='<path d="M100 157 L188 61 H211 L310 157Z" fill="#a9c5d9"/><path d="M188 61 H211 L241 95 L222 88 L210 101 L199 87 L181 100 L162 91Z" fill="#fff"/>';
+    art+='<path d="M0 155 Q90 132 180 153 T360 143 V240 H0Z" fill="#faf7ec"/><path d="M0 198 Q160 174 360 200 V240 H0Z" fill="#e7dfc8"/>';
+    var kadomatsu='<path d="M-13 0 L-16 -29 M0 0 V-44 M13 0 L17 -32" stroke="#6fa66e" stroke-width="12"/><path d="M-20 -29 L-10 -34 M-6 -44 L6 -49 M11 -32 L23 -37" stroke="#d6edb0" stroke-width="3"/><path d="M-25 -20 Q-30 -43 -43 -37 Q-30 -15 -16 -10 M22 -19 Q30 -44 44 -38 Q37 -15 19 -8" fill="#3e8061"/><path d="M-22 -15 H22 L15 9 H-15Z" fill="#c9915d" stroke="#a87449" stroke-width="2"/><path d="M-20 -8 H20 M-17 2 H17" stroke="#f2d7a0" stroke-width="3"/>';
+    art+=nA(28,207,kadomatsu,.8)+nA(337,210,kadomatsu,.8);
+    var card='<path d="M-15 27 L-20 43 H-8 M15 27 L20 43 H32" fill="none" stroke="#785b55" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M-33 -2 L-46 -13 M33 0 L46 -12" stroke="#785b55" stroke-width="4" stroke-linecap="round"/>'+
+      '<rect x="-35" y="-43" width="70" height="76" rx="5" fill="#fffdf5" stroke="#c9a47c" stroke-width="2.5"/>'+
+      '<path d="M-32 -40 H32 V-20 H-32Z" fill="#e97770"/><rect x="13" y="-37" width="15" height="16" fill="#fff0bd" stroke="#fff" stroke-width="2"/>'+
+      nT(-10,-25,"2027",12,"#fff")+nF(0,-3,.85)+nT(0,24,"謹賀新年",12,"#b94f4c");
+    art+=nA(75,157,nG("card",'<g class="d0101-walk" data-walk="1">'+card+'</g>'));
+    var mailbox='<path d="M-15 45 V61 H-27 M15 45 V61 H27" fill="none" stroke="#5b4650" stroke-width="6" stroke-linecap="round"/>'+
+      '<rect x="-31" y="-43" width="62" height="91" rx="8" fill="#df5b56" stroke="#b64448" stroke-width="3"/>'+
+      '<path d="M-39 -39 Q-35 -62 0 -63 Q35 -62 39 -39Z" fill="#ed7164" stroke="#b64448" stroke-width="3"/>'+
+      '<rect x="-22" y="-29" width="44" height="11" rx="3" fill="#593d43"/>'+
+      nT(0,0,"〒",23,"#fff4df")+nF(0,20,.7)+'<rect x="-35" y="41" width="70" height="9" rx="3" fill="#b64448"/>';
+    art+=nA(289,153,nG("mailbox",mailbox));
+    art+=nG("sweat",'<path d="M111 102 Q103 114 111 117 Q119 114 111 102Z" fill="#79c4e8"/>',true);
+    art+=nG("hearts",'<path d="M180 80 C150 60 163 39 180 54 C197 39 210 60 180 80Z" fill="#ef8d91"/>'+d0101Spark(136,65,.7)+d0101Spark(225,61,.8),true);
+    art+=nG("banner",'<rect x="65" y="10" width="230" height="27" rx="13" fill="#fffdf5"/>'+nT(180,29,"2027年もよろしくね！",15,"#b94f4c"),true);
+    var v=d0101Scene("d0101_postcard",art,"新しい年の朝、年賀状が自分の足で郵便ポストへ向かっています。",7200,"#dceff1");
+    d0101Sound([392,523,659]);
+    v.at(1200,function(){nM(v,"card",d0101Tr(70,0));v.say(1,"てくてく、てくてく。冬の道を一生懸命歩いています。");d0101Sound([440,440,494]);});
+    v.at(2500,function(){nM(v,"card",d0101Tr(70,5));v.show("sweat");nM(v,"sweat",d0101Tr(65,0));v.root.querySelector(".d0101-walk").classList.remove("d0101-walk");v.say(2,"年賀状「あと少しなのに、足がつかれちゃった……」。");d0101Sound([392,349]);});
+    v.at(3700,function(){nM(v,"mailbox",d0101Tr(-40,0));v.hide("sweat");v.say(3,"すると、ポストのほうから歩いてきてくれました！");d0101Sound([523,587,659]);});
+    v.at(5000,function(){
+      nM(v,"card",d0101Rot(0,0,-12));
+      v.q("card").style.transform="translate(70px,5px) rotate(-12deg)";
+      nM(v,"mailbox",d0101Tr(-40,0)+" rotate(8deg)");
+      v.show("hearts");v.show("banner");
+      v.say(4,"出会ったところで、ぺこり。年賀状「あけましておめでとうございます！」");
+      d0101Sound([523,659,784,1047]);
+    });
+  };
+
+  D0101_RUN.d0101_eraser = function () {
+    var art='<rect y="0" width="360" height="240" fill="#d7b797"/><path d="M0 40 H360 M0 120 H360 M0 200 H360" stroke="#c8a583" stroke-width="3"/>';
+    art+='<rect x="20" y="15" width="320" height="213" rx="9" fill="#fffdf3" stroke="#e4d9bf" stroke-width="2"/>';
+    for(var i=0;i<8;i++)art+='<path d="M53 '+(43+i*23)+' H326" stroke="#dce8ed" stroke-width="1.5"/>';
+    art+='<path d="M47 17 V226" stroke="#efb8b5" stroke-width="2"/>';
+    for(var j=0;j<6;j++)art+='<circle cx="31" cy="'+(33+j*35)+'" r="5" fill="#bca082" stroke="#d8c4ac" stroke-width="2"/>';
+    var doodle='<path d="M-23 22 Q-34 -5 -19 -25 L-28 -38 L-7 -31 Q0 -36 9 -30 L27 -39 L23 -21 Q37 0 24 23 Q0 35 -23 22Z" fill="#fffdf3" stroke="#596582" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M-24 0 L-39 -8 M24 0 L39 8 M-12 26 L-15 36 M12 26 L16 36" fill="none" stroke="#596582" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="-9" cy="-8" r="3" fill="#596582"/><circle cx="10" cy="-8" r="3" fill="#596582"/><path d="M-6 7 Q0 0 6 7" fill="none" stroke="#596582" stroke-width="2.5"/>';
+    art+=nA(255,137,nG("doodle",doodle));
+    var eraser='<ellipse cx="0" cy="30" rx="40" ry="7" fill="#e8dfcc"/>'+
+      '<path d="M-34 -21 L23 -29 L38 -15 V22 L-21 30 L-36 16Z" fill="#f5a9b5" stroke="#c87f90" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<path d="M-34 -21 L23 -29 L38 -15 L-21 -7Z" fill="#ffd0d5"/>'+
+      '<path d="M5 -27 L23 -29 L38 -15 V22 L8 26Z" fill="#8eb9dc" stroke="#709cbc" stroke-width="2"/>'+
+      '<path d="M5 -27 L-2 -10 L8 -10 L8 26 L-3 -9" fill="none" stroke="#eee" opacity="0"/>'+
+      nF(-10,7,.8)+'<path d="M-22 29 V38 M15 26 V37" stroke="#a96d7b" stroke-width="5" stroke-linecap="round"/>';
+    art+=nA(91,139,nG("eraser",eraser));
+    art+=nA(284,45,nA(0,0,'<path d="M-30 -7 H30 V7 H-30 L-43 0Z" fill="#f6cd70" stroke="#b99a50" stroke-width="1.5"/><path d="M-30 -7 L-43 0 L-30 7Z" fill="#f4e3c3"/><path d="M-39 -3 L-43 0 L-39 3Z" fill="#555"/><rect x="30" y="-7" width="12" height="14" fill="#eda0a5"/>',.85,-18));
+    art+=nA(104,48,nG("question",nT(0,0,"……",24,"#596582"),true));
+    art+=nG("blanket",'<path d="M143 181 Q180 158 218 178 Q238 190 225 207 H143Z" fill="#a9c9eb" stroke="#739bc3" stroke-width="2"/><path d="M150 187 Q180 179 222 190 M148 197 H225" stroke="#e4f0ff" stroke-width="3" fill="none"/>',true);
+    art+=nG("zzz",nT(215,111,"z",15,"#7d89ab")+nT(229,96,"Z",19,"#7d89ab")+nT(246,78,"Z",23,"#7d89ab"),true);
+    art+=nG("note",nT(180,222,"このらくがきは、のこしておこう。",13,"#7b7590"),true);
+    var v=d0101Scene("d0101_eraser",art,"ノートの上で、消しゴムが鉛筆のらくがきに近づいています。",7200,"#d7b797");
+    v.at(1200,function(){
+      nM(v,"eraser",d0101Tr(65,0));nM(v,"doodle","translate(40px,-66px) rotate(12deg)");
+      v.say(1,"らくがき「消されるのはいやだ！」と、するりと逃げ出しました。");d0101Sound([659,784,880]);
+    });
+    v.at(2500,function(){
+      nM(v,"eraser",d0101Tr(65,-52));nM(v,"doodle",d0101Tr(-170,40));
+      v.say(2,"消しゴムが追いかけると、らくがきは反対側へ。ノートの上をおいかけっこ！");d0101Sound([587,494,587,494]);
+    });
+    v.at(3800,function(){
+      nM(v,"eraser",d0101Tr(55,5));nM(v,"doodle",d0101Tr(-160,40));v.show("question");
+      v.say(3,"消しゴム「ちがうよ。きみを消すつもりはないんだ」。");d0101Sound([440,523]);
+    });
+    v.at(5000,function(){
+      v.hide("question");
+      nM(v,"eraser",d0101Tr(20,27)+" rotate(-8deg)");
+      nM(v,"doodle","translate(-75px,18px) rotate(-65deg)");
+      v.show("blanket");nM(v,"blanket",d0101Tr(0,-12));v.show("zzz");v.show("note");
+      v.say(4,"消しゴムは、らくがきの枕になりました。ノートの上で、ふたりは仲良くお休みです。");
+      d0101Sound([523,440,392,523],"sine");
+    });
+  };
+
+  D0101_RUN.d0101_pancake = function () {
+    var art='';
+    for(var y=0;y<4;y++)for(var x=0;x<9;x++)art+='<rect x="'+(x*40+2)+'" y="'+(y*40+2)+'" width="36" height="36" rx="3" fill="'+((x+y)%2?'#fff4df':'#fcebd2')+'"/>';
+    art+='<rect y="164" width="360" height="76" fill="#b98b70"/><rect y="160" width="360" height="10" fill="#e3c09b"/>';
+    art+='<rect x="16" y="174" width="155" height="55" rx="8" fill="#8f9ca8"/><circle cx="43" cy="213" r="7" fill="#465365"/><circle cx="140" cy="213" r="7" fill="#465365"/>';
+    var bear='<circle cx="-34" cy="-45" r="14" fill="#95684e"/><circle cx="34" cy="-45" r="14" fill="#95684e"/><circle cx="-34" cy="-45" r="7" fill="#d9ae8c"/><circle cx="34" cy="-45" r="7" fill="#d9ae8c"/>'+
+      '<path d="M-37 24 Q-48 91 -40 103 H42 Q50 72 35 24Z" fill="#ad7d5e"/><path d="M-23 35 H23 L29 102 H-29Z" fill="#fffaf0"/><path d="M-17 35 L-15 19 M17 35 L15 19" stroke="#fffaf0" stroke-width="5"/>'+
+      '<circle cx="0" cy="-12" r="40" fill="#b78965"/><ellipse cx="0" cy="4" rx="18" ry="13" fill="#f2d9bc"/>'+
+      nF(0,-18,.9)+'<ellipse cx="0" cy="-1" rx="6" ry="4" fill="#513d37"/>'+
+      '<path d="M-25 -44 Q-43 -61 -23 -70 Q-18 -91 0 -80 Q20 -94 27 -72 Q46 -65 27 -44Z" fill="#fff" stroke="#e7dece" stroke-width="2"/>';
+    art+=nA(270,130,nG("bear",bear));
+    art+='<path d="M31 184 H153 Q149 207 124 211 H57 Q35 204 31 184Z" fill="#465365" stroke="#354150" stroke-width="3"/><path d="M153 187 H194" stroke="#465365" stroke-width="11" stroke-linecap="round"/><ellipse cx="92" cy="184" rx="61" ry="10" fill="#657383"/>';
+    function pancake(face){
+      return '<path d="M-34 -3 Q-36 13 -25 16 Q0 25 27 15 Q37 10 34 -3Z" fill="#c9853e" stroke="#ad6b30" stroke-width="2"/><ellipse cx="0" cy="-3" rx="35" ry="12" fill="#f5c875" stroke="#dba04e" stroke-width="2"/><rect x="-7" y="-12" width="14" height="9" rx="2" fill="#fff1a8"/>'+(face?nF(0,7,.48):'');
+    }
+    art+=nA(92,169,nG("cake2",pancake(false),true,"translate(0px,-20px)"));
+    art+=nA(92,164,nG("cake",pancake(true)));
+    art+=nG("syrup",'<path d="M239 47 Q250 37 270 39 Q294 36 302 49 L298 59 Q293 65 291 54 L282 57 Q280 74 274 72 Q269 69 270 56 L253 56 Q248 68 244 59Z" fill="#a96232"/><circle cx="270" cy="34" r="7" fill="#e75d68"/><path d="M270 28 Q275 20 281 22" fill="none" stroke="#5d9959" stroke-width="3"/>',true);
+    art+=nG("trails",'<path d="M106 132 Q126 45 204 40" fill="none" stroke="#c99b70" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>',true);
+    art+=nG("hearts",d0101Spark(215,70,.9)+d0101Spark(329,72,1)+d0101Spark(318,29,.65),true);
+    art+=nG("steam",'<g class="d0101-flow" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M76 143 Q67 131 77 120"/><path d="M104 141 Q96 128 106 115"/></g>');
+    var v=d0101Scene("d0101_pancake",art,"クマのコックさんが、ホットケーキを焼いています。",7200,"#fff4df");
+    d0101Noise(.5,.035,1800);
+    v.at(1100,function(){
+      v.hide("steam");nM(v,"cake","translate(0px,-30px) scale(1,.65)");
+      v.say(1,"ホットケーキ「自分で返ります！」——よいしょっ！");d0101Sound([330,440,554]);
+    });
+    v.at(2200,function(){
+      nM(v,"cake","translate(82px,-113px) rotate(180deg)");v.show("trails");
+      v.say(2,"勢いがよすぎて、フライパンから大きく飛び出してしまいました！");d0101Sound([554,659,880,740]);
+    });
+    v.at(3500,function(){
+      nM(v,"cake","translate(178px,-111px) rotate(360deg)");v.hide("trails");
+      nM(v,"bear","translate(0px,4px)");
+      v.say(3,"ぽふっ。ホットケーキは、クマのコック帽の上に着地しました。");d0101Sound([294,392]);
+    });
+    v.at(4500,function(){
+      v.show("cake2");nM(v,"cake2",d0101Tr(178,-141));nM(v,"bear",d0101Tr(0,0));
+    });
+    v.at(5300,function(){
+      v.show("syrup");nM(v,"syrup",d0101Tr(0,-20));v.show("hearts");
+      v.say(4,"クマ「今年は、ホットケーキ帽子が流行る気がするね！」");d0101Sound([523,659,784,1047]);
+    });
+  };
+
+  D0101_RUN.d0101_chest = function () {
+    var art='<path d="M0 0 H360 V185 H0Z" fill="#d9c4e8"/>';
+    for(var i=0;i<6;i++)art+='<path d="M'+(i*70-10)+' 0 V180" stroke="#cbb4dd" stroke-width="18"/>';
+    art+='<rect y="185" width="360" height="55" fill="#a98578"/><path d="M0 187 H360 M0 215 H360" stroke="#947164" stroke-width="3"/>';
+    art+='<ellipse cx="215" cy="207" rx="105" ry="13" fill="#8e6c67" opacity=".5"/>';
+    art+=nG("glow",'<path d="M145 121 L95 15 H335 L282 121Z" fill="#fff4ba" opacity=".65"/>',true);
+    var inside='<ellipse cx="216" cy="119" rx="73" ry="23" fill="#67465c"/><path d="M149 119 Q216 94 283 119 V133 H149Z" fill="#493748"/>';
+    art+=inside;
+    var feather='<path d="M0 36 Q-8 -5 9 -40" fill="none" stroke="#fff6df" stroke-width="3"/><path d="M-2 18 Q-30 -2 12 -45 Q35 -10 1 22Z" fill="#ffb8cf" stroke="#e58eaf" stroke-width="2"/><path d="M0 3 L-10 -7 M3 -12 L15 -25 M2 -4 L15 -13" stroke="#fff0f5" stroke-width="2"/>';
+    art+=nA(216,111,nG("feather",feather,true));
+    art+=nA(0,0,nG("lid",'<path d="M141 117 V99 Q141 61 183 57 H248 Q291 61 291 99 V117Z" fill="#c88d57" stroke="#885d43" stroke-width="3"/><path d="M164 61 V117 M267 61 V117" stroke="#f2cf79" stroke-width="13"/><path d="M143 105 H289" stroke="#f2cf79" stroke-width="7"/>'));
+    var body='<path d="M143 119 H289 L281 201 H151Z" fill="#b67b4e" stroke="#885d43" stroke-width="3"/><path d="M164 120 L165 200 M267 120 L265 200 M148 190 H283" fill="none" stroke="#edc66f" stroke-width="12"/>'+
+      '<path d="M149 143 H283 M151 169 H281" stroke="#9e6744" stroke-width="2"/>';
+    art+=nG("chest",body);
+    art+=nG("calm",nF(216,154,1.15));
+    art+=nG("laugh",'<path d="M197 151 Q203 143 209 151 M223 151 Q229 143 235 151" fill="none" stroke="#493748" stroke-width="3" stroke-linecap="round"/><path d="M204 160 Q216 181 229 160Z" fill="#653f4c"/><ellipse cx="191" cy="161" rx="6" ry="3" fill="#f2a1a1"/><ellipse cx="241" cy="161" rx="6" ry="3" fill="#f2a1a1"/>',true);
+    art+=nG("lock",'<path d="M207 119 V111 Q207 99 216 99 Q225 99 225 111 V119" fill="none" stroke="#e8e0ca" stroke-width="5"/><rect x="202" y="116" width="28" height="23" rx="5" fill="#ffe599" stroke="#b58e43" stroke-width="2"/><circle cx="216" cy="124" r="3" fill="#665044"/><path d="M216 125 V132" stroke="#665044" stroke-width="3"/>');
+    var key='<circle cx="-28" cy="0" r="17" fill="#f6d77e" stroke="#b58e43" stroke-width="3"/><circle cx="-28" cy="0" r="9" fill="#d9c4e8"/><path d="M-11 0 H31 V13 H22 V4 H13 V11 H5 V4" fill="#f6d77e" stroke="#b58e43" stroke-width="3" stroke-linejoin="round"/>'+nF(-28,-1,.25);
+    // The key's face sits over its inner ring.
+    key=key.replace('fill="#d9c4e8"','fill="#ffe9a8"');
+    art+=nA(77,126,nG("key",'<g class="d0101-bob">'+key+'</g>'));
+    art+=nG("giggles",nT(290,45,"あはは！",22,"#79557e")+nT(105,63,"くすぐったい！",16,"#79557e"),true);
+    art+=nG("giggle2",nT(105,181,"あははっ！",18,"#684576"),true);
+    var v=d0101Scene("d0101_chest",art,"小さな鍵が、宝箱を開けようとしています。",7600,"#d9c4e8");
+    var done=false, giggled=false;
+    function tickle(){
+      if(giggled)return;giggled=true;
+      nM(v,"key",d0101Tr(103,0));
+      v.hide("calm");v.show("laugh");v.show("giggles");
+      nM(v,"chest",d0101Rot(216,160,-5));
+      v.say(1,"鍵が鍵穴にさわると……宝箱「あはは！そこは、くすぐったい！」");
+      d0101Sound([784,880,784,988,880]);
+    }
+    var button=v.action("宝箱をくすぐる",function(){tickle();button.disabled=true;});
+    v.at(1400,function(){tickle();button.disabled=true;});
+    v.at(3100,function(){
+      nM(v,"chest",d0101Tr(0,0));v.hide("giggles");
+      nM(v,"lock","translate(-8px,-65px) rotate(-35deg)");nM(v,"key",d0101Tr(0,4));
+      v.say(2,"笑いすぎて、南京錠がぴょんと外れてしまいました！");d0101Sound([392,587,784]);
+    });
+    v.at(4000,function(){
+      v.hide("lock");nM(v,"lid","translate(0px,-5px) "+d0101Rot(216,117,-15));
+      // Open the lid backward behind the reward by flattening it.
+      nM(v,"lid",d0101Scale(216,117,1,-.15));
+      v.show("glow");v.show("feather");nM(v,"feather",d0101Tr(0,-48));
+      v.say(3,"宝箱の中から出てきたのは、ふわふわの羽根でした。");d0101Sound([523,659,784],"sine");
+    });
+    v.at(4900,function(){
+      done=true;nM(v,"feather","translate(-132px,-9px) rotate(-65deg)");
+      nM(v,"key","translate(-5px,8px) rotate(-18deg)");
+      v.show("giggle2");v.hide("laugh");v.show("calm");
+      v.say(4,"今度は宝箱が鍵をくすぐります。宝箱「お返しだよ！」");d0101Sound([880,988,880,1175]);
+    });
+  };
+
+  D0101_RUN.d0101_map = function () {
+    var art=d0101Cloud(55,40,.8)+d0101Cloud(300,35,.7);
+    art+='<path d="M0 154 Q80 124 170 151 T360 139 V240 H0Z" fill="#b4dda3"/>';
+    art+=nG("distance",'<path d="M147 153 Q151 117 173 119 Q180 91 201 95 Q222 84 238 114 Q266 115 270 153Z" fill="#c4e8ee" opacity=".7"/>'+
+      '<path d="M128 174 Q180 143 232 171 V240 H128Z" fill="#79c5dc"/><path d="M145 184 H171 M183 204 H214 M150 222 H179" stroke="#d5f4f5" stroke-width="3" stroke-linecap="round"/>');
+    var tree='<path d="M-9 48 L-6 -10 H8 L12 48Z" fill="#a77955"/><circle cx="-24" cy="-17" r="27" fill="#6eae70"/><circle cx="22" cy="-18" r="28" fill="#78b778"/><circle cx="0" cy="-39" r="31" fill="#86c783"/>'+
+      '<circle cx="-23" cy="-15" r="7" fill="#f18b79"/><circle cx="17" cy="-37" r="7" fill="#f6a05f"/><circle cx="25" cy="-6" r="7" fill="#f18b79"/><circle cx="0" cy="-10" r="7" fill="#f6a05f"/>';
+    art+=nA(301,159,nG("tree",tree));
+    var mouse='<circle cx="-15" cy="-20" r="13" fill="#b5adbb" stroke="#8c8398" stroke-width="2"/><circle cx="15" cy="-20" r="13" fill="#b5adbb" stroke="#8c8398" stroke-width="2"/><circle cx="-15" cy="-20" r="6" fill="#f2c4ce"/><circle cx="15" cy="-20" r="6" fill="#f2c4ce"/>'+
+      '<path d="M-20 23 Q-48 26 -39 5" fill="none" stroke="#a492a7" stroke-width="4"/><ellipse cx="0" cy="10" rx="22" ry="26" fill="#c4bccb"/><ellipse cx="0" cy="-5" rx="23" ry="21" fill="#cfc7d4"/>'+nF(0,-6,.65)+'<ellipse cx="-12" cy="34" rx="10" ry="5" fill="#a99caf"/><ellipse cx="12" cy="34" rx="10" ry="5" fill="#a99caf"/>';
+    art+=nA(65,177,nG("mouse",mouse));
+    var full='<path d="M105 66 L151 52 L211 66 L267 51 V176 L211 190 L151 175 L105 188Z" fill="#fff1c9" stroke="#c9aa73" stroke-width="2.5"/>'+
+      '<path d="M151 52 L211 66 V190 L151 175Z" fill="#f4dfb0"/>'+
+      '<path d="M183 61 Q167 91 189 112 T181 181" fill="none" stroke="#8acbdc" stroke-width="12"/>'+
+      '<path d="M124 157 Q139 119 158 139 T208 119 T246 88" fill="none" stroke="#b77d65" stroke-width="3" stroke-dasharray="5 5"/>'+
+      '<circle cx="124" cy="157" r="6" fill="#8d7ba8"/><circle cx="246" cy="87" r="10" fill="#7cad70"/>'+
+      '<path d="M151 52 V175 M211 66 V190" stroke="#d5bb8d" stroke-width="1.5"/>'+nT(137,79,"地図",13,"#8e7150");
+    art+=nG("full",full,true,"translate(0px,12px)");
+    art+=nA(96,183,nG("small",'<path d="M-18 -10 L0 -15 L18 -9 V15 L0 10 L-18 15Z" fill="#fff1c9" stroke="#c9aa73" stroke-width="2"/>'));
+    art+=nG("folded",'<path d="M158 72 L211 60 V184 L158 176Z" fill="#fff1c9" stroke="#c9aa73" stroke-width="2.5"/><circle cx="174" cy="151" r="6" fill="#8d7ba8"/><circle cx="194" cy="139" r="9" fill="#7cad70"/><path d="M180 148 L185 143" stroke="#b77d65" stroke-width="3"/>',true);
+    art+=nG("apple",'<path d="M0 -10 C-23 -23 -25 16 -7 17 Q0 14 7 17 C25 16 23 -23 0 -10Z" fill="#ed8275"/><path d="M0 -10 Q0 -20 5 -22" stroke="#805c43" stroke-width="3"/><path d="M2 -15 Q13 -24 16 -14 Q8 -9 2 -15Z" fill="#6ba66b"/>',true);
+    art+=nG("sparkle",d0101Spark(180,39,1.2)+d0101Spark(91,112,.8)+d0101Spark(274,111,1),true);
+    var v=d0101Scene("d0101_map",art,"向こう岸に、おいしそうな果物の木が見えます。",7200,"#dff1fa");
+    v.at(1100,function(){
+      v.hide("small");v.show("full");nM(v,"full",d0101Tr(0,0));
+      v.say(1,"ネズミが地図を開きました。果物の木までは、とても遠い道のりです。");d0101Noise(.45,.035,1500);
+    });
+    v.at(2700,function(){
+      nM(v,"full",d0101Scale(186,120,.35,1));
+      v.say(2,"ネズミ「それなら、地図をたたんじゃおう」。");d0101Sound([659,523,392]);
+    });
+    v.at(3450,function(){
+      v.hide("full");v.show("folded");v.show("sparkle");
+      nM(v,"tree",d0101Tr(-173,-1));v.hide("distance");
+      v.say(3,"地図と一緒に、景色まですいっと折りたたまれました！");d0101Sound([392,523,659,1047],"sine");
+    });
+    v.at(5000,function(){
+      v.hide("folded");v.hide("sparkle");
+      v.show("apple");nM(v,"apple",d0101Tr(98,177));
+      nM(v,"tree",d0101Tr(-130,-5));
+      v.say(4,"果物の木がすぐ目の前に！ネズミ「ショートカット成功！」");d0101Sound([523,659,784]);
+    });
+  };
+
+  D0101_RUN.d0101_vacuum = function () {
+    var art='<rect width="360" height="137" fill="#f5e3dc"/><rect y="137" width="360" height="103" fill="#dfc09d"/>';
+    for(var i=0;i<5;i++)art+='<path d="M0 '+(145+i*23)+' H360" stroke="#cfae8c" stroke-width="2"/>';
+    art+='<rect x="25" y="24" width="93" height="76" rx="6" fill="#cce8ef" stroke="#fff8ed" stroke-width="7"/><path d="M71 24 V100 M25 62 H118" stroke="#fff8ed" stroke-width="5"/>';
+    art+='<path d="M235 137 V91 Q235 72 257 72 H326 Q346 72 346 92 V137Z" fill="#8da7b7"/><rect x="226" y="102" width="128" height="42" rx="12" fill="#a5bdca"/><path d="M239 144 V157 M340 144 V157" stroke="#806957" stroke-width="7"/>';
+    art+='<ellipse cx="179" cy="193" rx="151" ry="40" fill="#b7c9b0"/><ellipse cx="179" cy="193" rx="137" ry="32" fill="none" stroke="#dce6cc" stroke-width="3" stroke-dasharray="7 6"/>';
+    var vac='<ellipse cx="0" cy="13" rx="53" ry="20" fill="#75828d"/><path d="M-53 0 V13 Q0 39 53 13 V0Z" fill="#596775"/>'+
+      '<ellipse cx="0" cy="0" rx="53" ry="23" fill="#f6f3e9" stroke="#a3adb0" stroke-width="2"/>'+
+      '<ellipse cx="0" cy="-5" rx="17" ry="8" fill="#b8c8ce"/><circle cx="0" cy="-6" r="4" fill="#7bc6ad"/>'+nF(0,9,.65)+
+      '<path d="M-49 15 L-65 23 M-49 15 L-61 10 M49 15 L65 23 M49 15 L61 10" stroke="#596775" stroke-width="3" stroke-linecap="round"/>';
+    art+=nA(104,177,nG("vac",vac));
+    function dust(color,s){
+      var p='';
+      for(var k=0;k<12;k++){
+        var a=k*Math.PI/6, x=Math.cos(a)*(k%2?17:22),y=Math.sin(a)*(k%2?17:22);
+        p+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }
+      return '<g transform="scale('+(s||1)+')"><path d="'+p+'Z" fill="'+color+'" stroke="#81798d" stroke-width="1.5" stroke-linejoin="round"/>'+nF(0,0,.52)+'</g>';
+    }
+    var positions=[[218,181],[263,198],[303,172]];
+    var colors=["#aaa0b8","#c1b4c9","#9d94ad"];
+    for(var d=0;d<3;d++)art+=nA(positions[d][0],positions[d][1],nG("dust"+d,'<g class="d0101-walk">'+dust(colors[d],d===1?.8:1)+'</g>'));
+    art+=nG("alarm",nT(104,130,"！",28,"#d66f70"),true);
+    art+=nG("hearts",'<path d="M180 70 C157 53 169 38 180 50 C192 38 204 53 180 70Z" fill="#ee96a5"/>'+d0101Spark(125,100,.8)+d0101Spark(239,91,.9),true);
+    var v=d0101Scene("d0101_vacuum",art,"お掃除ロボットが、部屋のすみにいるほこりを見つけました。",7400,"#f5e3dc");
+    v.at(1100,function(){nM(v,"vac",d0101Tr(43,0));v.say(1,"ウィーン。お掃除ロボットが近づくと、ほこりたちがぴょこっと立ち上がりました。");d0101Sound([196,220,247],"sine");});
+    v.at(2400,function(){
+      nM(v,"vac",d0101Tr(154,-5));
+      nM(v,"dust0",d0101Tr(-139,2));nM(v,"dust1",d0101Tr(-155,-4));nM(v,"dust2",d0101Tr(-127,9));
+      v.show("alarm");nM(v,"alarm",d0101Tr(154,-5));
+      v.say(2,"あれれ？ほこりたちのほうが迫ってきて、お掃除ロボットが逃げています！");d0101Sound([784,659,784,587]);
+    });
+    v.at(3900,function(){
+      v.hide("alarm");v.show("hearts");
+      nM(v,"vac",d0101Tr(76,0));
+      nM(v,"dust0",d0101Tr(-70,-8));nM(v,"dust1",d0101Tr(-70,-10));nM(v,"dust2",d0101Tr(-60,-8));
+      v.say(3,"ほこり「怖がらないで。私たちも一緒に遊びたいだけなんだよ」。");d0101Sound([440,523,587],"sine");
+    });
+    v.at(5300,function(){
+      nM(v,"dust0",d0101Tr(-65,-36));
+      nM(v,"dust1",d0101Tr(-83,-65));
+      nM(v,"dust2",d0101Tr(-96,-27));
+      v.say(4,"ほこりたちがロボットに乗って出発！今度は一緒に、部屋じゅうをパトロールします。");d0101Sound([523,659,784,880]);
+    });
+    v.at(6100,function(){
+      nM(v,"vac",d0101Tr(126,5));
+      nM(v,"dust0",d0101Tr(-15,-31));
+      nM(v,"dust1",d0101Tr(-33,-60));
+      nM(v,"dust2",d0101Tr(-46,-22));
+    });
+  };
+
+
+  D0101_RUN.d0101_brush = function () {
+    var art='<rect x="12" y="10" width="336" height="220" rx="4" fill="#fffaf0" stroke="#e6d8bf" stroke-width="2"/>';
+    art+='<path d="M12 10 H348 V18 H12Z" fill="#b85d54"/><path d="M12 222 H348 V230 H12Z" fill="#b85d54"/>';
+    var sky='<defs><linearGradient id="d0101BrushSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c8b6"/><stop offset=".55" stop-color="#ffe7bf"/><stop offset="1" stop-color="#fff5dc"/></linearGradient></defs>';
+    art=sky+art;
+    art+=nG("wash",'<path d="M22 25 Q100 15 175 26 T338 23 L338 166 Q250 180 170 163 T22 171Z" fill="url(#d0101BrushSky)"/>',true);
+    art+=nG("sun",'<circle cx="180" cy="82" r="43" fill="#ffe0a0" opacity=".65"/><circle cx="180" cy="82" r="31" fill="#ee8b70"/>',true,"translate(0px,35px)");
+    art+=nG("mountain",'<path d="M74 181 L153 91 Q158 85 163 86 H194 Q200 86 205 93 L291 181Z" fill="#657f9c"/><path d="M153 91 Q158 85 163 86 H194 Q200 86 205 93 L226 119 L207 111 L194 124 L179 109 L164 123 L151 112 L134 119Z" fill="#fffaf0"/><path d="M192 124 L205 93 L291 181 H215Z" fill="#536d8c" opacity=".5"/>',true);
+    art+=nG("hills",'<path d="M18 183 Q76 145 137 174 Q205 153 252 169 Q301 157 342 174 V221 H18Z" fill="#8db59a"/><path d="M18 207 Q111 181 191 202 T342 191 V221 H18Z" fill="#5f987e"/>',true);
+    var branch='<path d="M20 61 Q70 55 100 31 M55 55 Q66 79 91 78 M74 45 L72 25" fill="none" stroke="#765b51" stroke-width="7" stroke-linecap="round"/>';
+    [[31,55],[49,44],[65,62],[83,33],[96,29],[91,77],[42,70],[72,24]].forEach(function(p,i){branch+=d0101Flower(p[0],p[1],.85,i%2?"#fff3e5":"#f3a9af");});
+    art+=nG("branch",branch,true);
+    var pine='<path d="M0 0 Q-5 -35 4 -73" fill="none" stroke="#80614c" stroke-width="9"/><path d="M-36 -45 Q-15 -60 0 -53 Q14 -76 32 -57 Q51 -53 43 -40 Q13 -30 -36 -45Z" fill="#367d68"/><path d="M-28 -68 Q-12 -85 4 -80 Q24 -94 35 -72 Q18 -60 -28 -68Z" fill="#438d70"/><path d="M-17 -27 Q1 -42 31 -34 Q44 -25 27 -18 Q0 -12 -17 -27Z" fill="#3d866b"/>';
+    art+=nA(309,211,nG("pine",pine,true));
+    art+=nG("seal",'<rect x="31" y="184" width="28" height="29" rx="3" fill="#c94f49"/>'+nT(45,204,"春",17,"#fff6df"),true);
+    art+=nG("year",nT(180,204,"2027",23,"#fff9e8"),true);
+    var brush='<path d="M-5 -95 Q0 -103 5 -95 L8 -18 H-8Z" fill="#a66c49" stroke="#805037" stroke-width="2"/><path d="M-2 -90 V-24" stroke="#d9a675" stroke-width="2"/>'+
+      '<rect x="-11" y="-23" width="22" height="13" rx="2" fill="#e0b968" stroke="#ad8740" stroke-width="1.5"/>'+
+      '<path d="M-11 -10 Q-15 13 0 31 Q15 12 11 -10Z" fill="#3e4150"/><path d="M-6 -6 Q-7 9 -2 17" fill="none" stroke="#77727b" stroke-width="2"/>';
+    art+=nA(65,100,nG("brush",nA(0,0,brush,.85,28)));
+    art+=nG("birds",'<g class="d0101-drift" fill="none" stroke="#665d70" stroke-width="2.5" stroke-linecap="round"><path d="M237 52 Q244 44 251 52 Q258 44 265 52 M274 70 Q279 64 284 70 Q290 64 296 70"/></g>',true);
+    
+    var v=d0101Scene("d0101_brush",art,"真っ白な紙の上に、大きな書き初めの筆が浮かびました。",7800,"#b88f78");
+    d0101Sound([392,440,523],"sine");
+    v.at(1100,function(){
+      nM(v,"brush","translate(212px,-15px) rotate(-8deg)");v.show("wash");
+      v.say(1,"ふわっと一筆。筆が通ったところに、朝の空の色が広がりました。");d0101Noise(.7,.04,900);
+    });
+    v.at(2500,function(){
+      nM(v,"brush","translate(116px,65px) rotate(15deg)");v.show("mountain","d0101-rise");
+      v.say(2,"すらすらと山を描くと、雪をかぶった富士山が現れました。");d0101Sound([440,523,587],"sine");
+    });
+    v.at(3900,function(){
+      nM(v,"brush","translate(190px,58px) rotate(-15deg)");
+      v.show("hills");v.show("pine");v.show("branch");v.show("sun");nM(v,"sun",d0101Tr(0,0));
+      v.say(3,"梅と松を描き添えると、絵の中からあたたかな日差しが差し込みました。");d0101Sound([523,587,659,784],"sine");
+    });
+    v.at(5500,function(){
+      nM(v,"brush","translate(237px,-35px) rotate(10deg)");
+      v.hide("brush");v.show("seal");v.show("year");v.show("birds");
+      v.say(4,"書き初めの完成！筆はハンコを押して、2027年の景色に仕上げました。");d0101Sound([392,523,659,784,1047],"sine");
+    });
+  };
+
+  D0101_RUN.d0101_barn = function () {
+    var art='<rect width="360" height="240" fill="#e5d8f0"/>';
+    for(var i=0;i<12;i++)art+='<path d="M'+(i*32)+' 0 V240" stroke="#ddcde9" stroke-width="14"/>';
+    art+='<rect y="192" width="360" height="48" fill="#b99580"/><path d="M0 192 H360" stroke="#9e7c6d" stroke-width="4"/>';
+    art+='<rect x="264" y="23" width="65" height="48" rx="3" fill="#fff5df" stroke="#b69b89" stroke-width="4"/><path d="M271 62 L287 42 L300 55 L310 46 L323 62Z" fill="#a8c49c"/>';
+    var cow='<ellipse cx="-17" cy="17" rx="5" ry="12" fill="#fff8e9"/><ellipse cx="17" cy="17" rx="5" ry="12" fill="#fff8e9"/>'+
+      '<ellipse cx="0" cy="3" rx="28" ry="18" fill="#fffaf0" stroke="#8e8177" stroke-width="2"/><path d="M-19 -10 Q-4 -15 -3 -2 Q-7 10 -21 5Z M12 8 Q25 1 25 13 Q15 21 10 15Z" fill="#6e6570"/>'+
+      '<path d="M-24 -32 L-30 -42 M-8 -33 L-3 -43" stroke="#e2c58c" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="-17" cy="-22" rx="17" ry="15" fill="#fffaf0" stroke="#8e8177" stroke-width="2"/><ellipse cx="-17" cy="-13" rx="13" ry="8" fill="#f2bcb5"/>'+
+      '<circle cx="-23" cy="-26" r="2" fill="#453b45"/><circle cx="-11" cy="-26" r="2" fill="#453b45"/><circle cx="-21" cy="-13" r="1.5" fill="#8e625e"/><circle cx="-13" cy="-13" r="1.5" fill="#8e625e"/>';
+    var sheep='<path d="M-11 10 V24 M11 10 V24" stroke="#706271" stroke-width="6" stroke-linecap="round"/>'+
+      '<g fill="#fffdf5" stroke="#e1d8ca" stroke-width="1.5"><circle cx="-14" cy="0" r="12"/><circle cx="-5" cy="-11" r="13"/><circle cx="11" cy="-9" r="13"/><circle cx="18" cy="4" r="11"/><circle cx="3" cy="10" r="13"/><circle cx="-10" cy="10" r="11"/></g>'+
+      '<ellipse cx="-20" cy="-3" rx="11" ry="13" fill="#756675"/><circle cx="-24" cy="-6" r="1.8" fill="#fff"/><circle cx="-16" cy="-6" r="1.8" fill="#fff"/>';
+    var pasture='<rect x="12" y="12" width="336" height="216" rx="12" fill="#ccecf7"/>'+d0101Cloud(64,48,.7)+d0101Cloud(289,39,.85)+'<circle cx="180" cy="43" r="23" fill="#fff2b4"/>'+
+      '<path d="M12 137 Q92 83 171 125 T348 111 V216 Q348 228 336 228 H24 Q12 228 12 216Z" fill="#a9d895"/>'+
+      '<path d="M12 174 Q172 139 348 168 V216 Q348 228 336 228 H24 Q12 228 12 216Z" fill="#86c67e"/>'+
+      '<path d="M85 151 V91 L133 57 L181 91 V151Z" fill="#d97e69" stroke="#ad5e51" stroke-width="2"/><path d="M76 94 L133 51 L190 94" fill="none" stroke="#fff0d1" stroke-width="8" stroke-linejoin="round"/>'+
+      '<rect x="113" y="103" width="40" height="48" fill="#a95c50" stroke="#fff0d1" stroke-width="3"/><path d="M113 103 L153 151 M153 103 L113 151" stroke="#fff0d1" stroke-width="3"/><circle cx="133" cy="82" r="9" fill="#fff0d1"/>'+
+      '<path d="M242 151 L251 83 H272 L282 151Z" fill="#f4e4bf" stroke="#bba17e" stroke-width="2"/><path d="M244 85 L261 67 L279 85Z" fill="#a87e69"/>'+
+      nA(261,88,'<g class="d0101-mill"><path d="M0 0 L-5 -39 H5Z M0 0 L39 -5 V5Z M0 0 L5 39 H-5Z M0 0 L-39 5 V-5Z" fill="#fff8e7" stroke="#bba17e" stroke-width="1.5"/><circle r="5" fill="#a87e69"/></g>');
+    for(var f=0;f<9;f++)pasture+='<path d="M'+(27+f*38)+' 145 V171" stroke="#fff0cc" stroke-width="5"/>';
+    pasture+='<path d="M18 153 Q180 143 342 153 M18 164 Q180 154 342 164" fill="none" stroke="#fff0cc" stroke-width="4"/>';
+    for(var k=0;k<12;k++)pasture+=d0101Flower(29+(k*67)%305,188+(k*17)%32,.43,k%2?"#fff5cb":"#ffcfda");
+    art+=nG("pasture",pasture,true,d0101Scale(180,139,.22,.2));
+
+    var dresser='<rect x="91" y="65" width="178" height="139" rx="6" fill="#b9855e" stroke="#8f6348" stroke-width="3"/><rect x="84" y="57" width="192" height="15" rx="4" fill="#d5a57a" stroke="#8f6348" stroke-width="2"/>'+
+      '<path d="M104 204 V218 H119 V204 M241 204 V218 H256 V204" fill="#8f6348"/>';
+    for(var j=0;j<3;j++){
+      var yy=77+j*40;
+      dresser+='<rect x="102" y="'+yy+'" width="156" height="34" rx="3" fill="'+(j===1?'#6d5045':'#c9976c')+'" stroke="#986c4e" stroke-width="2"/>';
+      if(j!==1)dresser+='<rect x="168" y="'+(yy+13)+'" width="24" height="7" rx="3" fill="#f3d79c"/>';
+    }
+    art+=nG("dresser",dresser);
+    art+=nA(180,132,nG("cow",cow,true,d0101Scale(0,0,.2)));
+    art+=nG("drawer",'<path d="M102 117 L88 147 H272 L258 117" fill="#8e6248"/><path d="M88 143 H272 L263 174 H97Z" fill="#d2a073" stroke="#8f6348" stroke-width="2"/><path d="M102 117 L116 139 H247 L258 117Z" fill="#97cb83"/><rect x="167" y="153" width="26" height="8" rx="4" fill="#f3d79c"/>');
+    // The drawer starts closed; its appearance changes when opened.
+    art+=nA(180,157,nG("sheep1",sheep,true,d0101Scale(0,0,.2)));
+    art+=nA(180,157,nG("sheep2",sheep,true,d0101Scale(0,0,.2)));
+    art+=nG("peek",'<path d="M150 126 Q180 114 211 126" fill="none" stroke="#b4e39b" stroke-width="4"/>',true);
+    var v=d0101Scene("d0101_barn",art,"部屋のタンスの真ん中の引き出しが、なぜか少し開いています。",7800,"#e5d8f0");
+    v.at(1200,function(){
+      nM(v,"drawer",d0101Tr(0,17));v.show("cow");nM(v,"cow",d0101Scale(0,0,.65));
+      v.say(1,"引き出しを開けると、小さな牛が「モー」と顔を出しました！");d0101Sound([262,294,262],"triangle");
+    });
+    v.at(2700,function(){
+      nM(v,"cow",d0101Tr(-100,65));v.show("sheep1");v.show("sheep2");
+      nM(v,"sheep1",d0101Tr(70,30));nM(v,"sheep2",d0101Tr(130,62));
+      v.say(2,"牛に続いて、羊たちも引き出しから出てきました。");d0101Sound([392,494,587,494]);
+    });
+    v.at(4300,function(){
+      v.hide("dresser");v.hide("drawer");v.show("pasture");
+      nM(v,"pasture",d0101Tr(0,0));
+      v.say(3,"引き出しの中の草原が、部屋いっぱいに広がっていきます！");d0101Sound([392,440,523,659,784],"sine");
+    });
+    v.at(5100,function(){
+      nM(v,"cow",d0101Tr(-65,59));nM(v,"sheep1",d0101Tr(25,24));nM(v,"sheep2",d0101Tr(110,52));
+      v.say(4,"赤い納屋と風車のある牧場が完成！牛「元のタンスは、どこだったかな？」");d0101Sound([523,587,659,784,1047]);
+    });
+  };
+
+  D0101_RUN.d0101_ssr_butterfly = function () {
+    var art='<defs><linearGradient id="d0101BSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172d59"/><stop offset=".55" stop-color="#315d78"/><stop offset="1" stop-color="#76a99e"/></linearGradient>'+
+      '<linearGradient id="d0101WingA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".45" stop-color="#f4a9c5"/><stop offset="1" stop-color="#9b8ce0"/></linearGradient>'+
+      '<linearGradient id="d0101WingB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f0df"/><stop offset=".55" stop-color="#79c7e5"/><stop offset="1" stop-color="#a69aed"/></linearGradient></defs>';
+    art+='<rect width="360" height="240" fill="url(#d0101BSky)"/>'+d0101Stars(36,"#fff4ce");
+    art+='<path d="M0 170 Q55 111 103 157 Q159 102 213 151 Q280 103 360 151 V240 H0Z" fill="#315e70"/>';
+    art+='<path d="M0 190 Q80 153 160 187 T360 177 V240 H0Z" fill="#23495e"/>';
+    var rays='<defs><radialGradient id="d0101BGlow"><stop offset="0" stop-color="#fff4c2" stop-opacity=".65"/><stop offset=".55" stop-color="#ffe4ed" stop-opacity=".23"/><stop offset="1" stop-color="#ffe4ed" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="112" r="170" fill="url(#d0101BGlow)"/>';
+    for(var r=0;r<12;r++){
+      rays+=nA(180,112,'<path d="M-4 -35 L0 -105 L4 -35Z" fill="#fff4c2" opacity=".24"/>',1,r*30);
+    }
+    for(var q=0;q<12;q++){
+      var angle=(q+.5)*Math.PI/6;
+      rays+=d0101Star(+(180+Math.cos(angle)*145).toFixed(1),+(112+Math.sin(angle)*98).toFixed(1),q%2?3:5,"#fff0bf","d0101-twinkle");
+    }
+    art+=nG("rays",rays,true);
+    art+=nG("halo",'<circle cx="180" cy="110" r="94" fill="#d4f5e5" opacity=".10"/><circle cx="180" cy="110" r="78" fill="none" stroke="#f7e6b2" stroke-width="1.5" opacity=".65"/><circle cx="180" cy="110" r="101" fill="none" stroke="#f7e6b2" stroke-width="1" stroke-dasharray="3 8" opacity=".6"/>',true);
+    art+='<path d="M180 240 Q174 207 180 174 M178 218 Q143 190 125 207 Q145 226 178 224 M179 211 Q211 183 231 196 Q215 218 179 222" fill="#72b39c" stroke="#4e907f" stroke-width="2"/>';
+    var left='<path d="M177 108 C151 70 123 20 78 29 C43 37 52 91 76 111 C91 125 126 124 177 119Z" fill="url(#d0101WingA)" stroke="#fff0bf" stroke-width="3"/>'+
+      '<path d="M175 119 C119 120 72 133 76 168 C81 207 117 204 139 179 C158 158 169 139 175 119Z" fill="url(#d0101WingB)" stroke="#fff0bf" stroke-width="3"/>'+
+      '<path d="M174 111 Q125 61 78 40 M174 113 Q119 91 64 83 M173 116 L83 111 M172 124 Q121 143 91 170 M172 126 L126 185" fill="none" stroke="#fff6d9" stroke-width="2" opacity=".85"/>'+
+      '<circle cx="77" cy="57" r="7" fill="#fff4cb"/><circle cx="66" cy="96" r="5" fill="#fff4cb"/><circle cx="105" cy="39" r="5" fill="#fff4cb"/>'+
+      '<path d="M111 153 L122 162 L111 176 L100 163Z" fill="#fff3c5" opacity=".9"/><circle cx="137" cy="174" r="4" fill="#fff4cb"/>';
+    art+=nG("butterfly",
+      '<g class="d0101-flap-l">'+left+'</g>'+
+      '<g class="d0101-flap-r"><g transform="translate(360 0) scale(-1 1)">'+left+'</g></g>'+
+      '<path d="M177 83 Q168 62 157 61 M183 83 Q192 62 204 60" fill="none" stroke="#fff0bf" stroke-width="2.5" stroke-linecap="round"/><circle cx="156" cy="60" r="3" fill="#fff0bf"/><circle cx="205" cy="59" r="3" fill="#fff0bf"/>'+
+      '<path d="M180 77 C168 80 170 139 180 153 C190 139 192 80 180 77Z" fill="#fff0c7" stroke="#d7b77e" stroke-width="1.5"/><circle cx="176" cy="91" r="1.8" fill="#594b60"/><circle cx="184" cy="91" r="1.8" fill="#594b60"/>',
+      true,d0101Scale(180,112,.08,.3));
+    art+=nG("cocoon",'<path d="M180 73 C204 91 207 145 180 166 C153 145 156 91 180 73Z" fill="#d8c99e" stroke="#fff0bf" stroke-width="2"/><path d="M164 99 Q180 108 196 98 M159 119 Q180 130 201 118 M162 140 Q180 149 197 137" fill="none" stroke="#a99e83" stroke-width="2"/><path d="M180 73 V49" stroke="#e5dfbb" stroke-width="2"/>');
+    var small='<path d="M0 0 Q-15 -17 -15 -2 Q-14 5 0 3 Q-12 14 -4 13 Q0 11 0 3 Q3 12 7 12 Q14 10 0 3 Q15 4 15 -3 Q14 -17 0 0Z" fill="#ffe9ae"/>';
+    var flock='';
+    [[39,56],[42,157],[315,48],[324,153],[65,211],[292,211]].forEach(function(p,i){
+      flock+=nA(p[0],p[1],nG("small"+i,'<g class="d0101-bob" style="animation-delay:-'+i*.23+'s">'+nA(0,0,small,i%2?.65:.9)+'</g>',false,d0101Tr(180-p[0],112-p[1])));
+    });
+    art+=nG("flock",flock,true);
+    var v=d0101Scene("d0101_ssr_butterfly",art,"静かな谷の真ん中で、金色のさなぎがほのかに光っています。",8200,"#172d59");
+    d0101Sound([330,392,494],"sine");
+    v.at(1200,function(){
+      v.q("cocoon").innerHTML+='<path d="M180 77 L173 99 L186 112 L173 130 L181 160" fill="none" stroke="#fff" stroke-width="4"/>';
+      v.show("halo");v.say(1,"さなぎに光の筋が走り、まわりにやわらかな輪が浮かびました。");d0101Sound([392,494,587,784],"sine");
+    });
+    v.at(2600,function(){
+      v.hide("cocoon");v.show("butterfly");
+      v.q("butterfly").classList.add("d0101-very-slow");
+      nM(v,"butterfly",d0101Tr(0,0));
+      v.say(2,"ステンドグラスのような羽を持つ、大きな蝶が飛び立ちました！");d0101Sound([440,554,659,880],"sine");
+    });
+    v.at(4500,function(){
+      v.show("rays");v.show("flock");
+      for(var i=0;i<6;i++){var el=v.q("small"+i);el.classList.add("d0101-very-slow");nM(v,"small"+i,d0101Tr(0,0));}
+      v.say(3,"羽を通り抜けた光が、谷全体をやさしい虹色に照らしています。");d0101Sound([523,659,784,988,1175],"sine");
+    });
+    v.at(5200,function(){
+      v.say(4,"小さな蝶たちも集まりました。光の蝶が舞う、夜の谷のお祭りです！");d0101Sound([659,784,880,1047,1319],"sine");
+      nM(v,"butterfly",d0101Tr(0,-9));
+    });
+    v.action("羽の輝きを見る",function(b){
+      b.disabled=true;
+      var sparks=d0101Spark(99,78,1)+d0101Spark(260,77,1.2)+d0101Spark(117,156,.8)+d0101Spark(246,155,.9);
+      v.q("halo").insertAdjacentHTML("beforeend",'<g class="d0101-twinkle">'+sparks+'</g>');
+      v.show("halo");d0101Sound([784,1047,1319],"sine");
+    });
+  };
+
+  D0101_RUN.d0101_ssr_dreams = function () {
+    var art='<defs><linearGradient id="d0101DreamSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17183f"/><stop offset="1" stop-color="#57417c"/></linearGradient><radialGradient id="d0101DreamGlow"><stop offset="0" stop-color="#fff4c7" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe4ab" stop-opacity=".35"/><stop offset="1" stop-color="#ffe4ab" stop-opacity="0"/></radialGradient></defs>';
+    art+='<rect width="360" height="240" fill="url(#d0101DreamSky)"/>'+d0101Stars(40,"#fff3d0");
+    art+='<path d="M0 190 Q90 168 180 187 T360 180 V240 H0Z" fill="#302957"/><path d="M0 215 Q180 190 360 215 V240 H0Z" fill="#40345f"/>';
+    var lanterns='<path d="M0 19 Q90 65 180 26 Q270 65 360 19" fill="none" stroke="#d3b48f" stroke-width="2"/>';
+    [[25,31],[65,40],[105,39],[145,32],[215,32],[255,39],[295,40],[335,31]].forEach(function(p,i){
+      lanterns+='<path d="M'+p[0]+' '+p[1]+' v8" stroke="#d3b48f"/>'+nA(p[0],p[1]+15,nG("lantern"+i,'<circle r="14" fill="url(#d0101DreamGlow)"/><rect x="-5" y="-8" width="10" height="16" rx="4" fill="'+(i%3===0?'#ffc5b2':i%3===1?'#ffe6a3':'#c5e6ef')+'"/><path d="M-4 -8 H4 M-4 8 H4" stroke="#9d755f" stroke-width="2"/>'));
+    });
+    art+=nG("lanterns",lanterns,true);
+    function stall(x,w,color,light){return nA(0,17,stallInner(x,w,color,light));}
+    function stallInner(x,w,color,light){
+      var h=x-w/2;
+      var s='<rect x="'+(h+5)+'" y="105" width="'+(w-10)+'" height="102" fill="#6d5487" stroke="#c5a3ba" stroke-width="2"/>';
+      s+='<path d="M'+(h-6)+' 111 L'+(h+8)+' 81 H'+(h+w-8)+' L'+(h+w+6)+' 111Z" fill="'+color+'" stroke="#f1d6b0" stroke-width="2"/>';
+      for(var j=0;j<5;j++){
+        var xx=h-6+j*(w+12)/5, ww=(w+12)/5;
+        if(j%2===0)s+='<path d="M'+(xx+10)+' 82 H'+(xx+ww+7)+' L'+(xx+ww)+' 111 H'+xx+'Z" fill="'+light+'"/>';
+        s+='<path d="M'+xx+' 110 Q'+(xx+ww/2)+' 125 '+(xx+ww)+' 110Z" fill="'+(j%2?color:light)+'"/>';
+      }
+      s+='<rect x="'+(h+1)+'" y="166" width="'+(w-2)+'" height="45" rx="3" fill="#a87981" stroke="#e0b7a0" stroke-width="2"/><path d="M'+(h-3)+' 166 H'+(h+w+3)+'" stroke="#f3d6ae" stroke-width="6"/>';
+      for(var k=1;k<4;k++)s+='<path d="M'+(h+k*w/4)+' 172 V207" stroke="#916575" stroke-width="2"/>';
+      return s;
+    }
+    art+=nG("leftStall",stall(57,88,"#8a76b8","#e6d1ed"),true,d0101Tr(-90,0));
+    art+=nG("rightStall",stall(303,88,"#4f8e9e","#cce8df"),true,d0101Tr(90,0));
+    art+=nG("centerStall",stall(180,126,"#c87891","#ffe5c5"),true,d0101Tr(0,30));
+    var owl='<path d="M-17 -10 L-19 -25 L-6 -18 Q0 -21 7 -18 L19 -25 L17 -8 Q25 17 0 21 Q-25 17 -17 -10Z" fill="#d9b58e"/>'+
+      '<circle cx="-8" cy="-7" r="9" fill="#fff5dc"/><circle cx="8" cy="-7" r="9" fill="#fff5dc"/><circle cx="-7" cy="-7" r="3" fill="#4d3b53"/><circle cx="7" cy="-7" r="3" fill="#4d3b53"/>'+
+      '<path d="M-4 1 H4 L0 7Z" fill="#e8a45e"/><path d="M-12 -21 Q0 -45 13 -21Z" fill="#7564aa"/><ellipse cx="0" cy="-21" rx="22" ry="4" fill="#8d78bd"/>';
+    art+=nA(180,160,nG("owl",owl,true));
+    function jar(color){
+      return '<rect x="-10" y="-16" width="20" height="6" rx="2" fill="#e8c995"/><path d="M-8 -10 H8 Q14 -5 13 12 Q12 17 0 17 Q-12 17 -13 12 Q-14 -5 -8 -10Z" fill="'+color+'" fill-opacity=".65" stroke="#fff0cf" stroke-width="1.5"/>'+d0101Star(0,3,5,"#fff8da");
+    }
+    art+=nA(0,17,nG("jars",nA(48,147,jar("#9cdde0"))+nA(70,149,jar("#f2b5d0"))+nA(291,148,jar("#c3b5f5"))+nA(314,147,jar("#ffe2a0"))+nA(140,147,jar("#f5c5a8"))+nA(221,147,jar("#a9d9ee")),true ));
+    art+=nG("glow",'<circle cx="180" cy="95" r="115" fill="url(#d0101DreamGlow)"/>',true);
+    var carousel='<path d="M-43 -17 L0 -43 L43 -17Z" fill="#f3b4c6" stroke="#ffe9bc" stroke-width="2"/><path d="M-43 -17 Q0 -7 43 -17" fill="#ffe3a7"/><path d="M-30 -13 V25 M0 -13 V25 M30 -13 V25" stroke="#ffe9bc" stroke-width="3"/><ellipse cx="0" cy="27" rx="45" ry="9" fill="#c7b0ee" stroke="#ffe9bc" stroke-width="2"/>';
+    [-30,0,30].forEach(function(x,i){carousel+=nA(x,5+(i%2)*5,'<path d="M-9 0 Q-8 -8 3 -6 L5 -14 L11 -12 L13 -5 L7 -2 L5 7 H-8Z" fill="'+(i===1?"#a9e4dc":"#fff0c2")+'"/>');});
+    art+=nA(180,55,nG("carousel",'<g class="d0101-bob">'+nA(0,0,carousel,.78)+'</g>',true,d0101Scale(0,0,.1)));
+    art+=nG("dreamLeft",'<g transform="translate(0,-14)"><g class="d0101-drift"><path d="M35 91 Q34 73 53 75 Q65 58 79 75 Q96 77 91 94 Q65 103 35 91Z" fill="#b7e5e9"/>'+nF(64,85,.5)+'<path d="M48 99 L44 108 M81 98 L86 107" stroke="#b7e5e9" stroke-width="3"/></g></g>',true,d0101Tr(0,55));
+    art+=nG("dreamRight",'<g class="d0101-drift"><path d="M292 65 Q271 84 286 103 Q299 113 313 99 Q290 102 291 82 Q291 73 300 65Z" fill="#ffe8a6"/>'+d0101Star(322,83,9,"#f6c5df")+d0101Star(278,65,5,"#d7ccff")+'</g>',true,d0101Tr(0,55));
+    art+=nA(0,17,nG("sign",'<rect x="119" y="178" width="122" height="25" rx="12" fill="#fff2d0"/>'+nT(180,196,"ゆめのおみせ",14,"#705174"),true ));
+    var v=d0101Scene("d0101_ssr_dreams",art,"夜空の下に、まだ灯りのついていない小さなお店が見えてきました。",8400,"#17183f");
+    d0101Sound([294,370,440],"sine");
+    v.at(1000,function(){
+      ["leftStall","rightStall","centerStall"].forEach(function(n){v.show(n);nM(v,n,d0101Tr(0,0));});
+      v.show("lanterns");v.show("owl");v.show("jars");v.show("sign");
+      v.say(1,"ランタンがともって、フクロウの店主がお店を開けました。「今夜は夢を売っています」");
+      d0101Sound([370,440,554,587],"sine");
+    });
+    var opened=false;
+    function openDreams(){
+      if(opened)return;opened=true;
+      v.show("glow");v.show("dreamLeft");v.show("dreamRight");
+      nM(v,"dreamLeft",d0101Tr(0,0));nM(v,"dreamRight",d0101Tr(0,0));
+      v.show("carousel");v.q("carousel").classList.add("d0101-very-slow");nM(v,"carousel",d0101Tr(0,0));
+      v.say(3,"小びんのふたを開けると、雲や月、小さなメリーゴーラウンドの夢が飛び出しました！");
+      d0101Sound([554,659,740,880,1109],"sine");
+      b.disabled=true;
+    }
+    var b=v.action("夢の小びんを開ける",openDreams);
+    v.at(2800,function(){
+      if(!opened)v.say(2,"棚に並ぶ小びんの中では、色とりどりの夢がきらきら揺らめいています。");
+      d0101Sound([440,554,659],"sine");
+    });
+    v.at(3700,openDreams);
+    v.at(5300,function(){
+      v.say(4,"店主「今夜の夢は、ぜんぶお客さんへのおすそ分けです。おやすみなさい」");
+      d0101Sound([659,587,554,440,554],"sine");
+    });
+  };
+  Object.assign(RUN,D0101_RUN);
+
 
 
 
