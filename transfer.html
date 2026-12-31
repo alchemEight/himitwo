@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>プレイ記録の引き継ぎ | ひみつの空間</title>
+<link rel="icon" href="data:,">
+<style>
+body { margin: 0; background: #0c1428; color: #f5f7ff; font-size: 16px; line-height: 1.8;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Helvetica, Arial, "ＭＳ Ｐゴシック", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+h1 { font-size: 1.4rem; margin: 0 0 16px; }
+.box { background: #16213c; border: 1px solid #3d4d73; border-radius: 12px; padding: 24px 18px; }
+a { color: #b9c8ee; text-decoration: underline; }
+.note { color: #b9c8ee; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<div class="box">
+<h1 id="msg">新しいサイトへ移動しています…</h1>
+<p id="sub" class="note">少しお待ちください。</p>
+<p><a id="manual" href="index.html">自動で移動しない場合はこちら</a></p>
+</div>
+</main>
+<noscript><meta http-equiv="refresh" content="0; url=index.html"></noscript>
+<script>
+(function () {
+  "use strict";
+  // 旧サイト（FC2）のお引っ越しページから、プレイ記録を受け取るためのページです。
+  // 受け取るデータは URL の # 以降（サーバーには送られません）。
+
+  // このサイトで使っている保存キーだけを受け付けます
+  var EXACT_KEYS = [
+    "eisakubun-training-v1", "eisakubun-training-hs-v1", "eisakubun-training-univ-v1",
+    "eisakubun-training-daily-v1", "eisakubun-training-phrasal-v1",
+    "eisakubun-bgm-off",
+    "eisakubun-bgm-song-jh", "eisakubun-bgm-song-hs", "eisakubun-bgm-song-univ",
+    "eisakubun-bgm-song-daily", "eisakubun-bgm-song-phrasal"
+  ];
+  var HIMITU_RE = /^himitu-[a-z0-9-]{1,60}$/;
+  // 一覧として合体させるキー（お気に入りなど）
+  var LIST_KEYS = { "himitu-favorites-v1": "file", "himitu-piano-midi-library-v1": "id" };
+  var MAX_KEYS = 200;
+  var MAX_VALUE_CHARS = 1500000;   // 1件あたりの上限（文字数）
+  var MAX_TOTAL_CHARS = 4000000;   // 全体の上限（文字数）
+  var MAX_HASH_CHARS = 6000000;
+
+  function allowedKey(k) {
+    if (typeof k !== "string") return false;
+    if (HIMITU_RE.test(k)) return true;
+    return EXACT_KEYS.indexOf(k) >= 0;
+  }
+
+  // 移動先：同じサイト内の相対パスだけ許可
+  function safeTarget(raw) {
+    if (!raw || typeof raw !== "string") return "index.html";
+    if (raw.length > 200) return "index.html";
+    if (/[\\:]/.test(raw) || raw.charAt(0) === "/" || /^\s/.test(raw)) return "index.html";
+    try {
+      var u = new URL(raw, location.href);
+      if (u.origin !== location.origin) return "index.html";
+      var path = u.pathname.replace(/^\/+/, "");
+      if (path === "") return "index.html";
+      if (!/^[A-Za-z0-9._-]+\.html$/.test(path)) return "index.html";
+      if (path.toLowerCase() === "transfer.html") return "index.html";
+      return path;
+    } catch (e) { return "index.html"; }
+  }
+
+  function decodeB64Url(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  function mergeList(key, oldRaw, newRaw) {
+    var idField = LIST_KEYS[key];
+    var a, b;
+    try { a = JSON.parse(newRaw); b = JSON.parse(oldRaw); } catch (e) { return null; }
+    if (!Array.isArray(a) || !Array.isArray(b)) return null;
+    var seen = {}, out = [];
+    function add(it) {
+      if (!it || typeof it !== "object" || typeof it[idField] !== "string") return;
+      if (seen[it[idField]]) return;
+      seen[it[idField]] = true;
+      out.push(it);
+    }
+    for (var i = 0; i < a.length; i++) add(a[i]);   // 新しいサイトの並びを優先
+    for (var j = 0; j < b.length; j++) add(b[j]);   // 旧サイトにしかないものを後ろに足す
+    return JSON.stringify(out);
+  }
+
+  var params = new URLSearchParams(location.search);
+  var target = safeTarget(params.get("to"));
+  document.getElementById("manual").setAttribute("href", target);
+
+  var hash = location.hash || "";
+  var data = null;
+  if (hash.indexOf("#d=") === 0 && hash.length - 3 <= MAX_HASH_CHARS) {
+    try {
+      var parsed = JSON.parse(decodeB64Url(hash.slice(3)));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) data = parsed;
+    } catch (e) { data = null; }
+  }
+
+  // 記録がアドレス欄や履歴に残らないように消す
+  if (hash) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+
+  var wrote = 0, kept = 0, merged = 0;
+  if (data) {
+    var keys = Object.keys(data);
+    if (keys.length > MAX_KEYS) keys = keys.slice(0, MAX_KEYS);
+    var total = 0;
+    for (var n = 0; n < keys.length; n++) {
+      var k = keys[n];
+      var v = data[k];
+      if (!allowedKey(k) || typeof v !== "string") continue;
+      if (v.length > MAX_VALUE_CHARS) continue;
+      total += v.length;
+      if (total > MAX_TOTAL_CHARS) break;
+      try {
+        var cur = localStorage.getItem(k);
+        if (cur === null) {
+          localStorage.setItem(k, v);
+          wrote++;
+        } else if (LIST_KEYS[k] && cur !== v) {
+          var m = mergeList(k, v, cur);
+          if (m !== null && m !== cur) { localStorage.setItem(k, m); merged++; }
+          else kept++;
+        } else {
+          kept++;   // 新しいサイトの記録をそのまま残す
+        }
+      } catch (e) { /* 保存できない環境でも移動は続ける */ }
+    }
+  }
+
+  var msg = document.getElementById("msg");
+  var sub = document.getElementById("sub");
+  var hadData = !!data && Object.keys(data).length > 0;
+  if (hadData) {
+    msg.textContent = "プレイ記録を引き継ぎました";
+    sub.textContent = "新しいサイトへ移動します…";
+  } else {
+    msg.textContent = "新しいサイトへ移動しています…";
+  }
+  setTimeout(function () { location.replace(target); }, hadData ? 1400 : 600);
+})();
+</script>
+</body>
+</html>
