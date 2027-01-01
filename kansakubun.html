@@ -455,6 +455,7 @@
 
     <div class="ks-actions">
       <button type="button" class="ks-btn ks-btn-primary" id="btnCheck">判定する</button>
+      <button type="button" class="ks-btn" id="btnUnknown">わからない（不正解にする）</button>
       <button type="button" class="ks-btn" id="btnUndo">1つ戻す</button>
       <button type="button" class="ks-btn" id="btnClear">やり直す</button>
       <button type="button" class="ks-btn" id="btnHint">ヒント（1語入れる）</button>
@@ -905,6 +906,7 @@
     fb.classList.remove("is-show", "is-ok", "is-ng");
 
     document.getElementById("btnCheck").disabled = false;
+    document.getElementById("btnUnknown").disabled = false;
     document.getElementById("btnUndo").disabled = false;
     document.getElementById("btnClear").disabled = false;
     document.getElementById("btnHint").disabled = false;
@@ -1005,6 +1007,7 @@
     renderStageTabs();
 
     document.getElementById("btnCheck").disabled = true;
+    document.getElementById("btnUnknown").disabled = true;
     document.getElementById("btnUndo").disabled = true;
     document.getElementById("btnClear").disabled = true;
     document.getElementById("btnHint").disabled = true;
@@ -1014,7 +1017,7 @@
     fb.classList.add("is-show", isCorrect ? "is-ok" : "is-ng");
     document.getElementById("fbTitle").textContent = isCorrect
       ? "⭕ 正解！"
-      : (gaveUp ? "📖 正解の確認" : "❌ 惜しい！正しい語順を確認しましょう");
+      : (gaveUp === true ? "📖 正解の確認" : "❌ 惜しい！正しい語順を確認しましょう");
     document.getElementById("fbKo").textContent = q.ko;
     document.getElementById("fbKana").textContent = "読み目安：" + q.kana;
     document.getElementById("fbNote").textContent = q.note;
@@ -1068,6 +1071,7 @@
   // ===== Event Bindings =====
   document.getElementById("btnCheck").addEventListener("click", function () { checkAnswer(false); });
   document.getElementById("btnGiveUp").addEventListener("click", function () { checkAnswer(true); });
+  document.getElementById("btnUnknown").addEventListener("click", function () { if (queue[qIndex]) checkAnswer("unknown"); });
   document.getElementById("btnUndo").addEventListener("click", function () {
     if (answered || placedIds.length === 0) return;
     ensureAudioCtx();

@@ -73,6 +73,7 @@ footer{margin-top:20px;font-size:14px}
 <button id="undo" class="secondary" type="button">1つ戻す</button>
 <button id="reset" class="secondary" type="button">やり直す</button>
 <button id="check" class="primary" type="button">答え合わせ</button>
+<button id="unknown" class="secondary" type="button">わからない（不正解にする）</button>
 </div>
 <div id="feedback" role="status" aria-live="polite" hidden></div>
 <div class="actions" id="after" hidden>
@@ -307,6 +308,7 @@ function render(){
  $("undo").disabled=solved||!selected.length;
  $("reset").disabled=solved||!selected.length;
  $("check").disabled=solved||selected.length!==tiles.length;
+  $("unknown").disabled=solved;
  updateMic();
 }
 function sentence(){
@@ -370,6 +372,13 @@ $("check").addEventListener("click",()=>{
  $("after").hidden=false;
  $("next").textContent=index===questions.length-1?"結果を見る":"次の問題へ";
  render();
+});
+$("unknown").addEventListener("click",()=>{
+ if(solved)return;
+ attempted=true;
+ $("reveal").click();
+ $("after").hidden=false;
+ $("next").textContent=index===questions.length-1?"結果を見る":"次の問題へ";
 });
 $("reveal").addEventListener("click",()=>{
  interruptByManual();solved=true;checked=true;

@@ -456,6 +456,7 @@
 
     <div class="ks-actions">
       <button type="button" class="ks-btn ks-btn-primary" id="btnCheck">判定する</button>
+      <button type="button" class="ks-btn" id="btnUnknown">わからない（不正解にする）</button>
       <button type="button" class="ks-btn" id="btnUndo">1つ戻す</button>
       <button type="button" class="ks-btn" id="btnClear">やり直す</button>
       <button type="button" class="ks-btn" id="btnHint">ヒント（1語入れる）</button>
@@ -798,7 +799,7 @@ function render(){
  placed.forEach(function(id,i){a.appendChild(chip(tokenById(id),true,i));});
  if(placed.length)a.appendChild(el("span","ks-end-punct",q.punct));
  bank.forEach(function(t,i){b.appendChild(chip(t,false,i));});
- ["btnCheck","btnUndo","btnClear","btnHint","btnGiveUp"].forEach(function(id){$(id).disabled=answered;});
+ ["btnCheck","btnUnknown","btnUndo","btnClear","btnHint","btnGiveUp"].forEach(function(id){$(id).disabled=answered;});
 }
 function feedback(tokens){
  var q=queue[qIndex];
@@ -829,7 +830,7 @@ function check(giveUp){
     state.missed[q.id]=true;state.streak=0;playSfx("ng");
   }
   feedbackTokens=ok?chosen:q.tokens;
-  $("fbTitle").textContent=ok?(helped?"⭕ 正解！（ヒントを使いました）":"⭕ 正解！"):(giveUp?"📖 正解の確認":"❌ 正しい語順を確認しましょう");
+  $("fbTitle").textContent=ok?(helped?"⭕ 正解！（ヒントを使いました）":"⭕ 正解！"):(giveUp===true?"📖 正解の確認":"❌ 正しい語順を確認しましょう");
   $("fbNote").textContent=q.note;
   feedback(feedbackTokens);
   $("feedbackBox").classList.add("is-show",ok?"is-ok":"is-ng");
@@ -861,6 +862,7 @@ function summary(){
 }
 $("btnCheck").addEventListener("click",function(){check(false);});
 $("btnGiveUp").addEventListener("click",function(){check(true);});
+$("btnUnknown").addEventListener("click",function(){if(queue[qIndex])check("unknown");});
 $("btnHint").addEventListener("click",hint);
 $("btnUndo").addEventListener("click",function(){if(!answered){placed.pop();render();}});
 $("btnClear").addEventListener("click",function(){if(!answered){placed=[];render();}});
