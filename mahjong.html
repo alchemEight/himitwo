@@ -1120,6 +1120,46 @@ body { background: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .mjfx-shake, .mjfx-speed, .mj-board-felt.is-tension::after { animation: none; }
 }
+/* リーチ・ロン・ツモはタップ／クリックするまで表示を保つ */
+.mjfx-layer.is-waiting {
+  pointer-events: auto; cursor: pointer; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mjfx-layer.is-waiting .mjfx-dim,
+.mjfx-layer.is-waiting .mjfx-rank,
+.mjfx-layer.is-waiting .mjfx-rank-bg {
+  animation-name: mjfxHoldFade; animation-duration: 160ms;
+}
+.mjfx-layer.is-waiting .mjfx-banner {
+  animation-name: mjfxHoldBanner; animation-duration: var(--fx-in);
+}
+.mjfx-layer.is-waiting .mjfx-stick {
+  animation-name: mjfxHoldStick; animation-duration: calc(var(--fx-dur) * 0.52);
+}
+@keyframes mjfxHoldFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mjfxHoldBanner {
+  from { transform: translateX(-110%) skewY(-4deg); opacity: 1; }
+  to { transform: translateX(0) skewY(-4deg); opacity: 1; }
+}
+@keyframes mjfxHoldStick {
+  0% { transform: translate(-40vw, 40vh) rotate(-540deg) scale(0.6); opacity: 0; }
+  35% { opacity: 1; }
+  87% { transform: translate(0, 22vh) rotate(-8deg) scale(1.15); opacity: 1; }
+  100% { transform: translate(0, 21vh) rotate(0deg) scale(1); opacity: 1; }
+}
+.mjfx-next {
+  position: absolute; z-index: 10; left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 7px 16px; border-radius: 999px;
+  background: rgba(8, 12, 24, 0.82); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  font-size: 0.82rem; font-weight: bold; white-space: nowrap;
+  opacity: 0; transition: opacity 0.18s ease; pointer-events: none;
+}
+.mjfx-next.is-visible { opacity: 1; }
+
 </style>
 <link rel="canonical" href="https://himitwo.com/mahjong.html">
 </head>
@@ -1163,7 +1203,7 @@ body { background: transparent; }
     <li><strong>牌の選び方と捨て方：</strong>自分の番が来たら、捨てたい牌を1回クリックまたはタップして選択し、もう1回押す（または「〇〇を切る」ボタンを押す）と打牌できます。誤操作を防ぎながらテンパイ時の待ち牌も確認できます。</li>
     <li><strong>リーチ・鳴き・和了：</strong>ツモ・ロン・リーチ・ポン・チー・カンができる場面では、手牌の上にあるアクションボタンが点灯します。使わない場合は「スキップ」を押して進められます。</li>
     <li><strong>アシスト表示と速度調整：</strong>対局中の上部バーから、シャンテン数・待ち牌・ドラ強調を表示する「アシスト」、進行速度（遅・中・速）をいつでも切り替えられます。</li>
-    <li><strong>演出とサウンド：</strong>画面上部の「演出速度」で、リーチ・鳴き・和了のカットイン演出を標準／高速／オフから選べます。「SE」「ボイス」「BGM」もそれぞれ切り替えられます。キャラ選択画面の「演出デモ」を押すと、リーチからツモ、役満までの演出をすぐに確認できます。ボイスはお使いの端末やブラウザの日本語読み上げ機能を利用します。</li>
+    <li><strong>演出とサウンド：</strong>画面上部の「演出速度」で、リーチ・鳴き・和了のカットイン演出を標準／高速／オフから選べます。「SE」「ボイス」「BGM」もそれぞれ切り替えられます。キャラ選択画面の「演出デモ」を押すと、リーチからツモ、役満までの演出をすぐに確認できます。ボイスはお使いの端末やブラウザの日本語読み上げ機能を利用します。リーチ・ロン・ツモと、満貫以上の演出は、画面のどこかをタップまたはクリックすると次へ進みます（Enterキー・スペースキーでも進めます）。</li>
   </ul>
 
   <h3>個性豊かな9人のキャラクターと打ち筋の特徴</h3>
@@ -3749,6 +3789,13 @@ const CutInFX = (() => {
   let bolts = [];
   let last = 0;
   let auraImg = null;
+  let waiting = null;
+  let holdMode = false;
+  let hint = null;
+  let pressWaiting = null;
+  let pressValid = false;
+  let ghostUntil = 0;
+  let handledKey = null;
 
   function ensure() {
     if (layer) return;
@@ -3756,7 +3803,8 @@ const CutInFX = (() => {
     layer.id = "mjfx-layer";
     layer.className = "mjfx-layer";
     layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML = '<div class="mjfx-dim"></div><div class="mjfx-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div><canvas class="mjfx-canvas"></canvas><div class="mjfx-flash"></div>';
+    layer.innerHTML = '<div class="mjfx-dim"></div><div class="mjfx-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div><canvas class="mjfx-canvas"></canvas><div class="mjfx-flash"></div><div class="mjfx-next">タップ／クリックで次へ</div>';
+    hint = layer.querySelector(".mjfx-next");
     document.body.appendChild(layer);
     stage = layer.querySelector(".mjfx-stage");
     canvas = layer.querySelector("canvas");
@@ -3770,12 +3818,16 @@ const CutInFX = (() => {
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
   function clear() {
+    waiting = null;
+    holdMode = false;
     timers.forEach(clearTimeout);
     timers = [];
     if (raf) cancelAnimationFrame(raf);
     raf = 0; parts = []; bolts = [];
     if (layer) {
       layer.className = "mjfx-layer";
+      layer.setAttribute("aria-hidden", "true");
+      hint.classList.remove("is-visible");
       stage.innerHTML = "";
       delete layer.dataset.fx;
       if (g2) g2.clearRect(0, 0, canvas.width, canvas.height);
@@ -3876,7 +3928,7 @@ const CutInFX = (() => {
     layer.style.setProperty("--accent", ch.accent || "#ffd76a");
     layer.style.setProperty("--fx-dur", dur + "ms");
     layer.style.setProperty("--fx-in", Math.min(320, Math.round(dur * 0.3)) + "ms");
-    layer.className = "mjfx-layer is-on " + cls;
+    layer.className = "mjfx-layer is-on " + cls + (holdMode ? " is-waiting" : "");
     layer.dataset.fx = name;
     if (g2) sizeCanvas();
   }
@@ -3961,7 +4013,161 @@ const CutInFX = (() => {
     }
   }
 
-  return { ensure, clear, later, riichi, call, win, rank };
+  function setHold(on) { holdMode = !!on; }
+
+  function waitForTap(stageNext) {
+    const w = { at: performance.now(), stageNext: stageNext || null, next: null };
+    waiting = w;
+    layer.setAttribute("aria-hidden", "false");
+    hint.classList.remove("is-visible");
+    later(() => { if (waiting === w) hint.classList.add("is-visible"); }, 500);
+  }
+
+  function setNext(fn) {
+    if (!waiting) return false;
+    waiting.next = fn;
+    return true;
+  }
+
+  function unlockInputAudio() {
+    try { SoundFX.gestureUnlock(); } catch (e) {}
+    try { VoiceFX.unlock(); } catch (e) {}
+  }
+
+  function dismiss() {
+    const w = waiting;
+    if (!w || performance.now() - w.at < 400) return false;
+    clear();
+    if (w.stageNext) {
+      w.stageNext();
+      if (waiting) waiting.next = w.next;
+      else if (w.next) w.next();
+    } else if (w.next) {
+      w.next();
+    }
+    return true;
+  }
+
+  function consume(e, cancel = true) {
+    e.stopPropagation();
+    if (cancel && e.cancelable) e.preventDefault();
+  }
+
+  function beginPress() {
+    pressWaiting = waiting;
+    pressValid = !!waiting && performance.now() - waiting.at >= 400;
+  }
+
+  function finishPress() {
+    if (!waiting) return false;
+    // 表示前や表示直後に始まった操作では閉じない
+    const ok = pressWaiting === waiting && pressValid && performance.now() - waiting.at >= 400;
+    pressWaiting = null;
+    pressValid = false;
+    if (ok) {
+      dismiss();
+      ghostUntil = performance.now() + 600;
+    }
+    return true;
+  }
+
+  function ghost() { return performance.now() < ghostUntil; }
+
+  window.addEventListener("pointerdown", e => {
+    if (waiting) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      beginPress();
+      e.stopPropagation();
+      unlockInputAudio();
+      return;
+    }
+    // 閉じた後の新しい操作は通常どおり受け付ける（連続操作の誤送信だけ防ぐ）
+  }, true);
+
+  window.addEventListener("touchstart", e => {
+    if (!waiting) return;
+    // pointerdown がない環境でも開始位置を記録する
+    if (pressWaiting !== waiting) beginPress();
+    e.stopPropagation();
+  }, { capture: true, passive: true });
+
+  window.addEventListener("touchend", e => {
+    if (waiting) {
+      consume(e);
+      unlockInputAudio();
+      finishPress();
+      return;
+    }
+    if (ghost()) {
+      consume(e);
+      unlockInputAudio();
+    }
+  }, { capture: true, passive: false });
+
+  window.addEventListener("pointerup", e => {
+    if (waiting) {
+      if (e.pointerType === "mouse" && e.button !== 0) { consume(e); return; }
+      e.stopPropagation();
+      unlockInputAudio();
+      finishPress();
+      return;
+    }
+    if (ghost()) e.stopPropagation();
+  }, true);
+
+  function cancelPress() {
+    pressWaiting = null;
+    pressValid = false;
+  }
+  window.addEventListener("touchcancel", () => { if (waiting) cancelPress(); }, { capture: true, passive: true });
+  window.addEventListener("pointercancel", e => {
+    if (waiting && e.pointerType !== "touch") cancelPress();
+  }, true);
+
+  ["mousedown", "mouseup", "click", "dblclick"].forEach(type => {
+    window.addEventListener(type, e => {
+      if (waiting) {
+        consume(e);
+        unlockInputAudio();
+        // ポインターイベントを伴わない支援技術などのクリック
+        if (type === "click" && e.detail === 0 && !ghost()) dismiss();
+        return;
+      }
+      if (ghost()) {
+        // 新しいマウス操作はこの短い保護時間中も、キーボード由来のクリックは受け付ける
+        if (type === "click" && e.detail === 0) return;
+        consume(e);
+        unlockInputAudio();
+      }
+    }, true);
+  });
+
+  function isAdvanceKey(e) {
+    return e.key === "Enter" || e.key === " " || e.key === "Spacebar" || e.code === "Space" || e.code === "NumpadEnter";
+  }
+
+  window.addEventListener("keydown", e => {
+    if (!isAdvanceKey(e) || e.isComposing) return;
+    if (waiting) {
+      consume(e);
+      unlockInputAudio();
+      handledKey = e.code || e.key;
+      if (!e.repeat) dismiss();
+      return;
+    }
+    if (handledKey && handledKey === (e.code || e.key) && e.repeat) consume(e);
+  }, true);
+
+  window.addEventListener("keyup", e => {
+    if (handledKey && handledKey === (e.code || e.key)) {
+      consume(e);
+      handledKey = null;
+    } else if (waiting && isAdvanceKey(e)) {
+      consume(e);
+    }
+  }, true);
+
+  return { ensure, clear, later, riichi, call, win, rank, setHold, waitForTap, setNext };
 })();
 
 function fxScale(force) {
@@ -3982,8 +4188,9 @@ function fxRiichi(ch, quote, force) {
   if (!s) return 0;
   const dur = Math.round(1450 * s);
   CutInFX.clear();
+  CutInFX.setHold(true);
   CutInFX.riichi(ch, quote, dur);
-  CutInFX.later(() => CutInFX.clear(), dur);
+  CutInFX.waitForTap();
   return dur;
 }
 
@@ -4007,20 +4214,38 @@ function fxWin(ch, kind, quote, tile, ev, force) {
   if (!s) return 0;
   const d1 = Math.round(1500 * s);
   CutInFX.clear();
+  CutInFX.setHold(true);
   CutInFX.win(ch, CALL_WORDS[kind] + "！", quote, tile, d1);
   if (!level) {
-    CutInFX.later(() => CutInFX.clear(), d1);
+    CutInFX.waitForTap();
     return d1;
   }
   const d2 = Math.round((1500 + level * 220) * s);
-  CutInFX.later(() => {
+  CutInFX.waitForTap(() => {
     const sub = ev.yakumanCount > 0 ? (ev.yaku && ev.yaku[0] ? ev.yaku[0].name : "") : (ev.han ? ev.han + "翻 " + ev.fu + "符" : "");
+    CutInFX.setHold(true);
     CutInFX.rank(ch, ev.limitName, level, ev.total || 0, sub, d2);
     SoundFX.rank(level);
     VoiceFX.speak(ch, ev.limitName + "！");
-    CutInFX.later(() => CutInFX.clear(), d2);
-  }, d1);
+    CutInFX.waitForTap();
+  });
   return d1 + d2;
+}
+
+function afterMajorFx(fxMs, callback, fallbackMs) {
+  if (fxMs) {
+    const scheduled = CutInFX.setNext(() => {
+      App.aiTimer = setTimeout(() => {
+        App.aiTimer = null;
+        callback();
+      }, 120);
+    });
+    if (scheduled) {
+      if (App.aiTimer) { clearTimeout(App.aiTimer); App.aiTimer = null; }
+      return;
+    }
+  }
+  App.aiTimer = setTimeout(callback, fallbackMs);
 }
 
 let demoTimer = null;
@@ -4031,12 +4256,14 @@ function playFxDemo() {
   stopDemo();
   CutInFX.clear();
   const ch = CHARACTERS.find(c => c.id === App.playerCharId) || CHARACTERS[0];
-  const d = fxRiichi(ch, pickLine(ch, "riichi"), true);
-  demoTimer = setTimeout(() => {
-    demoTimer = null;
-    const ev = { limitName: "役満", total: 32000, yakumanCount: 1, yaku: [{ name: "四暗刻（デモ）" }] };
-    fxWin(ch, "tsumo", pickLine(ch, "tsumo"), { kind: 33, red: false }, ev, true);
-  }, d + 120);
+  fxRiichi(ch, pickLine(ch, "riichi"), true);
+  CutInFX.setNext(() => {
+    demoTimer = setTimeout(() => {
+      demoTimer = null;
+      const ev = { limitName: "役満", total: 32000, yakumanCount: 1, yaku: [{ name: "四暗刻（デモ）" }] };
+      fxWin(ch, "tsumo", pickLine(ch, "tsumo"), { kind: 33, red: false }, ev, true);
+    }, 120);
+  });
 }
 
 function fxBarHtml() {
@@ -4146,7 +4373,7 @@ function runAITurn(seat) {
     const res = g.finishTsumo(seat, ts);
     renderTable();
     const fxMs = fxWin(p.char, "tsumo", line, winTile, ts);
-    App.aiTimer = setTimeout(() => showRoundResultModal(res), fxMs || 450);
+    afterMajorFx(fxMs, () => showRoundResultModal(res), fxMs || 450);
     return;
   }
 
@@ -4196,7 +4423,11 @@ function performDiscard(seat, handIdx, declareRiichi) {
   renderTable();
 
   const waitAfter = declareRiichi ? (riichiMs ? Math.max(getDelay(500), riichiMs - 100) : getDelay(400)) : getDelay(260);
-  App.aiTimer = setTimeout(() => handleAfterDiscard(seat, discObj.tile), waitAfter);
+  if (declareRiichi && riichiMs) {
+    afterMajorFx(riichiMs, () => handleAfterDiscard(seat, discObj.tile), waitAfter);
+  } else {
+    App.aiTimer = setTimeout(() => handleAfterDiscard(seat, discObj.tile), waitAfter);
+  }
 }
 
 function handleAfterDiscard(discardSeat, tile) {
@@ -4260,7 +4491,7 @@ function executeRonWin(winnerSeat, loserSeat, ev) {
   App.pendingAction = null;
   renderTable();
   const fxMs = fxWin(wChar, "ron", line, winTile, ev);
-  App.aiTimer = setTimeout(() => showRoundResultModal(res), fxMs || 450);
+  afterMajorFx(fxMs, () => showRoundResultModal(res), fxMs || 450);
 }
 
 function resolveCPUCityCallsOrNextDraw(discardSeat, tile) {
@@ -4659,7 +4890,7 @@ function renderTable() {
       App.pendingAction = null;
       renderTable();
       const fxMs = fxWin(hp.char, "tsumo", line, winTile, ev);
-      App.aiTimer = setTimeout(() => showRoundResultModal(res), fxMs || 450);
+      afterMajorFx(fxMs, () => showRoundResultModal(res), fxMs || 450);
     });
   }
   const bRiichi = document.getElementById("act-riichi");
