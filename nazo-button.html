@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-1358888258296564">
 <title>謎ボタン | ひみつの空間</title>
-<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全130種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
+<meta name="description" content="押すたびに何が起こるかわからない「謎ボタン」で遊べるブラウザゲームです。全140種類の不思議な現象を見つけて、発見図鑑をコンプリートしよう。">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="icon" href="data:,">
 <style>
@@ -2519,6 +2519,116 @@ a:hover { color: #b9c8ee; }
 
 .d0101-art > svg { max-width:calc(58vh * 1.5); max-width:calc(58dvh * 1.5); overflow:hidden; }
 
+
+/* ===== 20270102 追加10現象（No.131〜140） ===== */
+.d0102-scene { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; overflow:hidden; background:rgba(5,8,25,.28); animation:d0102Fade .25s ease both; pointer-events:none; }
+.d0102-scene.d0102-big { background:radial-gradient(ellipse at 50% 40%, #253c78 0%, #101b46 48%, #080b24 100%); }
+.d0102-panel { width:min(460px,100%); max-height:100%; padding:12px; border:2px solid #b6c4f5; border-radius:22px; background:linear-gradient(160deg,#fffaf0,#f1eaff); color:#26304e; box-shadow:0 16px 50px rgba(0,0,0,.45); text-align:center; animation:d0102Pop .4s cubic-bezier(.2,.9,.3,1.2) both; overflow:hidden; }
+.d0102-big .d0102-panel { width:min(760px,100%); background:linear-gradient(160deg,rgba(20,32,78,.92),rgba(14,20,52,.94)); color:#fff; border-color:#ffe08a; box-shadow:0 0 45px rgba(255,220,130,.3),0 16px 50px rgba(0,0,0,.5); }
+.d0102-head { position:relative; display:flex; align-items:center; justify-content:center; min-height:36px; padding:0 34px; margin-bottom:8px; gap:6px; flex-wrap:wrap; }
+.d0102-title { font-size:1rem; line-height:1.35; font-weight:800; margin:0; overflow-wrap:anywhere; }
+.d0102-big h3.d0102-title { color:#ffe58f; font-size:1.3rem; }
+.d0102-rarity { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 7px; border-radius:20px; background:#dce5ff; color:#24315c; vertical-align:2px; margin-right:5px; }
+.d0102-close { position:absolute; right:0; top:0; width:32px; height:32px; border:1px solid #aab3d0; border-radius:50%; background:#fff; color:#26304e; font-size:18px; line-height:1; padding:0; cursor:pointer; pointer-events:auto; }
+.d0102-art { width:100%; display:flex; justify-content:center; overflow:hidden; border-radius:15px; }
+.d0102-art > svg { display:block; width:100%; height:auto; max-height:58vh; max-height:58dvh; border-radius:15px; }
+.d0102-caption { min-height:3.1em; margin:9px 2px 1px; font-size:.95rem; line-height:1.5; font-weight:700; overflow-wrap:anywhere; }
+.d0102-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:5px; }
+.d0102-actions:empty { display:none; }
+.d0102-action { pointer-events:auto; border:1px solid #8e83bd; border-radius:999px; background:#fff; color:#332b64; padding:7px 12px; min-height:38px; font:700 .86rem/1.3 inherit; font-family:inherit; cursor:pointer; touch-action:manipulation; }
+.d0102-action:disabled { opacity:.55; cursor:default; }
+.d0102-action:focus-visible,.d0102-close:focus-visible { outline:3px solid #ffbd36; outline-offset:2px; }
+.d0102-scene svg text { font-family:inherit; font-weight:800; }
+.d0102-scene [data-a] { transform-box:view-box; }
+.d0102-hide { opacity:0; transition:opacity .35s ease; }
+.d0102-show { opacity:1; transition:opacity .35s ease; }
+.d0102-move { transition:transform .7s cubic-bezier(.25,.8,.3,1.15),opacity .4s ease; }
+.d0102-bob { animation:d0102Bob 1.6s ease-in-out infinite alternate; }
+.d0102-sway { animation:d0102Sway 1.8s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 90%; }
+.d0102-twinkle { animation:d0102Twinkle 1.3s ease-in-out infinite alternate; }
+.d0102-inhale { animation:d0102Inhale 1.3s ease-in both; transform-origin:150px 210px; }
+.d0102-achoo { animation:d0102Achoo .65s ease-out both; transform-origin:150px 210px; }
+.d0102-puff { animation:d0102Puff 1.1s ease-out both; transform-box:fill-box; transform-origin:center; }
+.d0102-drop { animation:d0102Drop .65s cubic-bezier(.4,0,.6,1.3) both; }
+.d0102-rise { animation:d0102Rise .7s cubic-bezier(.2,.9,.3,1.25) both; }
+.d0102-jump { animation:d0102Jump .85s ease-in-out both; }
+.d0102-grow { animation:d0102Grow 1.3s cubic-bezier(.2,.8,.3,1) both; transform-box:fill-box; transform-origin:50% 100%; }
+.d0102-bloom { animation:d0102Bloom .8s cubic-bezier(.2,.9,.3,1.3) both; transform-box:fill-box; transform-origin:center; }
+.d0102-whale { animation:d0102Whale 7.6s ease-in-out both; }
+.d0102-tail { animation:d0102Tail 1.1s ease-in-out infinite alternate; transform-origin:-105px 0; }
+.d0102-flap { animation:d0102Flap .7s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:90% 20%; }
+.d0102-drift { animation:d0102Drift 4s ease-in-out infinite alternate; }
+.d0102-spout { animation:d0102Spout 1.5s ease-in-out infinite; }
+.d0102-door-l,.d0102-door-r { transition:transform .55s ease-in-out; }
+.d0102-open .d0102-door-l { transform:translateX(-88px); }
+.d0102-open .d0102-door-r { transform:translateX(88px); }
+.d0102-big .d0102-sky { position:absolute; inset:0; pointer-events:none; }
+@keyframes d0102Fade { from{opacity:0} to{opacity:1} }
+@keyframes d0102Pop { from{opacity:0;transform:translateY(14px) scale(.94)} to{opacity:1;transform:none} }
+@keyframes d0102Bob { from{transform:translateY(0)} to{transform:translateY(-7px)} }
+@keyframes d0102Sway { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+@keyframes d0102Twinkle { from{opacity:.25} to{opacity:1} }
+@keyframes d0102Inhale { 0%{transform:rotate(0) scale(1)} 60%{transform:rotate(-12deg) scale(1.04,1.1)} 100%{transform:rotate(-18deg) scale(1.08,1.16)} }
+@keyframes d0102Achoo { 0%{transform:rotate(-18deg) scale(1.08,1.16)} 25%{transform:translateX(16px) rotate(15deg) scale(1.15,.82)} 60%{transform:translateX(-4px) rotate(-4deg)} 100%{transform:none} }
+@keyframes d0102Puff { 0%{opacity:0;transform:translate(0,0) scale(.3)} 18%{opacity:1} 100%{opacity:0;transform:translate(var(--x,90px),var(--y,-20px)) scale(1.5)} }
+@keyframes d0102Drop { 0%{opacity:0;transform:translateY(-100px)} 15%{opacity:1} 75%{opacity:1;transform:translateY(4px)} 100%{opacity:1;transform:none} }
+@keyframes d0102Rise { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+@keyframes d0102Jump { 0%,100%{transform:translateY(0)} 45%{transform:translateY(-85px) rotate(-12deg)} 65%{transform:translateY(-60px) rotate(8deg)} }
+@keyframes d0102Grow { from{opacity:0;transform:scale(.15,.02)} to{opacity:1;transform:scale(1,1)} }
+@keyframes d0102Bloom { from{opacity:0;transform:scale(.1)} to{opacity:1;transform:scale(1)} }
+@keyframes d0102Whale { 0%{transform:translate(-170px,30px) rotate(-6deg);opacity:0} 15%{opacity:1} 35%{transform:translate(0,-4px) rotate(2deg)} 65%{transform:translate(14px,5px) rotate(-2deg)} 88%{transform:translate(4px,-5px) rotate(1deg)} 100%{transform:translate(70px,-12px);opacity:.9} }
+@keyframes d0102Tail { from{transform:rotate(-12deg)} to{transform:rotate(13deg)} }
+@keyframes d0102Flap { from{transform:rotate(-12deg)} to{transform:rotate(25deg)} }
+@keyframes d0102Drift { from{transform:translate(-12px,3px)} to{transform:translate(12px,-8px)} }
+@keyframes d0102Spout { 0%{opacity:0} 25%{opacity:1} 75%{opacity:.9} 100%{opacity:0} }
+.d0102-sky-dot { position:absolute; width:5px; height:5px; border-radius:50%; background:#fff5c4; box-shadow:0 0 9px #fff0a8; animation:d0102Twinkle 1.5s ease-in-out infinite alternate; }
+@media (max-height:500px) { .d0102-panel{padding:7px}.d0102-head{min-height:28px;margin-bottom:4px}.d0102-art>svg{max-height:52vh}.d0102-caption{min-height:0;margin-top:4px} }
+@media (prefers-reduced-motion:reduce) {
+ .d0102-scene,.d0102-scene * {animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;}
+ .d0102-scene .d0102-puff {opacity:0;}
+}
+
+.d0102-spin { animation:d0102Spin 16s linear infinite; transform-origin:180px 108px; }
+.d0102-counter { animation:d0102Counter 16s linear infinite; }
+.d0102-slow { transition:transform 1.5s ease-in-out,opacity .7s ease !important; }
+.d0102-snips { animation:d0102Snips .45s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.d0102-brush { animation:d0102Brush .4s ease-in-out infinite alternate; }
+.d0102-shiver { animation:d0102Shiver .16s ease-in-out infinite alternate; }
+.d0102-flow { stroke-dasharray:5 7; animation:d0102Flow .65s linear infinite; }
+.d0102-ripple { animation:d0102Ripple 1.8s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes d0102Spin { to{transform:rotate(360deg)} }
+@keyframes d0102Counter { to{transform:rotate(-360deg)} }
+@keyframes d0102Snips { from{transform:rotate(-18deg)} to{transform:rotate(18deg)} }
+@keyframes d0102Brush { from{transform:translateX(-12px)} to{transform:translateX(12px)} }
+@keyframes d0102Shiver { from{transform:translateX(-2px)} to{transform:translateX(2px)} }
+@keyframes d0102Flow { to{stroke-dashoffset:-24} }
+@keyframes d0102Ripple { from{transform:scale(.25);opacity:.9} to{transform:scale(1.6);opacity:0} }
+
+.d0102-walk { animation:d0102Walk .32s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
+.d0102-wing { animation:d0102Wing .75s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.d0102-flap-l { animation:d0102FlapL .95s ease-in-out infinite alternate; transform-box:view-box; transform-origin:180px 112px; }
+.d0102-flap-r { animation:d0102FlapR .95s ease-in-out infinite alternate; transform-box:view-box; transform-origin:180px 112px; }
+.d0102-very-slow { transition:transform 1.1s ease-in-out,opacity .6s ease !important; }
+.d0102-spin-slow { animation:d0102Spin 30s linear infinite; transform-box:view-box; transform-origin:180px 112px; }
+@keyframes d0102Walk { from{transform:rotate(-5deg) translateY(0)} to{transform:rotate(5deg) translateY(-4px)} }
+@keyframes d0102Wing { from{transform:scaleX(1)} to{transform:scaleX(.55)} }
+@keyframes d0102FlapL { from{transform:scaleX(1)} to{transform:scaleX(.72)} }
+@keyframes d0102FlapR { from{transform:scaleX(1)} to{transform:scaleX(.72)} }
+
+.d0102-art > svg { max-width:calc(58vh * 1.5); max-width:calc(58dvh * 1.5); overflow:hidden; }
+
+.d0102-scene.d0102-sea-scene { background:radial-gradient(ellipse at 50% 35%,#126779 0%,#0b405f 48%,#061d3c 100%); }
+.d0102-swing { animation:d0102Swing .9s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
+.d0102-float { animation:d0102Float 2.8s ease-in-out infinite alternate; }
+.d0102-risebubble { animation:d0102Bubble 3.2s linear infinite; }
+.d0102-snowfall { animation:d0102Snow 3.6s linear infinite; }
+.d0102-hop { animation:d0102Hop 1.1s ease-in-out infinite; }
+@keyframes d0102Swing { from{transform:rotate(-8deg)} to{transform:rotate(8deg)} }
+@keyframes d0102Float { from{transform:translateY(3px)} to{transform:translateY(-5px)} }
+@keyframes d0102Bubble { 0%{transform:translateY(30px);opacity:0} 15%{opacity:.8} 85%{opacity:.7} 100%{transform:translateY(-190px);opacity:0} }
+@keyframes d0102Snow { 0%{transform:translate(0,-20px);opacity:0} 15%{opacity:.9} 85%{opacity:.8} 100%{transform:translate(12px,220px);opacity:0} }
+@keyframes d0102Hop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
 </style>
 <style>
 /* 解説セクション（AdSense対策：本文の充実） */
@@ -2586,7 +2696,7 @@ a:hover { color: #b9c8ee; }
     </div>
     <div class="nz-stats">
       <span>押した回数 <b id="statCount">0</b></span>
-      <span>発見した現象 <b id="statFound">0</b> / 130</span>
+      <span>発見した現象 <b id="statFound">0</b> / 140</span>
     </div>
     <div class="nz-controls">
       <button type="button" class="nz-btn" id="btnSound" aria-pressed="true" title="効果音のオン・オフ">🔊 音 ON</button>
@@ -2608,12 +2718,12 @@ a:hover { color: #b9c8ee; }
     <span class="nz-r-text" id="resultText">まだ何も起きていません。さあ、押してみましょう！</span>
   </div>
 
-  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 130種類すべて発見しました。おめでとうございます！ 🎉</div>
+  <div class="nz-complete" id="completeBanner" hidden>🎉 全現象コンプリート！ 140種類すべて発見しました。おめでとうございます！ 🎉</div>
 
   <section class="nz-book" aria-label="発見図鑑">
     <div class="nz-book-head">
       <h3>📖 発見図鑑</h3>
-      <span class="nz-book-count" id="bookCount">発見 0 / 130</span>
+      <span class="nz-book-count" id="bookCount">発見 0 / 140</span>
     </div>
     <div class="nz5-rates" id="ratesBox" aria-label="出現確率"></div>
     <ul class="nz-grid" id="bookGrid"></ul>
@@ -2623,7 +2733,7 @@ a:hover { color: #b9c8ee; }
     <h3>遊び方</h3>
     <ul>
       <li>「謎ボタン」を押す（クリック・タップする）と、ランダムで不思議な現象が起こります。パソコンではスペースキーやEnterキーでも押せます。</li>
-      <li>起こった現象は「発見図鑑」に記録されます。全130種類あり、とても珍しい★SSRの現象が17種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
+      <li>起こった現象は「発見図鑑」に記録されます。全140種類あり、とても珍しい★SSRの現象が19種類、キラキラのシールがもらえる★URの現象が4種類、さらに、伝説の★LRの現象も2種類かくれています。</li>
       <li>ボタンが逃げたり、画面が傾いたりしても大丈夫です。数秒で自動的に元に戻ります。「元の状態に戻す」ボタンですぐに戻すこともできます。</li>
       <li>スロットやクイズ、アンケート、充電、じゃんけんなど、その場で参加して遊べる現象もあります。途中でやめるときは、表示された画面の✕ボタンを押してください。</li>
       <li>押した回数と見つけた現象は、お使いのブラウザに自動で保存されます。</li>
@@ -2642,21 +2752,21 @@ a:hover { color: #b9c8ee; }
 
 <section class="ed-sec">
 <h3>6段階のレアリティと図鑑コレクションの仕組み</h3>
-<p>謎ボタンには全部で130種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
+<p>謎ボタンには全部で140種類の現象があり、N・R・SR・★SSR・★UR・★LRの6段階のレアリティ（珍しさ）に分かれています。レアリティが高いほど出にくく、出会えたときのうれしさも大きくなります。</p>
 <div class="ed-table-wrap">
 <table class="ed-table">
 <thead><tr><th>レアリティ</th><th>出現確率</th><th>現象の数</th></tr></thead>
 <tbody>
-<tr><td>N</td><td>54.95%</td><td>37種類</td></tr>
-<tr><td>R</td><td>27%</td><td>44種類</td></tr>
-<tr><td>SR</td><td>14%</td><td>26種類</td></tr>
-<tr><td>★SSR</td><td>3%</td><td>17種類</td></tr>
+<tr><td>N</td><td>54.95%</td><td>40種類</td></tr>
+<tr><td>R</td><td>27%</td><td>47種類</td></tr>
+<tr><td>SR</td><td>14%</td><td>28種類</td></tr>
+<tr><td>★SSR</td><td>3%</td><td>19種類</td></tr>
 <tr><td>★UR</td><td>1%</td><td>4種類（キラキラのシールがもらえます）</td></tr>
 <tr><td>★LR</td><td>0.05%</td><td>2種類（伝説の現象）</td></tr>
 </tbody>
 </table>
 </div>
-<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。130種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
+<p>出現確率はレアリティごとの合計で、同じレアリティの中では、どの現象も同じ確率で出ます。同じ現象が2回続けて出ることはありません。まだ見つけていない現象は図鑑で隠されていて、★URの現象でもらえるシールは図鑑から見返せます。140種類すべてを見つけると、コンプリートのお祝いが表示されます。</p>
 </section>
 
 <section class="ed-sec">
@@ -2710,7 +2820,7 @@ a:hover { color: #b9c8ee; }
   "use strict";
   var SAVE_KEY = "himitu-nazo-btn-v1";
 
-  /* ===== 現象リスト（全130種類） ===== */
+  /* ===== 現象リスト（全140種類） ===== */
   var EVENTS = [
     { id: "runaway",   cat: "btn",   r: "R",  t: "ボタンが逃げる！",           m: "つかまえられるかな？追いかけて押してみよう。" },
     { id: "split",     cat: "btn",   r: "R",  t: "ボタンが3つに分裂！",       m: "本物はどれ？どれを押しても元に戻るよ。" },
@@ -2841,7 +2951,17 @@ a:hover { color: #b9c8ee; }
     { id: "d0101_brush", cat: "scr", r: "SR", t: "書き初めの筆が描く初春の景色", m: "大きな書き初めの筆が、真っ白な紙に富士山や梅のある新年の景色を描きました。" },
     { id: "d0101_barn", cat: "scr", r: "SR", t: "引き出しから広がる小さな牧場", m: "タンスの引き出しから牛と羊が出てきて、部屋いっぱいの牧場が広がりました。" },
     { id: "d0101_ssr_butterfly", cat: "ssr", r: "SSR", t: "★光をまとう虹色の大蝶", m: "金色のさなぎから現れた大きな蝶が、ステンドグラスの羽で夜の谷を照らしました！" },
-    { id: "d0101_ssr_dreams", cat: "ssr", r: "SSR", t: "★夢を売る夜空のマーケット", m: "夜空に開いた小さな市場で、フクロウの店主が小びんに入った夢を分けてくれました！" }
+    { id: "d0101_ssr_dreams", cat: "ssr", r: "SSR", t: "★夢を売る夜空のマーケット", m: "夜空に開いた小さな市場で、フクロウの店主が小びんに入った夢を分けてくれました！" },
+    { id: "d0102_mandarin", cat: "scr", r: "N", t: "こたつに入りたいみかん", m: "みかんが自分で皮をむき、ひと房ずつ、あたたかいこたつにもぐり込みました。" },
+    { id: "d0102_toaster", cat: "scr", r: "N", t: "トースターで二度寝する食パン", m: "ほかのパンがこんがり飛び出す中、寝坊した食パンは布団をかぶって寝ていました。" },
+    { id: "d0102_banana", cat: "scr", r: "N", t: "電話より先に出ちゃったバナナ", m: "電話より先にバナナが鳴り出しました。かかってきたのは、電話自身への連絡でした。" },
+    { id: "d0102_giraffe", cat: "scr", r: "R", t: "小さな家へ引っ越すキリン", m: "小さな家に入れなかったキリンが首をたたんで、煙突からひょっこり顔を出しました。" },
+    { id: "d0102_echo", cat: "scr", r: "R", t: "注文まで返すやまびこ", m: "やまびこが勝手な返事をしてきたので、その正体をのぞいてみたら、山の食堂でした。" },
+    { id: "d0102_lion", cat: "scr", r: "R", t: "ふくらんだライオンのたてがみ", m: "洗いたてのたてがみがふわふわにふくらみ、大きな花になってミツバチが集まりました。" },
+    { id: "d0102_tailor", cat: "scr", r: "SR", t: "雲の洋服を仕立てるお店", m: "形がころころ変わる雲のために、うさぎの仕立て屋さんが伸び縮みする服を作りました。" },
+    { id: "d0102_ramen", cat: "scr", r: "SR", t: "ラーメンの麺でできた橋", m: "どこまでも伸びたラーメンの麺が川に橋をかけ、具材たちが歩いてどんぶりへ戻りました。" },
+    { id: "d0102_ssr_turtle", cat: "ssr", r: "SSR", t: "★宝石の都をのせた黄金の大亀", m: "深海から黄金の大亀が現れ、その甲羅の上で宝石の都がきらきらと目覚めました！" },
+    { id: "d0102_ssr_stag", cat: "ssr", r: "SSR", t: "★月明かりを集める白銀の大鹿", m: "雪原に現れた白銀の大鹿が、枝のような角に月の光を集めて冬の森を照らしました！" }
   ];
   var BY_ID = {};
   EVENTS.forEach(function (e, i) { e.no = i + 1; BY_ID[e.id] = e; });
@@ -3214,6 +3334,7 @@ a:hover { color: #b9c8ee; }
     d30StopAll();
     d31StopAll();
     d0101StopAll();
+    d0102StopAll();
   }
   function setLabel(t) {
     label.textContent = t;
@@ -8472,6 +8593,736 @@ a:hover { color: #b9c8ee; }
     });
   };
   Object.assign(RUN,D0101_RUN);
+
+  /* ===== 20270102 追加10現象（No.131〜140） ===== */
+  var d0102Root = null, d0102Gen = 0;
+  function d0102StopAll() {
+    d0102Gen++;
+    if (d0102Root) {
+      var hadFocus = d0102Root.contains(document.activeElement);
+      d0102Root.remove();
+      d0102Root = null;
+      if (hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  function d0102Sound(seq, type) {
+    if (!state.sound) return;
+    try {
+      ac();
+      seq.forEach(function (f, i) {
+        if (f) mtone(f, i * 0.13, 0.28, type || "triangle", 0.065);
+      });
+    } catch (e) {}
+  }
+  function d0102Noise(dur, vol, freq) {
+    if (!state.sound) return;
+    try { ac(); mnoise(0, dur, vol, freq || 1200, "bandpass", 0.8); } catch (e) {}
+  }
+  function d0102Star(x, y, r, fill, cls) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.44 : r;
+      pts.push((x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1));
+    }
+    return '<polygon points="' + pts.join(" ") + '" fill="' + fill + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+  }
+  function d0102Stars(n, color) {
+    var s = "";
+    for (var i = 0; i < n; i++) {
+      var x = (i * 73 + 19) % 350 + 5, y = (i * 47 + 13) % 220 + 5;
+      s += i % 3 === 0 ? d0102Star(x, y, 3.5, color, "d0102-twinkle") :
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 2 ? 1.2 : 1.8) + '" fill="' + color + '" class="d0102-twinkle" style="animation-delay:-' + (i % 5 * .27) + 's"/>';
+    }
+    return s;
+  }
+  function d0102Face(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><circle cx="-7" cy="0" r="2.6" fill="#3b3046"/><circle cx="7" cy="0" r="2.6" fill="#3b3046"/><path d="M-4 6 Q0 11 4 6" fill="none" stroke="#3b3046" stroke-width="2" stroke-linecap="round"/><ellipse cx="-13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/><ellipse cx="13" cy="6" rx="4" ry="2.5" fill="#ff9eaa"/></g>';
+  }
+  function d0102Scene(id, art, caption, duration, bg) {
+    d0102StopAll();
+    var gen = d0102Gen, ev = BY_ID[id], big = ev.r === "SSR";
+    var root = mk("d0102-scene" + (big ? " d0102-big" : "") + (id === "d0102_ssr_turtle" ? " d0102-sea-scene" : ""));
+    d0102Root = root;
+    root.setAttribute("data-d0102", id);
+    root.setAttribute("data-phase", "0");
+    root.innerHTML = '<div class="d0102-panel"><div class="d0102-head"><h3 class="d0102-title"><span class="d0102-rarity">' + esc(rarLabel(ev.r)) + '</span>' + esc(ev.t) + '</h3>' +
+      '<button type="button" class="d0102-close" aria-label="演出を閉じて元に戻す">×</button></div>' +
+      '<div class="d0102-art"><svg viewBox="0 0 360 240" role="img" aria-label="' + esc(ev.t) + '" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="' + bg + '"/>' + art + '</svg></div>' +
+      '<div class="d0102-caption" aria-live="polite"></div><div class="d0102-actions"></div></div>';
+    
+    var svg=root.querySelector(".d0102-art > svg"), ns="http://www.w3.org/2000/svg";
+    var defs=document.createElementNS(ns,"defs"), clip=document.createElementNS(ns,"clipPath"), clipRect=document.createElementNS(ns,"rect"), clipped=document.createElementNS(ns,"g");
+    clip.setAttribute("id","d0102CanvasClip");clipRect.setAttribute("width","360");clipRect.setAttribute("height","240");
+    clip.appendChild(clipRect);defs.appendChild(clip);
+    while(svg.firstChild)clipped.appendChild(svg.firstChild);
+    clipped.setAttribute("clip-path","url(#d0102CanvasClip)");
+    svg.appendChild(defs);svg.appendChild(clipped);
+    root.querySelector(".d0102-caption").textContent = caption;
+    root.querySelector(".d0102-close").addEventListener("click", function (e) {
+      e.stopPropagation();
+      $("btnRestore").click();
+    });
+    if (big) {
+      var sky = document.createElement("div");
+      sky.className = "d0102-sky"; sky.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 30; i++) {
+        var dot = document.createElement("i");
+        dot.className = "d0102-sky-dot";
+        dot.style.left = ((i * 37 + 3) % 99) + "%";
+        dot.style.top = ((i * 23 + 7) % 98) + "%";
+        dot.style.animationDelay = -(i % 7) * .21 + "s";
+        sky.appendChild(dot);
+      }
+      root.insertBefore(sky, root.firstChild);
+    }
+    var v = {
+      root: root,
+      q: function (name) { return root.querySelector('[data-a="' + name + '"]'); },
+      at: function (ms, fn) { later(function () { if (gen === d0102Gen && d0102Root === root) fn(); }, ms); },
+      say: function (phase, text) { root.setAttribute("data-phase", String(phase)); root.querySelector(".d0102-caption").textContent = text; },
+      show: function (name, cls) { var el = this.q(name); el.setAttribute("opacity", "1"); el.classList.remove("d0102-hide"); if (cls) el.classList.add(cls); return el; },
+      hide: function (name) { var el = this.q(name); el.setAttribute("opacity", "0"); return el; },
+      action: function (text, fn) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "d0102-action"; b.textContent = text;
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (gen === d0102Gen && d0102Root === root && !b.disabled) fn(b);
+        });
+        root.querySelector(".d0102-actions").appendChild(b);
+        return b;
+      }
+    };
+    v.at(duration || 6200, d0102StopAll);
+    return v;
+  }
+
+
+  function d0102G(name, content, hidden, initial) {
+    return '<g data-a="' + name + '" class="d0102-move"' + (hidden ? ' opacity="0"' : '') +
+      (initial ? ' style="transition:none;transform:' + initial + '"' : '') + '>' + content + '</g>';
+  }
+  function d0102Move(v, name, transform) {
+    var el=v.q(name);
+    el.style.transition="";
+    el.getBoundingClientRect();
+    el.style.transform=transform || "translate(0px,0px)";
+    return el;
+  }
+  function d0102Text(x,y,text,size,fill) {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#3b3046')+'">'+text+'</text>';
+  }
+  function d0102Spark(x,y,r) {
+    return '<path transform="translate('+x+' '+y+') scale('+(r||1)+')" d="M0 -10 Q2 -2 10 0 Q2 2 0 10 Q-2 2 -10 0 Q-2 -2 0 -10Z" fill="#fff8bd" stroke="#f4cb56" stroke-width="1"/>';
+  }
+  var D0102_RUN={};
+
+  function d0102At(x,y,content,s,rot){return '<g transform="translate('+x+' '+y+')'+(rot?' rotate('+rot+')':'')+' scale('+(s||1)+')">'+content+'</g>';}
+  function d0102Tr(x,y){return 'translate('+x+'px,'+y+'px)';}
+  function d0102Scale(cx,cy,sx,sy){return 'translate('+cx+'px,'+cy+'px) scale('+sx+','+(sy===undefined?sx:sy)+') translate('+(-cx)+'px,'+(-cy)+'px)';}
+  function d0102Rot(cx,cy,a){return 'translate('+cx+'px,'+cy+'px) rotate('+a+'deg) translate('+(-cx)+'px,'+(-cy)+'px)';}
+  function d0102Cloud(x,y,s,fill){return d0102At(x,y,'<path d="M-32 10 Q-43 -5 -24 -9 Q-20 -27 -3 -22 Q12 -36 23 -15 Q43 -13 39 10Z" fill="'+(fill||'#fff')+'"/>',s);}
+  function d0102Flower(x,y,s,color){
+    var p='';
+    for(var i=0;i<5;i++)p+='<ellipse cx="0" cy="-6" rx="4" ry="6" fill="'+(color||'#ffc1d2')+'" transform="rotate('+i*72+')"/>';
+    return d0102At(x,y,p+'<circle r="3.5" fill="#fff2a8"/>',s);
+  }
+  var qG=d0102G, qM=d0102Move, qT=d0102Text, qA=d0102At, qF=d0102Face, qC=d0102Cloud, qS=d0102Spark, qTr=d0102Tr, qSc=d0102Scale, qR=d0102Rot;
+  function qHeart(x,y,s,fill){return qA(x,y,'<path d="M0 12 C-25 -4 -13 -20 0 -8 C13 -20 25 -4 0 12Z" fill="'+(fill||"#ef8d91")+'"/>',s);}
+  function qBanner(text,fill,color){return qG("banner",'<rect x="45" y="9" width="270" height="28" rx="14" fill="'+(fill||"#fffdf5")+'"/>'+qT(180,29,text,15,color||"#655074"),true);}
+
+
+  D0102_RUN.d0102_mandarin = function () {
+    var art='<path d="M0 177 H360 V240 H0Z" fill="#d9bd91"/>';
+    for(var i=0;i<4;i++)art+='<rect x="'+(12+i*86)+'" y="15" width="80" height="100" fill="#fff7e6" stroke="#a98662" stroke-width="4"/><path d="M'+(52+i*86)+' 15 V115 M'+(12+i*86)+' 48 H'+(92+i*86)+' M'+(12+i*86)+' 82 H'+(92+i*86)+'" stroke="#c6a780" stroke-width="2"/>';
+    art+='<path d="M0 177 H360 M0 204 H360 M90 177 L65 240 M190 177 L185 240 M290 177 L310 240" stroke="#c9aa7d" stroke-width="2"/>';
+    art+='<ellipse cx="222" cy="219" rx="128" ry="13" fill="#b99b72" opacity=".5"/>';
+    function segment(color){
+      return '<path d="M-10 29 L-13 38 H-3 M10 29 L13 38 H23" fill="none" stroke="#b96d32" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M0 -34 C-29 -17 -27 27 -4 33 Q27 26 17 -8 Q12 -24 0 -34Z" fill="'+(color||"#ffbd45")+'" stroke="#fff2c4" stroke-width="3"/>'+
+      '<path d="M0 -24 Q-12 -7 -10 2 M4 -22 Q16 0 11 18" fill="none" stroke="#ffe49a" stroke-width="2"/>'+qF(0,5,.57);
+    }
+    var orange='<path d="M-15 33 L-18 44 H-7 M15 33 L18 44 H29" fill="none" stroke="#ad6835" stroke-width="4" stroke-linecap="round"/>'+
+      '<circle r="35" fill="#f39b36" stroke="#d9822b" stroke-width="2"/><path d="M0 -33 Q-2 -43 3 -46" stroke="#7d6540" stroke-width="4"/><path d="M1 -35 Q10 -55 27 -43 Q17 -29 1 -35Z" fill="#6fa66b"/>'+
+      '<ellipse cx="-17" cy="-17" rx="7" ry="4" fill="#ffc36c" transform="rotate(-30 -17 -17)"/>'+qF(0,0,1);
+    art+=qA(57,133,qG("whole",'<g class="d0102-shiver">'+orange+'</g>'));
+    var seg=segment();
+    [[54,183],[86,190],[39,207]].forEach(function(p,i){
+      art+=qA(p[0],p[1],qG("seg"+i,qA(0,0,segment(i===1?"#ffc95b":"#ffb53c"),.62),true));
+    });
+    art+=qA(57,200,qG("peel",'<path d="M-30 -8 Q-35 17 -12 15 Q-6 25 3 13 Q22 23 31 -6 Q15 5 8 -3 Q-4 8 -12 -3 Q-22 7 -30 -8Z" fill="#f39b36" stroke="#d9822b" stroke-width="2"/>',true));
+    // The quilt is drawn over the segments so they can disappear underneath it.
+    art+=qG("quilt",'<path d="M132 126 H300 L337 215 Q300 226 262 216 Q222 228 182 216 Q140 226 111 214Z" fill="#d97870" stroke="#b95e59" stroke-width="2"/>'+
+      (function(){var s='';for(var y=0;y<4;y++)for(var x=0;x<7;x++){var xx=139+x*25+(y%2)*3-y*3, yy=139+y*20;s+='<path d="M'+xx+' '+(yy-5)+' l5 5 -5 5 -5 -5Z" fill="#f5c3a5"/>';}return s;})()+
+      '<path d="M119 200 Q222 214 331 200" fill="none" stroke="#f8dfba" stroke-width="5" stroke-dasharray="2 5"/>');
+    // Emerging heads sit above the quilt at the far edge.
+    [153,220,287].forEach(function(x,i){
+      art+=qA(x,164-0,qG("peek"+i,qA(0,0,segment(i===1?"#ffc95b":"#ffb53c"),.86),true,qTr(0,35)));
+    });
+    art+=qG("front",'<path d="M112 190 Q160 184 187 191 Q222 184 253 191 Q293 184 331 190 L337 215 Q300 226 262 216 Q222 228 182 216 Q140 226 111 214Z" fill="#d97870" stroke="#b95e59" stroke-width="2"/>'+
+      '<path d="M132 194 l6 -6 6 6 -6 6Z M181 199 l6 -6 6 6 -6 6Z M230 195 l6 -6 6 6 -6 6Z M279 199 l6 -6 6 6 -6 6Z" fill="#f5c3a5"/><path d="M117 209 Q220 223 333 209" fill="none" stroke="#f8dfba" stroke-width="3"/>',true);
+    var table='<path d="M143 102 H289 L315 128 H119Z" fill="#bd8656" stroke="#98643e" stroke-width="3"/><path d="M119 128 H315 V136 H119Z" fill="#98643e"/>';
+    table+='<ellipse cx="174" cy="113" rx="19" ry="5" fill="#f7e5c5"/><path d="M161 96 H187 L184 112 H164Z" fill="#f9f4e8" stroke="#a7b8a0" stroke-width="2"/><ellipse cx="174" cy="96" rx="13" ry="4" fill="#9bb879"/><path d="M170 88 Q164 81 171 76 M180 88 Q186 80 180 73" fill="none" stroke="#a99a85" stroke-width="2" stroke-linecap="round"/>';
+    table+='<ellipse cx="249" cy="114" rx="31" ry="7" fill="#a56e45"/>';
+    art+=table;
+    art+='<g>'+qG("cold",'<path d="M23 107 l-8 -3 M22 130 H12 M28 91 l-5 -7" stroke="#6b9fbe" stroke-width="3" stroke-linecap="round"/>')+'</g>';
+    art+=qG("warm",qHeart(182,65,.7)+qHeart(222,52,1,"#ef9c78")+qHeart(263,67,.7),true);
+    art+=qBanner("みんなで、あったまろう！","#fffdf5","#a95848");
+    // Keep the banner from colliding with the upper windows; it has its own opaque background.
+    var v=d0102Scene("d0102_mandarin",art,"寒い日の部屋で、みかんがあたたかそうなこたつを見つめています。",7500,"#f0dfc5");
+    d0102Sound([392,440,494]);
+    v.at(1300,function(){
+      v.hide("whole");for(var j=0;j<3;j++)v.show("seg"+j);v.show("peel");v.hide("cold");
+      v.say(1,"みかん「そのままだと大きいから、ひと房ずつになるね！」");d0102Sound([523,659,784]);
+    });
+    v.at(2700,function(){
+      qM(v,"seg0",qTr(111,-14));qM(v,"seg1",qTr(145,-20));qM(v,"seg2",qTr(228,-32));
+      v.say(2,"ひと房、ふた房……。みんなで布団のすき間へ、むぎゅっと入りました。");d0102Sound([440,494,523,587]);
+    });
+    v.at(4100,function(){
+      for(var j=0;j<3;j++){v.hide("seg"+j);v.show("peek"+j);qM(v,"peek"+j,qTr(0,0));}
+      v.show("front");v.show("warm");
+      v.say(3,"こたつから顔を出して、みかんたち「ふぅ、ほっとするなぁ」。");d0102Sound([523,587,659],"sine");
+    });
+    v.at(5300,function(){
+      qM(v,"peel",qTr(13,-3)+" rotate(8deg)");v.show("banner");
+      v.say(4,"残された皮にも、こたつのすみから小さな毛布が！皮も気持ちよさそうです。。");
+      v.q("peel").innerHTML='<path d="M-30 -8 Q-35 17 -12 15 Q-6 25 3 13 Q22 23 31 -6 Q15 5 8 -3 Q-4 8 -12 -3 Q-22 7 -30 -8Z" fill="#f39b36" stroke="#d9822b" stroke-width="2"/>'+
+       '<path d="M-27 1 Q0 -9 27 1 L29 17 Q0 25 -29 17Z" fill="#8eb7c4"/><path d="M-25 9 H26" stroke="#e0f0ed" stroke-width="3"/>'+qF(0,-5,.65);
+      d0102Sound([523,659,784,1047]);
+    });
+    return v;
+  };
+
+  D0102_RUN.d0102_toaster = function () {
+    var art='';
+    for(var y=0;y<5;y++)for(var x=0;x<10;x++)art+='<rect x="'+(x*38-5)+'" y="'+(y*35)+'" width="36" height="33" rx="3" fill="'+(x+y)%2?'#e5f1ed':'#f1f6ed'+'"/>';
+    art+='<rect x="251" y="17" width="86" height="112" rx="5" fill="#c5e5f3" stroke="#9b8068" stroke-width="5"/><circle cx="312" cy="47" r="16" fill="#ffe59b"/><path d="M294 17 V129 M251 75 H337" stroke="#9b8068" stroke-width="3"/>';
+    art+='<rect y="180" width="360" height="60" fill="#d6ad83"/><rect y="175" width="360" height="12" fill="#efd0a8"/>';
+    // Back plate hides toast inside the toaster.
+    function toast(face,topping){
+      var s='<path d="M-29 35 V-13 Q-43 -20 -32 -36 Q-20 -49 0 -43 Q24 -50 34 -34 Q43 -20 29 -12 V35Z" fill="#dca05b" stroke="#b77c40" stroke-width="3"/>'+
+      '<path d="M-22 29 V-16 Q-32 -23 -25 -32 Q-16 -40 0 -35 Q22 -41 28 -29 Q33 -21 22 -15 V29Z" fill="#ffe8b6"/>';
+      if(face)s+=qF(0,0,.85);
+      if(topping===1)s+='<rect x="-12" y="-29" width="24" height="14" rx="3" fill="#f6cc4e"/>';
+      if(topping===2)s+='<path d="M-20 -20 Q-18 -32 -5 -29 Q5 -36 20 -25 L18 -13 Q12 -7 8 -19 Q-3 -22 -8 -10 Q-15 -8 -20 -20Z" fill="#e77e88"/>';
+      return s;
+    }
+    art+='<path d="M56 117 H304 V184 H56Z" fill="#577f83"/>';
+    art+=qA(103,100,qG("toast0",toast(true,1),false,qTr(0,45)));
+    art+=qA(180,100,qG("toast1",toast(true,0),false,qTr(0,50)));
+    art+=qA(257,100,qG("toast2",toast(true,2),false,qTr(0,45)));
+    art+='<path d="M45 132 Q45 112 70 112 H290 Q315 112 315 132 V184 Q315 202 294 204 H66 Q45 202 45 184Z" fill="#75aaa9" stroke="#528b8b" stroke-width="3"/>';
+    art+='<path d="M68 120 H132 M148 120 H212 M228 120 H292" stroke="#365e62" stroke-width="9" stroke-linecap="round"/>';
+    art+='<path d="M58 139 Q57 153 58 184" stroke="#a5cfca" stroke-width="5" stroke-linecap="round"/><circle cx="119" cy="161" r="15" fill="#fff2d0" stroke="#528b8b" stroke-width="2"/><path d="M119 161 L126 151" stroke="#6c5c50" stroke-width="3"/>';
+    art+=qF(184,158,1)+'<rect x="265" y="141" width="8" height="43" rx="3" fill="#396f72"/><rect x="257" y="143" width="27" height="10" rx="4" fill="#fff2d0"/><rect x="76" y="202" width="25" height="9" rx="3" fill="#526d6b"/><rect x="259" y="202" width="25" height="9" rx="3" fill="#526d6b"/>';
+    art+=qG("sleep",qT(199,69,"z",17,"#536f88")+qT(213,52,"Z",23,"#536f88"),true);
+    art+=qG("ding",qT(62,65,"チン！",19,"#b76e43")+qT(310,62,"チン！",19,"#b76e43"),true);
+    art+=qA(0,0,qG("cup",'<path d="M17 175 H41 V195 Q29 205 17 195Z" fill="#f7eee0" stroke="#a77c60" stroke-width="2"/><path d="M41 179 Q53 179 49 190 Q46 196 40 193" fill="none" stroke="#a77c60" stroke-width="3"/>'));
+    art+=qBanner("おはよう！……あと5分だけ","#fffdf5","#527f7d");
+    var v=d0102Scene("d0102_toaster",art,"朝のキッチンで、3枚の食パンがトースターに入りました。",7500,"#e5f1ed");
+    d0102Sound([330,392,440]);
+    v.at(1100,function(){
+      qM(v,"toast0",qTr(-7,-10));qM(v,"toast2",qTr(7,-10));v.show("ding");
+      v.say(1,"チン！両はしの食パンは、こんがり元気に起きてきました。");d0102Sound([880,1175],"sine");
+    });
+    v.at(2500,function(){
+      v.hide("ding");qM(v,"toast1",qTr(0,9));v.show("sleep");
+      v.q("toast1").innerHTML=toast(false,0)+'<path d="M-12 -3 Q-7 2 -2 -3 M3 -3 Q8 2 13 -3" fill="none" stroke="#3b3046" stroke-width="2"/><path d="M-22 -27 Q-10 -63 10 -46 L31 -30 Q8 -36 -22 -19Z" fill="#8c9ed0"/><circle cx="31" cy="-28" r="6" fill="#fff6df"/>';
+      v.say(2,"真ん中の食パンは、ナイトキャップをかぶってまだ眠っています。");d0102Sound([294,262],"sine");
+    });
+    v.at(3900,function(){
+      qM(v,"toast0",qTr(7,-5)+" rotate(13deg)");qM(v,"toast2",qTr(-7,-5)+" rotate(-13deg)");
+      v.say(3,"となりのパン「もう朝だよ！」と、そっとゆすってくれました。");d0102Sound([523,523,659]);
+    });
+    v.at(5200,function(){
+      v.hide("sleep");v.show("banner");
+      v.q("toast1").innerHTML+= '<path d="M-32 -1 Q0 -12 32 -1 L31 35 H-31Z" fill="#a5b6e4" stroke="#788bbd" stroke-width="2"/><path d="M-18 8 l5 5 -5 5 M4 5 l5 5 -5 5 M21 15 l-5 5" fill="none" stroke="#edf0ff" stroke-width="2"/>';
+      qM(v,"toast1",qTr(0,13));
+      qM(v,"toast0",qTr(-25,66)+" rotate(-8deg)");qM(v,"toast2",qTr(25,66)+" rotate(8deg)");
+      // Keep the awake toasts visible above the toaster front.
+      qM(v,"toast0",qTr(-12,-18)+" rotate(-12deg)");qM(v,"toast2",qTr(12,-18)+" rotate(12deg)");
+      v.say(4,"食パン「そうか、朝か……」。そう言って、今度はお布団をかぶってしまいました。");d0102Sound([659,587,523,392]);
+    });
+  };
+
+  D0102_RUN.d0102_banana = function () {
+    var art='<path d="M0 174 H360 V240 H0Z" fill="#e6c69f"/><path d="M0 174 H360" stroke="#cba77e" stroke-width="5"/>';
+    art+='<rect x="25" y="22" width="87" height="70" rx="4" fill="#fff7e8" stroke="#b99c85" stroke-width="4"/>'+d0102Flower(68,56,2.2,"#e9a4ac");
+    art+='<path d="M318 130 H349 L344 173 H323Z" fill="#d99476"/><path d="M333 132 Q303 100 312 82 Q335 94 333 132 M334 129 Q335 83 350 77 Q357 110 334 129Z" fill="#7faa80"/>';
+    var duck='<ellipse cx="0" cy="37" rx="29" ry="7" fill="#c9aa85" opacity=".6"/><path d="M-26 9 Q-40 -5 -31 -10 Q-18 -4 -12 -8 Q-20 -43 5 -44 Q29 -43 27 -16 L47 -9 L26 -1 Q34 33 3 35 Q-27 35 -26 9Z" fill="#fffdf3" stroke="#c8bda9" stroke-width="2"/>'+
+      '<circle cx="10" cy="-25" r="3" fill="#3b3046"/><ellipse cx="6" cy="-13" rx="6" ry="3" fill="#f3b4aa"/><path d="M26 -12 L47 -9 L26 -4Z" fill="#efaa48"/><path d="M-15 7 Q4 0 8 15 Q-7 29 -20 15" fill="#eee6d3" stroke="#c8bda9" stroke-width="2"/><path d="M-9 35 H-17 M10 35 H20" stroke="#e9a13e" stroke-width="5" stroke-linecap="round"/>';
+    art+=qA(60,157,qG("duck",duck));
+    var phone='<path d="M-47 -25 Q-53 -43 -35 -48 H-22 L-18 -34 H18 L22 -48 H35 Q53 -43 47 -25 L32 -21 H-32Z" fill="#dc746f" stroke="#b85857" stroke-width="2"/>'+
+      '<path d="M-27 -18 H27 L43 30 Q0 42 -43 30Z" fill="#e8877d" stroke="#b85857" stroke-width="2"/><circle cy="10" r="19" fill="#fff2da"/>';
+    for(var k=0;k<8;k++){var a=k*Math.PI/4;phone+='<circle cx="'+(Math.cos(a)*13).toFixed(1)+'" cy="'+(10+Math.sin(a)*13).toFixed(1)+'" r="2.5" fill="#c97b70"/>';}
+    phone+='<path d="M39 25 Q69 28 55 39 Q42 48 65 49" fill="none" stroke="#a65e59" stroke-width="3"/>';
+    art+=qA(164,157,qG("phone",phone));
+    var banana='<path d="M-39 -39 L-29 -43 Q-25 -8 -4 5 Q23 20 43 -3 Q46 -10 53 -5 Q52 30 15 43 Q-37 48 -44 -5Z" fill="#f5d15d" stroke="#cdaa3c" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<path d="M-39 -36 L-43 -49 L-33 -51 L-28 -39" fill="#8d7043"/><path d="M-30 -10 Q-23 28 17 29" fill="none" stroke="#ffe995" stroke-width="4"/>'+qF(-5,15,.85);
+    art+=qA(267,143,qG("banana",banana));
+    art+=qG("ring",'<path d="M111 111 L101 102 M164 96 V84 M211 111 L221 102" stroke="#b65e57" stroke-width="4" stroke-linecap="round"/>'+qT(160,76,"ジリリ！",18,"#a7524e"));
+    art+=qG("talk",'<rect x="151" y="43" width="190" height="49" rx="17" fill="#fffdf5" stroke="#d8c48f" stroke-width="2"/><path d="M269 90 L280 107 L289 90Z" fill="#fffdf5"/>'+qT(246,73,"もしもし、バナナです！",15,"#6a573e"),true);
+    art+=qG("jealous",'<path d="M123 105 Q117 94 128 91 Q130 80 141 86 Q150 79 155 91 Q169 94 160 106Z" fill="#a5a4b1"/><path d="M143 107 L136 118 H146 L140 128" fill="none" stroke="#d49a42" stroke-width="3"/>',true);
+    art+=qG("note",'<path d="M0 0" />',true);
+    art+=qBanner("お電話ですよ、電話さん！","#fffdf5","#8a6a3d");
+    var v=d0102Scene("d0102_banana",art,"机の上の電話が鳴り、アヒルさんが急いで向かってきました。",7600,"#f5e8ef");
+    d0102Sound([784,784,0,784,784],"square");
+    v.at(1200,function(){
+      v.hide("ring");qM(v,"duck",qTr(25,0));qM(v,"banana",qR(0,0,-18));v.show("talk");
+      v.say(1,"ところが、バナナが先に鳴って、自分で電話に出てしまいました！");d0102Sound([659,784,659]);
+    });
+    v.at(2600,function(){
+      v.show("jealous");qM(v,"phone",qR(0,30,-8));
+      v.q("talk").innerHTML='<rect x="151" y="43" width="190" height="49" rx="17" fill="#fffdf5" stroke="#d8c48f" stroke-width="2"/><path d="M269 90 L280 107 L289 90Z" fill="#fffdf5"/>'+qT(246,73,"はい、はい。なるほど！",15,"#6a573e");
+      v.say(2,"バナナと誰かは、楽しそうにおしゃべり中。本物の電話はちょっとすねています。");d0102Sound([392,370,349]);
+    });
+    var connected=false;
+    function connect(){
+      if(connected)return;connected=true;
+      v.hide("jealous");v.hide("talk");
+      qM(v,"banana",qTr(-40,-8)+" rotate(-12deg)");qM(v,"phone",qTr(0,0));
+      v.say(3,"バナナ「あ、ごめんなさい。電話さんへのお電話でした！」");d0102Sound([523,659,784]);
+      b.disabled=true;
+    }
+    var b=v.action("電話さんに代わる",connect);
+    v.at(4100,connect);
+    v.at(5500,function(){
+      connect();
+      v.show("banner");
+      v.q("banana").insertAdjacentHTML("beforeend",qHeart(5,-28,.8));
+      qM(v,"phone",qR(0,30,9));qM(v,"duck",qTr(15,0));
+      v.q("ring").innerHTML='<rect x="24" y="105" width="130" height="0"/>';
+      v.hide("ring");
+      v.q("jealous").innerHTML='<rect x="40" y="190" width="280" height="0"/>';
+      art=""; 
+      v.q("talk").innerHTML='<rect x="20" y="53" width="320" height="48" rx="17" fill="#fffdf5" stroke="#d8c48f" stroke-width="2"/>'+qT(180,83,"「バナナさんと仲良くしてね」",15,"#6a573e");
+      v.show("talk");
+      v.say(4,"電話の相手は、電話さんのお母さん。「そのバナナさんと仲良くしてね」とのことでした。");
+      d0102Sound([523,659,784,988]);
+    });
+  };
+
+  D0102_RUN.d0102_giraffe = function () {
+    var art=qC(64,47,.8)+qC(188,31,.55)+'<circle cx="323" cy="43" r="22" fill="#ffe7a0"/>';
+    art+='<path d="M0 183 Q150 166 360 181 V240 H0Z" fill="#b7d6a0"/><path d="M230 198 Q211 218 181 240 H287 Q270 216 263 197Z" fill="#ead9b3"/>';
+    art+=d0102Flower(24,213,1.1,"#fff4da")+d0102Flower(333,215,1.2,"#f5b5b4")+d0102Flower(143,221,.9,"#fff4da");
+    var houseBack='<rect x="278" y="92" width="23" height="52" fill="#b77d65" stroke="#99664f" stroke-width="2"/><rect x="274" y="88" width="31" height="10" rx="2" fill="#99664f"/>';
+    art+=houseBack;
+    // Giraffe: body, separate neck and head, allowing the neck to fold.
+    var body='<path d="M-24 9 L-27 49 M-7 14 L-7 49 M17 12 L19 49 M29 7 L34 48" stroke="#e9bd60" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M-31 0 Q-51 -1 -46 22" fill="none" stroke="#b88c42" stroke-width="4"/><ellipse cx="0" cy="0" rx="39" ry="24" fill="#f2cb70" stroke="#c9a14e" stroke-width="2"/>'+
+      '<path d="M-25 -9 l10 -5 6 10 -10 8Z M-4 5 l12 -4 7 11 -13 5Z M19 -11 l9 4 -3 10 -9 -3Z" fill="#c99246"/>';
+    var giraffe=qG("neck",'<path d="M14 0 L26 -112 L49 -112 L39 7Z" fill="#f2cb70" stroke="#c9a14e" stroke-width="2"/><path d="M25 -108 L13 -2" stroke="#b98b43" stroke-width="5"/><path d="M28 -91 l13 -2 0 13 -14 2Z M26 -64 l14 -1 -1 13 -14 1Z M23 -36 l15 -2 -1 13 -15 1Z M21 -12 l15 -1 -1 11 -15 1Z" fill="#c99246"/>')+
+      body+qA(43,-116,qG("head",'<path d="M-10 -17 L-13 -34 M10 -17 L13 -34" stroke="#b88c42" stroke-width="4"/><circle cx="-13" cy="-35" r="4" fill="#a97c3d"/><circle cx="13" cy="-35" r="4" fill="#a97c3d"/><ellipse cx="-22" cy="-8" rx="12" ry="6" fill="#e8bc61" transform="rotate(25 -22 -8)"/><ellipse cx="0" cy="0" rx="23" ry="21" fill="#f2cb70" stroke="#c9a14e" stroke-width="2"/><ellipse cx="16" cy="10" rx="20" ry="12" fill="#ffe5a5"/>'+qF(1,-3,.75)));
+    art+=qA(79,143,qG("giraffe",giraffe));
+    var house='<rect x="197" y="121" width="137" height="86" fill="#fff1d4" stroke="#b28d68" stroke-width="3"/>'+
+      '<path d="M183 126 L263 65 L346 126Z" fill="#d98772" stroke="#b76b59" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M224 207 V157 Q241 137 258 157 V207Z" fill="#9e7960" stroke="#80604c" stroke-width="3"/><circle cx="250" cy="181" r="2.5" fill="#ffe5a5"/>'+
+      '<rect x="280" y="145" width="38" height="33" rx="3" fill="#b5dce0" stroke="#a8815e" stroke-width="3"/><path d="M299 145 V178 M280 161 H318" stroke="#a8815e" stroke-width="3"/>';
+    art+=house;
+    art+=qA(289,89,qG("chimneyHead",'<path d="M-11 23 L-13 -8 H13 L12 23Z" fill="#f2cb70"/><path d="M-10 -32 L-13 -47 M10 -32 L13 -47" stroke="#b88c42" stroke-width="4"/><circle cx="-13" cy="-48" r="4" fill="#a97c3d"/><circle cx="13" cy="-48" r="4" fill="#a97c3d"/><ellipse cx="-23" cy="-24" rx="11" ry="5" fill="#e8bc61"/><ellipse cx="23" cy="-24" rx="11" ry="5" fill="#e8bc61"/><ellipse cy="-16" rx="24" ry="20" fill="#f2cb70" stroke="#c9a14e" stroke-width="2"/><ellipse cy="-7" rx="18" ry="10" fill="#ffe5a5"/>'+qF(0,-19,.75),true,qTr(0,45)));
+    art+= '<rect x="274" y="88" width="31" height="10" rx="2" fill="#99664f"/>';
+    var box='<path d="M-19 -15 L0 -23 L20 -15 V17 L0 25 L-19 17Z" fill="#cda576" stroke="#a98155" stroke-width="2"/><path d="M-19 -15 L0 -6 L20 -15 M0 -6 V25" fill="none" stroke="#a98155" stroke-width="2"/><path d="M-10 -19 L10 -10 V0 L2 4 V-5 L-15 -15" fill="#efd7a8"/>';
+    art+=qA(143,190,qG("box",qA(0,0,box,.8)));
+    art+=qG("question",qT(160,100,"？",30,"#9b7750"),true);
+    art+=qG("windowGiraffe",'<rect x="283" y="148" width="32" height="27" fill="#f2cb70"/><circle cx="293" cy="156" r="4" fill="#c99246"/><circle cx="307" cy="166" r="5" fill="#c99246"/>',true);
+    art+=qBanner("ここなら、空がよく見えるね！","#fffdf5","#92713d");
+    var v=d0102Scene("d0102_giraffe",art,"キリンが小さなおうちへ引っ越してきました。でも、入り口がずいぶん低いようです。",7800,"#dceff3");
+    d0102Sound([392,494,587]);
+    v.at(1200,function(){
+      qM(v,"giraffe",qTr(88,0));qM(v,"box",qTr(-5,5));v.show("question");
+      v.say(1,"キリン「こんにちは。今日からここに住みます……あれ、頭が通りません」。");d0102Sound([440,392]);
+    });
+    v.at(2700,function(){
+      v.hide("question");
+      qM(v,"neck",qSc(26,0,1,.38));qM(v,"head",qTr(-8,71));
+      v.say(2,"キリンは首を、望遠鏡みたいにじゃばじゃばと折りたたみました。");d0102Sound([784,659,523,392,330]);
+    });
+    v.at(4100,function(){
+      v.q("giraffe").classList.add("d0102-slow");
+      qM(v,"giraffe",'translate(162px,25px) scale(.35,.65)');
+      qM(v,"box",qTr(98,0));
+      v.say(3,"小さくなったキリンは、荷物と一緒に玄関からすっぽり中へ。");d0102Sound([392,440,523]);
+      // Box should pass in front of the house door.
+      v.q("box").parentNode.appendChild(v.q("box"));
+    });
+    v.at(5350,function(){
+      v.hide("giraffe");v.hide("box");v.show("windowGiraffe");
+      v.show("chimneyHead");qM(v,"chimneyHead",qTr(0,0));v.show("banner");
+      v.say(4,"キリンは玄関から入り、頭は煙突からひょっこり！キリン「ここ、風通しがいいですね」。");d0102Sound([523,659,784,1047]);
+    });
+  };
+
+  D0102_RUN.d0102_echo = function () {
+    var art=qC(65,42,.75)+qC(326,65,.55);
+    art+='<path d="M0 181 L67 112 L115 151 L232 27 L360 156 V240 H0Z" fill="#9db6a5"/><path d="M232 27 L281 135 L360 156Z" fill="#88a795"/><path d="M232 27 L203 58 L222 53 L235 66 L250 49 L258 53Z" fill="#f6f4e5"/>';
+    art+='<path d="M0 188 Q100 163 190 185 T360 177 V240 H0Z" fill="#c6dda9"/>';
+    function pine(x,y,s){return qA(x,y,'<rect x="-5" y="-8" width="10" height="21" fill="#96785c"/><path d="M0 -62 L-23 -29 H-13 L-29 -5 H29 L13 -29 H23Z" fill="#719d7d"/>',s);}
+    art+=pine(22,187,.8)+pine(341,190,.7)+pine(151,182,.55);
+    art+='<path d="M195 190 V147 Q195 110 235 108 Q278 110 282 148 V190Z" fill="#536c66" stroke="#789586" stroke-width="4"/>';
+    var rest='<path d="M198 188 V147 Q198 114 236 112 Q275 114 279 148 V188Z" fill="#ffe7b5"/>'+
+      '<rect x="195" y="119" width="86" height="25" rx="3" fill="#c77861"/><path d="M202 122 V143 M222 122 V143 M244 122 V143 M265 122 V143" stroke="#f6e5c8" stroke-width="8"/>'+
+      '<rect x="202" y="169" width="72" height="22" rx="2" fill="#b98b60"/><path d="M199 168 H281" stroke="#8e684d" stroke-width="5"/>'+
+      '<circle cx="238" cy="151" r="12" fill="#a87e62"/><circle cx="227" cy="143" r="5" fill="#a87e62"/><circle cx="249" cy="143" r="5" fill="#a87e62"/>'+qF(238,150,.55);
+    art+=qG("restaurant",rest,true);
+    var sheep='<path d="M-15 22 V38 M14 22 V38" stroke="#75635b" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M-31 15 Q-45 3 -32 -8 Q-35 -25 -18 -25 Q-10 -39 4 -29 Q20 -37 27 -22 Q44 -17 35 -2 Q46 13 29 22 Q18 34 5 25 Q-10 35 -18 23 Q-28 26 -31 15Z" fill="#fffdf2" stroke="#d5d0bb" stroke-width="2"/>'+
+      '<ellipse cx="17" cy="-24" rx="13" ry="6" fill="#bba18a" transform="rotate(-25 17 -24)"/><ellipse cx="25" cy="-8" rx="18" ry="23" fill="#c7ad94"/>'+qF(26,-10,.65);
+    art+=qA(72,171,qG("sheep",sheep));
+    function bubble(x,y,w,text,fill){return '<rect x="'+(x-w/2)+'" y="'+(y-23)+'" width="'+w+'" height="34" rx="13" fill="'+(fill||"#fffdf5")+'" stroke="#b4bca6" stroke-width="1.5"/>'+qT(x,y,text,15,"#4e554d");}
+    art+=qG("call",bubble(91,105,156,"こんにちはー！")+'<path d="M72 115 L68 130 L87 115Z" fill="#fffdf5"/>');
+    art+=qG("reply",bubble(245,83,190,"うどんはいかがー？","#fff1c9"),true);
+    art+=qG("sound",'<path d="M119 153 Q129 164 119 175 M131 146 Q146 164 131 182" fill="none" stroke="#6d927d" stroke-width="3" stroke-linecap="round"/>');
+    var bowl='<path d="M-20 0 Q-17 22 0 23 Q18 22 21 0Z" fill="#d98770" stroke="#b76b57" stroke-width="2"/><ellipse cy="0" rx="21" ry="6" fill="#fff0c8"/><path d="M-13 0 Q-5 -5 0 0 T14 0" fill="none" stroke="#e5c58d" stroke-width="2"/><path d="M-5 -9 Q-10 -16 -4 -23 M7 -9 Q2 -16 8 -23" fill="none" stroke="#b69d83" stroke-width="2"/>';
+    art+=qA(123,190,qG("bowl",bowl,true,qTr(105,0)));
+    art+=qG("sign",'<rect x="191" y="91" width="95" height="21" rx="5" fill="#fff7dc" stroke="#987454" stroke-width="2"/>'+qT(238,106,"やまびこ食堂",12,"#805c43"),true);
+    art+=qBanner("ご注文、たしかに返りました！","#fffdf5","#557b64");
+    var v=d0102Scene("d0102_echo",art,"お散歩中のヒツジが、山に向かって元気に声をかけました。",7600,"#e0f0ef");
+    d0102Sound([523,659,784],"sine");
+    v.at(1400,function(){
+      v.hide("call");v.show("reply");qM(v,"sound",qTr(55,0));
+      v.say(1,"返ってきたのは「うどんはいかがー？」。ヒツジは首をかしげました。");d0102Sound([784,659,587],"sine");qM(v,"sheep",qR(0,30,-8));
+    });
+    v.at(2800,function(){
+      v.show("restaurant");v.show("sign");v.hide("reply");v.hide("sound");qM(v,"sheep",qR(0,30,0));
+      v.say(2,"山のほら穴の中には、クマの店主が営む「やまびこ食堂」がありました！");d0102Sound([440,523,659]);
+    });
+    v.at(4100,function(){
+      v.q("call").innerHTML=bubble(99,105,174,"じゃあ、ひとつー！");v.show("call");
+      v.say(3,"ヒツジ「じゃあ、ひとつー！」と大声で注文しました。");d0102Sound([587,659,784]);
+    });
+    v.at(5350,function(){
+      v.hide("call");v.show("bowl");qM(v,"bowl",qTr(0,0));
+      v.q("reply").innerHTML=bubble(251,75,180,"はい、お待ちー！","#fff1c9");
+      // Place final reply lower? Banner overlaps y=9..37, reply is y=52..86.
+      v.show("reply");v.show("banner");
+      v.say(4,"今度のやまびこは、あつあつのうどんを持って帰ってきました。");d0102Sound([659,784,880,1047]);
+    });
+  };
+
+
+  D0102_RUN.d0102_lion = function () {
+    var art='';
+    for(var y=0;y<6;y++)for(var x=0;x<9;x++)art+='<rect x="'+(x*42-4)+'" y="'+(y*40)+'" width="40" height="38" rx="2" fill="'+((x+y)%2?'#e1f1f1':'#edf6f2')+'"/>';
+    art+='<path d="M0 207 H360 V240 H0Z" fill="#c8dfd8"/>';
+    art+='<rect x="22" y="35" width="65" height="8" rx="3" fill="#b89b7c"/><rect x="30" y="12" width="17" height="23" rx="4" fill="#e9a6a2"/><rect x="54" y="17" width="23" height="18" rx="4" fill="#e8cc83"/>';
+    var body='<path d="M30 20 Q86 27 72 -8" fill="none" stroke="#d8ad59" stroke-width="7" stroke-linecap="round"/><ellipse cx="72" cy="-13" rx="8" ry="12" fill="#b67f47"/>'+
+      '<ellipse cx="0" cy="30" rx="43" ry="39" fill="#edc879"/><ellipse cx="-28" cy="62" rx="23" ry="12" fill="#edc879"/><ellipse cx="28" cy="62" rx="23" ry="12" fill="#edc879"/>';
+    art+=qA(181,143,body);
+    var mane='';
+    for(var i=0;i<12;i++){var a=i*Math.PI/6;mane+='<circle cx="'+(Math.cos(a)*40).toFixed(1)+'" cy="'+(Math.sin(a)*40).toFixed(1)+'" r="22" fill="'+(i%2?'#d99b50':'#ce8d45')+'"/>';}
+    mane+='<circle r="44" fill="#d99b50"/>';
+    art+=qA(180,116,qG("mane",'<g class="d0102-sway-none">'+mane+'</g>'));
+    var petals='';
+    for(var j=0;j<12;j++)petals+='<ellipse cx="0" cy="-57" rx="25" ry="43" fill="'+(j%2?'#f4c95f':'#f6d77e')+'" stroke="#e4b24f" stroke-width="1.5" transform="rotate('+(j*30)+')"/>';
+    // Flower mane appears behind face later; draw face again inside this group.
+    var face='<circle cx="-29" cy="-27" r="12" fill="#edc879"/><circle cx="29" cy="-27" r="12" fill="#edc879"/><circle cx="-29" cy="-27" r="6" fill="#dca76a"/><circle cx="29" cy="-27" r="6" fill="#dca76a"/>'+
+      '<circle r="34" fill="#f2d28d"/><ellipse cx="-8" cy="10" rx="12" ry="9" fill="#fff0c9"/><ellipse cx="8" cy="10" rx="12" ry="9" fill="#fff0c9"/>'+
+      '<circle cx="-12" cy="-7" r="3" fill="#3b3046"/><circle cx="12" cy="-7" r="3" fill="#3b3046"/><path d="M-7 3 H7 L0 11Z" fill="#705044"/><path d="M0 11 Q-3 20 -10 16 M0 11 Q3 20 10 16" fill="none" stroke="#705044" stroke-width="2"/><ellipse cx="-23" cy="7" rx="5" ry="3" fill="#edac91"/><ellipse cx="23" cy="7" rx="5" ry="3" fill="#edac91"/>';
+    art+=qA(180,116,qG("flowerMane",'<g transform="scale(.98)">'+petals+'</g>'+face,true,qSc(0,0,.25)));
+    art+=qA(180,116,qG("wetFace",face));
+    art+=qG("wet", '<path d="M145 66 Q137 82 139 95 M164 53 Q157 76 160 85 M190 52 Q197 70 194 83 M213 65 Q222 82 218 96" fill="none" stroke="#a97040" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M119 115 Q112 128 119 131 Q126 128 119 115 M239 130 Q232 143 239 146 Q246 143 239 130" fill="#7fc5d8"/>');
+    var dryer='<path d="M-23 -19 H23 Q38 -18 38 -3 Q38 12 22 13 H2 L-2 43 H-21 L-15 10 H-23Z" fill="#e895a5" stroke="#c77587" stroke-width="2"/><rect x="-36" y="-15" width="16" height="23" rx="3" fill="#d78091"/><circle cx="21" cy="-3" r="10" fill="#fbd5d4" stroke="#c77587" stroke-width="2"/>';
+    art+=qA(307,107,qG("dryer",dryer));
+    art+=qG("wind",'<path d="M267 91 Q247 84 231 94 M270 108 Q245 104 229 113 M269 125 Q248 125 235 133" fill="none" stroke="#79b5c4" stroke-width="3" stroke-linecap="round" class="d0102-flow"/>',true);
+    var bee='<ellipse cx="-4" cy="-9" rx="7" ry="10" fill="#fff" stroke="#b4cbd0"/><ellipse cx="6" cy="-9" rx="6" ry="9" fill="#fff" stroke="#b4cbd0"/><ellipse rx="12" ry="8" fill="#f6cf55" stroke="#755b40" stroke-width="1.5"/><path d="M-3 -7 V7 M4 -7 V7" stroke="#755b40" stroke-width="3"/><circle cx="-8" cy="-2" r="1.5" fill="#3b3046"/>';
+    [[57,97],[303,151],[65,172],[303,62]].forEach(function(p,i){
+      art+=qA(p[0],p[1],qG("bee"+i,'<g class="d0102-bob" style="animation-delay:-'+i*.3+'s">'+bee+'</g>',true,qTr(i%2?70:-70,0)));
+    });
+    art+=qG("banner","",true);
+    var v=d0102Scene("d0102_lion",art,"ライオンがシャンプーを終えて、ぬれたたてがみを乾かそうとしています。",7600,"#e1f1f1");
+    d0102Sound([392,523]);
+    v.at(1200,function(){
+      v.show("wind");v.hide("wet");
+      v.q("mane").classList.add("d0102-shiver");
+      qM(v,"dryer",qTr(-12,-8));
+      v.say(1,"ブォーッ！ドライヤーの風が、たてがみをふわふわにしていきます。");d0102Noise(1.3,.035,700);
+    });
+    v.at(2700,function(){
+      v.hide("wetFace");v.hide("wind");v.hide("mane");
+      qM(v,"dryer",qTr(100,15));
+      v.show("flowerMane");qM(v,"flowerMane",qTr(0,0));
+      v.say(2,"乾かしているうちに、たてがみが大きなひまわりみたいにふくらみました！");d0102Sound([440,554,659,880]);
+    });
+    v.at(4100,function(){
+      for(var k=0;k<4;k++){v.show("bee"+k);qM(v,"bee"+k,qTr(0,0));}
+      v.say(3,"ミツバチたちがやって来て、ライオンのまわりをぶんぶん飛び始めました。");d0102Sound([220,233,220,247],"triangle");
+    });
+    var closed=false;
+    v.action("もうひと風おくる",function(b){
+      b.disabled=true;
+      if(!closed){v.say(3,"風をもうひと吹き。ミツバチたち「わあっ、いい香り！」");}
+      qM(v,"flowerMane",qR(0,0,-6));
+      v.q("flowerMane").insertAdjacentHTML("beforeend",qS(-62,-50,.8)+qS(65,-40,.8));
+      d0102Sound([659,784,988]);
+    });
+    v.at(5400,function(){
+      closed=true;qM(v,"flowerMane",qTr(0,0));v.show("banner");
+      v.say(4,"ライオン「ぼくは花じゃないんだけどな……まあ、ちょっとうれしいね」。");d0102Sound([523,659,784,1047]);
+    });
+  };
+
+  D0102_RUN.d0102_tailor = function () {
+    var art='<rect y="193" width="360" height="47" fill="#d6b498"/><path d="M0 193 H360 M0 216 H360 M70 193 L48 240 M180 193 V240 M290 193 L312 240" stroke="#c39e80" stroke-width="2"/>';
+    for(var i=0;i<12;i++)art+='<rect x="'+(i*30)+'" width="15" height="193" fill="#fff" opacity=".25"/>';
+    art+='<rect x="14" y="48" width="85" height="145" rx="4" fill="#c99e7d" stroke="#ad805f" stroke-width="3"/>';
+    for(var r=0;r<2;r++){
+      art+='<rect x="9" y="'+(108+r*67)+'" width="95" height="7" rx="2" fill="#9f7659"/>';
+      for(var j=0;j<4;j++){
+        var cols=["#e8a2a2","#8fb9c5","#e6cc83","#ac9bc9"];
+        art+='<rect x="'+(20+j*19)+'" y="'+(65+r*67+(j%2)*9)+'" width="14" height="'+(43-(j%2)*9)+'" rx="6" fill="'+cols[(j+r)%4]+'"/><ellipse cx="'+(27+j*19)+'" cy="'+(67+r*67+(j%2)*9)+'" rx="7" ry="3" fill="#fff4df"/>';
+      }
+    }
+    art+='<path d="M292 41 H337 V101 H292Z" fill="#f7f0df" stroke="#ad8b73" stroke-width="3"/>'+qT(314,65,"よう",12,"#806653")+qT(314,84,"ふく",12,"#806653");
+    var cloud='<path d="M-65 29 Q-87 24 -82 4 Q-81 -13 -60 -15 Q-56 -43 -29 -43 Q-10 -67 14 -46 Q43 -52 52 -25 Q82 -25 84 0 Q91 26 65 32 Q0 43 -65 29Z" fill="#fffdf5" stroke="#cbd5df" stroke-width="2"/>'+qF(0,-15,1.1);
+    art+=qA(208,104,qG("cloud",'<g class="d0102-float">'+cloud+'</g>'));
+    var longCloud='<path d="M-105 13 Q-120 -4 -98 -13 Q-84 -27 -62 -17 Q-35 -33 -12 -18 Q17 -34 40 -18 Q72 -32 89 -14 Q119 -13 116 10 Q111 29 83 25 Q0 37 -105 13Z" fill="#fffdf5" stroke="#cbd5df" stroke-width="2"/>'+qF(0,-3,1);
+    art+=qA(208,104,qG("long",longCloud,true));
+    var rabbit='<ellipse cx="-11" cy="-48" rx="9" ry="27" fill="#f8eee3" stroke="#bba99b" stroke-width="2" transform="rotate(-10 -11 -48)"/><ellipse cx="12" cy="-48" rx="9" ry="27" fill="#f8eee3" stroke="#bba99b" stroke-width="2" transform="rotate(12 12 -48)"/><path d="M-11 -62 V-34 M12 -62 V-34" stroke="#efc4c0" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cy="18" rx="25" ry="32" fill="#f8eee3" stroke="#bba99b" stroke-width="2"/><path d="M-17 7 H17 L23 43 H-23Z" fill="#769fa4"/><circle cy="-13" r="27" fill="#fff5e9" stroke="#bba99b" stroke-width="2"/>'+qF(0,-15,.8)+
+      '<path d="M-20 -2 Q-25 25 -10 28 M20 -2 Q26 23 15 33" fill="none" stroke="#e6c45f" stroke-width="5"/><ellipse cx="-13" cy="49" rx="14" ry="6" fill="#f8eee3"/><ellipse cx="14" cy="49" rx="14" ry="6" fill="#f8eee3"/>';
+    art+=qA(112,158,qG("rabbit",rabbit));
+    art+=qG("tape",'<path d="M132 128 Q170 119 204 139 T279 128" fill="none" stroke="#e6c45f" stroke-width="8" stroke-linecap="round"/><path d="M132 128 Q170 119 204 139 T279 128" fill="none" stroke="#8b7540" stroke-width="4" stroke-dasharray="1 7"/>',true);
+    var small='<path d="M-17 -19 L-34 -8 L-25 5 L-17 0 V24 H17 V0 L25 5 L34 -8 L17 -19 Q0 -8 -17 -19Z" fill="#8e9dce" stroke="#6f7eaf" stroke-width="2"/>';
+    art+=qA(225,170,qG("small",small,true,qTr(75,0)));
+    var suit='<path d="M-36 -30 Q0 -12 36 -30 L66 -15 L83 15 L57 28 L46 9 L53 43 Q0 54 -53 43 L-46 9 L-57 28 L-83 15 L-66 -15Z" fill="#8c83c6" stroke="#6e65a9" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<path d="M-35 -29 L-15 3 L0 -12 L15 3 L35 -29 L15 -5 H-15Z" fill="#fff4dd"/>'+
+      '<path d="M0 -5 L-16 -13 V4Z M0 -5 L16 -13 V4Z" fill="#e58e91"/><circle cy="-5" r="4" fill="#f4b2aa"/>'+
+      '<path d="M26 15 H43 V27 Q34 34 26 27Z" fill="#b0a7df"/><circle cx="0" cy="14" r="3.5" fill="#ffe6a0"/><circle cx="0" cy="30" r="3.5" fill="#ffe6a0"/>'+
+      '<path d="M-51 37 Q0 47 51 37" fill="none" stroke="#f3e9bb" stroke-width="2" stroke-dasharray="4 4"/>';
+    var dressed='<path d="M-65 -5 Q-87 -10 -82 -30 Q-81 -47 -60 -49 Q-56 -77 -29 -77 Q-10 -101 14 -80 Q43 -86 52 -59 Q82 -59 84 -34 Q91 -8 65 -2Z" fill="#fffdf5" stroke="#cbd5df" stroke-width="2"/>'+qF(0,-66,.9)+suit;
+    art+=qA(216,126,qG("dressed",'<g class="d0102-float">'+dressed+'</g>',true,qSc(0,0,.3)));
+    art+=qG("marks",qT(285,143,"！",27,"#a66e76"),true);
+    var needle='';
+    [[139,51],[273,54],[319,160],[151,181],[292,184]].forEach(function(p,i){needle+=d0102Star(p[0],p[1],i%2?7:10,["#e8b95d","#d99bb5","#8db8c7"][i%3],"d0102-twinkle");});
+    art+=qG("sparkles",needle,true);
+    art+=qG("thread",'<path d="M149 161 Q180 107 216 157 T296 133" fill="none" stroke="#c4779c" stroke-width="2.5" class="d0102-flow"/>',true);
+    art+=qBanner("どんな形でも、ぴったりです！","#fffdf5","#74639e");
+    var v=d0102Scene("d0102_tailor",art,"うさぎの仕立て屋さんに、雲のお客さんがやって来ました。「よそ行きの服がほしいんです」。",8000,"#f3e7dc");
+    d0102Sound([392,494,587]);
+    v.at(1200,function(){
+      v.show("tape");qM(v,"rabbit",qTr(8,0));
+      v.say(1,"うさぎさんはメジャーを取り出して、雲のサイズをはかり始めました。");d0102Sound([523,587,659]);
+    });
+    v.at(2600,function(){
+      v.hide("cloud");v.hide("tape");v.show("long");v.show("small");qM(v,"small",qTr(0,0));v.show("marks");
+      v.say(2,"ところが、服ができたとたん、雲が横にびよ〜んと伸びてしまいました！");d0102Sound([392,523,392,659]);
+    });
+    v.at(4000,function(){
+      v.hide("marks");v.hide("small");v.show("thread");qM(v,"rabbit",qR(0,40,-6));
+      v.say(3,"うさぎさんは、伸び縮みする特別な生地に縫い直しています。");d0102Sound([659,659,740,740,784]);
+    });
+    var finished=false;
+    function finish(){
+      if(finished)return;finished=true;
+      v.hide("long");v.hide("cloud");v.hide("tape");v.hide("small");v.hide("marks");v.hide("thread");
+      v.show("dressed");qM(v,"dressed",qTr(0,0));v.show("sparkles");v.show("banner");
+      qM(v,"rabbit",qTr(-2,0));b.disabled=true;
+      v.say(4,"蝶ネクタイの服が完成！雲が形を変えても、ふわっと伸びてぴったりです。");
+      d0102Sound([523,659,784,988,1175]);
+    }
+    v.at(5500,finish);
+    v.at(6500,function(){qM(v,"dressed",qSc(0,0,1.12,.88));});
+    var b=v.action("服を着せてみる",finish);
+  };
+
+  D0102_RUN.d0102_ramen = function () {
+    var art=qC(62,49,.7)+qC(294,43,.8);
+    art+='<path d="M0 103 L62 60 L119 99 L184 51 L252 101 L310 65 L360 91 V157 H0Z" fill="#c5ddcf"/>';
+    art+='<path d="M0 117 Q65 105 130 125 L151 240 H0Z" fill="#a9cf96"/><path d="M238 123 Q300 105 360 115 V240 H213Z" fill="#a9cf96"/>';
+    art+='<path d="M127 119 Q181 109 242 120 L218 240 H147Z" fill="#88c8d9"/><path d="M165 145 H195 M157 177 H185 M172 211 H207" stroke="#c9ebef" stroke-width="3" stroke-linecap="round"/>';
+    function house(x,y,s,col){return qA(x,y,'<rect x="-22" y="-25" width="44" height="32" fill="#fff2d8" stroke="#bca17e" stroke-width="2"/><path d="M-29 -23 L0 -46 L29 -23Z" fill="'+col+'"/><rect x="-6" y="-12" width="13" height="19" fill="#b98c67"/>',s);}
+    art+=house(37,126,.75,"#d99a7d")+house(326,122,.85,"#8ea9be");
+    // Noodle bridge runs across the upper middle of the scene.
+    var bridge='<path d="M83 153 Q181 54 346 132" fill="none" stroke="#d9ad50" stroke-width="19" stroke-linecap="round"/>'+
+      '<path d="M83 149 Q181 50 346 128 M83 155 Q181 57 346 134 M83 160 Q181 63 346 139" fill="none" stroke="#ffe9a0" stroke-width="3" stroke-linecap="round"/>';
+    art+=qG("bridge",bridge,true,qSc(83,153,.05,.2));
+    var single='<path d="M84 172 Q53 100 104 71 Q150 45 145 105" fill="none" stroke="#d9ad50" stroke-width="7"/><path d="M84 172 Q53 100 104 71 Q150 45 145 105" fill="none" stroke="#ffe9a0" stroke-width="3"/>';
+    art+=qG("single",single);
+    var cat='<path d="M-24 31 Q-43 27 -35 12" fill="none" stroke="#c99b76" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M-25 -12 L-25 -39 L-7 -26 Q2 -29 10 -25 L27 -38 L27 -8 Q35 32 0 34 Q-33 32 -25 -12Z" fill="#f3d2aa" stroke="#c9a27d" stroke-width="2"/>'+qF(0,-5,.85);
+    art+=qA(119,157,qG("cat",cat));
+    var bowl='<ellipse cx="65" cy="176" rx="57" ry="17" fill="#fff1d2" stroke="#a66e55" stroke-width="2"/><ellipse cx="65" cy="175" rx="48" ry="11" fill="#dba969"/>'+
+      '<path d="M34 175 Q44 165 53 175 T73 174 T93 175 M40 181 Q52 174 61 181 T86 180" fill="none" stroke="#ffe9a0" stroke-width="3"/>'+
+      '<path d="M8 177 H122 Q115 222 84 226 H44 Q15 219 8 177Z" fill="#d98270" stroke="#b66555" stroke-width="2"/><path d="M18 194 Q65 207 113 194" fill="none" stroke="#fff0d2" stroke-width="4"/>';
+    art+=bowl;
+    art+=qG("chopsticks",'<path d="M78 111 L151 58 M83 120 L157 66" stroke="#8d6650" stroke-width="4" stroke-linecap="round"/>');
+    function topping(type){
+      var feet='<path d="M-6 14 L-9 22 M7 14 L10 22" stroke="#876b55" stroke-width="3" stroke-linecap="round"/>';
+      if(type===0)return feet+'<path d="M0 -19 C-22 -19 -23 8 -13 16 Q3 25 17 12 Q26 -1 13 -13 Q7 -19 0 -19Z" fill="#fffdf1" stroke="#d8c8a6" stroke-width="1.5"/><circle cy="-3" r="9" fill="#f4c652"/>'+qF(0,0,.5);
+      if(type===1)return feet+'<circle r="17" fill="#fff8ee" stroke="#e8b7b5" stroke-width="1.5"/><path d="M0 10 C-15 8 -13 -12 0 -11 C14 -12 14 7 2 6 C-8 5 -7 -5 0 -4 C5 -3 5 1 1 1" fill="none" stroke="#ef9fac" stroke-width="3"/>';
+      return feet+'<rect x="-15" y="-17" width="30" height="32" rx="4" fill="#dba07c" stroke="#f1d0aa" stroke-width="3"/><path d="M-8 -8 Q8 -13 9 0 Q8 11 -5 8 Q-12 2 -3 -3" fill="none" stroke="#b97d5c" stroke-width="2"/>'+qF(0,0,.6);
+    }
+    [[273,143],[303,155],[333,145]].forEach(function(p,i){
+      art+=qA(p[0],p[1],qG("top"+i,'<g class="d0102-walk">'+topping(i)+'</g>'));
+    });
+    art+=qG("steam",'<path d="M40 153 Q30 141 41 130 M65 151 Q55 137 66 125 M90 153 Q81 140 91 130" fill="none" stroke="#fffdf2" stroke-width="4" stroke-linecap="round"/>',true);
+    art+=qG("filled",qA(39,173,qA(0,0,topping(0),.65))+qA(66,170,qA(0,0,topping(1),.65))+qA(93,173,qA(0,0,topping(2),.65)),true);
+    art+=qBanner("具がそろって、いただきます！","#fffdf5","#a7654e");
+    var v=d0102Scene("d0102_ramen",art,"ネコがラーメンの麺を一本持ち上げると、するすると長く伸びていきました。",8000,"#e5f1ed");
+    d0102Sound([392,440,523]);
+    v.at(1200,function(){
+      v.hide("single");v.show("bridge");qM(v,"bridge",qTr(0,0));v.hide("chopsticks");
+      v.say(1,"麺は川の向こう岸まで届いて、あら不思議、麺の橋になりました！");d0102Sound([392,494,587,784]);
+    });
+    v.at(2700,function(){
+      qM(v,"top0",qTr(-91,-43));qM(v,"top1",qTr(-76,-48));qM(v,"top2",qTr(-65,-20));
+      v.say(2,"向こう側で待っていた卵やなるとたちが、橋を渡ってやって来ました。");d0102Sound([523,587,659,587]);
+    });
+    v.at(4100,function(){
+      qM(v,"top0",qTr(-183,-5));qM(v,"top1",qTr(-153,-55));qM(v,"top2",qTr(-133,-39));
+      v.say(3,"ネコ「みんな、わたしのラーメンから出ていったの？」");d0102Sound([440,523,587]);
+      qM(v,"cat",qR(0,25,8));
+    });
+    var done=false;
+    function finish(){
+      if(done)return;done=true;
+      for(var i=0;i<3;i++)v.hide("top"+i);
+      v.hide("bridge");v.hide("chopsticks");
+      v.show("filled");v.show("steam");v.show("banner");qM(v,"cat",qTr(17,0));
+      v.say(4,"具がぜんぶそろいました！残りの麺もどんぶりに戻って、おいしいラーメンの完成です。");
+      d0102Sound([523,659,784,1047]);b.disabled=true;
+    }
+    v.at(5500,finish);
+    var b=v.action("みんなをどんぶりへ",finish);
+  };
+
+  D0102_RUN.d0102_ssr_turtle = function () {
+    var art='<defs><linearGradient id="d0102SeaSky" x2="0" y2="1"><stop stop-color="#176e88"/><stop offset=".55" stop-color="#0e496e"/><stop offset="1" stop-color="#092b50"/></linearGradient><linearGradient id="d0102Gold" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#e9bf61"/><stop offset="1" stop-color="#b98740"/></linearGradient><radialGradient id="d0102SeaGlow"><stop stop-color="#ffe9a5" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a5" stop-opacity="0"/></radialGradient></defs>';
+    art+='<rect width="360" height="240" fill="url(#d0102SeaSky)"/>';
+    art+='<path d="M45 0 H85 L147 240 H85Z M190 0 H215 L290 240 H235Z M300 0 H321 L360 170 V240Z" fill="#a4e5df" opacity=".09"/>';
+    art+=qG("glow",'<circle cx="180" cy="113" r="135" fill="url(#d0102SeaGlow)"/>',true);
+    art+='<path d="M0 207 Q70 190 131 211 T251 205 T360 201 V240 H0Z" fill="#18475e"/>';
+    function coral(x,y,s,col){return qA(x,y,'<path d="M0 0 V-35 M0 -14 Q-19 -17 -20 -36 V-45 M-19 -30 L-30 -37 M0 -24 Q18 -27 20 -49 M19 -36 L31 -43 M0 -34 L6 -52" fill="none" stroke="'+col+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',s);}
+    art+=coral(25,229,1,"#d88fa5")+coral(338,231,1.1,"#a28fc7")+coral(315,235,.55,"#e3a18f");
+    art+='<path d="M65 240 Q48 213 61 190 Q72 166 59 151 M300 240 Q286 218 296 198 M83 240 Q93 220 82 205" fill="none" stroke="#4c9c9a" stroke-width="6" stroke-linecap="round"/>';
+    var turtle='<path d="M88 171 Q40 164 31 190 Q28 204 57 198 L104 188Z M224 177 Q249 211 281 207 Q290 195 256 166Z M112 185 Q87 219 116 217 Q139 211 145 187Z M83 166 L51 153 L66 181Z" fill="url(#d0102Gold)" stroke="#f5d991" stroke-width="2"/>'+
+      '<path d="M238 151 Q265 148 273 129 Q282 109 303 117 Q323 126 316 147 Q309 168 281 170 L244 181Z" fill="url(#d0102Gold)" stroke="#f5d991" stroke-width="2"/>'+
+      '<circle cx="300" cy="132" r="3.5" fill="#3e4250"/><ellipse cx="307" cy="143" rx="5" ry="3" fill="#e8a68b"/><path d="M294 151 Q303 157 311 149" fill="none" stroke="#805e43" stroke-width="2" stroke-linecap="round"/>'+
+      '<path d="M287 120 L290 104 L300 116 L310 103 L311 124" fill="#f5d991" stroke="#ffeeb8" stroke-width="1.5"/>'+
+      '<path d="M65 165 Q69 106 157 101 Q239 103 260 165 Q243 194 160 195 Q86 193 65 165Z" fill="url(#d0102Gold)" stroke="#fff0b6" stroke-width="3"/>';
+    turtle+='<path d="M116 119 L137 139 L126 166 L96 174 L82 153 L98 130Z M160 109 L188 130 L178 157 L143 158 L137 139Z M218 121 L242 151 L229 174 L201 168 L188 130Z M126 166 L143 158 L178 157 L201 168 L194 185 H137Z" fill="#b98e4b" fill-opacity=".35" stroke="#fff0b6" stroke-width="2"/>';
+    turtle+='<path d="M65 165 Q160 185 260 165 L257 177 Q160 199 68 177Z" fill="#f6d991" stroke="#ffeeb8" stroke-width="1.5"/>';
+    [[99,151,"#8ce0da"],[160,139,"#f4a9c5"],[216,148,"#a8c6ff"],[162,174,"#8ce0da"]].forEach(function(p){
+      turtle+='<path d="M'+p[0]+' '+(Number(p[1])-7)+' l6 7 -6 7 -6 -7Z" fill="'+p[2]+'" stroke="#fff4cf" stroke-width="1"/>';
+    });
+    function tower(x,base,w,h,col,light){
+      var y=base-h;
+      return '<path d="M'+(x-w/2)+' '+base+' V'+y+' H'+(x+w/2)+' V'+base+'Z" fill="'+col+'" stroke="#d9f8f2" stroke-width="1.5"/>'+
+        '<path d="M'+x+' '+y+' H'+(x+w/2)+' V'+base+' H'+x+'Z" fill="#fff" opacity=".18"/>'+
+        '<path d="M'+(x-w/2-5)+' '+(y+2)+' L'+x+' '+(y-25)+' L'+(x+w/2+5)+' '+(y+2)+'Z" fill="'+light+'" stroke="#fff0bf" stroke-width="1.5"/>'+
+        '<path d="M'+x+' '+(y-25)+' V'+(y-33)+'" stroke="#ffe7a1" stroke-width="2"/>'+qS(x,y-34,.4)+
+        '<path d="M'+(x-5)+' '+base+' V'+(base-14)+' Q'+x+' '+(base-25)+' '+(x+5)+' '+(base-14)+' V'+base+'Z" fill="#fff0b6"/>'+
+        '<path d="M'+(x-4)+' '+(y+15)+' Q'+x+' '+(y+6)+' '+(x+4)+' '+(y+15)+' V'+(y+24)+' H'+(x-4)+'Z" fill="#fff5ce"/>';
+    }
+    var city='<ellipse cx="160" cy="119" rx="103" ry="15" fill="#c9a45e" stroke="#ffeab0" stroke-width="2"/>';
+    city+=tower(83,119,25,37,"#7dc9d0","#b4eee2")+tower(113,116,28,57,"#a99cda","#d6c5fa")+tower(205,116,28,57,"#79b6d7","#b4e5fa")+tower(237,120,24,35,"#d99bbd","#f6c5db");
+    city+=tower(160,116,43,65,"#dfc17e","#fff0b5");
+    city+='<path d="M133 116 Q160 99 187 116" fill="none" stroke="#fff4cf" stroke-width="2"/>';
+    art+=qG("turtle",'<g class="d0102-float">'+turtle+qG("city",city,true,qSc(160,119,.85,.05))+'</g>',false,qTr(0,125));
+    function fish(col){return '<path d="M-10 0 Q0 -12 13 0 Q0 12 -10 0Z M-9 0 L-20 -8 V8Z" fill="'+col+'"/><circle cx="7" cy="-2" r="1.6" fill="#24445a"/>';}
+    [[38,77],[48,133],[323,70],[326,177],[91,48],[263,43]].forEach(function(p,i){
+      art+=qA(p[0],p[1],qG("fish"+i,'<g class="d0102-drift">'+qA(0,0,fish(["#ffe3a0","#a5e5df","#f2bdd6"][i%3]),i%2?.8:1)+'</g>',true,qTr(i%2?35:-35,20)));
+    });
+    var bubbles='';
+    for(var i=0;i<12;i++)bubbles+='<circle cx="'+(12+(i*61)%337)+'" cy="'+(150+(i*23)%90)+'" r="'+(1.5+i%3)+'" fill="none" stroke="#c4f1ed" stroke-width="1.2" class="d0102-risebubble" style="animation-delay:-'+(i*.37).toFixed(2)+'s"/>';
+    art+=bubbles;
+    art+=qG("sparkles",qS(72,99,1)+qS(259,94,1.1)+qS(139,44,.7)+qS(190,57,.8)+qS(176,205,.8),true);
+    art+=qG("banner","",true);
+    var v=d0102Scene("d0102_ssr_turtle",art,"青く静かな海の底で、金色の光がゆらゆらと揺れていました。",8500,"#0e496e");
+    d0102Sound([262,330,392],"sine");
+    v.at(900,function(){
+      v.q("turtle").classList.add("d0102-slow");qM(v,"turtle",qTr(0,20));v.show("glow");
+      v.say(1,"光の中から、金色の甲羅を持つ大きな亀が泳いできました。");d0102Sound([330,392,494,587],"sine");
+    });
+    v.at(2500,function(){
+      qM(v,"turtle",qTr(0,0));v.show("city");v.q("city").classList.add("d0102-slow");qM(v,"city",qTr(0,0));
+      v.say(2,"甲羅の上には、宝石でできた塔がすくすくと立ち上がりました！");d0102Sound([392,494,659,784],"sine");
+    });
+    var gathered=false;
+    function gather(){
+      if(gathered)return;gathered=true;
+      for(var i=0;i<6;i++){v.show("fish"+i);qM(v,"fish"+i,qTr(0,0));}
+      v.show("sparkles");d0102Sound([659,784,988,1175],"sine");b.disabled=true;
+      v.say(3,"宝石の窓に灯りがともり、小さな魚たちが都のまわりに集まりました。");
+    }
+    v.at(4200,gather);
+    v.at(5500,function(){
+      gather();v.show("banner");
+      v.say(4,"大亀はゆっくり微笑んで、きらめく都をのせたまま深い海を旅していきます。");
+      qM(v,"turtle",qTr(5,-4));
+    });
+    var b=v.action("魚たちを呼ぶ",gather);
+  };
+
+  D0102_RUN.d0102_ssr_stag = function () {
+    var art='<defs><linearGradient id="d0102WinterSky" x2="0" y2="1"><stop stop-color="#101c46"/><stop offset="1" stop-color="#3c5983"/></linearGradient><radialGradient id="d0102MoonGlow"><stop stop-color="#fff6d2" stop-opacity=".65"/><stop offset=".4" stop-color="#dcecff" stop-opacity=".25"/><stop offset="1" stop-color="#dcecff" stop-opacity="0"/></radialGradient><linearGradient id="d0102Silver" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#dcecf5"/><stop offset="1" stop-color="#9ebbd9"/></linearGradient></defs>';
+    art+='<rect width="360" height="240" fill="url(#d0102WinterSky)"/>'+d0102Stars(42,"#e9f3ff");
+    art+='<circle cx="183" cy="91" r="108" fill="url(#d0102MoonGlow)"/><circle cx="183" cy="88" r="65" fill="#fff3ce"/><circle cx="158" cy="64" r="10" fill="#f1e2bd" opacity=".6"/><circle cx="207" cy="111" r="13" fill="#f1e2bd" opacity=".5"/><circle cx="213" cy="59" r="6" fill="#f1e2bd" opacity=".6"/>';
+    art+='<path d="M0 156 L57 105 L100 139 L153 117 L227 151 L294 96 L360 143 V240 H0Z" fill="#526e96"/><path d="M57 105 L37 124 L51 120 L59 128 L70 117 M294 96 L273 114 L288 111 L298 119 L309 108Z" fill="#b7cce0"/>';
+    function tree(x,y,s,col){return qA(x,y,'<rect x="-4" y="-5" width="8" height="18" fill="#52657f"/><path d="M0 -83 L-19 -51 H-11 L-30 -25 H-18 L-37 0 H37 L18 -25 H30 L11 -51 H19Z" fill="'+col+'"/><path d="M0 -83 L-12 -63 L-3 -67 L3 -61 L12 -65Z M-19 -39 L-30 -25 H-9 L-16 -32Z M17 -26 L30 -25 L20 -39Z M-23 -12 L-37 0 H-8Z M15 -8 L37 0 L24 -15Z" fill="#d5e5ef"/>',s);}
+    art+=tree(22,190,1.25,"#294c70")+tree(65,183,.85,"#365d80")+tree(302,184,.95,"#365d80")+tree(344,195,1.35,"#294c70");
+    art+='<path d="M0 190 Q90 167 180 185 T360 180 V240 H0Z" fill="#c5d9e8"/><path d="M0 216 Q120 194 220 213 T360 207 V240 H0Z" fill="#e3edf3"/>';
+    art+=qG("pool",'<ellipse cx="183" cy="211" rx="128" ry="23" fill="#fff3c4" opacity=".55"/>',true);
+    var left='<path d="M184 103 Q163 88 151 65 Q143 49 126 39 M158 77 Q137 76 119 62 M151 65 Q154 43 145 27 M174 93 Q180 65 172 48 M137 48 L133 29 M129 66 L109 69" fill="none" stroke="#f5e8bd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    var right='<g transform="translate(382 0) scale(-1 1)">'+left+'</g>';
+    var antlerOutline=(left+right).replaceAll('stroke="#f5e8bd" stroke-width="5"','stroke="#8c9dbb" stroke-width="8"');
+    var stag=qG("antlers",antlerOutline+left+right);
+    stag+='<path d="M107 153 Q91 143 96 132 Q113 135 121 146Z" fill="#eef5fa"/>'+
+      '<path d="M125 165 L117 207 L126 210 L143 174 M151 173 L153 213 H162 L166 174 M193 169 L190 211 H200 L207 172 M211 160 L224 203 L233 201 L226 151Z" fill="#c3d8e8" stroke="#eef6fc" stroke-width="1.5" stroke-linejoin="round"/>'+
+      '<path d="M116 207 H126 V214 H115Z M152 210 H162 V216 H152Z M190 208 H200 V215 H189Z M224 201 L233 200 L235 208 H226Z" fill="#7795b5"/>'+
+      '<path d="M111 151 Q116 131 148 135 Q181 139 199 128 L190 99 L211 94 Q218 128 231 148 Q242 170 216 181 Q181 190 145 180 Q115 180 111 151Z" fill="url(#d0102Silver)" stroke="#f5fbff" stroke-width="2"/>'+
+      '<path d="M190 102 L169 87 Q170 106 187 113 M210 100 L232 82 Q234 102 215 113" fill="#dcecf5" stroke="#f5fbff" stroke-width="2"/>'+
+      '<path d="M187 105 Q190 87 204 91 Q219 94 220 111 Q231 124 224 132 Q211 141 197 129 Q182 123 187 105Z" fill="url(#d0102Silver)"/>'+
+      '<path d="M211 119 Q226 118 231 128 Q229 137 216 136Z" fill="#fffaf0"/><ellipse cx="228" cy="127" rx="3.5" ry="2.5" fill="#6884a3"/>'+
+      '<path d="M207 108 Q211 104 215 108" fill="none" stroke="#405775" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="204" cy="119" rx="5" ry="3" fill="#d7bed5"/>';
+    [[132,151],[146,145],[160,150],[137,164]].forEach(function(p){stag+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.5" fill="#fffdf0"/>';});
+    stag+='<path d="M193 137 Q202 145 216 140 L207 153Z" fill="#f4dfaa"/>'+d0102Star(206,148,6,"#ffe9a3");
+    art+=qG("stag",stag,false,qTr(-125,12));
+    var lights='';
+    [[126,39],[119,62],[145,27],[172,48],[256,39],[263,62],[237,27],[210,48],[109,69],[273,69]].forEach(function(p,i){
+      lights+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="12" fill="url(#d0102MoonGlow)"/>'+d0102Star(p[0],p[1],i%2?4:6,"#fff4c5","d0102-twinkle");
+    });
+    art+=qG("lights",lights,true);
+    var streams='<path d="M143 35 Q80 48 64 112 M145 30 Q105 100 91 174 M240 35 Q292 61 300 113 M239 49 Q278 129 265 177" fill="none" stroke="#fff0bb" stroke-width="2" stroke-dasharray="3 7" class="d0102-flow" opacity=".8"/>';
+    art+=qG("streams",streams,true);
+    function bunny(x,y,s){return qA(x,y,'<ellipse cx="-5" cy="-19" rx="4" ry="13" fill="#f8f6ed"/><ellipse cx="5" cy="-19" rx="4" ry="13" fill="#f8f6ed" transform="rotate(15 5 -19)"/><ellipse cy="0" rx="13" ry="12" fill="#f8f6ed"/><circle cy="-9" r="10" fill="#fffdf4"/>'+qF(0,-10,.42),s);}
+    art+=qG("animals",bunny(61,207,1)+bunny(294,207,.85)+bunny(320,218,.62),true,qTr(0,12));
+    var snow='';
+    for(var i=0;i<24;i++)snow+='<circle cx="'+((i*47+8)%360)+'" cy="'+(-10+(i%4)*5)+'" r="'+(1+i%3*.65)+'" fill="#f4f8ff" class="d0102-snowfall" style="animation-delay:-'+(i*.19).toFixed(2)+'s"/>';
+    art+=snow;
+    art+=qG("sparkles",qS(66,106,.9)+qS(302,91,1)+qS(91,177,.7)+qS(265,169,.8)+qS(183,190,.7),true);
+    art+=qG("banner","",true);
+    var v=d0102Scene("d0102_ssr_stag",art,"静かな雪の夜。丸い月が、森の向こうから顔を出していました。",8500,"#182752");
+    d0102Sound([294,370,440],"sine");
+    v.at(900,function(){
+      v.q("stag").classList.add("d0102-slow");qM(v,"stag",qTr(0,0));
+      v.say(1,"木々の間から、雪のように白い大きな鹿が現れました。");d0102Sound([370,440,554,587],"sine");
+    });
+    v.at(2500,function(){
+      v.show("lights");v.show("pool");
+      v.say(2,"大鹿が角を空へ向けると、月の光が小さな星になって集まりました。");d0102Sound([440,554,659,880],"sine");
+    });
+    var shared=false;
+    function share(){
+      if(shared)return;shared=true;
+      v.show("streams");v.show("animals");qM(v,"animals",qTr(0,0));v.show("sparkles");
+      b.disabled=true;
+      v.say(3,"やさしい光が森いっぱいに広がり、うさぎたちも見にやって来ました。");
+      d0102Sound([554,659,740,880,1109],"sine");
+    }
+    v.at(4200,share);
+    v.at(5500,function(){
+      share();v.show("banner");
+      v.say(4,"大鹿は静かにまばたきをしました。今夜の森は、月明かりであたたかです。");
+      d0102Sound([659,880,988,1175],"sine");
+    });
+    var b=v.action("月の光を分ける",share);
+  };
+  Object.assign(RUN,D0102_RUN);
+
 
 
 
