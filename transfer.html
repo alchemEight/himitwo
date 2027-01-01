@@ -328,6 +328,120 @@ a { color: #b9c8ee; text-decoration: underline; }
     "himitu-nonogram-v1": mergeNonogram,
     "himitu-sudoku-v1": mergeSudoku
   };
+  // 収集した絵やシール、クイズと麻雀の成績も、新旧のサイトの分を合わせる。
+  function stringUnion(a, b) {
+    var out = [], seen = Object.create(null);
+    [a, b].forEach(function (list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(function (id) {
+        if (typeof id === "string" && !seen[id]) { seen[id] = true; out.push(id); }
+      });
+    });
+    return out;
+  }
+  function positive(x) { return typeof x === "number" && isFinite(x) && x > 0; }
+  function mergeNumbers(a, b, lowerBetter) {
+    a = dict(a); b = dict(b);
+    var out = {};
+    unionKeys(a, b).forEach(function (k) {
+      if (!own(a, k)) { out[k] = b[k]; return; }
+      if (!own(b, k)) { out[k] = a[k]; return; }
+      if (lowerBetter) {
+        if (positive(a[k]) && positive(b[k])) out[k] = Math.min(a[k], b[k]);
+        else if (positive(a[k])) out[k] = a[k];
+        else out[k] = b[k];
+      } else if (typeof a[k] === "number" || typeof b[k] === "number") {
+        out[k] = Math.max(num(a[k]), num(b[k]));
+      } else {
+        out[k] = b[k];
+      }
+    });
+    return out;
+  }
+  PUZZLE_MERGES["himitu-puzzle-v1"] = function (old, cur) {
+    var out = Object.assign({}, old, cur);
+    out.best = mergeNumbers(old.best, cur.best, true);
+    if (own(old, "owned") || own(cur, "owned")) {
+      var owned = Object.assign({}, dict(old.owned), dict(cur.owned));
+      unionKeys(old.owned, cur.owned).forEach(function (k) {
+        var a = dict(old.owned), b = dict(cur.owned);
+        if (own(a, k) && a[k] && !b[k]) owned[k] = a[k];
+      });
+      out.owned = owned;
+    }
+    return JSON.stringify(out);
+  };
+  PUZZLE_MERGES["himitu-nazo-btn-v1"] = function (old, cur) {
+    var out = Object.assign({}, old, cur);
+    out.found = stringUnion(old.found, cur.found);
+    out.count = Math.max(num(old.count), num(cur.count));
+    if (!num(cur.count) && !stringUnion(cur.found, []).length && own(old, "sinceNew")) out.sinceNew = old.sinceNew;
+    return JSON.stringify(out);
+  };
+  PUZZLE_MERGES["himitu-trivia-btn-v1"] = function (old, cur) {
+    var out = Object.assign({}, old, cur);
+    out.read = stringUnion(old.read, cur.read);
+    out.fav = stringUnion(old.fav, cur.fav);
+    return JSON.stringify(out);
+  };
+  PUZZLE_MERGES["himitu-genre-quiz-v1"] = function (old, cur) {
+    var out = Object.assign({}, old, cur);
+    out.mastered = stringUnion(old.mastered, cur.mastered);
+    var curMastered = stringUnion(cur.mastered, []);
+    // 新しいサイトで正解して苦手から外れた問題は、苦手に戻さない
+    var oldWeak = stringUnion(old.weak, []).filter(function (id) { return curMastered.indexOf(id) < 0; });
+    out.weak = stringUnion(oldWeak, cur.weak);
+    var stats = {};
+    unionKeys(old.stats, cur.stats).forEach(function (g) {
+      var a = dict(dict(old.stats)[g]), b = dict(dict(cur.stats)[g]);
+      var pair;
+      // 回答数と正解数の組み合わせを保つ
+      if (num(a.answered) > num(b.answered) ||
+          (num(a.answered) === num(b.answered) && num(a.correct) > num(b.correct))) pair = a;
+      else pair = b;
+      stats[g] = Object.assign({}, a, b, { answered: num(pair.answered), correct: num(pair.correct) });
+    });
+    out.stats = stats;
+    out.best = mergeNumbers(old.best, cur.best, false);
+    var om = old.bestMix, cm = cur.bestMix;
+    var validScore = function (x) { return typeof x === "number" && isFinite(x) && x >= 0 && x <= 10; };
+    out.bestMix = validScore(om) ? (validScore(cm) ? Math.max(om, cm) : om) : (validScore(cm) ? cm : null);
+    var totals = num(old.totalAnswered) > num(cur.totalAnswered) ||
+      (num(old.totalAnswered) === num(cur.totalAnswered) && num(old.totalCorrect) > num(cur.totalCorrect)) ? old : cur;
+    out.totalAnswered = num(totals.totalAnswered);
+    out.totalCorrect = num(totals.totalCorrect);
+    return JSON.stringify(out);
+  };
+  PUZZLE_MERGES["himitu-mahjong-v1"] = function (old, cur) {
+    var oldEmpty = !num(old.matches) && !num(old.manganPlus);
+    var curEmpty = !num(cur.matches) && !num(cur.manganPlus);
+    var out = Object.assign({}, old, cur);
+    if (curEmpty && !oldEmpty) {
+      out = Object.assign({}, old);
+      if (own(cur, "fx")) out.fx = cur.fx;
+      keysOf(cur).forEach(function (k) {
+        if (["matches", "ranks", "bestScore", "manganPlus", "charWins", "fx"].indexOf(k) < 0) out[k] = cur[k];
+      });
+      return JSON.stringify(out);
+    }
+    if (oldEmpty) return JSON.stringify(out);
+    var oranks = Array.isArray(old.ranks) ? old.ranks : [];
+    var cranks = Array.isArray(cur.ranks) ? cur.ranks : [];
+    out.ranks = [0, 1, 2, 3].map(function (i) { return Math.max(num(oranks[i]), num(cranks[i])); });
+    var rankTotal = out.ranks.reduce(function (a, b) { return a + b; }, 0);
+    var consistent = function (ranks, matches) {
+      return ranks.reduce(function (a, b) { return a + num(b); }, 0) <= num(matches);
+    };
+    out.matches = Math.max(num(old.matches), num(cur.matches));
+    // 各順位の回数をすべて残す（新旧それぞれの対局数の合計は超えない）
+    if (rankTotal > out.matches && consistent(oranks, old.matches) && consistent(cranks, cur.matches)) out.matches = rankTotal;
+    var scores = [old.bestScore, cur.bestScore].filter(function (x) { return typeof x === "number" && isFinite(x); });
+    if (scores.length) out.bestScore = Math.max.apply(null, scores);
+    out.manganPlus = Math.max(num(old.manganPlus), num(cur.manganPlus));
+    out.charWins = mergeNumbers(old.charWins, cur.charWins, false);
+    return JSON.stringify(out);
+  };
+
   function mergePuzzle(key, oldRaw, newRaw) {
     var old = parseObj(oldRaw), cur = parseObj(newRaw);
     if (!old) return null;
