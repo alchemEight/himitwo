@@ -1160,6 +1160,107 @@ body { background: transparent; }
 }
 .mjfx-next.is-visible { opacity: 1; }
 
+/* ===== 初心者向け 役一覧 ===== */
+.mj-yaku-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mj-yaku-launcher {
+  position: fixed; right: 0; top: 42%; z-index: 300;
+  min-width: 34px; padding: 12px 7px;
+  writing-mode: vertical-rl; letter-spacing: 0.12em;
+  border: 1px solid #e6c56d; border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: #26365b; color: #fff3c4;
+  font-size: 0.82rem; font-weight: bold; line-height: 1;
+  box-shadow: -2px 3px 10px rgba(0,0,0,0.4); cursor: pointer;
+}
+.mj-yaku-launcher:hover { background: #354b7b; }
+.mj-yaku-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; background: rgba(3,7,18,0.78);
+}
+.mj-yaku-overlay[hidden] { display: none; }
+.mj-yaku-dialog {
+  display: flex; flex-direction: column; width: 100%; max-width: 760px;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+  background: #111b31; color: #f5f7ff;
+  border: 1px solid #d8bc70; border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.65); overflow: hidden;
+}
+.mj-yaku-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid #354463; flex-shrink: 0;
+}
+.mj-yaku-head h3 { margin: 0; font-size: 1.2rem; color: #ffe49a; }
+.mj-yaku-head p { margin: 2px 0 0; font-size: 0.76rem; color: #c5d0e8; }
+.mj-yaku-nav {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px;
+  border-bottom: 1px solid #293956; flex-shrink: 0;
+}
+.mj-yaku-nav button {
+  padding: 4px 11px; min-height: 32px; border-radius: 999px;
+  border: 1px solid #46577d; background: #1c2a49; color: #fff;
+  font-size: 0.8rem; cursor: pointer;
+}
+.mj-yaku-body {
+  padding: 12px 16px 20px; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  min-height: 0; overflow-wrap: anywhere;
+}
+.mj-yaku-intro {
+  padding: 12px; border-radius: 10px; background: #1b2945;
+  border: 1px solid #3b4d73; font-size: 0.88rem; line-height: 1.7;
+}
+.mj-yaku-intro p { margin: 0 0 8px; }
+.mj-yaku-intro p:last-child { margin: 0; }
+.mj-yaku-body h4 {
+  margin: 22px 0 10px; padding-bottom: 5px;
+  border-bottom: 1px solid #465477; color: #ffe49a; font-size: 1.08rem;
+  scroll-margin-top: 8px;
+}
+.mj-yaku-card {
+  padding: 12px; margin: 0 0 10px; border-radius: 10px;
+  background: #17233d; border: 1px solid #30415f;
+}
+.mj-yaku-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.mj-yaku-name { margin: 0; font-size: 1rem; line-height: 1.5; color: #fff; }
+.mj-yaku-reading { font-size: 0.8rem; font-weight: normal; color: #d0daef; }
+.mj-yaku-han { font-size: 0.85rem; font-weight: bold; color: #ffe49a; white-space: nowrap; }
+.mj-yaku-badge {
+  display: inline-block; margin-top: 6px; padding: 2px 9px;
+  border-radius: 6px; font-size: 0.77rem; font-weight: bold; line-height: 1.6;
+}
+.mj-yaku-badge.closed { background: #512b35; color: #ffdce1; }
+.mj-yaku-badge.open { background: #1d473e; color: #c8f5df; }
+.mj-yaku-badge.down { background: #51421e; color: #ffe9aa; }
+.mj-yaku-card p { margin: 7px 0 0; font-size: 0.88rem; line-height: 1.65; }
+.mj-yaku-example { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin-top: 9px; max-width: 100%; }
+.mj-yaku-example-label { font-size: 0.72rem; color: #c5d0e8; margin-right: 1px; }
+.mj-yaku-group { display: inline-flex; flex-wrap: wrap; gap: 1px; max-width: 100%; }
+.mj-yaku-tile { display: inline-flex; width: 19px; height: 27px; }
+.mj-yaku-tile .mj-tile-face { border-radius: 3px; border-bottom-width: 2px; }
+.mj-yaku-note { margin: 0 0 8px; font-size: 0.82rem; color: #d0daef; }
+.mj-yaku-unsupported { margin-top: 20px; padding: 10px 12px; border: 1px solid #3b4a68; border-radius: 10px; font-size: 0.85rem; }
+.mj-yaku-unsupported summary { cursor: pointer; font-weight: bold; }
+.mj-yaku-unsupported ul { padding-left: 1.3em; margin-bottom: 0; }
+html.mj-yaku-lock, body.mj-yaku-lock { overflow: hidden !important; }
+body.mj-yaku-lock #mjfx-layer,
+body.mj-yaku-lock #mjfx-layer *,
+body.mj-yaku-lock .mjfx-shake { animation-play-state: paused !important; }
+@media (min-width: 600px) {
+  .mj-yaku-tile { width: 25px; height: 35px; }
+}
+@media (max-width: 560px) {
+  .mj-yaku-overlay { padding: 8px; }
+  .mj-yaku-dialog { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .mj-yaku-head { padding: 10px 12px; }
+  .mj-yaku-nav { padding: 7px 10px; gap: 4px; }
+  .mj-yaku-nav button { padding: 3px 8px; min-height: 30px; font-size: 0.76rem; }
+  .mj-yaku-body { padding: 10px 10px 16px; }
+  .mj-yaku-card { padding: 10px; }
+}
+@media (max-width: 359px) {
+  .mj-yaku-tile { width: 16px; height: 23px; }
+}
 </style>
 <link rel="canonical" href="https://himitwo.com/mahjong.html">
 </head>
@@ -1185,7 +1286,7 @@ body { background: transparent; }
       <h2 class="rv-title">キャラ付き4人打ちリーチ麻雀</h2>
       <span class="rv-badge">全9キャラ・ボイス＆ド派手カットイン付き</span>
     </div>
-    <a href="game.html" class="rv-btn">ゲーム一覧へ</a>
+    <div class="mj-yaku-top"><button type="button" class="rv-btn primary" id="mj-yaku-top" data-yaku-open aria-haspopup="dialog">役一覧</button><a href="game.html" class="rv-btn">ゲーム一覧へ</a></div>
   </div>
   <p class="rv-lead">個性豊かな9人のキャラから自分と対戦相手を選んで対局！東風戦・半荘戦・1局お試しに対応し、アシスト表示やキャラ図鑑も搭載しています。</p>
 
@@ -3150,6 +3251,61 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", () => SoundFX.markInterrupted());
 window.addEventListener("pageshow", e => { if (e.persisted) SoundFX.markInterrupted(); });
 
+// 役一覧を開いている間、対局と演出のタイマーを一時停止する
+let yakuDialogOpen = false;
+const YakuPause = (() => {
+  const nativeSet = window.setTimeout.bind(window);
+  const nativeClear = window.clearTimeout.bind(window);
+  const active = new Map();
+  let seq = 0, paused = false;
+  function arm(rec) {
+    rec.started = performance.now();
+    rec.nativeId = nativeSet(() => {
+      if (active.get(rec.id) !== rec || paused) return;
+      active.delete(rec.id);
+      rec.fn(...rec.args);
+    }, rec.remaining);
+  }
+  function set(fn, delay = 0, ...args) {
+    if (typeof fn !== "function") return nativeSet(fn, delay, ...args);
+    const rec = { id: --seq, fn, args, remaining: Math.max(0, Number(delay) || 0), started: 0, nativeId: null };
+    active.set(rec.id, rec);
+    if (!paused) arm(rec);
+    return rec.id;
+  }
+  function cancel(id) {
+    const rec = active.get(id);
+    if (rec) {
+      nativeClear(rec.nativeId);
+      active.delete(id);
+    } else {
+      nativeClear(id);
+    }
+  }
+  function pause() {
+    if (paused) return;
+    paused = true;
+    const now = performance.now();
+    for (const rec of active.values()) {
+      nativeClear(rec.nativeId);
+      rec.remaining = Math.max(0, rec.remaining - (now - rec.started));
+    }
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    for (const rec of active.values()) arm(rec);
+  }
+  return { set, cancel, pause, resume };
+})();
+const setTimeout = YakuPause.set;
+const clearTimeout = YakuPause.cancel;
+
+function isYakuEvent(e) {
+  if (yakuDialogOpen) return true;
+  return !!(e.target && e.target.closest && e.target.closest("[data-yaku-open],#mj-yaku-overlay"));
+}
+
 // --- Tile Display Helpers (Authentic SVG Mahjong Tiles) ---
 const KANJI_NUMS = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
 const HONOR_CHARS = ["東", "南", "西", "北", "白", "發", "中"];
@@ -3791,6 +3947,13 @@ const CutInFX = (() => {
   let auraImg = null;
   let waiting = null;
   let holdMode = false;
+  function listenFxWindow(type, handler, options) {
+    window.addEventListener(type, function (e) {
+      if (isYakuEvent(e)) return;
+      return handler.call(this, e);
+    }, options);
+  }
+
   let hint = null;
   let pressWaiting = null;
   let pressValid = false;
@@ -4073,7 +4236,7 @@ const CutInFX = (() => {
 
   function ghost() { return performance.now() < ghostUntil; }
 
-  window.addEventListener("pointerdown", e => {
+  listenFxWindow("pointerdown", e => {
     if (waiting) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       beginPress();
@@ -4084,14 +4247,14 @@ const CutInFX = (() => {
     // 閉じた後の新しい操作は通常どおり受け付ける（連続操作の誤送信だけ防ぐ）
   }, true);
 
-  window.addEventListener("touchstart", e => {
+  listenFxWindow("touchstart", e => {
     if (!waiting) return;
     // pointerdown がない環境でも開始位置を記録する
     if (pressWaiting !== waiting) beginPress();
     e.stopPropagation();
   }, { capture: true, passive: true });
 
-  window.addEventListener("touchend", e => {
+  listenFxWindow("touchend", e => {
     if (waiting) {
       consume(e);
       unlockInputAudio();
@@ -4104,7 +4267,7 @@ const CutInFX = (() => {
     }
   }, { capture: true, passive: false });
 
-  window.addEventListener("pointerup", e => {
+  listenFxWindow("pointerup", e => {
     if (waiting) {
       if (e.pointerType === "mouse" && e.button !== 0) { consume(e); return; }
       e.stopPropagation();
@@ -4119,13 +4282,13 @@ const CutInFX = (() => {
     pressWaiting = null;
     pressValid = false;
   }
-  window.addEventListener("touchcancel", () => { if (waiting) cancelPress(); }, { capture: true, passive: true });
-  window.addEventListener("pointercancel", e => {
+  listenFxWindow("touchcancel", () => { if (waiting) cancelPress(); }, { capture: true, passive: true });
+  listenFxWindow("pointercancel", e => {
     if (waiting && e.pointerType !== "touch") cancelPress();
   }, true);
 
   ["mousedown", "mouseup", "click", "dblclick"].forEach(type => {
-    window.addEventListener(type, e => {
+    listenFxWindow(type, e => {
       if (waiting) {
         consume(e);
         unlockInputAudio();
@@ -4146,7 +4309,7 @@ const CutInFX = (() => {
     return e.key === "Enter" || e.key === " " || e.key === "Spacebar" || e.code === "Space" || e.code === "NumpadEnter";
   }
 
-  window.addEventListener("keydown", e => {
+  listenFxWindow("keydown", e => {
     if (!isAdvanceKey(e) || e.isComposing) return;
     if (waiting) {
       consume(e);
@@ -4158,7 +4321,7 @@ const CutInFX = (() => {
     if (handledKey && handledKey === (e.code || e.key) && e.repeat) consume(e);
   }, true);
 
-  window.addEventListener("keyup", e => {
+  listenFxWindow("keyup", e => {
     if (handledKey && handledKey === (e.code || e.key)) {
       consume(e);
       handledKey = null;
@@ -4167,7 +4330,11 @@ const CutInFX = (() => {
     }
   }, true);
 
-  return { ensure, clear, later, riichi, call, win, rank, setHold, waitForTap, setNext };
+  function extendPause(ms) {
+    if (waiting) waiting.at += ms;
+    if (ghostUntil) ghostUntil += ms;
+  }
+  return { ensure, clear, later, riichi, call, win, rank, setHold, waitForTap, setNext, extendPause };
 })();
 
 function fxScale(force) {
@@ -4756,6 +4923,7 @@ function renderTable() {
           (g.riichiSticks > 0 ? '<span class="mj-hud-chip">供託 <strong>' + g.riichiSticks + '</strong>本</span>' : '') +
         '</div>' +
         '<div class="mj-hud-right">' +
+          '<button type="button" class="mj-hud-btn" id="mj-yaku-hud" data-yaku-open aria-haspopup="dialog">役一覧</button>' +
           '<button type="button" class="mj-hud-btn" id="mj-toggle-assist">アシスト:' + (App.assistOn ? 'ON' : 'OFF') + '</button>' +
           '<button type="button" class="mj-hud-btn" id="mj-toggle-speed">速度:' + (App.speed === 'fast' ? '速' : App.speed === 'slow' ? '遅' : '中') + '</button>' +
           '<button type="button" class="mj-hud-btn" id="mj-back-select">キャラ選択</button>' +
@@ -5148,6 +5316,493 @@ function showFinalStandingsModal() {
     startNewMatch();
   });
 }
+
+// ============================================================================
+// 役一覧：evaluateWin で得点になる役だけを掲載する
+// ============================================================================
+(() => {
+  const entries = [
+{
+"han": 1,
+"name": "立直",
+"reading": "リーチ",
+"type": "closed",
+"desc": "門前でテンパイ（あと1枚で上がれる状態）になったら、1,000点を出してリーチを宣言し、そのまま上がります。",
+"example": "234m 567p 345s 678p 22s",
+"mode": "riichi"
+},
+{
+"han": 1,
+"name": "一発",
+"reading": "イッパツ",
+"type": "closed",
+"desc": "リーチ後、自分の次の打牌までに上がると付く追加の役です。途中で誰かがポン・チー・カンをすると消えます。",
+"example": "",
+"mode": ""
+},
+{
+"han": 1,
+"name": "門前清自摸和",
+"reading": "メンゼンツモ",
+"type": "closed",
+"desc": "門前のまま、自分で引いた牌で上がる役です。略して「メンゼンツモ」と呼びます。",
+"example": "123m 456p 789s 333m 55p",
+"mode": "tsumo"
+},
+{
+"han": 1,
+"name": "断么九",
+"reading": "タンヤオ",
+"type": "open",
+"desc": "2〜8の数字の牌だけで作ります。1・9と、字牌は使いません。このゲームでは鳴いても成立します。",
+"example": "234m 456p 567s 678m 44p",
+"mode": ""
+},
+{
+"han": 1,
+"name": "平和",
+"reading": "ピンフ",
+"type": "closed",
+"desc": "4組すべてを連続する数字3枚にし、雀頭を役牌以外にします。さらに「3・4で2と5を待つ」ような両側待ちで上がります。",
+"example": "234m 567p 345s 678m 99s",
+"mode": "pinfu"
+},
+{
+"han": 1,
+"name": "一盃口",
+"reading": "イーペーコー",
+"type": "closed",
+"desc": "種類も数字もまったく同じ「連続する数字3枚」を2組作ります。",
+"example": "234m 234m 567p 789s 11p",
+"mode": ""
+},
+{
+"han": 1,
+"name": "白・發・中",
+"reading": "ハク・ハツ・チュン",
+"type": "open",
+"desc": "役牌（ヤクハイ）のひとつです。白・發・中のいずれかを3枚（カンなら4枚）そろえます。2種類そろえば、それぞれに1翻付きます。",
+"example": "777z 123m 456p 789s 22m",
+"mode": ""
+},
+{
+"han": 1,
+"name": "自風",
+"reading": "ジカゼ",
+"type": "open",
+"desc": "自分の席の風（東・南・西・北）を3枚そろえます。親の自風は東です。",
+"example": "111z 123m 456p 789s 22m",
+"mode": ""
+},
+{
+"han": 1,
+"name": "場風",
+"reading": "バカゼ",
+"type": "open",
+"desc": "いまの局の風（東場なら東、南場なら南）を3枚そろえます。自風と同じ風なら、自風と合わせて2翻です。",
+"example": "111z 234m 567p 789s 33m",
+"mode": ""
+},
+{
+"han": 1,
+"name": "嶺上開花",
+"reading": "リンシャンカイホウ",
+"type": "open",
+"desc": "カンをしたあと、補充として引いた牌でツモ上がりします。",
+"example": "",
+"mode": ""
+},
+{
+"han": 1,
+"name": "海底摸月",
+"reading": "ハイテイ",
+"type": "open",
+"desc": "山から引ける最後の牌を自分で引いて、ツモ上がりします。",
+"example": "",
+"mode": ""
+},
+{
+"han": 1,
+"name": "河底撈魚",
+"reading": "ホーテイ",
+"type": "open",
+"desc": "山がなくなったあとの、最後の捨て牌でロン上がりします。",
+"example": "",
+"mode": ""
+},
+{
+"han": 2,
+"name": "ダブル立直",
+"reading": "ダブルリーチ",
+"type": "closed",
+"desc": "誰も鳴きやカンをしていないうちに、自分の最初の打牌でリーチします。通常のリーチとは重ならず、こちらが付きます。",
+"example": "234m 567p 345s 678p 22s",
+"mode": "double"
+},
+{
+"han": 2,
+"name": "七対子",
+"reading": "チートイツ",
+"type": "closed",
+"desc": "異なる種類の同じ牌を、2枚ずつ7組そろえます。基本の「4組＋1組」とは違う上がり方です。",
+"example": "11m 33m 55p 77p 99s 22z 66z",
+"mode": ""
+},
+{
+"han": 2,
+"name": "対々和",
+"reading": "トイトイ",
+"type": "closed",
+"desc": "4組すべてを、同じ牌3枚（またはカンの4枚）で作ります。ポンを使って作りやすい役です。",
+"example": "222m 555p 888s 333z 77m",
+"mode": ""
+},
+{
+"han": 2,
+"name": "三暗刻",
+"reading": "サンアンコー",
+"type": "open",
+"desc": "ポンせずに自分で集めた同じ牌3枚の組を3つ作ります。ロンで完成させた3枚組は数えません。ほかの組を鳴いていても成立します。",
+"example": "222m 555p 888s 345m 77s",
+"mode": ""
+},
+{
+"han": 2,
+"name": "小三元",
+"reading": "ショウサンゲン",
+"type": "open",
+"desc": "白・發・中のうち2種類を3枚ずつそろえ、残りの1種類を雀頭（2枚）にします。",
+"example": "555z 666z 123m 456p 77z",
+"mode": ""
+},
+{
+"han": 2,
+"name": "混老頭",
+"reading": "ホンロウトウ",
+"type": "open",
+"desc": "1と9、それに字牌だけで作り、1・9と字牌の両方を使います。",
+"example": "111m 999p 111z 777z 99s",
+"mode": ""
+},
+{
+"han": 2,
+"name": "三色同順",
+"reading": "サンショクドウジュン",
+"type": "down",
+"desc": "萬子・筒子・索子の3種類すべてで、同じ数字の連続する3枚を作ります。",
+"example": "234m 234p 234s 789m 55p",
+"mode": ""
+},
+{
+"han": 2,
+"name": "一気通貫",
+"reading": "イッキツウカン",
+"type": "down",
+"desc": "同じ種類で「123」「456」「789」をそろえ、1から9までつなげます。",
+"example": "123m 456m 789m 345p 66s",
+"mode": ""
+},
+{
+"han": 2,
+"name": "混全帯么九",
+"reading": "チャンタ",
+"type": "down",
+"desc": "4組と雀頭のすべてに、1・9・字牌のどれかを1枚以上入れます。連続する数字の組と字牌を含む形です。",
+"example": "123m 789p 111z 999s 77z",
+"mode": ""
+},
+{
+"han": 3,
+"name": "二盃口",
+"reading": "リャンペーコー",
+"type": "closed",
+"desc": "まったく同じ「連続する数字3枚」の組み合わせを、2種類作ります（3枚×2＋3枚×2）。",
+"example": "234m 234m 678p 678p 55s",
+"mode": ""
+},
+{
+"han": 3,
+"name": "混一色",
+"reading": "ホンイツ",
+"type": "down",
+"desc": "萬子・筒子・索子のうち1種類と、字牌だけで作ります。",
+"example": "123m 456m 789m 111z 33z",
+"mode": ""
+},
+{
+"han": 3,
+"name": "純全帯么九",
+"reading": "ジュンチャン",
+"type": "down",
+"desc": "4組と雀頭のすべてに1か9を入れ、字牌を使わず、連続する数字の組を1つ以上作ります。",
+"example": "123m 789p 123s 999m 11s",
+"mode": ""
+},
+{
+"han": 6,
+"name": "清一色",
+"reading": "チンイツ",
+"type": "down",
+"desc": "字牌を使わず、萬子・筒子・索子のいずれか1種類だけで作ります。",
+"example": "123p 345p 567p 789p 99p",
+"mode": ""
+},
+{
+"han": 13,
+"name": "国士無双",
+"reading": "コクシムソウ",
+"type": "closed",
+"desc": "1・9の6種類と字牌7種類、合計13種類を1枚ずつ集め、そのうち1種類をもう1枚集めます。特殊な上がり方です。",
+"example": "19m 19p 19s 1234567z 1m",
+"mode": ""
+},
+{
+"han": 13,
+"name": "九蓮宝燈",
+"reading": "チューレンポウトウ",
+"type": "closed",
+"desc": "1種類だけで「1112345678999」の13枚に、同じ種類の牌をもう1枚加えます。",
+"example": "1112345678999m 5m",
+"mode": ""
+},
+{
+"han": 13,
+"name": "四暗刻",
+"reading": "スーアンコー",
+"type": "closed",
+"desc": "同じ牌3枚の組を4つ、すべて自分で集めます。最後に3枚目をロンしてそろえると成立しませんが、雀頭を待っていた場合はロンでも成立します。",
+"example": "222m 555p 888s 333z 77m",
+"mode": "tsumo"
+},
+{
+"han": 13,
+"name": "大三元",
+"reading": "ダイサンゲン",
+"type": "open",
+"desc": "白・發・中の3種類すべてを、3枚ずつそろえます。",
+"example": "555z 666z 777z 123m 99p",
+"mode": ""
+},
+{
+"han": 13,
+"name": "字一色",
+"reading": "ツウイーソウ",
+"type": "open",
+"desc": "数字の牌を使わず、字牌（東・南・西・北・白・發・中）だけで作ります。",
+"example": "111z 222z 333z 555z 77z",
+"mode": ""
+},
+{
+"han": 13,
+"name": "緑一色",
+"reading": "リュウイーソウ",
+"type": "open",
+"desc": "緑色の牌である、索子の2・3・4・6・8と發だけで作ります。",
+"example": "234s 234s 666s 888s 66z",
+"mode": ""
+},
+{
+"han": 13,
+"name": "清老頭",
+"reading": "チンロウトウ",
+"type": "open",
+"desc": "1と9の数字の牌だけで作ります。字牌は使いません。",
+"example": "111m 999m 111p 999s 99p",
+"mode": ""
+},
+{
+"han": 13,
+"name": "小四喜",
+"reading": "ショウスーシー",
+"type": "open",
+"desc": "東・南・西・北のうち3種類を3枚ずつそろえ、残りの風を雀頭（2枚）にします。",
+"example": "111z 222z 333z 123m 44z",
+"mode": ""
+},
+{
+"han": 13,
+"name": "大四喜",
+"reading": "ダイスーシー",
+"type": "open",
+"desc": "東・南・西・北の4種類すべてを、3枚ずつそろえます。",
+"example": "111z 222z 333z 444z 55m",
+"mode": ""
+}
+];
+  const unsupported = [
+    ["槍槓", "チャンカン", "ほかの人の加カンの牌でロンする役"],
+    ["三色同刻", "サンショクドウコー", "萬子・筒子・索子で同じ数字を3枚ずつそろえる役"],
+    ["三槓子", "サンカンツ", "カンを3回する役"],
+    ["流し満貫", "ナガシマンガン", "捨て牌による満貫"],
+    ["天和", "テンホー", "親の最初の配牌で上がる役満"],
+    ["地和", "チーホー", "子の最初のツモで上がる役満"],
+    ["四槓子", "スーカンツ", "カンを4回する役満"]
+  ];
+
+  function parseExample(text) {
+    if (!text) return [];
+    return text.split(" ").map(group => {
+      const m = group.match(/^([0-9]+)([mpsz])$/);
+      const base = { m: 0, p: 9, s: 18, z: 27 }[m[2]];
+      return m[1].split("").map(d => base + Number(d) - 1);
+    });
+  }
+  function exampleHtml(text) {
+    if (!text) return "";
+    const groups = parseExample(text);
+    const label = groups.map(g => g.map(tileShortName).join(" ")).join(" ／ ");
+    return '<div class="mj-yaku-example" role="img" aria-label="例：' + escapeHtml(label) + '">' +
+      groups.map(g => '<span class="mj-yaku-group">' + g.map(k => '<span class="mj-yaku-tile">' + renderTileInnerHTML(k, false, false) + '</span>').join("") + '</span>').join("") +
+      '</div>';
+  }
+  function card(y, i) {
+    const badges = {
+      closed: "門前のみ（鳴くと不可）",
+      open: "鳴いてもOK",
+      down: "鳴くと1翻下がる（食い下がり）"
+    };
+    const han = y.han === 13 ? "役満" : y.han + "翻" + (y.type === "down" ? "（鳴くと" + (y.han - 1) + "翻）" : "");
+    return '<article class="mj-yaku-card" data-yaku-index="' + i + '">' +
+      '<div class="mj-yaku-title"><h5 class="mj-yaku-name" style="padding:0">' + escapeHtml(y.name) +
+      ' <span class="mj-yaku-reading">（' + escapeHtml(y.reading) + '）</span></h5><span class="mj-yaku-han">' + han + '</span></div>' +
+      '<span class="mj-yaku-badge ' + y.type + '">' + badges[y.type] + '</span>' +
+      '<p>' + escapeHtml(y.desc) + '</p>' + exampleHtml(y.example) + '</article>';
+  }
+
+  const launcher = document.createElement("button");
+  launcher.type = "button";
+  launcher.id = "mj-yaku-float";
+  launcher.className = "mj-yaku-launcher";
+  launcher.setAttribute("data-yaku-open", "");
+  launcher.setAttribute("aria-haspopup", "dialog");
+  launcher.textContent = "役一覧";
+  document.body.appendChild(launcher);
+
+  const overlay = document.createElement("div");
+  overlay.id = "mj-yaku-overlay";
+  overlay.className = "mj-yaku-overlay";
+  overlay.hidden = true;
+  document.body.appendChild(overlay);
+
+  let built = false, previousFocus = null, openedAt = 0, pressedBackdrop = false;
+  let savedOverflow = null;
+
+  function build() {
+    if (built) return;
+    const groups = [1, 2, 3, 6, 13];
+    let sections = "";
+    for (const g of groups) {
+      const label = g === 13 ? "役満（ヤクマン）" : g + "翻（" + ({1:"イーハン",2:"リャンハン",3:"サンハン",6:"ローハン"})[g] + "）";
+      sections += '<section id="mj-yaku-group-' + g + '"><h4 tabindex="-1">' + label + '</h4>';
+      if (g === 1) sections += '<p class="mj-yaku-note">下の牌は組み合わせの一例です。リーチやツモなど、上がり方によって決まる役もあります。</p>';
+      if (g === 13) sections += '<p class="mj-yaku-note">役満は最高クラスの役です（子32,000点、親48,000点）。役満には通常の役やドラは加算されません。複数の役満が同時に成立すると、その数だけ点数が増えます。</p>';
+      entries.forEach((y, i) => { if (y.han === g) sections += card(y, i); });
+      sections += '</section>';
+    }
+    overlay.innerHTML =
+      '<div class="mj-yaku-dialog" role="dialog" aria-modal="true" aria-labelledby="mj-yaku-heading">' +
+        '<div class="mj-yaku-head"><div><h3 id="mj-yaku-heading">役一覧</h3><p>開いている間は対局が一時停止します</p></div>' +
+        '<button type="button" class="rv-btn" id="mj-yaku-close">閉じる ✕</button></div>' +
+        '<div class="mj-yaku-nav" aria-label="役一覧の目次">' +
+          '<button type="button" data-yaku-jump="intro">基本</button>' +
+          groups.map(g => '<button type="button" data-yaku-jump="' + g + '">' + (g === 13 ? "役満" : g + "翻") + '</button>').join("") +
+          '<button type="button" data-yaku-jump="dora">ドラ</button>' +
+        '</div>' +
+        '<div class="mj-yaku-body" tabindex="0">' +
+          '<div class="mj-yaku-intro" id="mj-yaku-group-intro">' +
+            '<p><strong>上がるには：</strong>基本は「3枚の組（面子・メンツ）を4つ＋同じ牌2枚の組（雀頭・ジャントウ）を1つ」の14枚をそろえ、さらに<strong>役を最低1つ</strong>作ります。3枚の組は、同じ種類の連続する数字（例：2・3・4）か、同じ牌3枚です（カンをした組は4枚）。例外は七対子と国士無双です。形がそろっても、役がなければ上がれません。</p>' +
+            '<p><strong>鳴き（ナキ）：</strong>ほかの人が捨てた牌をもらって組を作る「ポン」「チー」「カン」のことです。<strong>門前（メンゼン）：</strong>鳴かずに進めている状態です。自分の手牌だけで行う「暗カン」は門前のままです。</p>' +
+            '<p><strong>用語：</strong>牌は萬子（マンズ）・筒子（ピンズ）・索子（ソーズ）の数字牌と、字牌（ジハイ：東・南・西・北・白・發・中）に分かれます。自分で引いて上がるのが「ツモ」、ほかの人の捨て牌で上がるのが「ロン」です。翻（ハン）が多いほど点数が高くなります。</p>' +
+          '</div>' + sections +
+          '<section id="mj-yaku-group-dora"><h4 tabindex="-1">ドラ・赤ドラ・裏ドラと一発</h4>' +
+            '<div class="mj-yaku-intro">' +
+              '<p><strong>ドラは役ではありません。</strong>ドラだけを持っていても上がれません。上の役が最低1つあるときに、1枚ごとに1翻ずつ加算されます。鳴いていても数えられます。</p>' +
+              '<p><strong>ドラ：</strong>画面に表示された「ドラ表示牌」の次の牌がドラです。例えば表示牌が3なら4がドラ、9なら1がドラです。風牌は東→南→西→北→東、白→發→中→白の順です。カンをするとドラ表示牌が増えます。</p>' +
+              '<p><strong>赤ドラ：</strong>開始前の設定で赤ドラを有効にすると、赤い5萬・5筒・5索が1枚ずつ入ります（各1翻）。その牌が通常のドラでもあれば、両方数えられます。</p>' +
+              '<p><strong>裏ドラ：</strong>リーチまたはダブルリーチで上がると、裏ドラも数えられます。</p>' +
+              '<p><strong>一発：</strong>リーチ後すぐに上がると付く1翻の役です。ドラとは違い、一発そのものが役として数えられますが、通常はリーチ（またはダブルリーチ）と一緒に付きます。</p>' +
+            '</div></section>' +
+            '<details class="mj-yaku-unsupported"><summary>このゲームでは未対応の役</summary><p>一般的なリーチ麻雀にありますが、このゲームでは役として得点になりません。</p><ul>' +
+            unsupported.map(u => '<li><strong>' + u[0] + '（' + u[1] + '）</strong>：' + u[2] + '</li>').join("") +
+            '</ul></details>' +
+        '</div>' +
+      '</div>';
+    built = true;
+  }
+
+  function open(trigger) {
+    if (yakuDialogOpen) return;
+    build();
+    previousFocus = trigger || document.activeElement;
+    openedAt = performance.now();
+    YakuPause.pause();
+    yakuDialogOpen = true;
+    pressedBackdrop = false;
+    savedOverflow = [document.documentElement.classList.contains("mj-yaku-lock"), document.body.classList.contains("mj-yaku-lock")];
+    document.documentElement.classList.add("mj-yaku-lock");
+    document.body.classList.add("mj-yaku-lock");
+    overlay.hidden = false;
+    launcher.hidden = true;
+    const body = overlay.querySelector(".mj-yaku-body");
+    body.scrollTop = 0;
+    document.getElementById("mj-yaku-close").focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!yakuDialogOpen) return;
+    const elapsed = performance.now() - openedAt;
+    overlay.hidden = true;
+    launcher.hidden = false;
+    yakuDialogOpen = false;
+    document.documentElement.classList.remove("mj-yaku-lock");
+    document.body.classList.remove("mj-yaku-lock");
+    for (const sp of App.speeches) if (sp) sp.until += elapsed;
+    CutInFX.extendPause(elapsed);
+    YakuPause.resume();
+    if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === "function") {
+      previousFocus.focus({ preventScroll: true });
+    }
+    previousFocus = null;
+  }
+
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest && e.target.closest("[data-yaku-open]");
+    if (trigger) { open(trigger); return; }
+  });
+  overlay.addEventListener("pointerdown", e => { pressedBackdrop = e.target === overlay; });
+  overlay.addEventListener("click", e => {
+    if (e.target.closest("#mj-yaku-close")) { close(); return; }
+    if (e.target === overlay && pressedBackdrop) { pressedBackdrop = false; close(); return; }
+    const jump = e.target.closest("[data-yaku-jump]");
+    if (jump) {
+      const body = overlay.querySelector(".mj-yaku-body");
+      const target = document.getElementById("mj-yaku-group-" + jump.dataset.yakuJump);
+      const top = target.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+      body.scrollTo({ top: Math.max(0, top - 8), behavior: "auto" });
+    }
+    pressedBackdrop = false;
+  });
+
+  window.addEventListener("keydown", e => {
+    if (!yakuDialogOpen) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = Array.from(overlay.querySelectorAll('button, [tabindex="0"], summary')).filter(el => el.getClientRects().length);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  }, true);
+})();
 
 // Boot
 renderSelectScreen();
