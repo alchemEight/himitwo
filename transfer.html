@@ -216,6 +216,125 @@ a { color: #b9c8ee; text-decoration: underline; }
     return JSON.stringify(out);
   }
 
+  // 2048・お絵かきロジック・ナンプレも、開いただけで最初の記録を保存する。
+  // 新しいサイトで遊んでいない盤面には旧サイトの盤面を戻し、成績は両方を残す。
+  function dict(x) { return isObj(x) ? x : {}; }
+  function timeValue(x) { return typeof x === "number" && isFinite(x) && x >= 0; }
+  function mergeSettings(out, old, cur, defaults, fresh) {
+    if (!fresh) return;
+    Object.keys(defaults).forEach(function (k) {
+      if (own(old, k) && (!own(cur, k) || cur[k] === defaults[k])) out[k] = old[k];
+    });
+  }
+
+  function merge2048(old, cur) {
+    var out = Object.assign({}, old, cur);
+    var stats = Object.assign({}, dict(cur.stats));
+    var games = Object.assign({}, dict(cur.games));
+    function played(g) {
+      return isObj(g) && (num(g.moves) > 0 || num(g.score) > 0 || !!g.over || !!g.won ||
+        (Array.isArray(g.history) && g.history.length > 0));
+    }
+    var fresh = ["3", "4", "5"].every(function (n) {
+      var st = dict(dict(cur.stats)[n]);
+      return !played(dict(cur.games)[n]) && !num(st.best) && !num(st.clears);
+    });
+    ["3", "4", "5"].forEach(function (n) {
+      var a = dict(dict(old.stats)[n]), b = dict(dict(cur.stats)[n]);
+      var st = Object.assign({}, a, b);
+      ["best", "maxTile", "played", "clears"].forEach(function (k) { st[k] = Math.max(num(a[k]), num(b[k])); });
+      if (isObj(dict(old.stats)[n]) || isObj(dict(cur.stats)[n])) stats[n] = st;
+      var og = dict(old.games)[n], cg = dict(cur.games)[n];
+      if (isObj(og) && Array.isArray(og.grid) && (!isObj(dict(cur.games)[n]) || (!played(cg) && played(og)))) games[n] = og;
+    });
+    out.stats = stats;
+    out.games = games;
+    mergeSettings(out, old, cur, { sound: true, pad: true, theme: "classic", size: 4 }, fresh);
+    return JSON.stringify(out);
+  }
+
+  function mergeNonogram(old, cur) {
+    var out = Object.assign({}, old, cur);
+    var cleared = Object.assign({}, dict(old.cleared), dict(cur.cleared));
+    unionKeys(old.cleared, cur.cleared).forEach(function (k) {
+      if (dict(old.cleared)[k] || dict(cur.cleared)[k]) cleared[k] = true;
+    });
+    var best = Object.assign({}, dict(old.best));
+    keysOf(cur.best).forEach(function (k) {
+      var a = dict(old.best), b = cur.best[k];
+      if (own(a, k) && timeValue(a[k]) && timeValue(b)) best[k] = Math.min(a[k], b);
+      else best[k] = b;
+    });
+    function played(g) { return isObj(g) && (!!g.done || (typeof g.cells === "string" && /[12]/.test(g.cells))); }
+    var progress = Object.assign({}, dict(cur.progress));
+    keysOf(old.progress).forEach(function (k) {
+      var og = old.progress[k];
+      var cg = own(progress, k) ? progress[k] : null;
+      if (isObj(og) && (!own(progress, k) || (!played(cg) && played(og)))) progress[k] = og;
+    });
+    var fresh = !keysOf(cur.cleared).some(function (k) { return !!cur.cleared[k]; }) &&
+      !keysOf(cur.best).length && !keysOf(cur.progress).some(function (k) { return played(cur.progress[k]); });
+    out.cleared = cleared;
+    out.best = best;
+    out.progress = progress;
+    mergeSettings(out, old, cur, { sound: true, miss: false, mode: "fill", current: "p1" }, fresh);
+    return JSON.stringify(out);
+  }
+
+  function mergeSudoku(old, cur) {
+    var out = Object.assign({}, old, cur);
+    var stats = Object.assign({}, dict(cur.stats));
+    ["beginner", "easy", "normal", "hard"].forEach(function (l) {
+      var hasA = isObj(dict(old.stats)[l]), hasB = isObj(dict(cur.stats)[l]);
+      if (!hasA && !hasB) return;
+      var a = dict(dict(old.stats)[l]), b = dict(dict(cur.stats)[l]);
+      var st = Object.assign({}, a, b);
+      st.clears = Math.max(num(a.clears), num(b.clears));
+      var ab = num(a.best), bb = num(b.best);
+      st.best = ab > 0 && bb > 0 ? Math.min(ab, bb) : (ab || bb);
+      stats[l] = st;
+    });
+    var ad = dict(old.daily), bd = dict(cur.daily);
+    var daily = Object.assign({}, ad, bd);
+    daily.log = Object.assign({}, dict(ad.log), dict(bd.log));
+    daily.bestStreak = Math.max(num(ad.bestStreak), num(bd.bestStreak));
+    function valid(g) {
+      return isObj(g) && Array.isArray(g.board) && g.board.length === 81 &&
+        Array.isArray(g.givens) && g.givens.length === 81 && Array.isArray(g.notes);
+    }
+    function played(g) {
+      if (!valid(g)) return false;
+      if (g.done || num(g.mistakes) > 0 || num(g.hints) > 0) return true;
+      for (var i = 0; i < 81; i++) {
+        if (g.notes[i] || (!g.givens[i] && g.board[i])) return true;
+      }
+      return false;
+    }
+    var fresh = !played(cur.game) && !keysOf(bd.log).length &&
+      !num(bd.bestStreak) && !["beginner", "easy", "normal", "hard"].some(function (l) {
+        var st = dict(dict(cur.stats)[l]);
+        return num(st.clears) > 0 || num(st.best) > 0;
+      });
+    out.stats = stats;
+    out.daily = daily;
+    out.game = cur.game || null;
+    if (valid(old.game) && (!valid(cur.game) || (!played(cur.game) && played(old.game)))) out.game = old.game;
+    mergeSettings(out, old, cur, { sound: true, autoCheck: true, level: "easy" }, fresh);
+    return JSON.stringify(out);
+  }
+
+  var PUZZLE_MERGES = {
+    "himitu-2048-v1": merge2048,
+    "himitu-nonogram-v1": mergeNonogram,
+    "himitu-sudoku-v1": mergeSudoku
+  };
+  function mergePuzzle(key, oldRaw, newRaw) {
+    var old = parseObj(oldRaw), cur = parseObj(newRaw);
+    if (!old) return null;
+    if (!cur) return oldRaw;
+    return PUZZLE_MERGES[key](old, cur);
+  }
+
   var params = new URLSearchParams(location.search);
   var target = safeTarget(params.get("to"));
   document.getElementById("manual").setAttribute("href", target);
@@ -255,6 +374,10 @@ a { color: #b9c8ee; text-decoration: underline; }
         } else if ((ENGLISH_KEYS.indexOf(k) >= 0 || OTHER_LANGUAGE_KEYS.indexOf(k) >= 0) && cur !== v) {
           var languageMerged = ENGLISH_KEYS.indexOf(k) >= 0 ? mergeEnglish(v, cur) : mergeOtherLanguage(v, cur);
           if (languageMerged !== null && languageMerged !== cur) { localStorage.setItem(k, languageMerged); merged++; }
+          else kept++;
+        } else if (own(PUZZLE_MERGES, k) && cur !== v) {
+          var puzzleMerged = mergePuzzle(k, v, cur);
+          if (puzzleMerged !== null && puzzleMerged !== cur) { localStorage.setItem(k, puzzleMerged); merged++; }
           else kept++;
         } else if (LIST_KEYS[k] && cur !== v) {
           var m = mergeList(k, v, cur);
