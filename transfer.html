@@ -95,6 +95,127 @@ a { color: #b9c8ee; text-decoration: underline; }
     return JSON.stringify(out);
   }
 
+  // 英作文・中国語・韓国語の記録は、新しいサイトで開いただけでも保存されることがある。
+  // 新旧の記録を合体させ、どちらの進みぐあいも残す。繰り返しても重複して増えない。
+  var ENGLISH_KEYS = [
+    "eisakubun-training-v1", "eisakubun-training-hs-v1", "eisakubun-training-univ-v1",
+    "eisakubun-training-daily-v1", "eisakubun-training-phrasal-v1"
+  ];
+  var OTHER_LANGUAGE_KEYS = ["himitu-chusakubun-v1", "himitu-kansakubun-v1"];
+
+  function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function keysOf(o) {
+    if (!isObj(o)) return [];
+    return Object.keys(o).filter(function (k) { return k !== "__proto__" && k !== "constructor" && k !== "prototype"; });
+  }
+  function unionKeys(a, b) {
+    var out = keysOf(a);
+    keysOf(b).forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    return out;
+  }
+  function num(x) { return typeof x === "number" && isFinite(x) && x >= 0 ? x : 0; }
+  function parseObj(raw) {
+    try { var x = JSON.parse(raw); return isObj(x) ? x : null; } catch (e) { return null; }
+  }
+  function validEnglish(x) {
+    return isObj(x) && typeof x.answered === "number" && typeof x.correct === "number" &&
+      !!x.q && typeof x.q === "object";
+  }
+  function englishProgress(x) {
+    if (!validEnglish(x)) return false;
+    return x.answered > 0 || x.correct > 0 || keysOf(x.q).length > 0 ||
+      keysOf(x.stageClears).some(function (k) { return num(x.stageClears[k]) > 0; });
+  }
+  function englishStages(x) {
+    var out = {};
+    if (isObj(x.stageClears)) {
+      keysOf(x.stageClears).forEach(function (k) {
+        if (num(x.stageClears[k]) > 0) out[k] = Math.floor(x.stageClears[k]);
+      });
+      return out;
+    }
+    // 古い形式（ステージのクリア回数がない記録）は、各問題の正解状況から求める
+    keysOf(x.q).forEach(function (id) {
+      var m = /^(.+)-(\d+)-(\d+)$/.exec(id);
+      if (!m) return;
+      for (var i = 1; i <= 5; i++) {
+        var qid = m[1] + "-" + m[2] + "-" + i;
+        var q = own(x.q, qid) ? x.q[qid] : null;
+        if (!q || !q.cleared) return;
+      }
+      out[m[1] + ":" + Number(m[2])] = 1;
+    });
+    return out;
+  }
+
+  function mergeEnglish(oldRaw, newRaw) {
+    var old = parseObj(oldRaw), cur = parseObj(newRaw);
+    if (!validEnglish(old)) return null;
+    if (!validEnglish(cur)) return oldRaw;
+    var oldProgress = englishProgress(old), curProgress = englishProgress(cur);
+    if (!oldProgress) return newRaw;
+    if (!curProgress) {
+      // 新しいサイトを開いただけの空の記録なら、旧サイトの記録をそのまま戻す
+      if (cur.muted === true && old.muted !== true) {
+        var restored = Object.assign({}, old);
+        restored.muted = true;
+        return JSON.stringify(restored);
+      }
+      return oldRaw;
+    }
+    var out = Object.assign({}, old, cur);
+    var q = {};
+    unionKeys(old.q, cur.q).forEach(function (id) {
+      var a = own(old.q, id) ? old.q[id] : null;
+      var b = own(cur.q, id) ? cur.q[id] : null;
+      if (!isObj(a)) { if (own(cur.q, id)) q[id] = b; else if (own(old.q, id)) q[id] = a; return; }
+      if (!isObj(b)) { q[id] = a; return; }
+      var item = Object.assign({}, a, b);
+      item.tries = Math.max(num(a.tries), num(b.tries));
+      item.right = Math.max(num(a.right), num(b.right));
+      item.cleared = a.cleared === true || b.cleared === true;
+      item.missed = b.missed === true;
+      q[id] = item;
+    });
+    var stages = englishStages(old), curStages = englishStages(cur);
+    keysOf(curStages).forEach(function (k) {
+      stages[k] = Math.max(num(stages[k]), num(curStages[k]));
+    });
+    // 新しいサイトが旧サイトの記録をすでに含む場合もあるため、合計せず大きい方を使う
+    out.answered = Math.max(old.answered, cur.answered);
+    out.correct = Math.max(old.correct, cur.correct);
+    out.q = q;
+    out.stageClears = stages;
+    out.muted = cur.muted === true;
+    return JSON.stringify(out);
+  }
+
+  function mergeOtherLanguage(oldRaw, newRaw) {
+    var old = parseObj(oldRaw), cur = parseObj(newRaw);
+    if (!old) return null;
+    if (!cur) return oldRaw;
+    var out = Object.assign({}, old, cur);
+    var cleared = {}, missed = {};
+    [old, cur].forEach(function (src) {
+      keysOf(src.cleared).forEach(function (k) { cleared[k] = src.cleared[k]; });
+    });
+    keysOf(old.missed).forEach(function (k) {
+      // 新しいサイトで正解し直した問題は、復習済みとして扱う
+      var curCleared = isObj(cur.cleared) && own(cur.cleared, k) && cur.cleared[k];
+      var curMissed = isObj(cur.missed) && own(cur.missed, k);
+      if (!curCleared || curMissed) missed[k] = old.missed[k];
+    });
+    keysOf(cur.missed).forEach(function (k) { missed[k] = cur.missed[k]; });
+    out.cleared = cleared;
+    out.missed = missed;
+    out.streak = Math.max(num(old.streak), num(cur.streak));
+    if (own(old, "bestStreak") || own(cur, "bestStreak"))
+      out.bestStreak = Math.max(num(old.bestStreak), num(cur.bestStreak));
+    out.settings = Object.assign({}, isObj(old.settings) ? old.settings : {}, isObj(cur.settings) ? cur.settings : {});
+    return JSON.stringify(out);
+  }
+
   var params = new URLSearchParams(location.search);
   var target = safeTarget(params.get("to"));
   document.getElementById("manual").setAttribute("href", target);
@@ -131,6 +252,10 @@ a { color: #b9c8ee; text-decoration: underline; }
         if (cur === null) {
           localStorage.setItem(k, v);
           wrote++;
+        } else if ((ENGLISH_KEYS.indexOf(k) >= 0 || OTHER_LANGUAGE_KEYS.indexOf(k) >= 0) && cur !== v) {
+          var languageMerged = ENGLISH_KEYS.indexOf(k) >= 0 ? mergeEnglish(v, cur) : mergeOtherLanguage(v, cur);
+          if (languageMerged !== null && languageMerged !== cur) { localStorage.setItem(k, languageMerged); merged++; }
+          else kept++;
         } else if (LIST_KEYS[k] && cur !== v) {
           var m = mergeList(k, v, cur);
           if (m !== null && m !== cur) { localStorage.setItem(k, m); merged++; }
