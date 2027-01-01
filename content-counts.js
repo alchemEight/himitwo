@@ -5,7 +5,7 @@
     puzzle: { file: "puzzle.html", pattern: null },
     nazo: { file: "nazo-button.html", pattern: /「謎ボタン」で遊べるブラウザゲームです。全([0-9][0-9,]*)種類/ },
     trivia: { file: "trivia-button.html", pattern: /豆知識がランダムで出てくるページです。全([0-9][0-9,]*)種類/ },
-    quiz: { file: "genre-quiz.html", pattern: /10ジャンル・全([0-9][0-9,]*)問から選べる無料の4択クイズ/ }
+    quiz: { file: "genre-quiz.html", pattern: /[0-9]+ジャンル・全([0-9][0-9,]*)問から選べる無料の4択クイズ/ }
   };
   if (!window.fetch || !window.TextDecoder) return;
 
