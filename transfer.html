@@ -114,7 +114,8 @@ a { color: #b9c8ee; text-decoration: underline; }
   }
 
   var wrote = 0, kept = 0, merged = 0;
-  if (data) {
+  function applyRecords(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return;
     var keys = Object.keys(data);
     if (keys.length > MAX_KEYS) keys = keys.slice(0, MAX_KEYS);
     var total = 0;
@@ -140,6 +141,7 @@ a { color: #b9c8ee; text-decoration: underline; }
       } catch (e) { /* 保存できない環境でも移動は続ける */ }
     }
   }
+  applyRecords(data);
 
   var msg = document.getElementById("msg");
   var sub = document.getElementById("sub");
@@ -150,7 +152,189 @@ a { color: #b9c8ee; text-decoration: underline; }
   } else {
     msg.textContent = "新しいサイトへ移動しています…";
   }
-  setTimeout(function () { location.replace(target); }, hadData ? 1400 : 600);
+  var midiMode = params.get("midi") === "1";
+  if (!midiMode) {
+    setTimeout(function () { location.replace(target); }, hadData ? 1400 : 600);
+  } else {
+  function openMidiDb() {
+    return new Promise(function (resolve, reject) {
+      var req, done = false;
+      function fail(e) { if (!done) { done = true; reject(e || new Error("IndexedDB error")); } }
+      try { req = window.indexedDB.open("himitu-piano-midi-db", 1); } catch (e) { fail(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains("songs")) db.createObjectStore("songs", { keyPath: "id" });
+      };
+      req.onsuccess = function () {
+        if (done) { req.result.close(); return; }
+        done = true; resolve(req.result);
+      };
+      req.onerror = function () { fail(req.error); };
+      req.onblocked = function () { fail(new Error("IndexedDB blocked")); };
+      setTimeout(function () { fail(new Error("IndexedDB timeout")); }, 5000);
+    });
+  }
+
+  function midiBytes(b) {
+    if (b instanceof Uint8Array) return b;
+    if (b instanceof ArrayBuffer) return new Uint8Array(b);
+    if (ArrayBuffer.isView(b)) return new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+    return null;
+  }
+
+  function midiHash(u8) {
+    var h1 = 0x811c9dc5, h2 = (0x01000193 ^ 0x5bd1e995) >>> 0;
+    for (var i = 0; i < u8.length; i++) {
+      var b = u8[i];
+      h1 ^= b; h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 ^= b; h2 = Math.imul(h2, 0x5bd1e995) >>> 0;
+      h2 = ((h2 << 13) | (h2 >>> 19)) >>> 0;
+    }
+    function hex(n) { return ("00000000" + n.toString(16)).slice(-8); }
+    return hex(h1) + hex(h2) + "-" + u8.length.toString(16);
+  }
+
+  function b64bytes(u8) {
+    var bin = "";
+    for (var i = 0; i < u8.length; i += 0x2000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x2000));
+    return btoa(bin);
+  }
+
+  var MIDI_DONE = "himitu-midi-migration-v1";
+  function readImported() {
+    try {
+      var a = JSON.parse(localStorage.getItem(MIDI_DONE) || "[]");
+      return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function cleanSongs(songs) {
+    var out = [], ids = Object.create(null), total = 0;
+    if (!Array.isArray(songs) || songs.length > 1000) throw new Error("invalid songs");
+    for (var i = 0; i < songs.length; i++) {
+      var e = songs[i];
+      if (!e || typeof e !== "object" || typeof e.id !== "string" || !/^usermidi_[A-Za-z0-9_-]{1,150}$/.test(e.id)) throw new Error("invalid song");
+      var b = midiBytes(e.bytes);
+      if (!b || b.length < 14 || b[0] !== 77 || b[1] !== 84 || b[2] !== 104 || b[3] !== 100) throw new Error("invalid MIDI");
+      total += b.length;
+      if (total > 50000000) throw new Error("too large");
+      if (ids[e.id]) continue;
+      ids[e.id] = true;
+      var fileName = String(e.fileName || "").slice(0, 500);
+      out.push({
+        id: e.id,
+        title: String(e.title || fileName || "MIDI曲").slice(0, 500),
+        fileName: fileName,
+        bytes: b,
+        byteSize: b.length,
+        durationSec: Number(e.durationSec) || 0,
+        noteCount: Number(e.noteCount) || 0,
+        difficulty: Number(e.difficulty) || 3,
+        createdAt: Number(e.createdAt) || 0,
+        hash: typeof e.hash === "string" ? e.hash : midiHash(b)
+      });
+    }
+    return out;
+  }
+
+  function readLsSongs() {
+    var raw = localStorage.getItem("himitu-piano-midi-library-v1");
+    if (!raw) return [];
+    var a = JSON.parse(raw);
+    if (!Array.isArray(a)) throw new Error("invalid library");
+    return a;
+  }
+
+  async function saveMidiSongs(input) {
+    var songs = cleanSongs(input);
+    var imported = readImported();
+    var seen = Object.create(null);
+    imported.forEach(function (id) { seen[id] = true; });
+    var ls = readLsSongs();
+    ls.forEach(function (e) { if (e && typeof e.id === "string") seen[e.id] = true; });
+    var db = null;
+    try { db = await openMidiDb(); } catch (e) {}
+    if (db) {
+      try {
+        await new Promise(function (resolve, reject) {
+          var tx = db.transaction("songs", "readwrite");
+          var store = tx.objectStore("songs");
+          var req = store.getAllKeys();
+          req.onsuccess = function () {
+            var existing = Object.assign(Object.create(null), seen);
+            (req.result || []).forEach(function (id) { existing[id] = true; });
+            try {
+              songs.forEach(function (e) {
+                if (!existing[e.id]) { store.add(e); existing[e.id] = true; }
+              });
+            } catch (err) { try { tx.abort(); } catch (_) {} }
+          };
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { reject(tx.error || new Error("write error")); };
+          tx.onabort = function () { reject(tx.error || new Error("write aborted")); };
+        });
+      } catch (err) {
+        db.close(); db = null;
+      }
+    }
+    if (!db) {
+      var current = readLsSongs();
+      songs.forEach(function (e) {
+        if (seen[e.id]) return;
+        var c = Object.assign({}, e, { b64: b64bytes(e.bytes) });
+        delete c.bytes;
+        current.push(c);
+        seen[e.id] = true;
+      });
+      localStorage.setItem("himitu-piano-midi-library-v1", JSON.stringify(current));
+    } else {
+      db.close();
+    }
+    songs.forEach(function (e) {
+      if (imported.indexOf(e.id) < 0) imported.push(e.id);
+    });
+    // Remember completed imports so songs deleted on the new site do not reappear.
+    try { localStorage.setItem(MIDI_DONE, JSON.stringify(imported)); } catch (e) {}
+  }
+
+    var OLD_ORIGIN = "https://aivideors.web.fc2.com";
+    var received = false;
+    msg.textContent = "保存した曲を引き継いでいます…";
+    sub.textContent = "完了するまで、このページを閉じずにお待ちください。";
+    var waitTimer = setTimeout(function () {
+      if (!received) {
+        msg.textContent = "曲を受け取れませんでした";
+        sub.textContent = "前のサイトの画面に戻って、もう一度お試しください。前のサイトの曲は残っています。";
+      }
+    }, 15000);
+    window.addEventListener("message", async function (event) {
+      if (event.origin !== OLD_ORIGIN || !window.opener || event.source !== window.opener) return;
+      var m = event.data;
+      if (!m || m.type !== "himitwo-midi-data" || received) return;
+      received = true;
+      clearTimeout(waitTimer);
+      var ok = false;
+      try {
+        applyRecords(m.records);
+        await saveMidiSongs(m.songs);
+        ok = true;
+      } catch (e) { ok = false; }
+      try {
+        window.opener.postMessage({ type: "himitwo-midi-done", ok: ok }, OLD_ORIGIN);
+      } catch (e) {}
+      if (ok) {
+        msg.textContent = "保存した曲とプレイ記録を引き継ぎました";
+        sub.textContent = "新しいサイトへ移動します…";
+        setTimeout(function () { try { window.opener = null; } catch (e) {} location.replace(target); }, 1000);
+      } else {
+        msg.textContent = "曲を引き継げませんでした";
+        sub.textContent = "前のサイトに曲は残っています。前のサイトの画面に戻って、もう一度お試しください。";
+      }
+    });
+    if (window.opener) {
+      try { window.opener.postMessage({ type: "himitwo-midi-ready" }, OLD_ORIGIN); } catch (e) {}
+    }
+  }
 })();
 </script>
 </body>
