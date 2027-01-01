@@ -453,6 +453,9 @@
       <button type="button" class="hg-speak-pill" id="qBtnSpeak">🔊 音声を聞く</button>
     </div>
     <div class="hg-quiz-choices" id="qChoices"></div>
+    <div style="text-align:center; margin:12px 0;">
+      <button type="button" class="hg-tab" id="qBtnUnknown" style="max-width:100%; min-height:44px; padding:10px 18px; font-size:1rem;">わからない（不正解にする）</button>
+    </div>
     <div style="text-align:center;">
       <div class="hg-quiz-fb" id="qFeedback" aria-live="polite"></div>
       <button type="button" class="hg-tab is-active" id="qBtnNext" style="display:none;">次の問題へ →</button>
@@ -946,6 +949,7 @@
     var nextBtn = document.getElementById("qBtnNext");
     fbEl.textContent = "";
     nextBtn.style.display = "none";
+    document.getElementById("qBtnUnknown").style.display = "inline-block";
 
     if (quizMode === "visual") {
       instEl.textContent = "このハングルの読み方を選んでください";
@@ -964,37 +968,50 @@
       btn.className = "hg-choice-btn";
       btn.textContent = quizMode === "visual" ? item.label : item.h;
       btn.addEventListener("click", function () {
-        if (qAnswered) return;
-        qAnswered = true;
-        qTotal++;
-        var ok = item.h === qCurrent.h;
-        if (ok) {
-          qScore++;
-          qStreak++;
-          btn.classList.add("is-correct");
-          fbEl.textContent = "⭕ 正解！「" + qCurrent.h + "」＝ " + qCurrent.label;
-          fbEl.style.color = "#34d399";
-          playQuizSfx(true);
-        } else {
-          qStreak = 0;
-          btn.classList.add("is-wrong");
-          fbEl.textContent = "❌ 惜しい！正解は「" + qCurrent.h + "」（" + qCurrent.label + "）です";
-          fbEl.style.color = "#fca5a5";
-          playQuizSfx(false);
-          wrap.querySelectorAll(".hg-choice-btn").forEach(function (b) {
-            var expected = quizMode === "visual" ? qCurrent.label : qCurrent.h;
-            if (b.textContent === expected) b.classList.add("is-correct");
-          });
-        }
-        promptEl.textContent = qCurrent.h;
-        document.getElementById("qScore").textContent = String(qScore);
-        document.getElementById("qTotal").textContent = String(qTotal);
-        document.getElementById("qStreak").textContent = String(qStreak);
-        nextBtn.style.display = "inline-block";
+        answerQuizQuestion(item, btn);
       });
       wrap.appendChild(btn);
     });
   }
+
+  function answerQuizQuestion(item, btn) {
+    if (qAnswered || !qCurrent) return;
+    qAnswered = true;
+    qTotal++;
+    var promptEl = document.getElementById("qPrompt");
+    var fbEl = document.getElementById("qFeedback");
+    var nextBtn = document.getElementById("qBtnNext");
+    var wrap = document.getElementById("qChoices");
+    var ok = !!item && item.h === qCurrent.h;
+    if (ok) {
+      qScore++;
+      qStreak++;
+      btn.classList.add("is-correct");
+      fbEl.textContent = "⭕ 正解！「" + qCurrent.h + "」＝ " + qCurrent.label;
+      fbEl.style.color = "#34d399";
+      playQuizSfx(true);
+    } else {
+      qStreak = 0;
+      if (btn) btn.classList.add("is-wrong");
+      fbEl.textContent = (item ? "❌ 惜しい！正解は「" : "❌ 不正解です。正解は「") + qCurrent.h + "」（" + qCurrent.label + "）です";
+      fbEl.style.color = "#fca5a5";
+      playQuizSfx(false);
+      wrap.querySelectorAll(".hg-choice-btn").forEach(function (b) {
+        var expected = quizMode === "visual" ? qCurrent.label : qCurrent.h;
+        if (b.textContent === expected) b.classList.add("is-correct");
+      });
+    }
+    promptEl.textContent = qCurrent.h;
+    document.getElementById("qScore").textContent = String(qScore);
+    document.getElementById("qTotal").textContent = String(qTotal);
+    document.getElementById("qStreak").textContent = String(qStreak);
+    document.getElementById("qBtnUnknown").style.display = "none";
+    nextBtn.style.display = "inline-block";
+  }
+
+  document.getElementById("qBtnUnknown").addEventListener("click", function () {
+    answerQuizQuestion(null, null);
+  });
 
   document.getElementById("qModeVisual").addEventListener("click", function () {
     quizMode = "visual";
