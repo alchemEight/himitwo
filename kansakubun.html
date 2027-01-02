@@ -386,6 +386,7 @@
 </style>
 <link rel="canonical" href="https://himitwo.com/kansakubun.html">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1358888258296564" crossorigin="anonymous"></script>
+<script src="word-drag.js?v=20270102-1"></script>
 </head>
 <body>
 <div class="header">
@@ -452,6 +453,7 @@
       <span class="ks-placeholder">下の単語カードをタップまたはクリックして並べてください</span>
     </div>
 
+    <p class="wd-hint">並べた単語はドラッグで位置を入れ替えられます</p>
     <div class="ks-bank" id="wordBank" aria-label="単語カード"></div>
 
     <div class="ks-actions">
@@ -934,6 +936,7 @@
         var chip = document.createElement("button");
         chip.type = "button";
         chip.className = "ks-chip is-placed";
+        chip.setAttribute("data-wd-tile", answered ? "0" : "1");
         chip.textContent = tok.text;
         chip.addEventListener("click", function () {
           if (answered) return;
@@ -1214,6 +1217,13 @@
   });
 
   updateStatsUI();
+  window.WordDrag.register({
+    get:function(){return placedIds;},
+    enabled:function(){return !answered && !!queue[qIndex];},
+    token:function(){return queue[qIndex];},
+    commit:function(from,to){if(answered)return;placedIds=window.WordDrag.move(placedIds,from,to);renderCards();}
+  });
+
   startMode();
 })();
 </script>

@@ -50,6 +50,7 @@ footer{margin-top:20px;font-size:14px}
 @media(max-width:480px){.card{padding:15px}h2{font-size:21px}h1{font-size:22px}.word{padding:8px 13px}.voice{padding:12px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1358888258296564" crossorigin="anonymous"></script>
+<script src="word-drag.js?v=20270102-1"></script>
 </head>
 <body>
 <main>
@@ -63,6 +64,7 @@ footer{margin-top:20px;font-size:14px}
 <h2 id="japanese"></h2>
 <h3>作った英文（タップで元に戻せます）</h3>
 <div id="answer" class="words" aria-label="作った英文"></div>
+<p class="wd-hint">並べた単語はドラッグで位置を入れ替えられます</p>
 <h3>単語（タップしても選べます）</h3>
 <div id="bank" class="words" aria-label="使える単語"></div>
 <div class="voice">
@@ -270,6 +272,7 @@ function makeButton(i,isAnswer){
  b.type="button";b.className="word";b.textContent=tiles[i].display;
  if(isAnswer){
    b.disabled=checked&&solved;
+ b.setAttribute("data-wd-tile",solved?"0":"1");
    if(solved)b.disabled=true;
    b.setAttribute("aria-label",tiles[i].display+"を戻す");
    b.addEventListener("click",()=>{
@@ -407,6 +410,17 @@ function leave(){
 document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
 window.addEventListener("pagehide",leave);
 window.addEventListener("pageshow",()=>updateMic());
+window.WordDrag.register({
+ get:function(){return selected;},
+ enabled:function(){return !solved;},
+ token:function(){return index;},
+ commit:function(from,to){
+  if(solved)return;
+  interruptByManual();
+  selected=window.WordDrag.move(selected,from,to);
+  changed();
+ }
+});
 load();
 })();
 </script>

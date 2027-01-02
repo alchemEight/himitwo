@@ -382,6 +382,7 @@
 </style>
 <link rel="canonical" href="https://himitwo.com/chusakubun.html">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1358888258296564" crossorigin="anonymous"></script>
+<script src="word-drag.js?v=20270102-1"></script>
 </head>
 <body>
 <div class="header">
@@ -453,6 +454,7 @@
       <span class="ks-placeholder">下の単語カードをタップまたはクリックして並べてください</span>
     </div>
 
+    <p class="wd-hint">並べた単語はドラッグで位置を入れ替えられます</p>
     <div class="ks-bank" id="wordBank" aria-label="単語カード"></div>
 
     <div class="ks-actions">
@@ -781,6 +783,7 @@ function accepted(tokens,q){
 function chip(t,isPlaced,pos){
  var b=el("button","ks-chip"+(isPlaced?" is-placed":(!answered&&placed.indexOf(t.id)>=0?" is-used":"")));
  b.type="button";b.dataset.id=t.id;
+ if(isPlaced)b.setAttribute("data-wd-tile",answered?"0":"1");
  var w=el("span","zh-card-word",word(t));w.lang=lang();b.appendChild(w);
  if(state.settings.kana)b.appendChild(el("small","zh-card-pin",pin(t)));
  b.disabled=answered||(!isPlaced&&placed.indexOf(t.id)>=0);
@@ -916,6 +919,12 @@ document.querySelectorAll(".zh-listen").forEach(function(b){
  b.addEventListener("click",function(){speak(tw()?b.dataset.t:b.dataset.s);});
 });
 start();voiceNotice();
+window.WordDrag.register({
+ get:function(){return placed;},
+ enabled:function(){return !answered && !!queue[qIndex];},
+ token:function(){return queue[qIndex] && queue[qIndex].id;},
+ commit:function(from,to){if(answered)return;placed=window.WordDrag.move(placed,from,to);render();}
+});
 window.chuSakubunInfo={total:QUESTIONS.length};
 })();
 
