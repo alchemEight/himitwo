@@ -1368,8 +1368,10 @@ body.mj-yaku-lock .mjfx-shake { animation-play-state: paused !important; }
     <a href="contact.html">お問い合わせ</a>
   </p>
   <p>Copyright &copy; 2026 himitsu.</p>
+  <p class="mj-voice-credit" style="font-size:0.78rem;line-height:1.6;opacity:0.85;margin:6px auto 0;max-width:720px;padding:0 12px;word-break:break-word;">音声：VOICEVOX:青山龍星、VOICEVOX:雀松朱司、VOICEVOX:春日部つむぎ、VOICEVOX:Voidoll(CV:丹下桜)、VOICEVOX:ずんだもん、VOICEVOX:麒ヶ島宗麟、VOICEVOX:黒沢冴白、VOICEVOX:玄野武宏、VOICEVOX:四国めたん</p>
 </footer>
 
+<script src="voice/mahjong/voice-map.js"></script>
 <script>
 (function() {
   "use strict";
@@ -3547,6 +3549,7 @@ function escapeHtml(s) {
 // ============================================================================
 function renderSelectScreen() {
   SoundFX.setTension(false);
+  try { VoiceFX.preloadTable(); } catch (e) {}
   const root = document.getElementById("mj-app");
   const stats = loadStats();
   const topRate = stats.matches > 0 ? Math.round(((stats.ranks[0] + stats.ranks[1]) / stats.matches) * 100) : 0;
@@ -3773,6 +3776,7 @@ function clearTimers() {
 
 function startNewMatch() {
   clearTimers();
+  try { VoiceFX.preloadTable(); } catch (e) {}
   const pChar = CHARACTERS.find(c => c.id === App.playerCharId) || CHARACTERS[0];
   const cpus = App.cpuCharIds.map(id => CHARACTERS.find(c => c.id === id) || CHARACTERS[1]);
   App.game = new MahjongGame([pChar, cpus[0], cpus[1], cpus[2]], {
@@ -3853,11 +3857,26 @@ function saveFxPrefs() {
 }
 
 const VoiceFX = (() => {
+  // VOICEVOX で作ったキャラクターボイス（voice/mahjong/*.mp3）を再生する。
+  // クリップが読めない場合だけ、従来のブラウザ読み上げ（speechSynthesis）に切り替える。
   const synth = (typeof window !== "undefined" && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function") ? window.speechSynthesis : null;
+  const AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
+  const canFetch = typeof window !== "undefined" && typeof window.fetch === "function";
   let jaVoice = null;
   let token = 0;
-  let unlocked = false;
-  let current = null;
+  let synthUnlocked = false;
+  let current = null;      // speechSynthesis utterance
+  let ctx = null;
+  let master = null;
+  let source = null;       // 再生中のクリップ
+  let gestured = false;
+  let needsRebuild = false;
+  const rawCache = new Map();   // url -> Promise<ArrayBuffer>
+  const bufCache = new Map();   // url -> AudioBuffer（今の ctx でデコードしたもの）
+  const failed = new Set();
+
+  function mapData() { return (typeof window !== "undefined" && window.MJ_VOICE_MAP) ? window.MJ_VOICE_MAP : null; }
+  function clipAvailable() { return !!AC && canFetch; }
 
   function pickVoice() {
     if (!synth) return;
@@ -3872,23 +3891,103 @@ const VoiceFX = (() => {
   }
 
   function profile(ch) {
-    if (ch.voice && typeof ch.voice.pitch === "number") return { pitch: ch.voice.pitch, rate: ch.voice.rate || 1 };
-    if (CHAR_VOICES[ch.id]) return CHAR_VOICES[ch.id];
+    if (ch && ch.voice && typeof ch.voice.pitch === "number") return { pitch: ch.voice.pitch, rate: ch.voice.rate || 1 };
+    if (ch && CHAR_VOICES[ch.id]) return CHAR_VOICES[ch.id];
     let h = 0;
-    for (const c of String(ch.id || ch.name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    for (const c of String((ch && ch.id) || (ch && ch.name) || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return { pitch: 0.7 + (h % 10) / 10, rate: 0.9 + ((h >> 4) % 5) / 10 };
+  }
+
+  // ---- Web Audio（iPadOS/iOS Safari の interrupted・バックグラウンド復帰に対応）----
+  function createCtx() {
+    if (!AC) return null;
+    try {
+      const c = new AC();
+      c.onstatechange = () => {
+        if (c === ctx && (c.state === "interrupted" || c.state === "closed" || (c.state === "suspended" && document.hidden))) needsRebuild = true;
+      };
+      return c;
+    } catch (e) { return null; }
+  }
+  function buildGraph() {
+    master = null;
+    if (!ctx) return;
+    try {
+      master = ctx.createGain();
+      master.gain.value = 1;
+      master.connect(ctx.destination);
+    } catch (e) { master = null; }
+  }
+  function silentUnlock(c) {
+    try {
+      const buf = c.createBuffer(1, 1, 22050);
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      src.connect(c.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+  function resume(c) {
+    if (!c || c.state === "running") return;
+    try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+  function rebuild() {
+    const old = ctx;
+    stopSource();
+    ctx = createCtx();
+    needsRebuild = false;
+    bufCache.clear(); // 古い ctx でデコードしたバッファは使わない
+    if (old) { try { old.onstatechange = null; const p = old.close(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    buildGraph();
+  }
+  function markInterrupted() { if (ctx) needsRebuild = true; }
+
+  // ユーザー操作の中から呼ぶ
+  function gestureUnlock() {
+    gestured = true;
+    if (!clipAvailable() || !FX.voice) return;
+    if (!ctx || ctx.state === "closed" || ctx.state === "interrupted" || needsRebuild) {
+      rebuild();
+      if (!ctx) return;
+    }
+    if (ctx.state !== "running") {
+      resume(ctx);
+      silentUnlock(ctx);
+      const c = ctx;
+      setTimeout(() => { if (c === ctx && c.state !== "running") needsRebuild = true; }, 600);
+    }
+  }
+  function ensureCtx() {
+    if (!clipAvailable() || !gestured) return null;
+    if (!ctx || ctx.state === "closed" || ctx.state === "interrupted" || needsRebuild) {
+      // 操作なしで作り直しても鳴らないことがあるので、次の操作で作り直す
+      if (!ctx) { rebuild(); }
+      else return null;
+    }
+    if (ctx && ctx.state !== "running") resume(ctx);
+    return ctx;
+  }
+
+  function stopSource() {
+    if (!source) return;
+    const s = source;
+    source = null;
+    try { s.onended = null; s.stop(0); } catch (e) {}
+    try { s.disconnect(); } catch (e) {}
   }
 
   function cancel() {
     token++;
     current = null;
+    stopSource();
     if (!synth) return;
     try { synth.cancel(); } catch (e) {}
   }
 
   function unlock() {
-    if (!synth || unlocked || !FX.voice) return;
-    unlocked = true;
+    gestureUnlock();
+    if (!synth || synthUnlocked || !FX.voice) return;
+    synthUnlocked = true;
     try {
       const u = new SpeechSynthesisUtterance(" ");
       u.volume = 0; u.lang = "ja-JP";
@@ -3896,12 +3995,91 @@ const VoiceFX = (() => {
     } catch (e) {}
   }
 
-  function speak(ch, text) {
-    if (!synth || !FX.voice || !text) return;
+  // ---- クリップの読み込み（卓にいるキャラだけ）----
+  function urlOf(file) {
+    const m = mapData();
+    return (m && m.base ? m.base : "voice/mahjong/") + file;
+  }
+  function fetchRaw(url) {
+    if (rawCache.has(url)) return rawCache.get(url);
+    const p = fetch(url).then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).catch(e => { rawCache.delete(url); failed.add(url); throw e; });
+    rawCache.set(url, p);
+    return p;
+  }
+  function decode(c, ab) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const ok = b => { if (!settled) { settled = true; resolve(b); } };
+      const ng = e => { if (!settled) { settled = true; reject(e || new Error("decode")); } };
+      try {
+        const p = c.decodeAudioData(ab.slice(0), ok, ng);
+        if (p && p.then) p.then(ok, ng);
+      } catch (e) { ng(e); }
+    });
+  }
+  function filesOf(charId) {
+    const m = mapData();
+    const c = m && m.chars && m.chars[charId];
+    if (!c) return [];
+    const out = [];
+    ["riichi", "ron", "tsumo"].forEach(k => (c[k] || []).forEach(v => out.push(v.file)));
+    ["pon", "chi", "kan"].forEach(k => { if (c[k] && c[k].file) out.push(c[k].file); });
+    if (c.limit) Object.keys(c.limit).forEach(k => out.push(c.limit[k]));
+    if (c.voiceon) out.push(c.voiceon);
+    return out;
+  }
+  function preload(ids) {
+    if (!clipAvailable() || !mapData()) return;
+    (ids || []).forEach(id => filesOf(id).forEach(f => { fetchRaw(urlOf(f)).catch(() => {}); }));
+  }
+  function preloadTable() {
+    try {
+      const ids = [App.playerCharId].concat(App.cpuCharIds || []);
+      preload(ids.filter(Boolean));
+    } catch (e) {}
+  }
+
+  function clipFor(ch, kind, arg) {
+    const m = mapData();
+    const c = m && ch && m.chars && m.chars[ch.id];
+    if (!c) return null;
+    if (kind === "limit") return (c.limit && c.limit[arg]) || null;
+    if (kind === "voiceon") return c.voiceon || null;
+    if (kind === "pon" || kind === "chi" || kind === "kan") return (c[kind] && c[kind].file) || null;
+    const arr = c[kind];
+    if (!arr || !arr.length) return null;
+    const hit = arr.find(v => v.text === arg);
+    return (hit || arr[0]).file;
+  }
+
+  function fallbackText(kind, arg) {
+    if (kind === "limit") return String(arg || "") + "！";
+    if (kind === "voiceon") return "ボイスオン！";
+    if (kind === "pon" || kind === "chi" || kind === "kan") return FX.speed === "normal" ? shortVoiceLine(kind, arg) : CALL_WORDS[kind] + "！";
+    return shortVoiceLine(kind, arg);
+  }
+
+  function playBuffer(c, buf, my) {
+    if (my !== token || !FX.voice) return;
+    stopSource();
+    try {
+      const s = c.createBufferSource();
+      s.buffer = buf;
+      s.connect(master || c.destination);
+      s.onended = () => { if (source === s) source = null; };
+      source = s;
+      s.start(0);
+    } catch (e) { source = null; }
+  }
+
+  function speakSynth(ch, text, my) {
+    if (!synth || !text) return;
     const busy = !!current && (synth.speaking || synth.pending);
-    if (busy) cancel(); else { token++; try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {} }
-    unlocked = true;
-    const my = token;
+    if (busy) { current = null; try { synth.cancel(); } catch (e) {} }
+    synthUnlocked = true;
     const pr = profile(ch);
     const go = () => {
       if (my !== token || !FX.voice) return;
@@ -3918,14 +4096,48 @@ const VoiceFX = (() => {
         synth.speak(u);
       } catch (e) {}
     };
-    // 再生中の音声を止めた直後は少し待ってから話す
     if (busy) setTimeout(go, 40); else go();
   }
-  return { available: !!synth, speak, cancel, unlock, profile };
+
+  // speak(ch, kind, arg): kind は riichi / ron / tsumo / pon / chi / kan / limit / voiceon
+  function speak(ch, kind, arg) {
+    if (!FX.voice || !ch) return;
+    cancel(); // 新しいセリフは前のセリフを止めてから話す
+    const my = token;
+    const fb = () => speakSynth(ch, fallbackText(kind, arg), my);
+    const file = clipAvailable() ? clipFor(ch, kind, arg) : null;
+    if (!file) { fb(); return; }
+    const url = urlOf(file);
+    if (failed.has(url)) { fb(); return; }
+    const c = ensureCtx();
+    if (!c) { fb(); return; }
+    if (bufCache.has(url)) { playBuffer(c, bufCache.get(url), my); return; }
+    fetchRaw(url)
+      .then(ab => decode(c, ab))
+      .then(buf => {
+        if (c === ctx) bufCache.set(url, buf);
+        if (my !== token || !FX.voice) return;
+        if (c !== ctx || c.state !== "running") { fb(); return; }
+        playBuffer(c, buf, my);
+      })
+      .catch(() => { if (my === token) fb(); });
+  }
+
+  return {
+    get available() { return clipAvailable() || !!synth; },
+    speak, cancel, unlock, gestureUnlock, markInterrupted, preload, preloadTable, profile,
+    _debug: () => ({ state: ctx ? ctx.state : "none", needsRebuild, playing: !!source, cached: rawCache.size, failed: failed.size })
+  };
 })();
 
-["touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest("#mj-fx-demo,[data-fx-toggle=voice]")) return; VoiceFX.unlock(); }, { capture: true, passive: true }));
-document.addEventListener("visibilitychange", () => { if (document.hidden) VoiceFX.cancel(); });
+["pointerdown", "touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, e => {
+  VoiceFX.gestureUnlock();
+}, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { VoiceFX.cancel(); VoiceFX.markInterrupted(); }
+});
+window.addEventListener("pagehide", () => VoiceFX.markInterrupted());
+window.addEventListener("pageshow", e => { if (e.persisted) VoiceFX.markInterrupted(); });
 
 const CALL_WORDS = { riichi: "リーチ", pon: "ポン", chi: "チー", kan: "カン", ron: "ロン", tsumo: "ツモ" };
 
@@ -4351,7 +4563,7 @@ function rankLevel(limitName) {
 
 function fxRiichi(ch, quote, force) {
   SoundFX.riichi();
-  VoiceFX.speak(ch, shortVoiceLine("riichi", quote));
+  VoiceFX.speak(ch, "riichi", quote);
   const s = fxScale(force);
   if (!s) return 0;
   const dur = Math.round(1450 * s);
@@ -4364,7 +4576,7 @@ function fxRiichi(ch, quote, force) {
 
 function fxCall(ch, kind, label, quote) {
   SoundFX.call(kind);
-  VoiceFX.speak(ch, FX.speed === "normal" ? shortVoiceLine(kind, quote) : CALL_WORDS[kind] + "！");
+  VoiceFX.speak(ch, kind, quote);
   const s = fxScale(false);
   if (!s) return 0;
   const dur = Math.round(850 * s);
@@ -4377,7 +4589,7 @@ function fxCall(ch, kind, label, quote) {
 function fxWin(ch, kind, quote, tile, ev, force) {
   const level = rankLevel(ev && ev.limitName);
   SoundFX.win(Math.min(level, 3));
-  VoiceFX.speak(ch, shortVoiceLine(kind, quote));
+  VoiceFX.speak(ch, kind, quote);
   const s = fxScale(force);
   if (!s) return 0;
   const d1 = Math.round(1500 * s);
@@ -4394,7 +4606,7 @@ function fxWin(ch, kind, quote, tile, ev, force) {
     CutInFX.setHold(true);
     CutInFX.rank(ch, ev.limitName, level, ev.total || 0, sub, d2);
     SoundFX.rank(level);
-    VoiceFX.speak(ch, ev.limitName + "！");
+    VoiceFX.speak(ch, "limit", ev.limitName);
     CutInFX.waitForTap();
   });
   return d1 + d2;
@@ -4479,7 +4691,7 @@ document.addEventListener("click", e => {
     else {
       VoiceFX.unlock();
       const ch = CHARACTERS.find(c => c.id === App.playerCharId) || CHARACTERS[0];
-      VoiceFX.speak(ch, "ボイスオン！");
+      VoiceFX.speak(ch, "voiceon");
     }
     saveFxPrefs();
   } else if (t.dataset.fxToggle === "bgm") {
