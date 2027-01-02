@@ -1369,9 +1369,11 @@ body.mj-yaku-lock .mjfx-shake { animation-play-state: paused !important; }
   </p>
   <p>Copyright &copy; 2026 himitsu.</p>
   <p class="mj-voice-credit" style="font-size:0.78rem;line-height:1.6;opacity:0.85;margin:6px auto 0;max-width:720px;padding:0 12px;word-break:break-word;">音声：VOICEVOX:青山龍星、VOICEVOX:雀松朱司、VOICEVOX:春日部つむぎ、VOICEVOX:Voidoll(CV:丹下桜)、VOICEVOX:ずんだもん、VOICEVOX:麒ヶ島宗麟、VOICEVOX:黒沢冴白、VOICEVOX:玄野武宏、VOICEVOX:四国めたん</p>
+  <p class="mj-bgm-credit" style="font-size:0.78rem;line-height:1.6;opacity:0.85;margin:2px auto 0;max-width:720px;padding:0 12px;word-break:break-word;">BGM：「山道を行く」ゆうり (Yuli Audio Craft)、「葉二〜源博雅に捧ぐ」田中芳典、「里」伊藤ケイスケ（OpenTracks）</p>
 </footer>
 
 <script src="voice/mahjong/voice-map.js"></script>
+<script src="bgm/mahjong-bgm.js"></script>
 <script>
 (function() {
   "use strict";
@@ -3197,12 +3199,8 @@ const SoundFX = (() => {
     markInterrupted() { if (ctx) needsRebuild = true; },
     isMuted() { return muted; },
     setMuted(m) { muted = !!m; },
-    isBgmOn() { return bgmOn; },
-    setBgm(on) {
-      bgmOn = !!on;
-      if (bgmOn) { gestureUnlock(); startBgmLoop(); }
-      else stopBgmLoop();
-    },
+    isBgmOn() { return window.MahjongBGM ? window.MahjongBGM.isOn() : false; },
+    setBgm(on) { if (window.MahjongBGM) window.MahjongBGM.setEnabled(on); },
     setTension(v) { tension = !!v; },
     draw() { safe((c, t) => clack(c, t, 0.06, 1.15)); },
     discard() { safe((c, t) => { clack(c, t, 0.16, 1.0); clack(c, t + 0.045, 0.05, 1.2); }); },
@@ -3548,7 +3546,9 @@ function escapeHtml(s) {
 // Character Select & Zukan Screen
 // ============================================================================
 function renderSelectScreen() {
+  App.resultShown = false;
   SoundFX.setTension(false);
+  if (window.MahjongBGM) window.setTimeout(() => window.MahjongBGM.sync(), 0);
   try { VoiceFX.preloadTable(); } catch (e) {}
   const root = document.getElementById("mj-app");
   const stats = loadStats();
@@ -3792,6 +3792,7 @@ function startNewMatch() {
 }
 
 function beginNextRound(isOpeningRound = false) {
+  App.resultShown = false;
   clearTimers();
   App.selectedHandIdx = -1;
   App.riichiSelectMode = false;
@@ -3905,6 +3906,7 @@ const VoiceFX = (() => {
       const c = new AC();
       c.onstatechange = () => {
         if (c === ctx && (c.state === "interrupted" || c.state === "closed" || (c.state === "suspended" && document.hidden))) needsRebuild = true;
+        if (c === ctx && c.state === "running" && window.MahjongBGM) window.MahjongBGM.sync();
       };
       return c;
     } catch (e) { return null; }
@@ -3933,6 +3935,7 @@ const VoiceFX = (() => {
   }
   function rebuild() {
     const old = ctx;
+    if (window.MahjongBGM) window.MahjongBGM.beforeContextChange();
     stopSource();
     ctx = createCtx();
     needsRebuild = false;
@@ -3942,10 +3945,32 @@ const VoiceFX = (() => {
   }
   function markInterrupted() { if (ctx) needsRebuild = true; }
 
+  function bgmWantsAudio() {
+    return !!(window.MahjongBGM && window.MahjongBGM.isOn());
+  }
   // ユーザー操作の中から呼ぶ
-  function gestureUnlock() {
+  function gestureUnlock(e) {
+    if (e && e.type) noteGesture(e);
+    unlockFromGesture();
+    if (window.MahjongBGM && clipAvailable()) {
+      // 最初の操作がBGMのオフボタンなら、そのクリックで止めるまで再生を始めない
+      if (!suppressBgmGesture) window.MahjongBGM.onGesture(ctx);
+    }
+  }
+  let suppressBgmGesture = false;
+  function noteGesture(e) {
+    suppressBgmGesture = false;
+    try {
+      const t = e && e.target && e.target.closest && e.target.closest('[data-fx-toggle="bgm"]');
+      if (t && window.MahjongBGM && window.MahjongBGM.isOn() && !window.MahjongBGM._debug().gestured) {
+        suppressBgmGesture = true;
+        window.setTimeout(() => { suppressBgmGesture = false; }, 0);
+      }
+    } catch (err) {}
+  }
+  function unlockFromGesture() {
     gestured = true;
-    if (!clipAvailable() || !FX.voice) return;
+    if (!clipAvailable() || (!FX.voice && !bgmWantsAudio())) return;
     if (!ctx || ctx.state === "closed" || ctx.state === "interrupted" || needsRebuild) {
       rebuild();
       if (!ctx) return;
@@ -3968,12 +3993,16 @@ const VoiceFX = (() => {
     return ctx;
   }
 
+  function voiceChanged() {
+    if (window.MahjongBGM) window.MahjongBGM.updateDuck();
+  }
   function stopSource() {
     if (!source) return;
     const s = source;
     source = null;
     try { s.onended = null; s.stop(0); } catch (e) {}
     try { s.disconnect(); } catch (e) {}
+    voiceChanged();
   }
 
   function cancel() {
@@ -4069,10 +4098,11 @@ const VoiceFX = (() => {
       const s = c.createBufferSource();
       s.buffer = buf;
       s.connect(master || c.destination);
-      s.onended = () => { if (source === s) source = null; };
+      s.onended = () => { if (source === s) source = null; voiceChanged(); };
       source = s;
       s.start(0);
-    } catch (e) { source = null; }
+      voiceChanged();
+    } catch (e) { source = null; voiceChanged(); }
   }
 
   function speakSynth(ch, text, my) {
@@ -4092,8 +4122,11 @@ const VoiceFX = (() => {
         u.rate = Math.max(0.5, Math.min(2, pr.rate));
         u.volume = 1;
         current = u;
+        u.onend = () => { if (current === u) current = null; voiceChanged(); };
+        u.onerror = () => { if (current === u) current = null; voiceChanged(); };
         if (synth.paused) synth.resume();
         synth.speak(u);
+        voiceChanged();
       } catch (e) {}
     };
     if (busy) setTimeout(go, 40); else go();
@@ -4126,12 +4159,20 @@ const VoiceFX = (() => {
   return {
     get available() { return clipAvailable() || !!synth; },
     speak, cancel, unlock, gestureUnlock, markInterrupted, preload, preloadTable, profile,
+    musicContext() { return ctx; },
+    isSpeaking() {
+      if (source) return true;
+      if (current && synth) {
+        try { return !!(synth.speaking || synth.pending); } catch (e) { return false; }
+      }
+      return false;
+    },
     _debug: () => ({ state: ctx ? ctx.state : "none", needsRebuild, playing: !!source, cached: rawCache.size, failed: failed.size })
   };
 })();
 
 ["pointerdown", "touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, e => {
-  VoiceFX.gestureUnlock();
+  VoiceFX.gestureUnlock(e);
 }, { capture: true, passive: true }));
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { VoiceFX.cancel(); VoiceFX.markInterrupted(); }
@@ -5023,6 +5064,7 @@ function renderHubEdge(seatIdx, edgeClass) {
 }
 
 function renderTable() {
+  if (window.MahjongBGM) window.setTimeout(() => window.MahjongBGM.sync(), 0);
   const root = document.getElementById("mj-app");
   const g = App.game;
   if (!g) return;
@@ -5454,6 +5496,8 @@ function showRoundResultModal(res) {
       '</div>' +
     '</div>';
   modal.hidden = false;
+  App.resultShown = true;
+  if (window.MahjongBGM) window.MahjongBGM.sync();
 
   document.getElementById("mj-next-round").addEventListener("click", () => {
     SoundFX.select();
@@ -5465,7 +5509,9 @@ function showRoundResultModal(res) {
 }
 
 function showFinalStandingsModal() {
+  App.resultShown = true;
   SoundFX.setTension(false);
+  if (window.MahjongBGM) window.MahjongBGM.sync();
   const g = App.game;
   const stList = g.getStandings();
   const myRank = stList.findIndex(x => x.seat === 0);
@@ -6019,6 +6065,22 @@ function showFinalStandingsModal() {
 
 // Boot
 renderSelectScreen();
+
+if (window.MahjongBGM) {
+  window.MahjongBGM.init({
+    context: () => VoiceFX.musicContext(),
+    unlock: () => VoiceFX.gestureUnlock(),
+    speaking: () => VoiceFX.isSpeaking(),
+    scene() {
+      if (App.screen !== "play" || !App.game) return "title";
+      const g = App.game;
+      if (App.resultShown || g.matchOver) return "title";
+      const finalWind = g.mode === "hanchan" ? 1 : 0;
+      const isFinal = g.mode !== "quick" && (g.roundWindIdx > finalWind || (g.roundWindIdx === finalWind && g.kyoku === 3));
+      return isFinal ? "final" : "normal";
+    }
+  });
+}
 
 })();
 </script>
