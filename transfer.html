@@ -442,6 +442,222 @@ a { color: #b9c8ee; text-decoration: underline; }
     return JSON.stringify(out);
   };
 
+  // 残りの学習・練習ゲームの記録も、新しいサイトの記録と合わせる。
+  // 設定は新しいサイトのものを優先し、何度引き継いでも回数が重複して増えないようにする。
+  function combineFields(a, b, high, low, zeroTime) {
+    a = dict(a); b = dict(b);
+    var out = Object.assign({}, a, b);
+    high.forEach(function (f) {
+      if (own(a, f) || own(b, f)) {
+        if (timeValue(a[f]) && timeValue(b[f])) out[f] = Math.max(a[f], b[f]);
+        else if (timeValue(a[f])) out[f] = a[f];
+        else if (timeValue(b[f])) out[f] = b[f];
+      }
+    });
+    (low || []).forEach(function (f) {
+      if (own(a, f) || own(b, f)) {
+        var valid = function (v) { return zeroTime ? timeValue(v) : positive(v); };
+        if (valid(a[f]) && valid(b[f])) out[f] = Math.min(a[f], b[f]);
+        else if (valid(a[f])) out[f] = a[f];
+        else if (valid(b[f])) out[f] = b[f];
+      }
+    });
+    return out;
+  }
+
+  function combineMap(a, b, merge) {
+    a = dict(a); b = dict(b);
+    var out = {};
+    unionKeys(a, b).forEach(function (k) {
+      if (!own(a, k)) out[k] = b[k];
+      else if (!own(b, k)) out[k] = a[k];
+      else if (!isObj(a[k])) out[k] = b[k];
+      else if (!isObj(b[k])) out[k] = a[k];
+      else out[k] = merge(a[k], b[k], k);
+    });
+    return out;
+  }
+
+  function pairFields(a, b, total, correct) {
+    a = dict(a); b = dict(b);
+    var chosen = num(a[total]) > num(b[total]) ||
+      (num(a[total]) === num(b[total]) && num(a[correct]) > num(b[correct])) ? a : b;
+    var out = Object.assign({}, a, b);
+    if (own(a, total) || own(b, total)) out[total] = num(chosen[total]);
+    if (own(a, correct) || own(b, correct)) out[correct] = num(chosen[correct]);
+    return out;
+  }
+
+  function addMerge(key, fn) {
+    PUZZLE_MERGES[key] = function (old, cur) {
+      var out = Object.assign({}, old, cur);
+      fn(out, old, cur);
+      return JSON.stringify(out);
+    };
+  }
+
+  function keepProgressField(out, old, cur, field, value) {
+    if (own(old, field) || own(cur, field)) out[field] = value;
+  }
+
+  addMerge("himitu-calc-v1", function (out, old, cur) {
+    out.settings = Object.assign({}, dict(old.settings), dict(cur.settings));
+    out.records = combineMap(old.records, cur.records, function (a, b, k) {
+      if (!positive(a.best)) return b;
+      if (!positive(b.best)) return a;
+      var speed = k.split("|")[0] === "speed";
+      var better = speed ? a.best < b.best : a.best > b.best;
+      var m = Object.assign({}, better ? b : a, better ? a : b);
+      var ranks = ["S", "A", "B", "C"];
+      var ra = ranks.indexOf(a.rank), rb = ranks.indexOf(b.rank);
+      if (ra >= 0 && (rb < 0 || ra < rb)) m.rank = a.rank;
+      else if (rb >= 0) m.rank = b.rank;
+      return m;
+    });
+  });
+
+  addMerge("himitu-kanji-quiz-v1", function (out, old, cur) {
+    var cm = stringUnion(cur.mastered, []), cw = stringUnion(cur.weak, []);
+    out.mastered = stringUnion(old.mastered, cur.mastered);
+    out.weak = stringUnion(stringUnion(old.weak, []).filter(function (id) { return cm.indexOf(id) < 0; }), cw);
+    out.stats = combineMap(old.stats, cur.stats, function (a, b) { return pairFields(a, b, "answered", "correct"); });
+    var valid = function (v) { return timeValue(v) && v <= 10; };
+    out.bestTen = valid(old.bestTen) ? (valid(cur.bestTen) ? Math.max(old.bestTen, cur.bestTen) : old.bestTen) : (valid(cur.bestTen) ? cur.bestTen : null);
+    out.maxStreak = Math.max(num(old.maxStreak), num(cur.maxStreak));
+  });
+
+  addMerge("himitu-typing-v1", function (out, old, cur) {
+    Object.assign(out, combineFields(old, cur, ["totalPlays", "totalChars"]));
+    keepProgressField(out, old, cur, "courses", combineMap(old.courses, cur.courses, function (a, b) {
+      var m = combineFields(a, b, ["plays", "bestAcc"], ["bestSprint"]);
+      var wpmOld = num(a.bestCpm) > num(b.bestCpm) ||
+        (num(a.bestCpm) === num(b.bestCpm) && num(a.bestWpm) > num(b.bestWpm));
+      var chosen = wpmOld ? a : b;
+      ["bestCpm", "bestWpm"].forEach(function (f) {
+        if (own(a, f) || own(b, f)) m[f] = num(chosen[f]);
+      });
+      return m;
+    }));
+  });
+
+  addMerge("himitu-memory-v1", function (out, old, cur) {
+    var a = dict(old.best), b = dict(cur.best);
+    var best = combineFields(a, b, ["simon", "chimp", "grid", "color"]);
+    keepProgressField(best, a, b, "order", combineFields(a.order, b.order, ["streak", "level"]));
+    keepProgressField(best, a, b, "conc", combineMap(a.conc, b.conc, function (x, y) {
+      return combineFields(x, y, [], ["moves", "time"]);
+    }));
+    keepProgressField(out, old, cur, "best", best);
+  });
+
+  addMerge("himitu-reflex-test-v1", function (out, old, cur) {
+    Object.assign(out, combineFields(old, cur, ["totalPlays"]));
+    keepProgressField(out, old, cur, "plays", mergeNumbers(old.plays, cur.plays, false));
+    keepProgressField(out, old, cur, "best", combineFields(old.best, cur.best, ["stroop"], ["reaction", "schulte", "schulteHard", "stop"], true));
+    var recent = {};
+    unionKeys(old.recent, cur.recent).forEach(function (k) {
+      var list = [], seen = [];
+      [dict(cur.recent)[k], dict(old.recent)[k]].forEach(function (arr) {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (r) {
+          if (!isObj(r)) return;
+          var s = JSON.stringify(r);
+          if (seen.indexOf(s) < 0) { seen.push(s); list.push(r); }
+        });
+      });
+      recent[k] = list.slice(0, 5);
+    });
+    keepProgressField(out, old, cur, "recent", recent);
+  });
+
+  addMerge("himitu-ear-training-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "diff", Object.assign({}, dict(old.diff), dict(cur.diff)));
+    keepProgressField(out, old, cur, "stats", combineMap(old.stats, cur.stats, function (a, b) {
+      var m = combineFields(a, b, ["bestStreak", "bestSession", "maxLen", "sessions"]);
+      var p = pairFields(a, b, "total", "correct");
+      m.total = p.total || 0;
+      m.correct = p.correct || 0;
+      return m;
+    }));
+  });
+
+  addMerge("himitu-piano-chord-v1", function (out, old, cur) {
+    out.prefs = Object.assign({}, dict(old.prefs), dict(cur.prefs));
+    var a = dict(old.stats), b = dict(cur.stats);
+    var m = combineFields(a, b, ["streak", "bestStreak", "score", "totalTime"], ["bestTime"]);
+    var p = pairFields(a, b, "attempts", "correct");
+    ["attempts", "correct"].forEach(function (f) { if (own(p, f)) m[f] = p[f]; });
+    out.stats = m;
+  });
+
+  addMerge("himitu-piano-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "settings", Object.assign({}, dict(old.settings), dict(cur.settings)));
+    keepProgressField(out, old, cur, "stats", combineFields(old.stats, cur.stats, ["correct", "streak"]));
+  });
+
+  addMerge("himitu-piano-midi-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "settings", Object.assign({}, dict(old.settings), dict(cur.settings)));
+    keepProgressField(out, old, cur, "records", combineMap(old.records, cur.records, function (a, b) {
+      return num(a.bestScore) > num(b.bestScore) ? a : b;
+    }));
+  });
+
+  addMerge("himitu-cyber-shooter-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "settings", Object.assign({}, dict(old.settings), dict(cur.settings)));
+    keepProgressField(out, old, cur, "records", combineMap(old.records, cur.records, function (a, b) {
+      var m = combineFields(a, b, ["bestScore", "bestAcc", "maxCombo"]);
+      var ranks = { "-": 0, C: 1, B: 2, A: 3, S: 4 };
+      var rank = function (x) { return own(ranks, x) ? ranks[x] : 0; };
+      m.bestRank = rank(a.bestRank) > rank(b.bestRank) ? a.bestRank : (own(b, "bestRank") ? b.bestRank : (a.bestRank || "-"));
+      return m;
+    }));
+  });
+
+  addMerge("himitu-block-drop-v1", function (out, old, cur) {
+    Object.assign(out, combineFields(old, cur, ["totalLines", "gamesPlayed", "maxCombo"], ["bestSprintMs"]));
+    keepProgressField(out, old, cur, "best", mergeNumbers(old.best, cur.best, false));
+  });
+
+  function mergeGameStats(a, b, high, low, zeroTime) {
+    return combineMap(a, b, function (x, y) {
+      var m = combineFields(x, y, high, low, zeroTime);
+      if (own(x, "streak") || own(y, "streak")) {
+        var count = function (s) {
+          if (own(s, "played")) return num(s.played);
+          return num(s.w) + num(s.l) + num(s.d) + (own(s, "w") ? 0 : num(s.streak));
+        };
+        var chosen = count(y) > 0 ? y : (count(x) > 0 ? x : y);
+        m.streak = num(chosen.streak);
+      }
+      return m;
+    });
+  }
+
+  addMerge("himitu-minesweeper-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "stats", mergeGameStats(old.stats, cur.stats, ["played", "cleared", "bestStreak"], ["best"]));
+  });
+
+  addMerge("himitu-reversi-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "stats", combineMap(old.stats, cur.stats, function (a, b) {
+      var ca = num(a.w) + num(a.l) + num(a.d), cb = num(b.w) + num(b.l) + num(b.d);
+      return ca > cb ? a : b;
+    }));
+    out.bestStreak = Math.max(num(old.bestStreak), num(cur.bestStreak));
+    var total = function (s) {
+      return keysOf(s.stats).reduce(function (t, k) {
+        var v = dict(s.stats[k]); return t + num(v.w) + num(v.l) + num(v.d);
+      }, 0);
+    };
+    if (own(old, "streak") || own(cur, "streak")) {
+      var chosen = total(cur) > 0 ? cur : (total(old) > 0 ? old : cur);
+      out.streak = num(chosen.streak);
+    }
+  });
+
+  addMerge("himitu-solitaire-v1", function (out, old, cur) {
+    keepProgressField(out, old, cur, "stats", mergeGameStats(old.stats, cur.stats, ["played", "wins", "bestScore", "bestStreak"], ["bestTime", "bestMoves"], true));
+  });
+
   function mergePuzzle(key, oldRaw, newRaw) {
     var old = parseObj(oldRaw), cur = parseObj(newRaw);
     if (!old) return null;
